@@ -36,31 +36,71 @@ $('focusToggle').onclick=async()=>{
 document.addEventListener('fullscreenchange',syncFocus);
 syncFocus();
 const mobileNav=matchMedia('(max-width:760px)'),compactToc=matchMedia('(max-width:1130px)');
-const panels={left:true,right:true};
+const panels={left:get('leftOpen','true')!=='false',right:get('rightOpen','true')!=='false'};
+const widths={left:Number(get('leftWidth',innerWidth<=1400?'240':'266')),right:Number(get('rightWidth',innerWidth<=1400?'260':'282'))};
 let navDrawerOpen=false,tocDrawerOpen=false;
+const pageShell=document.querySelector('.page-shell');
+const handles={};
+for(const side of ['left','right']){
+ const handle=document.createElement('div');
+ handle.className=`sidebar-resize sidebar-resize-${side}`;
+ handle.setAttribute('role','separator');handle.setAttribute('aria-orientation','vertical');
+ handle.setAttribute('tabindex','0');handle.setAttribute('aria-controls',side==='left'?'sidebar':'tocSidebar');
+ handle.innerHTML='<span class="resize-grip" aria-hidden="true"></span>';
+ pageShell.append(handle);handles[side]=handle;
+}
+function widthLimits(side){
+ const overlay=side==='left'?mobileNav.matches:compactToc.matches;
+ const min=side==='left'?180:190;
+ const other=side==='left'?(compactToc.matches||html.classList.contains('no-toc')?0:panels.right?widths.right:0):(mobileNav.matches?0:panels.left?widths.left:0);
+ const max=Math.min(side==='left'?520:480,overlay?innerWidth-32:innerWidth-other-420);
+ return {min,max:Math.max(min,max)};
+}
+function setWidth(side,value,save=false){
+ const {min,max}=widthLimits(side);
+ widths[side]=Math.max(min,Math.min(max,Number.isFinite(value)?value:min));
+ html.style.setProperty(side==='left'?'--left':'--right',`${widths[side]}px`);
+ html.style.setProperty(side==='left'?'--nav-drawer-width':'--toc-drawer-width',`${widths[side]}px`);
+ handles[side].setAttribute('aria-valuemin','0');
+ handles[side].setAttribute('aria-valuemax',String(max));
+ if(save)set(side+'Width',Math.round(widths[side]));
+}
+function isOpen(side){return side==='left'?(mobileNav.matches?navDrawerOpen:panels.left):(compactToc.matches?tocDrawerOpen:panels.right)}
+function setOpen(side,open,persist=true){
+ if(side==='left'){
+  if(mobileNav.matches){navDrawerOpen=open;if(open)tocDrawerOpen=false}
+  else{panels.left=open;if(persist)set('leftOpen',open)}
+ }else if(compactToc.matches){tocDrawerOpen=open;if(open)navDrawerOpen=false}
+ else{panels.right=open;if(persist)set('rightOpen',open)}
+ if(open)setWidth(side,widths[side]);
+ syncPanels();
+}
 for(const id of ['navToggle','tocToggle','sidebarClose','tocClose'])$(id).hidden=false;
 function syncPanels(){
  html.classList.toggle('left-collapsed',!mobileNav.matches&&!panels.left);
  html.classList.toggle('right-collapsed',!compactToc.matches&&!panels.right);
  html.classList.toggle('toc-drawer-open',tocDrawerOpen&&compactToc.matches);
+ html.classList.toggle('nav-drawer-open',navDrawerOpen&&mobileNav.matches);
  $('sidebar').classList.toggle('open',navDrawerOpen&&mobileNav.matches);
  $('mobileShade').hidden=!(navDrawerOpen&&mobileNav.matches||tocDrawerOpen&&compactToc.matches);
  const leftVisible=mobileNav.matches?navDrawerOpen:panels.left,rightVisible=compactToc.matches?tocDrawerOpen:panels.right;
  for(const [id,open,label] of [['navToggle',leftVisible,'课程导航'],['tocToggle',rightVisible,'本页目录']]){
   const button=$(id);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',(open?'收起':'展开')+label);button.title=(open?'收起':'展开')+label;
  }
+ for(const side of ['left','right']){
+  const handle=handles[side],open=isOpen(side);
+  handle.setAttribute('aria-label',`${side==='left'?'课程导航':'本页目录'}：${open?'拖动调整宽度，拖至边缘收起':'向内拖动展开'}`);
+  handle.setAttribute('aria-valuenow',String(open?Math.round(widths[side]):0));
+  handle.dataset.open=String(open);
+ }
 }
 function closeMobile(){navDrawerOpen=false;tocDrawerOpen=false;syncPanels()}
 function toggleLeft(){
- if(mobileNav.matches){navDrawerOpen=!navDrawerOpen;tocDrawerOpen=false}
- else{panels.left=!panels.left}
- syncPanels();
+ setOpen('left',!isOpen('left'));
  if(mobileNav.matches?navDrawerOpen:panels.left)requestAnimationFrame(revealActiveNav);
 }
 function toggleRight(){
- if(compactToc.matches){tocDrawerOpen=!tocDrawerOpen;navDrawerOpen=false}
- else{panels.right=!panels.right}
- syncPanels();
+ setOpen('right',!isOpen('right'));
 }
 $('navToggle').onclick=toggleLeft;$('sidebarClose').onclick=toggleLeft;
 $('tocToggle').onclick=toggleRight;$('tocClose').onclick=toggleRight;
@@ -70,8 +110,66 @@ for(const breakpoint of [mobileNav,compactToc]){
  if(breakpoint.addEventListener)breakpoint.addEventListener('change',resetDrawersAtBreakpoint);
  else if(breakpoint.addListener)breakpoint.addListener(resetDrawersAtBreakpoint);
 }
-addEventListener('resize',syncPanels,{passive:true});
+for(const side of ['left','right']){
+ const handle=handles[side];
+ handle.addEventListener('pointerdown',event=>{
+  if(event.button!==0||html.classList.contains('focused')||side==='right'&&html.classList.contains('no-toc'))return;
+  event.preventDefault();handle.setPointerCapture(event.pointerId);
+  const start=event.clientX;let moved=false;
+  html.classList.add('resizing-sidebars');
+  const move=e=>{
+   if(Math.abs(e.clientX-start)>3)moved=true;
+   if(!moved)return;
+   const raw=side==='left'?e.clientX:innerWidth-e.clientX;
+   if(raw<48){setOpen(side,false,false);return}
+   setWidth(side,raw);setOpen(side,true,false);
+  };
+  const finish=e=>{
+   handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',finish);handle.removeEventListener('pointercancel',finish);
+   html.classList.remove('resizing-sidebars');
+   if(e.type==='pointerup'&&!moved)setOpen(side,!isOpen(side));
+   if(moved&&!mobileNav.matches&&side==='left')set('leftOpen',panels.left);
+   if(moved&&!compactToc.matches&&side==='right')set('rightOpen',panels.right);
+   set(side+'Width',Math.round(widths[side]));
+  };
+  handle.addEventListener('pointermove',move);handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);
+ });
+ handle.addEventListener('keydown',event=>{
+  const outward=side==='left'?'ArrowLeft':'ArrowRight';
+  const inward=side==='left'?'ArrowRight':'ArrowLeft';
+  if(![outward,inward,'Home','End','Enter',' '].includes(event.key))return;
+  event.preventDefault();
+  if(event.key==='Enter'||event.key===' '){setOpen(side,!isOpen(side));return}
+  if(event.key==='Home'){setOpen(side,false);return}
+  if(event.key==='End'){setWidth(side,widthLimits(side).max,true);setOpen(side,true);return}
+  if(!isOpen(side)){if(event.key===inward)setOpen(side,true);return}
+  const next=widths[side]+(event.key===inward?20:-20);
+  if(next<widthLimits(side).min-20)setOpen(side,false);
+  else setWidth(side,next,true);
+ });
+}
+addEventListener('resize',()=>{for(const side of ['left','right'])setWidth(side,widths[side]);syncPanels()},{passive:true});
+for(const side of ['left','right'])setWidth(side,widths[side]);
 syncPanels();
+for(const group of document.querySelectorAll('.sidebar .course-group')){
+ const summary=group.querySelector('summary'),content=group.querySelector('.course-children');
+ if(!summary||!content)continue;
+ summary.addEventListener('click',event=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!content.animate)return;
+  event.preventDefault();
+  if(group.dataset.animating)return;
+  group.dataset.animating='true';
+  const closing=group.open;
+  if(!closing)group.open=true;
+  const height=content.scrollHeight;
+  content.style.overflow='hidden';
+  const animation=content.animate(closing?
+   [{height:`${height}px`,opacity:1},{height:'0px',opacity:0}]:
+   [{height:'0px',opacity:0},{height:`${height}px`,opacity:1}],
+   {duration:240,easing:'cubic-bezier(.2,.7,.2,1)'});
+  animation.onfinish=()=>{if(closing)group.open=false;content.style.overflow='';delete group.dataset.animating};
+ });
+}
 const overlay=$('searchOverlay');const searchInput=$('searchInput');
 function searchOpen(){overlay.hidden=false;typography(false);searchInput.focus();renderResults(searchInput.value)}
 function searchClose(){overlay.hidden=true}
