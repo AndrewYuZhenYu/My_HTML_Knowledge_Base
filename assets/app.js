@@ -36,7 +36,7 @@ $('focusToggle').onclick=async()=>{
 document.addEventListener('fullscreenchange',syncFocus);
 syncFocus();
 const mobileNav=matchMedia('(max-width:760px)'),compactToc=matchMedia('(max-width:1130px)');
-const panels={left:get('leftOpen','true')!=='false',right:get('rightOpen','true')!=='false'};
+const panels={left:true,right:true};
 let navDrawerOpen=false,tocDrawerOpen=false;
 for(const id of ['navToggle','tocToggle','sidebarClose','tocClose'])$(id).hidden=false;
 function syncPanels(){
@@ -53,18 +53,24 @@ function syncPanels(){
 function closeMobile(){navDrawerOpen=false;tocDrawerOpen=false;syncPanels()}
 function toggleLeft(){
  if(mobileNav.matches){navDrawerOpen=!navDrawerOpen;tocDrawerOpen=false}
- else{panels.left=!panels.left;set('leftOpen',panels.left)}
+ else{panels.left=!panels.left}
  syncPanels();
+ if(mobileNav.matches?navDrawerOpen:panels.left)requestAnimationFrame(revealActiveNav);
 }
 function toggleRight(){
  if(compactToc.matches){tocDrawerOpen=!tocDrawerOpen;navDrawerOpen=false}
- else{panels.right=!panels.right;set('rightOpen',panels.right)}
+ else{panels.right=!panels.right}
  syncPanels();
 }
 $('navToggle').onclick=toggleLeft;$('sidebarClose').onclick=toggleLeft;
 $('tocToggle').onclick=toggleRight;$('tocClose').onclick=toggleRight;
 $('mobileShade').onclick=closeMobile;
-addEventListener('resize',()=>{navDrawerOpen=false;tocDrawerOpen=false;syncPanels()},{passive:true});
+function resetDrawersAtBreakpoint(){navDrawerOpen=false;tocDrawerOpen=false;syncPanels()}
+for(const breakpoint of [mobileNav,compactToc]){
+ if(breakpoint.addEventListener)breakpoint.addEventListener('change',resetDrawersAtBreakpoint);
+ else if(breakpoint.addListener)breakpoint.addListener(resetDrawersAtBreakpoint);
+}
+addEventListener('resize',syncPanels,{passive:true});
 syncPanels();
 const overlay=$('searchOverlay');const searchInput=$('searchInput');
 function searchOpen(){overlay.hidden=false;typography(false);searchInput.focus();renderResults(searchInput.value)}
@@ -89,6 +95,15 @@ if(headings.length){toc.innerHTML=headings.filter(x=>x.level<=3).map(x=>`<a clas
  function activeToc(){let cur=ids[0]?.id;for(const el of ids){if(el.getBoundingClientRect().top<150)cur=el.id;else break}for(const a of links){a.classList.toggle('active',a.hash.slice(1)===cur)}}
  window.addEventListener('scroll',activeToc,{passive:true});activeToc();
 }else{toc.innerHTML='<div class="toc-foot">此页面无需页内目录。</div>';html.classList.add('no-toc');$('tocToggle').hidden=true;$('tocClose').hidden=true}
+
+if(document.body.dataset.current==='home')$('sidebar').querySelector('.nav-home')?.classList.add('active');
+function revealActiveNav(){
+ const side=$('sidebar'),active=side.querySelector('.nav-sub.active,.nav-home.active');
+ if(!active||!side.getClientRects().length)return;
+ const a=active.getBoundingClientRect(),s=side.getBoundingClientRect();
+ if(a.top<s.top+20||a.bottom>s.bottom-20)side.scrollTop+=a.top-s.top-Math.min(160,s.height*.28);
+}
+revealActiveNav();
 // Remember last read chapter without tracking or external requests.
 if(document.body.dataset.current==='note')set('lastRead',location.pathname+location.hash);
 })();

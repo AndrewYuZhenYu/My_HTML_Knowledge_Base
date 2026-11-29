@@ -24,6 +24,7 @@ from social_widgets import WIDGETS as SOCIAL_WIDGETS, render_widget as render_so
 from redraw_social_vectors import recreate as recreate_social_svg
 from investment_native import render as render_investment_native
 from archive_visuals import SUPPLEMENTS
+from queens_widget import render as render_queens_widget
 
 ROOT=Path(__file__).resolve().parents[1]
 COURSE_CONFIG=json.loads((ROOT/'config/courses.json').read_text(encoding='utf-8'))
@@ -344,6 +345,11 @@ def transform(doc,batch,svg_map):
   if len(matches)!=1:raise ValueError(f'{key}: {widget_kind} heading {spec["match"]!r} matched {len(matches)} sections')
   matches[0].insert_after(BeautifulSoup(render_learning_widget(spec,widget_kind),'html.parser'))
   visual_count+=1
+ if key=='data-structures/GPT03数据结构第三章：栈和队列.md':
+  matches=[h for h in soup.select('h3') if '11.1 四皇后尝试、冲突与回溯的连续过程' in heading_label(h)]
+  if len(matches)!=1:raise ValueError(f'{key}: N 皇后标题匹配到 {len(matches)} 处')
+  matches[0].insert_after(BeautifulSoup(render_queens_widget(),'html.parser'))
+  visual_count+=1
  snippet_entries=[]
  for h in soup.select('h1,h2,h3'):
   parts=[]
@@ -365,6 +371,7 @@ def transform(doc,batch,svg_map):
  if key in SOCIAL_WIDGETS:extra+=f'<script defer src="{root}assets/social-widgets.js"></script>'
  if key=='social-sciences/05 股票投资与证券交易.md':extra+=f'<script defer src="{root}assets/investment-native.js"></script>'
  if key in STEPS or key in TRUTHS:extra+=f'<script defer src="{root}assets/learning-widgets.js"></script>'
+ if key=='data-structures/GPT03数据结构第三章：栈和队列.md':extra+=f'<link rel="stylesheet" href="{root}assets/queens-widget.css"><script defer src="{root}assets/queens-widget.js"></script>'
  if any(s['kind']=='trace' for s in visual_specs(key)):extra+=f'<script defer src="{root}assets/trace-widgets.js"></script>'
  if key not in ZIP_PHYSICS and any(config[0] in INTERACTIVE_KINDS for config in UPGRADES.get(key,{}).values()):extra+=f'<script defer src="{root}assets/concept-interactions.js"></script>'
  if code_block_count:extra+=f'<script defer src="{root}assets/code-copy.js"></script>'
@@ -484,10 +491,10 @@ if __name__=='__main__':
    if r['source_headings']!=len(r['headings']):errors.append(d['source_rel']+': heading mismatch')
    if r['math_count']!=r['svg_count']:errors.append(d['source_rel']+': math mismatch')
    if r['callout_count']!=r['source_callouts']:errors.append(d['source_rel']+': callout mismatch')
-   if r['visual_count']!=len(visual_specs(d['source_rel']))+len(WIDGETS.get(d['source_rel'],[]))+int(d['source_rel'] in STEPS)+int(d['source_rel'] in TRUTHS)+r['asset_visual_count']+r['source_image_count']+r['social_widget_count']:errors.append(d['source_rel']+': visual mismatch')
+   if r['visual_count']!=len(visual_specs(d['source_rel']))+len(WIDGETS.get(d['source_rel'],[]))+int(d['source_rel'] in STEPS)+int(d['source_rel'] in TRUTHS)+int(d['source_rel']=='data-structures/GPT03数据结构第三章：栈和队列.md')+r['asset_visual_count']+r['source_image_count']+r['social_widget_count']:errors.append(d['source_rel']+': visual mismatch')
    if r['visual_count']<15:errors.append(d['source_rel']+': fewer than 15 teaching figures')
    article=BeautifulSoup(d['output'].read_text(encoding='utf8'),'html.parser')
-   if len(article.select('article figure.concept-visual svg'))+len(article.select('article img[src]'))+len(article.select('article figure.invest-table table'))!=r['visual_count']:errors.append(d['source_rel']+': figure count mismatch')
+   if len(article.select('article figure.concept-visual svg'))+len(article.select('article img[src]'))+len(article.select('article figure.invest-table table'))+len(article.select('article .queens-widget'))!=r['visual_count']:errors.append(d['source_rel']+': figure count mismatch')
    map_page=map_output(d)
    if not map_page.is_file() or not BeautifulSoup(map_page.read_text(encoding='utf8'),'html.parser').select('details.map-branch a.map-leaf[href]'):
     errors.append(d['source_rel']+': mind map missing or empty')

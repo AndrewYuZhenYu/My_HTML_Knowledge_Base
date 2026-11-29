@@ -16,14 +16,15 @@
 @media(max-width:980px){.exp-grid{grid-template-columns:1fr}.experiment-wrap{padding-top:30px}.controls-card{max-width:none}.number-read{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.number-read{grid-template-columns:1fr 1fr}.experiment-wrap .page-title{font-size:30px}.plot-card{padding:12px}.formula-strip{gap:10px}.map-intro{padding:0 3px}.map-title{font-size:27px}.map-stage{height:66vh;min-height:500px}}
 /* Interactive math chart embedded in the original lecture text */
 .inline-viz{margin:1.4em 0 1.9em;border:1px solid var(--border);border-radius:13px;background:var(--paper);padding:22px 24px;font-size:15px;line-height:1.55}.inline-viz-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:17px}.inline-viz-head b{font-size:17px}.inline-viz-head small{display:block;font-size:12px;color:var(--muted);margin-top:5px}.inline-viz-head a{font-size:12px;white-space:nowrap;text-decoration:none}.inline-viz-controls{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:5px}.inline-viz-controls label{display:flex;align-items:center;gap:11px;font-size:12px;color:var(--soft)}.inline-viz-controls select{background:var(--sidebar);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 10px}.inline-viz-controls input{accent-color:var(--accent);width:140px}.inline-viz svg{width:100%;height:auto;display:block}.inline-viz .plot-legend{margin:0}.inline-viz-stats{margin:16px 0 9px;display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.inline-viz-stats b{display:block;color:var(--text);font-size:15px;margin-top:4px}.inline-viz-stats span{flex:1;min-width:130px;background:var(--sidebar);padding:10px 12px;border-radius:7px}.reading-content .inline-viz-tip{color:var(--soft);font-size:12px;margin:12px 0 0;line-height:1.65}
-/* Mind-map presentation uses the whole browser width, not a cramped article column. */
-body[data-current="map"] .page-shell{grid-template-columns:0 minmax(0,1fr) 0}
-body[data-current="map"] .sidebar,body[data-current="map"] .toc-sidebar{display:none}
+/* Keep course navigation available on mind-map pages; the reader can collapse it for more canvas space. */
+body[data-current="map"] .page-shell{grid-template-columns:var(--left) minmax(0,1fr) 0}
+body[data-current="map"] .toc-sidebar{display:none}
+html.left-collapsed body[data-current="map"] .page-shell,html.focused body[data-current="map"] .page-shell{grid-template-columns:0 minmax(0,1fr) 0}
 body[data-current="map"] .page-main{padding:0 clamp(20px,3.8vw,60px)}
 body[data-current="map"] .map-stage{height:min(88vh,825px);min-height:650px}
 body[data-current="lab"] .page-shell{grid-template-columns:var(--left) minmax(0,1fr) 0}
 body[data-current="lab"] .toc-sidebar{display:none}
-@media(max-width:760px){body[data-current="map"] .map-stage{height:68vh;min-height:530px}body[data-current="map"] .page-main{padding:0 14px}body[data-current="lab"] .page-shell{grid-template-columns:0 minmax(0,1fr)}}
+@media(max-width:760px){body[data-current="map"] .map-stage{height:68vh;min-height:530px}body[data-current="map"] .page-shell{grid-template-columns:0 minmax(0,1fr)}body[data-current="map"] .page-main{padding:0 14px}body[data-current="lab"] .page-shell{grid-template-columns:0 minmax(0,1fr)}}
 
 /* ================= V3: Obsidian-style semantic callout palette ================
    One meaning = one independent tint. Always legible in both themes.
@@ -175,6 +176,45 @@ body[data-current="map"] .map-help{line-height:1.8}
 .page-shell>.sidebar{grid-column:1;grid-row:1}
 .page-shell>.page-main{grid-column:2;grid-row:1}
 .page-shell>.toc-sidebar{grid-column:3;grid-row:1}
+@media(min-width:761px) and (max-width:1130px){.left-collapsed .page-shell,.left-collapsed.right-collapsed .page-shell{grid-template-columns:0 minmax(0,1fr)}}
+
+/* Light glass surfaces without per-item blur or animated compositor layers. */
+.page-shell>.sidebar{background:radial-gradient(ellipse 180px 230px at 8% 14%,rgba(255,255,255,.4),transparent 100%),var(--sidebar);backdrop-filter:none;-webkit-backdrop-filter:none}
+.page-shell>.toc-sidebar{background:radial-gradient(ellipse 180px 280px at 0% 80%,rgba(255,255,255,.32),transparent 100%),var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+:root[data-theme="dark"] .page-shell>.sidebar{background:radial-gradient(ellipse 180px 230px at 8% 14%,rgba(255,255,255,.035),transparent 100%),var(--sidebar)}
+:root[data-theme="dark"] .page-shell>.toc-sidebar{background:radial-gradient(ellipse 180px 280px at 0% 80%,rgba(255,255,255,.025),transparent 100%),var(--paper)}
+.sidebar-inner .nav-link,.sidebar-inner .nav-sub,.sidebar-inner .course-title,#pageToc .toc-link,.sidebar-inner .side-collapse,.toc-inner .side-collapse{
+ border:1px solid rgba(255,255,255,.7);border-radius:13px;
+ background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.025) 52%,rgba(255,255,255,.06));
+ box-shadow:0 0 0 1px rgba(29,42,52,.075),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(29,42,52,.05),0 3px 10px rgba(29,42,52,.045);
+ transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+.sidebar-inner .nav-link,.sidebar-inner .nav-sub,#pageToc .toc-link{margin-top:4px;margin-bottom:4px}
+.sidebar-inner .nav-sub{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.sidebar-inner .course-title{margin:3px 4px;cursor:pointer}
+.sidebar-inner .nav-link:hover,.sidebar-inner .nav-sub:hover,.sidebar-inner .course-title:hover,#pageToc .toc-link:hover,.sidebar-inner .side-collapse:hover,.toc-inner .side-collapse:hover{
+ border-color:rgba(255,255,255,.9);
+ background:linear-gradient(155deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 52%,rgba(255,255,255,.11));
+ box-shadow:0 0 0 1px rgba(29,42,52,.12),inset 0 1px 0 rgba(255,255,255,.95),0 5px 13px rgba(29,42,52,.075)}
+.sidebar-inner .course-group[open]>.course-title{border-color:rgba(255,255,255,.82)}
+.sidebar-inner .nav-sub.active,.sidebar-inner .nav-home.active,#pageToc .toc-link.active{
+ color:var(--text);font-weight:700;
+ background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.055) 55%,rgba(255,255,255,.13));
+ border-color:rgba(255,255,255,.95);
+ box-shadow:0 0 0 1px rgba(29,42,52,.14),inset 0 1px 0 rgba(255,255,255,.97),inset 0 -1px 0 rgba(29,42,52,.06),0 5px 14px rgba(29,42,52,.095)}
+.sidebar-inner .nav-sub.active .nav-dot{background:var(--accent)}
+#pageToc .toc-link{border-left:1px solid rgba(255,255,255,.7)}
+:root[data-theme="dark"] .sidebar-inner .nav-link,:root[data-theme="dark"] .sidebar-inner .nav-sub,:root[data-theme="dark"] .sidebar-inner .course-title,:root[data-theme="dark"] #pageToc .toc-link,:root[data-theme="dark"] .sidebar-inner .side-collapse,:root[data-theme="dark"] .toc-inner .side-collapse{
+ background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.012) 55%,rgba(255,255,255,.035));
+ border-color:rgba(255,255,255,.21);
+ box-shadow:0 0 0 1px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.18),0 3px 10px rgba(0,0,0,.12)}
+:root[data-theme="dark"] .sidebar-inner .nav-link:hover,:root[data-theme="dark"] .sidebar-inner .nav-sub:hover,:root[data-theme="dark"] .sidebar-inner .course-title:hover,:root[data-theme="dark"] #pageToc .toc-link:hover{
+ background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.035) 55%,rgba(255,255,255,.065));
+ border-color:rgba(255,255,255,.36)}
+:root[data-theme="dark"] .sidebar-inner .nav-sub.active,:root[data-theme="dark"] .sidebar-inner .nav-home.active,:root[data-theme="dark"] #pageToc .toc-link.active{
+ background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 55%,rgba(255,255,255,.07));
+ border-color:rgba(255,255,255,.42);
+ box-shadow:0 0 0 1px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.32),0 5px 15px rgba(0,0,0,.2)}
+@media(prefers-reduced-motion:reduce){.sidebar-inner .nav-link,.sidebar-inner .nav-sub,.sidebar-inner .course-title,#pageToc .toc-link,.sidebar-inner .side-collapse,.toc-inner .side-collapse{transition:none!important}}
 
 /* Obsidian tag-only paragraphs become quiet, readable metadata chips. */
 .reading-content .note-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:1.15em 0 1.45em;padding:12px 15px;border-left:3px solid var(--accent);border-radius:0 9px 9px 0;background:color-mix(in srgb,var(--accent-bg) 45%,var(--paper));font-size:14px;line-height:1.5}
