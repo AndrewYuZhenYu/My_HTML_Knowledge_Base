@@ -101,6 +101,7 @@ function toggleLeft(){
 }
 function toggleRight(){
  setOpen('right',!isOpen('right'));
+ if(isOpen('right'))requestAnimationFrame(()=>window.dispatchEvent(new Event('toc-reveal')));
 }
 $('navToggle').onclick=toggleLeft;$('sidebarClose').onclick=toggleLeft;
 $('tocToggle').onclick=toggleRight;$('tocClose').onclick=toggleRight;
@@ -185,13 +186,83 @@ function renderResults(q){
  parent.innerHTML=arr.map(d=>{let text=d.text||'';let start=d.pos>=0?Math.max(0,d.pos-35):0;let snippet=text.slice(start,start+125);return `<a class="result-item" href="${esc(hrefFor(d.url))}"><strong>${esc(d.title)}</strong><small>${esc(d.page)}</small><p>${esc(snippet)}${text.length>start+125?'…':''}</p></a>`}).join('');
 }
 searchInput.addEventListener('input',()=>renderResults(searchInput.value));
-// TOC is based on actual HTML headings, so all sections from the original MD are retained.
+// Keep the outline and its scroll position in sync with the reader's location.
 const toc=$('pageToc');let headings=[];
 try{headings=JSON.parse($('tocData').textContent)}catch(e){}
-if(headings.length){toc.innerHTML=headings.filter(x=>x.level<=3).map(x=>`<a class="toc-link level-${x.level}" href="#${esc(x.id)}">${esc(x.title)}</a>`).join('');
- const links=[...toc.querySelectorAll('.toc-link')];const ids=headings.map(h=>document.getElementById(h.id)).filter(Boolean);
- function activeToc(){let cur=ids[0]?.id;for(const el of ids){if(el.getBoundingClientRect().top<150)cur=el.id;else break}for(const a of links){a.classList.toggle('active',a.hash.slice(1)===cur)}}
- window.addEventListener('scroll',activeToc,{passive:true});activeToc();
+if(headings.length){
+ const tracked=headings.filter(h=>h.level<=3&&document.getElementById(h.id));
+ const linkById=new Map();
+ let section=null,children=null;
+ function makeLink(h){
+  const a=document.createElement('a');a.className=`toc-link level-${h.level}`;
+  a.href=`#${h.id}`;a.dataset.headingId=h.id;a.textContent=h.title;
+  linkById.set(h.id,a);
+  return a;
+ }
+ for(const h of tracked){
+  if(h.level===2){
+   section=document.createElement('div');section.className='toc-section';section.dataset.headingId=h.id;
+   const row=document.createElement('div');row.className='toc-section-row';row.append(makeLink(h));
+   children=document.createElement('div');children.className='toc-children';children.hidden=true;
+   const toggle=document.createElement('button');toggle.type='button';toggle.className='toc-section-toggle';
+   toggle.setAttribute('aria-label',`展开 ${h.title} 的子目录`);toggle.setAttribute('aria-expanded','false');
+   toggle.textContent='⌄';
+   toggle.onclick=()=>{sectionFor(toggle).dataset.manualOpen=String(childrenFor(toggle).hidden);setExpanded(sectionFor(toggle),childrenFor(toggle).hidden)};
+   row.append(toggle);section.append(row,children);toc.append(section);
+  }else if(h.level===3&&children){children.append(makeLink(h))}
+  else toc.append(makeLink(h));
+ }
+ function sectionFor(node){return node.closest('.toc-section')}
+ function childrenFor(node){return sectionFor(node).querySelector('.toc-children')}
+ function setExpanded(group,open){
+  if(!group)return;
+  const content=group.querySelector('.toc-children');if(!content.children.length){group.querySelector('.toc-section-toggle').hidden=true;return}
+  content.hidden=!open;group.classList.toggle('expanded',open);
+  const button=group.querySelector('.toc-section-toggle');button.setAttribute('aria-expanded',String(open));
+  button.setAttribute('aria-label',`${open?'收起':'展开'} ${group.querySelector('.level-2').textContent} 的子目录`);
+ }
+ for(const group of toc.querySelectorAll('.toc-section'))setExpanded(group,false);
+ let currentId=null,currentSection=null,scheduled=false;
+ const sidebar=$('tocSidebar');
+ function reveal(link){
+  if(!link||!sidebar.getClientRects().length||html.classList.contains('focused'))return;
+  const box=link.getBoundingClientRect(),side=sidebar.getBoundingClientRect();
+  const top=side.top+Math.min(145,side.height*.24),bottom=side.bottom-Math.min(85,side.height*.18);
+  if(box.top<top||box.bottom>bottom)sidebar.scrollTop+=box.top-side.top-side.height*.34;
+ }
+ function updateToc(forceReveal=false){
+  scheduled=false;
+  const threshold=Math.min(190,Math.max(105,innerHeight*.24));
+  let current=tracked[0];
+  for(const h of tracked){
+   if(document.getElementById(h.id).getBoundingClientRect().top<=threshold)current=h;
+   else break;
+  }
+  if(!current)return;
+  const changed=currentId!==current.id;
+  if(changed){
+   const old=linkById.get(currentId);if(old){old.classList.remove('active');old.removeAttribute('aria-current')}
+   const next=linkById.get(current.id);next.classList.add('active');next.setAttribute('aria-current','location');
+   const group=next.closest('.toc-section');
+   if(currentSection!==group){
+    if(currentSection&&currentSection.dataset.manualOpen!=='true')setExpanded(currentSection,false);
+    if(group)setExpanded(group,true);
+    currentSection=group;
+   }
+   for(const node of toc.querySelectorAll('.toc-section.current'))node.classList.remove('current');
+   if(group)group.classList.add('current');
+   $('tocCurrent').textContent=current.title;
+   currentId=current.id;
+  }
+  if(changed||forceReveal)reveal(linkById.get(current.id));
+ }
+ function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>updateToc())}
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('hashchange',schedule);
+ window.addEventListener('load',schedule);
+ window.addEventListener('toc-reveal',()=>updateToc(true));
+ updateToc(true);
 }else{toc.innerHTML='<div class="toc-foot">此页面无需页内目录。</div>';html.classList.add('no-toc');$('tocToggle').hidden=true;$('tocClose').hidden=true}
 
 if(document.body.dataset.current==='home')$('sidebar').querySelector('.nav-home')?.classList.add('active');
