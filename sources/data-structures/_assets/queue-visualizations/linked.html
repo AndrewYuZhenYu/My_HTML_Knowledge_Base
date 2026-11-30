@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>带头结点链队列 13 帧指针可视化</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --head: #6366f1;
+      --active: #3b82f6;
+      --front: #f59e0b;
+      --rear: #10b981;
+      --ptr-p: #ec4899;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 920px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    button {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) { background: #334155; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.primary { background: var(--active); border-color: var(--active); }
+    button.primary:hover { background: #2563eb; }
+    button.enqueue { border-color: var(--rear); color: #6ee7b7; }
+    button.dequeue { border-color: var(--front); color: #fcd34d; }
+
+    .toggle-bug {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: var(--active);
+      color: #fff;
+    }
+
+    .canvas-wrap {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+    }
+
+    svg.list-svg {
+      width: 100%;
+      min-width: 620px;
+      height: 290px;
+      display: block;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+    }
+
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .desc-box {
+      background: #0f172a;
+      border-left: 4px solid var(--active);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .desc-box.danger {
+      border-left-color: var(--danger);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .desc-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .s-item {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 9px;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+    }
+
+    .s-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .s-val { font-size: 14px; font-weight: 700; }
+
+    .code-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 0;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .code-line {
+      padding: 0 12px;
+      white-space: pre;
+      color: #94a3b8;
+    }
+
+    .code-line.active {
+      background: rgba(59, 130, 246, 0.22);
+      color: #f8fafc;
+      border-left: 3px solid var(--active);
+      padding-left: 9px;
+    }
+
+    .code-line.bug-skip {
+      text-decoration: line-through;
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.14);
+    }
+  </style>
+  <script>
+    function reportHeight() {
+      window.parent.postMessage({ type: 'queue-visual-height', height: document.documentElement.scrollHeight }, '*');
+    }
+    window.addEventListener('load', () => {
+      reportHeight();
+      new ResizeObserver(reportHeight).observe(document.body);
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <!-- 左侧：控制栏 + 链表画布 -->
+    <div class="card">
+      <div class="toolbar">
+        <button id="playBtn" class="primary">自动播放</button>
+        <button id="prevBtn">上一步</button>
+        <button id="nextBtn">下一步</button>
+        <button id="resetBtn">重置</button>
+        <div class="divider"></div>
+        <button id="enqueueBtn" class="enqueue">+ 手动入队</button>
+        <button id="dequeueBtn" class="dequeue">- 手动出队</button>
+
+        <label class="toggle-bug">
+          <input id="antiPatternChk" type="checkbox" />
+          反例：省略 rear = front
+        </label>
+      </div>
+
+      <div id="pills" class="pills"></div>
+
+      <div class="canvas-wrap">
+        <svg id="listSvg" class="list-svg" viewBox="0 0 680 290"></svg>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background: var(--head)"></span>头结点 (Head)</div>
+        <div class="legend-item"><span class="dot" style="background: var(--active)"></span>队内数据结点</div>
+        <div class="legend-item"><span class="dot" style="background: var(--front)"></span>front 指针</div>
+        <div class="legend-item"><span class="dot" style="background: var(--rear)"></span>rear 指针</div>
+        <div class="legend-item"><span class="dot" style="background: var(--ptr-p)"></span>临时指针 p</div>
+        <div class="legend-item"><span class="dot" style="background: var(--danger)"></span>已释放 / 悬空警告</div>
+      </div>
+    </div>
+
+    <!-- 右侧：状态解析 + 指标 + C++ 代码 -->
+    <div class="side-col">
+      <div id="descBox" class="desc-box">
+        <div id="descTitle" class="desc-title"></div>
+        <div id="descText"></div>
+      </div>
+
+      <div class="card">
+        <div class="status-grid">
+          <div class="s-item">
+            <div class="s-label">empty()</div>
+            <div id="stEmpty" class="s-val">true</div>
+          </div>
+          <div class="s-item">
+            <div class="s-label">rear == p</div>
+            <div id="stRearEqP" class="s-val">false</div>
+          </div>
+          <div class="s-item">
+            <div class="s-label">有效结点数</div>
+            <div id="stCount" class="s-val" style="color: var(--active)">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">LinkedQueue 核心代码</div>
+        <div id="codeBox" class="code-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CPP_LINES = [
+      'front = new QueueNode{0, nullptr}; rear = front;',
+      '// enqueue(x):',
+      'QueueNode* p = new QueueNode{x, nullptr};',
+      'rear->next = p;              // 先链接新结点',
+      'rear = p;                    // 再更新尾指针',
+      '// dequeue(x):',
+      'QueueNode* p = front->next;  // 定位首元结点',
+      'front->next = p->next;       // 从链中越过 p',
+      'if (rear == p) rear = front; // 删唯一结点时修正 rear',
+      'delete p;                    // 释放内存'
+    ];
+
+    // 13 帧预设：严格对应图 134 至图 146
+    const FRAMES = [
+      {
+        id: 134, title: '图 134 · 初始空队列', codeLine: 0,
+        nodes: [{ id: 'H', label: 'Head', next: null, state: 'head' }],
+        front: 'H', rear: 'H', p: null,
+        desc: '创建头结点 Head，其 next 为 nullptr。空队列时 front 与 rear 均指向 Head。'
+      },
+      {
+        id: 135, title: '图 135 · EnQueue(A) 分配新结点', codeLine: 2,
+        nodes: [
+          { id: 'H', label: 'Head', next: null, state: 'head' },
+          { id: 'A', label: 'A', next: null, state: 'alloc' }
+        ],
+        front: 'H', rear: 'H', p: 'A',
+        desc: '执行 p = new QueueNode{A, nullptr}。新结点 A 已分配，但尚未接入链表。'
+      },
+      {
+        id: 136, title: '图 136 · EnQueue(A) 链接结点', codeLine: 3,
+        nodes: [
+          { id: 'H', label: 'Head', next: 'A', state: 'head' },
+          { id: 'A', label: 'A', next: null, state: 'normal' }
+        ],
+        front: 'H', rear: 'H', p: 'A',
+        desc: '执行 rear->next = p，使 Head->next 指向 A。此时 rear 仍停留在 Head。'
+      },
+      {
+        id: 137, title: '图 137 · EnQueue(A) 移动尾指针', codeLine: 4,
+        nodes: [
+          { id: 'H', label: 'Head', next: 'A', state: 'head' },
+          { id: 'A', label: 'A', next: null, state: 'normal' }
+        ],
+        front: 'H', rear: 'A', p: null,
+        desc: '执行 rear = p，尾指针移至 A。A 入队完成！'
+      },
+      {
+        id: 138, title: '图 138 · EnQueue(B) 准备', codeLine: 2,
+        nodes: [
+          { id: 'H', label: 'Head', next: 'A', state: 'head' },
+          { id: 'A', label: 'A', next: null, state: 'normal' },
+          { id: 'B', label: 'B', next: null, state: 'alloc' }
+        ],
+        front: 'H', rear: 'A', p: 'B',
+        desc: '分配新结点 B（p 指向 B），准备挂接到当前尾结点 A 之后。'
+      },
+      {
+        id: 139, title: '图 139 · EnQueue(B) 完成', codeLine: 4,
+        nodes: [
+          { id: 'H', label: 'Head', next: 'A', state: 'head' },
+          { id: 'A', label: 'A', next: 'B', state: 'normal' },
+          { id: 'B', label: 'B', next: null, state: 'normal' }
+        ],
+        front: 'H', rear: 'B', p: null,
+        desc: '依次执行 rear->next = p 和 rear = p。链表为 Head -> A -> B -> nullptr。'
+      },
+      {
+        id: 140, title: '图 140 · DeQueue(A) 定位', codeLine: 6,
+        nodes: [
+          { id: 'H', label: 'Head', next: 'A', state: 'head' },
+          { id: 'A', label: 'A', next: 'B', state: 'normal' },
+          { id: 'B', label: 'B', next: null, state: 'normal' }
+        ],
+        front: 'H', rear: 'B', p: 'A',
+        desc: '执行 p = front->next，用临时指针 p 记住首元结点 A。此时 rear != p。'
+      },
+      {
+        id: 141, title: '图 141 · DeQueue(A) 越过 A', codeLine: 7,
+        nodes: [
+          { id: 'H', label: 'Head', next: 'B', state: 'head' },
+          { id: 'A', label: 'A', next: 'B', state: 'bypassed' },
+          { id: 'B', label: 'B', next: null, state: 'normal' }
+        ],
+        front: 'H', rear: 'B', p: 'A',
+        desc: '执行 front->next = p->next，Head 的 next 指针直接跨过 A 指向 B。'
+      },
+      {
+        id: 142, title: '图 142 · DeQueue(A) 释放', codeLine: 9,
+        nodes: [
+          { id: 'H', label: 'Head', next: 'B', state: 'head' },
+          { id: 'B', label: 'B', next: null, state: 'normal' }
+        ],
+        front: 'H', rear: 'B', p: null,
+        desc: '因为 rear(B) != p(A)，无需修改 rear。执行 delete p 释放 A，队列仅剩 B。'
+      },
+      {
+        id: 143, title: '图 143 · DeQueue(B) 定位', codeLine: 6,
+        nodes: [
+          { id: 'H', label: 'Head', next: 'B', state: 'head' },
+          { id: 'B', label: 'B', next: null, state: 'normal' }
+        ],
+        front: 'H', rear: 'B', p: 'B',
+        desc: '执行 p = front->next，定位到唯一数据结点 B。注意：此时 rear == p！'
+      },
+      {
+        id: 144, title: '图 144 · DeQueue(B) 越过 B', codeLine: 7,
+        nodes: [
+          { id: 'H', label: 'Head', next: null, state: 'head' },
+          { id: 'B', label: 'B', next: null, state: 'bypassed' }
+        ],
+        front: 'H', rear: 'B', p: 'B',
+        desc: '执行 front->next = p->next（即 nullptr）。Head->next 已置空，但 rear 仍指向 B。'
+      },
+      {
+        id: 145, title: '图 145 · DeQueue(B) 修正 rear', codeLine: 8,
+        nodes: [
+          { id: 'H', label: 'Head', next: null, state: 'head' },
+          { id: 'B', label: 'B', next: null, state: 'bypassed' }
+        ],
+        front: 'H', rear: 'H', p: 'B',
+        desc: '关键考点：检测到 rear == p，必须执行 rear = front，把尾指针安全拉回 Head！'
+      },
+      {
+        id: 146, title: '图 146 · DeQueue(B) 释放', codeLine: 9,
+        nodes: [
+          { id: 'H', label: 'Head', next: null, state: 'head' }
+        ],
+        front: 'H', rear: 'H', p: null,
+        desc: '执行 delete p 释放 B。队列安全回到初始空状态（front == rear == Head）。'
+      }
+    ];
+
+    let state = {
+      frameIdx: 0,
+      antiPattern: false,
+      customMode: false,
+      nodes: [],
+      front: 'H',
+      rear: 'H',
+      p: null,
+      codeLine: 0,
+      nextChar: 67, // 'C'
+      title: '',
+      desc: '',
+      dangling: false
+    };
+
+    let timer = null;
+
+    const el = {
+      playBtn: document.getElementById('playBtn'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      enqueueBtn: document.getElementById('enqueueBtn'),
+      dequeueBtn: document.getElementById('dequeueBtn'),
+      antiPatternChk: document.getElementById('antiPatternChk'),
+      pills: document.getElementById('pills'),
+      listSvg: document.getElementById('listSvg'),
+      descBox: document.getElementById('descBox'),
+      descTitle: document.getElementById('descTitle'),
+      descText: document.getElementById('descText'),
+      stEmpty: document.getElementById('stEmpty'),
+      stRearEqP: document.getElementById('stRearEqP'),
+      stCount: document.getElementById('stCount'),
+      codeBox: document.getElementById('codeBox')
+    };
+
+    function cloneNodes(list) {
+      return list.map(n => ({ ...n }));
+    }
+
+    function loadFrame(idx) {
+      const f = FRAMES[idx];
+      state.frameIdx = idx;
+      state.customMode = false;
+      state.nodes = cloneNodes(f.nodes);
+      state.front = f.front;
+      state.rear = f.rear;
+      state.p = f.p;
+      state.codeLine = f.codeLine;
+      state.title = f.title;
+      state.desc = f.desc;
+      state.dangling = false;
+
+      // 反例模式：在图 145 / 146 展示省略 rear = front 的后果
+      if (state.antiPattern && idx === 11) {
+        state.rear = 'B';
+        state.title = '图 145（反例）· 省略了 rear = front！';
+        state.desc = '警告：跳过了 if (rear == p) rear = front;，rear 依然停留在即将被释放的结点 B 上！';
+      } else if (state.antiPattern && idx === 12) {
+        state.nodes.push({ id: 'B', label: '已释放', next: null, state: 'freed' });
+        state.rear = 'B';
+        state.dangling = true;
+        state.title = '图 146（反例）· 悬空指针崩溃！';
+        state.desc = 'delete p 后，结点 B 的内存已归还系统，但 rear 仍指向这块无效内存。后续执行 rear->next = p 将引发未定义行为（UB）！';
+      }
+
+      render();
+    }
+
+    function stopPlay() {
+      if (timer) { clearInterval(timer); timer = null; }
+      el.playBtn.textContent = '自动播放';
+    }
+
+    function renderSvg() {
+      const nodes = state.nodes;
+      const boxW = 92, boxH = 44, gap = 58;
+      const startX = 36, baseY = 128;
+
+      const posMap = {};
+      nodes.forEach((n, i) => {
+        posMap[n.id] = { x: startX + i * (boxW + gap), y: baseY };
+      });
+
+      let svg = `
+        <defs>
+          <marker id="arr-normal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+          </marker>
+          <marker id="arr-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+          </marker>
+          <marker id="arr-bypass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b" />
+          </marker>
+        </defs>
+      `;
+
+      // 1. 绘制连线
+      nodes.forEach((n, i) => {
+        const from = posMap[n.id];
+        const sx = from.x + boxW - 14;
+        const sy = from.y + boxH / 2;
+
+        if (n.next && posMap[n.next]) {
+          const to = posMap[n.next];
+          const targetIdx = nodes.findIndex(x => x.id === n.next);
+
+          if (targetIdx === i + 1) {
+            // 相邻直线箭头
+            const ex = to.x - 4;
+            svg += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${sy}" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arr-active)" />`;
+          } else {
+            // 跨结点弧形越过箭头（front->next = p->next）
+            const ex = to.x + 14;
+            const ey = to.y - 4;
+            const midX = (sx + ex) / 2;
+            const ctrlY = baseY - 68;
+            svg += `<path d="M ${sx} ${from.y} Q ${midX} ${ctrlY} ${ex} ${ey}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#arr-bypass)" />`;
+          }
+        } else if (n.state !== 'freed') {
+          // nullptr 标志
+          const nx = from.x + boxW + 18;
+          svg += `<line x1="${sx}" y1="${sy}" x2="${nx}" y2="${sy}" stroke="#64748b" stroke-width="2" />`;
+          svg += `<text x="${nx + 4}" y="${sy + 4}" fill="#94a3b8" font-size="11" font-family="monospace">null</text>`;
+        }
+      });
+
+      // 2. 绘制结点框 (data | next)
+      nodes.forEach((n) => {
+        const { x, y } = posMap[n.id];
+        let stroke = '#3b82f6', fill = 'rgba(59, 130, 246, 0.16)', dash = '';
+        if (n.state === 'head') { stroke = '#6366f1'; fill = 'rgba(99, 102, 241, 0.2)'; }
+        else if (n.state === 'alloc') { stroke = '#10b981'; fill = 'rgba(16, 185, 129, 0.16)'; dash = 'stroke-dasharray="5 3"'; }
+        else if (n.state === 'bypassed') { stroke = '#f59e0b'; fill = 'rgba(245, 158, 11, 0.12)'; dash = 'stroke-dasharray="5 3"'; }
+        else if (n.state === 'freed') { stroke = '#ef4444'; fill = 'rgba(239, 68, 68, 0.2)'; dash = 'stroke-dasharray="4 3"'; }
+
+        svg += `<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="2" ${dash} />`;
+        svg += `<line x1="${x + 62}" y1="${y}" x2="${x + 62}" y2="${y + boxH}" stroke="${stroke}" stroke-width="1.5" opacity="0.6" />`;
+        svg += `<text x="${x + 31}" y="${y + 27}" text-anchor="middle" fill="${n.state === 'freed' ? '#fca5a5' : '#f8fafc'}" font-size="${n.label.length > 2 ? 12 : 17}" font-weight="700">${n.label}</text>`;
+        svg += `<circle cx="${x + 77}" cy="${y + boxH / 2}" r="4" fill="${n.next ? stroke : '#64748b'}" />`;
+      });
+
+      // 3. 绘制 front / rear / p 指针标签
+      const drawPtr = (nodeId, text, color, slotY, isTop) => {
+        if (!nodeId || !posMap[nodeId]) return;
+        const { x, y } = posMap[nodeId];
+        const cx = x + boxW / 2;
+        if (isTop) {
+          svg += `<line x1="${cx}" y1="${slotY + 22}" x2="${cx}" y2="${y - 4}" stroke="${color}" stroke-width="2" />`;
+          svg += `<rect x="${cx - 26}" y="${slotY}" width="52" height="22" rx="6" fill="${color}" />`;
+          svg += `<text x="${cx}" y="${slotY + 15}" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700" font-family="monospace">${text}</text>`;
+        } else {
+          svg += `<line x1="${cx}" y1="${y + boxH + 4}" x2="${cx}" y2="${slotY}" stroke="${color}" stroke-width="2" />`;
+          svg += `<rect x="${cx - 26}" y="${slotY}" width="52" height="22" rx="6" fill="${color}" />`;
+          svg += `<text x="${cx}" y="${slotY + 15}" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700" font-family="monospace">${text}</text>`;
+        }
+      };
+
+      drawPtr(state.front, 'front', '#f59e0b', 22, true);
+      drawPtr(state.rear, state.dangling ? 'rear!' : 'rear', state.dangling ? '#ef4444' : '#10b981', 214, false);
+      if (state.p) {
+        const pTop = state.p !== state.front;
+        drawPtr(state.p, 'p', '#ec4899', pTop ? 22 : 244, pTop);
+      }
+
+      el.listSvg.innerHTML = svg;
+    }
+
+    function render() {
+      // 1. 胶囊导航
+      el.pills.innerHTML = FRAMES.map((f, i) => `
+        <span class="pill ${!state.customMode && state.frameIdx === i ? 'active' : ''}" data-idx="${i}">图${f.id}</span>
+      `).join('');
+      el.pills.querySelectorAll('.pill').forEach(p => {
+        p.onclick = () => { stopPlay(); loadFrame(Number(p.dataset.idx)); };
+      });
+
+      // 2. SVG 画布
+      renderSvg();
+
+      // 3. 说明与状态指标
+      el.descTitle.textContent = state.title;
+      el.descText.textContent = state.desc;
+      el.descBox.className = 'desc-box' + (state.dangling || (state.antiPattern && state.frameIdx >= 11 && !state.customMode) ? ' danger' : '');
+
+      const isEmpty = state.front === state.rear;
+      const rearEqP = Boolean(state.p && state.rear === state.p);
+      const validCount = state.nodes.filter(n => n.state === 'normal').length;
+
+      el.stEmpty.textContent = String(isEmpty);
+      el.stEmpty.style.color = isEmpty ? 'var(--front)' : 'var(--muted)';
+      el.stRearEqP.textContent = String(rearEqP);
+      el.stRearEqP.style.color = rearEqP ? 'var(--ptr-p)' : 'var(--muted)';
+      el.stCount.textContent = validCount;
+
+      // 4. 代码高亮
+      el.codeBox.innerHTML = CPP_LINES.map((line, i) => {
+        let cls = 'code-line';
+        if (state.antiPattern && i === 8) cls += ' bug-skip';
+        else if (i === state.codeLine) cls += ' active';
+        return `<div class="${cls}">${line.replace(/</g, '&lt;')}</div>`;
+      }).join('');
+
+      el.prevBtn.disabled = !state.customMode && state.frameIdx === 0;
+      el.nextBtn.disabled = !state.customMode && state.frameIdx === FRAMES.length - 1;
+    }
+
+    // 手动入队
+    el.enqueueBtn.onclick = () => {
+      stopPlay();
+      if (state.dangling) {
+        state.title = '入队崩溃：rear 为悬空指针！';
+        state.desc = '由于之前删除唯一结点时省略了 rear = front，执行 rear->next = p 访问了已释放内存，触发未定义行为。请点击“重置”恢复。';
+        render();
+        return;
+      }
+      // 清理非正式结点，保持自由操作简洁
+      state.customMode = true;
+      state.nodes = state.nodes.filter(n => n.state === 'head' || n.state === 'normal');
+      if (state.nodes.length >= 5) {
+        state.title = '画布展示上限提示';
+        state.desc = '为保证画布清晰，自由模式最多同时展示 4 个数据结点，请先出队再入队。';
+        render();
+        return;
+      }
+      const ch = String.fromCharCode(state.nextChar);
+      state.nextChar = state.nextChar >= 90 ? 65 : state.nextChar + 1;
+      const tail = state.nodes.find(n => n.id === state.rear);
+      const newId = ch + '_' + Date.now();
+      tail.next = newId;
+      state.nodes.push({ id: newId, label: ch, next: null, state: 'normal' });
+      state.rear = newId;
+      state.p = null;
+      state.codeLine = 4;
+      state.title = `手动入队：${ch}`;
+      state.desc = `分配结点 ${ch}，执行 rear->next = p 链接到队尾，再更新 rear = p。`;
+      render();
+    };
+
+    // 手动出队
+    el.dequeueBtn.onclick = () => {
+      stopPlay();
+      state.customMode = true;
+      state.nodes = state.nodes.filter(n => n.state === 'head' || n.state === 'normal');
+      const head = state.nodes[0];
+      if (!head.next) {
+        state.title = '手动出队失败（队空）';
+        state.desc = '当前 front == rear == Head，队列为空。';
+        render();
+        return;
+      }
+      const firstIdx = state.nodes.findIndex(n => n.id === head.next);
+      const first = state.nodes[firstIdx];
+      head.next = first.next;
+
+      if (state.rear === first.id) {
+        if (state.antiPattern) {
+          first.state = 'freed';
+          first.label = '已释放';
+          state.dangling = true;
+          state.codeLine = 9;
+          state.title = `手动出队 ${first.id[0]}（反例触发悬空指针！）`;
+          state.desc = '删除了唯一结点且省略了 rear = front！rear 现在指向已释放内存，再点“手动入队”将触发崩溃。';
+          render();
+          return;
+        } else {
+          state.rear = 'H';
+          state.nodes.splice(firstIdx, 1);
+          state.codeLine = 8;
+          state.title = `手动出队：${first.label}（已修正 rear = front）`;
+          state.desc = `删除的是唯一数据结点，已执行 rear = front 将尾指针拉回 Head，并释放结点。`;
+          render();
+          return;
+        }
+      }
+
+      state.nodes.splice(firstIdx, 1);
+      state.codeLine = 9;
+      state.title = `手动出队：${first.label}`;
+      state.desc = `执行 front->next = p->next 越过 ${first.label} 并 delete p 释放内存。`;
+      render();
+    };
+
+    el.antiPatternChk.onchange = (e) => {
+      stopPlay();
+      state.antiPattern = e.target.checked;
+      if (!state.customMode) loadFrame(state.frameIdx);
+      else render();
+    };
+
+    el.prevBtn.onclick = () => { stopPlay(); if (state.frameIdx > 0) loadFrame(state.frameIdx - 1); };
+    el.nextBtn.onclick = () => { stopPlay(); if (state.frameIdx < FRAMES.length - 1) loadFrame(state.frameIdx + 1); };
+    el.resetBtn.onclick = () => { stopPlay(); loadFrame(0); };
+    el.playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      if (state.frameIdx >= FRAMES.length - 1 || state.customMode) loadFrame(0);
+      el.playBtn.textContent = '暂停';
+      timer = setInterval(() => {
+        if (state.frameIdx < FRAMES.length - 1) loadFrame(state.frameIdx + 1);
+        else stopPlay();
+      }, 1400);
+    };
+
+    loadFrame(0);
+  </script>
+</body>
+</html>

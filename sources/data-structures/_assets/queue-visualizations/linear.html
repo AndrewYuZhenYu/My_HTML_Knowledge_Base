@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>普通顺序队列“假溢出”可视化</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --active: #3b82f6;
+      --wasted: #f59e0b;
+      --empty: #334155;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    button {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover:not(:disabled) { background: #334155; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.primary { background: var(--active); border-color: var(--active); }
+    button.primary:hover { background: #2563eb; }
+    button.enqueue { border-color: var(--success); color: #6ee7b7; }
+    button.enqueue:hover { background: rgba(16, 185, 129, 0.15); }
+    button.dequeue { border-color: var(--wasted); color: #fcd34d; }
+    button.dequeue:hover { background: rgba(245, 158, 11, 0.15); }
+
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--active);
+      color: var(--text);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-box {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val { font-size: 22px; font-weight: 700; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* 队列核心可视化区 */
+    .viz-stage {
+      padding: 28px 12px 18px;
+      overflow-x: auto;
+    }
+
+    .array-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr) 56px;
+      gap: 8px;
+      min-width: 640px;
+      margin: 34px 0 42px;
+    }
+
+    .slot {
+      position: relative;
+      height: 76px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .slot.empty {
+      background: #0f172a;
+      border-style: dashed;
+      color: var(--muted);
+    }
+
+    .slot.active {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--active);
+      color: #fff;
+    }
+
+    .slot.wasted {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.08),
+        rgba(245, 158, 11, 0.08) 6px,
+        rgba(245, 158, 11, 0.18) 6px,
+        rgba(245, 158, 11, 0.18) 12px
+      );
+      border-color: rgba(245, 158, 11, 0.6);
+      color: #fcd34d;
+    }
+
+    .slot.wasted.highlight-waste {
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45);
+    }
+
+    .slot.sentinel {
+      background: transparent;
+      border: 2px dashed rgba(239, 68, 68, 0.45);
+      color: #f87171;
+      font-size: 12px;
+    }
+
+    .slot.sentinel.overflow-hit {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .slot-val {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .slot-tag {
+      font-size: 11px;
+      margin-top: 4px;
+      opacity: 0.85;
+    }
+
+    .slot-idx {
+      position: absolute;
+      bottom: -24px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pointer-layer {
+      position: absolute;
+      top: -36px;
+      left: 0;
+      right: 0;
+      height: 30px;
+      pointer-events: none;
+    }
+
+    .ptr {
+      position: absolute;
+      transform: translateX(-50%);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: left 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ptr.front {
+      background: var(--wasted);
+      color: #0f172a;
+    }
+
+    .ptr.rear {
+      background: var(--success);
+      color: #0f172a;
+    }
+
+    .ptr.merged {
+      background: #a855f7;
+      color: #fff;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    .desc-box {
+      background: #0f172a;
+      border-left: 4px solid var(--active);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .desc-box.danger {
+      border-left-color: var(--danger);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .desc-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+  </style>
+  <script>
+    function reportHeight() {
+      window.parent.postMessage({ type: 'queue-visual-height', height: document.documentElement.scrollHeight }, '*');
+    }
+    window.addEventListener('load', () => {
+      reportHeight();
+      new ResizeObserver(reportHeight).observe(document.body);
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <!-- 控制区 -->
+    <div class="card">
+      <div class="toolbar">
+        <button id="playBtn" class="primary">自动播放</button>
+        <button id="prevBtn">上一步</button>
+        <button id="nextBtn">下一步</button>
+        <button id="resetBtn">重置</button>
+        <div class="divider"></div>
+        <button id="enqueueBtn" class="enqueue">+ 手动入队</button>
+        <button id="dequeueBtn" class="dequeue">- 手动出队</button>
+      </div>
+      <div id="stepPills" class="step-pills"></div>
+    </div>
+
+    <!-- 实时统计 -->
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div id="statActive" class="stat-val" style="color: var(--active)">0</div>
+        <div class="stat-label">队内有效元素 (rear - front)</div>
+      </div>
+      <div class="stat-box">
+        <div id="statWasted" class="stat-val" style="color: var(--wasted)">0</div>
+        <div class="stat-label">左侧废弃空闲槽 (front)</div>
+      </div>
+      <div class="stat-box">
+        <div id="statFree" class="stat-val" style="color: var(--success)">8</div>
+        <div class="stat-label">右侧可入队空槽 (8 - rear)</div>
+      </div>
+      <div class="stat-box">
+        <div id="statStatus" class="stat-val" style="font-size: 16px; line-height: 28px;">正常</div>
+        <div class="stat-label">当前队列状态</div>
+      </div>
+    </div>
+
+    <!-- 数组与指针视图 -->
+    <div class="card">
+      <div class="viz-stage">
+        <div id="arrayTrack" class="array-track">
+          <div id="pointerLayer" class="pointer-layer"></div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background: rgba(59,130,246,0.5); border: 1px solid var(--active)"></span>队内有效元素</div>
+        <div class="legend-item"><span class="dot" style="background: rgba(245,158,11,0.4); border: 1px solid var(--wasted)"></span>已出队但无法复用的空闲槽</div>
+        <div class="legend-item"><span class="dot" style="background: #0f172a; border: 1px dashed var(--muted)"></span>右侧可用空槽</div>
+      </div>
+    </div>
+
+    <!-- 原理解析 -->
+    <div id="descBox" class="desc-box">
+      <div id="descTitle" class="desc-title"></div>
+      <div id="descText"></div>
+    </div>
+  </div>
+
+  <script>
+    const CAPACITY = 8;
+
+    const STORY_STEPS = [
+      {
+        title: '图 112 · 初始化',
+        front: 0,
+        rear: 0,
+        values: [null, null, null, null, null, null, null, null],
+        rejectedItem: null,
+        nextCharCode: 65, // 'A'
+        desc: '数组长度为 8，初始时 front = 0，rear = 0。队列为空，右侧 8 个槽位均可入队。'
+      },
+      {
+        title: '图 113 · 依次入队 A, B, C, D, E',
+        front: 0,
+        rear: 5,
+        values: ['A', 'B', 'C', 'D', 'E', null, null, null],
+        rejectedItem: null,
+        nextCharCode: 70, // 'F'
+        desc: '连续执行 5 次入队，每次写入 data[rear] 后执行 rear++。此时 front = 0，rear = 5，右侧剩余 3 个空槽。'
+      },
+      {
+        title: '图 114 · A, B, C 出队',
+        front: 3,
+        rear: 5,
+        values: [null, null, null, 'D', 'E', null, null, null],
+        rejectedItem: null,
+        nextCharCode: 70,
+        desc: '连续出队 3 次，每次执行 front++。下标 0、1、2 的空间已经空闲，但普通顺序队列不会回头复用它们。'
+      },
+      {
+        title: '图 115 · 再入队 F, G, H',
+        front: 3,
+        rear: 8,
+        values: [null, null, null, 'D', 'E', 'F', 'G', 'H'],
+        rejectedItem: null,
+        nextCharCode: 73, // 'I'
+        desc: '再入队 3 个元素后，rear 推进到 8（数组右边界外）。此时队列中仅有 5 个元素，左侧仍有 3 个空槽。'
+      },
+      {
+        title: '图 116 · 尝试入队 I 被拒绝（假溢出）',
+        front: 3,
+        rear: 8,
+        values: [null, null, null, 'D', 'E', 'F', 'G', 'H'],
+        rejectedItem: 'I',
+        nextCharCode: 73,
+        desc: '试图入队 I 时，由于 rear == 8 已达数组上限，入队被拒绝！但数组前 3 个槽位明明是空的——这就是“假溢出”。'
+      },
+      {
+        title: '图 117 · D 到 H 全出队',
+        front: 8,
+        rear: 8,
+        values: [null, null, null, null, null, null, null, null],
+        rejectedItem: null,
+        nextCharCode: 73,
+        desc: '剩余元素全部出队后，front == rear == 8。此时整个数组 8 个槽位全空，却依然无法直接入队，空间完全锁死。'
+      }
+    ];
+
+    let state = {
+      stepIndex: 0,
+      front: 0,
+      rear: 0,
+      values: Array(CAPACITY).fill(null),
+      rejectedItem: null,
+      nextCharCode: 65,
+      customTitle: '',
+      customDesc: ''
+    };
+
+    let timer = null;
+
+    const el = {
+      playBtn: document.getElementById('playBtn'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      enqueueBtn: document.getElementById('enqueueBtn'),
+      dequeueBtn: document.getElementById('dequeueBtn'),
+      stepPills: document.getElementById('stepPills'),
+      arrayTrack: document.getElementById('arrayTrack'),
+      pointerLayer: document.getElementById('pointerLayer'),
+      statActive: document.getElementById('statActive'),
+      statWasted: document.getElementById('statWasted'),
+      statFree: document.getElementById('statFree'),
+      statStatus: document.getElementById('statStatus'),
+      descBox: document.getElementById('descBox'),
+      descTitle: document.getElementById('descTitle'),
+      descText: document.getElementById('descText')
+    };
+
+    function loadStep(idx) {
+      const s = STORY_STEPS[idx];
+      state = {
+        stepIndex: idx,
+        front: s.front,
+        rear: s.rear,
+        values: [...s.values],
+        rejectedItem: s.rejectedItem,
+        nextCharCode: s.nextCharCode,
+        customTitle: '',
+        customDesc: ''
+      };
+      render();
+    }
+
+    function stopPlay() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      el.playBtn.textContent = '自动播放';
+    }
+
+    function render() {
+      // 1. 渲染步骤导航标签
+      el.stepPills.innerHTML = STORY_STEPS.map((s, i) => `
+        <span class="pill ${!state.customTitle && state.stepIndex === i ? 'active' : ''}" data-idx="${i}">
+          ${s.title.split(' · ')[0]}
+        </span>
+      `).join('');
+
+      el.stepPills.querySelectorAll('.pill').forEach(p => {
+        p.onclick = () => {
+          stopPlay();
+          loadStep(Number(p.dataset.idx));
+        };
+      });
+
+      // 2. 渲染数组格子
+      const isFalseOverflow = state.rear === CAPACITY && state.front > 0;
+      const isFull = state.rear === CAPACITY && state.front === 0;
+      const isEmptyLocked = state.rear === CAPACITY && state.front === CAPACITY;
+
+      // 保留 pointerLayer，清空旧格子
+      el.arrayTrack.querySelectorAll('.slot').forEach(n => n.remove());
+
+      for (let i = 0; i < CAPACITY; i++) {
+        const slot = document.createElement('div');
+        let cls = 'slot ';
+        let tag = '';
+        let val = state.values[i] ?? '';
+
+        if (i < state.front) {
+          cls += 'wasted' + (state.rejectedItem ? ' highlight-waste' : '');
+          tag = '已废弃';
+        } else if (i < state.rear) {
+          cls += 'active';
+          tag = '队内';
+        } else {
+          cls += 'empty';
+          tag = '可入队';
+        }
+
+        slot.className = cls;
+        slot.dataset.index = i;
+        slot.innerHTML = `
+          <div class="slot-val">${val || '—'}</div>
+          <div class="slot-tag">${tag}</div>
+          <div class="slot-idx">[${i}]</div>
+        `;
+        el.arrayTrack.appendChild(slot);
+      }
+
+      // 右侧越界哨位 [8]
+      const sentinel = document.createElement('div');
+      sentinel.className = 'slot sentinel' + (state.rejectedItem ? ' overflow-hit' : '');
+      sentinel.dataset.index = CAPACITY;
+      sentinel.innerHTML = `
+        <div class="slot-val" style="font-size:16px">${state.rejectedItem ? state.rejectedItem + ' ✕' : '边界'}</div>
+        <div class="slot-tag">${state.rejectedItem ? '被拒绝' : '上限'}</div>
+        <div class="slot-idx">[8]</div>
+      `;
+      el.arrayTrack.appendChild(sentinel);
+
+      // 3. 定位 front 与 rear 指针
+      requestAnimationFrame(() => {
+        const slots = el.arrayTrack.querySelectorAll('.slot');
+        const getCenterX = (idx) => {
+          const target = slots[idx];
+          return target.offsetLeft + target.offsetWidth / 2;
+        };
+
+        el.pointerLayer.innerHTML = '';
+        if (state.front === state.rear) {
+          const ptr = document.createElement('div');
+          ptr.className = 'ptr merged';
+          ptr.style.left = `${getCenterX(state.front)}px`;
+          ptr.textContent = `front = rear = ${state.front}`;
+          el.pointerLayer.appendChild(ptr);
+        } else {
+          const fPtr = document.createElement('div');
+          fPtr.className = 'ptr front';
+          fPtr.style.left = `${getCenterX(state.front)}px`;
+          fPtr.textContent = `front = ${state.front}`;
+
+          const rPtr = document.createElement('div');
+          rPtr.className = 'ptr rear';
+          rPtr.style.left = `${getCenterX(state.rear)}px`;
+          rPtr.textContent = `rear = ${state.rear}`;
+
+          el.pointerLayer.appendChild(fPtr);
+          el.pointerLayer.appendChild(rPtr);
+        }
+      });
+
+      // 4. 更新统计指标
+      const activeCount = state.rear - state.front;
+      el.statActive.textContent = activeCount;
+      el.statWasted.textContent = state.front;
+      el.statFree.textContent = CAPACITY - state.rear;
+
+      if (isEmptyLocked) {
+        el.statStatus.textContent = '空但不可入队';
+        el.statStatus.style.color = 'var(--danger)';
+      } else if (isFalseOverflow) {
+        el.statStatus.textContent = '假溢出';
+        el.statStatus.style.color = 'var(--danger)';
+      } else if (isFull) {
+        el.statStatus.textContent = '真满';
+        el.statStatus.style.color = 'var(--wasted)';
+      } else if (activeCount === 0) {
+        el.statStatus.textContent = '空队列';
+        el.statStatus.style.color = 'var(--muted)';
+      } else {
+        el.statStatus.textContent = '正常';
+        el.statStatus.style.color = 'var(--success)';
+      }
+
+      // 5. 更新说明区
+      const currentStory = STORY_STEPS[state.stepIndex];
+      el.descTitle.textContent = state.customTitle || currentStory.title;
+      el.descText.textContent = state.customDesc || currentStory.desc;
+      el.descBox.className = 'desc-box' + (state.rejectedItem || isFalseOverflow ? ' danger' : '');
+
+      el.prevBtn.disabled = !state.customTitle && state.stepIndex === 0;
+      el.nextBtn.disabled = !state.customTitle && state.stepIndex === STORY_STEPS.length - 1;
+    }
+
+    // 手动入队
+    el.enqueueBtn.onclick = () => {
+      stopPlay();
+      const ch = String.fromCharCode(state.nextCharCode);
+      if (state.rear >= CAPACITY) {
+        state.rejectedItem = ch;
+        state.customTitle = state.front > 0 ? `手动入队 ${ch} 失败：触发假溢出！` : `手动入队 ${ch} 失败：队列已真满`;
+        state.customDesc = state.front > 0
+          ? `rear 已经到达右边界 8，无法继续写入 ${ch}。但左侧仍有 ${state.front} 个已出队的空闲槽位被白白浪费。`
+          : `所有 8 个槽位均被有效元素占满，无法继续入队。`;
+      } else {
+        state.values[state.rear] = ch;
+        state.rear++;
+        state.nextCharCode = state.nextCharCode >= 90 ? 65 : state.nextCharCode + 1;
+        state.rejectedItem = null;
+        state.customTitle = `手动入队：${ch}`;
+        state.customDesc = `将 ${ch} 放入下标 ${state.rear - 1}，rear 自增至 ${state.rear}。`;
+      }
+      render();
+    };
+
+    // 手动出队
+    el.dequeueBtn.onclick = () => {
+      stopPlay();
+      if (state.front === state.rear) {
+        state.rejectedItem = null;
+        state.customTitle = '手动出队失败：队列为空';
+        state.customDesc = `当前 front == rear == ${state.front}，没有可出队的元素。`;
+      } else {
+        const removed = state.values[state.front];
+        state.values[state.front] = null;
+        state.front++;
+        state.rejectedItem = null;
+        state.customTitle = `手动出队：${removed}`;
+        state.customDesc = `取出队头元素 ${removed}，front 自增至 ${state.front}。下标 ${state.front - 1} 变为无法复用的左侧空闲槽。`;
+      }
+      render();
+    };
+
+    el.prevBtn.onclick = () => {
+      stopPlay();
+      if (state.stepIndex > 0) loadStep(state.stepIndex - 1);
+    };
+
+    el.nextBtn.onclick = () => {
+      stopPlay();
+      if (state.stepIndex < STORY_STEPS.length - 1) loadStep(state.stepIndex + 1);
+    };
+
+    el.resetBtn.onclick = () => {
+      stopPlay();
+      loadStep(0);
+    };
+
+    el.playBtn.onclick = () => {
+      if (timer) {
+        stopPlay();
+        return;
+      }
+      if (state.stepIndex >= STORY_STEPS.length - 1 || state.customTitle) {
+        loadStep(0);
+      }
+      el.playBtn.textContent = '暂停';
+      timer = setInterval(() => {
+        if (state.stepIndex < STORY_STEPS.length - 1) {
+          loadStep(state.stepIndex + 1);
+        } else {
+          stopPlay();
+        }
+      }, 1500);
+    };
+
+    loadStep(0);
+  </script>
+</body>
+</html>

@@ -824,29 +824,7 @@ void solveQueens(int n, int row,
 
 若先放入 `A,B,C,D,E`，再出队 `A,B,C`，数组的前 3 个槽已经空闲，但 `rear` 仍在较右的位置。继续添加新元素直到 `rear=8` 后，即使前面的槽空着，仍无法直接入队；这是**假溢出**而不是真正占满了所有存储空间。
 
-![960](./_assets/2a3ad6e332/ds3_linear_queue_01_c41e0d66-4994-410d-be20-dace978005c1.svg)
-
-*图 112　初始化。*
-
-![960](./_assets/2a3ad6e332/ds3_linear_queue_02_3b9f81b7-e56e-4388-b7ca-a16860cb5ba2.svg)
-
-*图 113　依次入队 A,B,C,D,E。*
-
-![960](./_assets/2a3ad6e332/ds3_linear_queue_03_deb244c1-be15-4f17-8138-c4cae7851550.svg)
-
-*图 114　A,B,C 出队。*
-
-![960](./_assets/2a3ad6e332/ds3_linear_queue_04_f6a19a2a-c672-4407-a137-bd2d77c8cc07.svg)
-
-*图 115　再入队 F,G,H。*
-
-![960](./_assets/2a3ad6e332/ds3_linear_queue_05_5ae0fa20-14f9-4bfe-a0c8-4b218c62462f.svg)
-
-*图 116　尝试入队 I 被拒绝。*
-
-![960](./_assets/2a3ad6e332/ds3_linear_queue_06_854f8301-75cf-4a90-b67a-383cabfed8ee.svg)
-
-*图 117　D 到 H 全出队。*
+[交互演示 · 普通顺序队列“假溢出”](./_assets/queue-visualizations/linear.html)
 
 
 > [!warning] 逻辑空与物理数组仍有旧数据不是一回事
@@ -883,61 +861,7 @@ $$rear=(rear+1)\bmod N,\qquad front=(front+1)\bmod N.$$
 
 下面的圆形每格对应**真实数组下标**，不是抽象环形装饰。`front` 标记即将出队的元素位置，`rear` 标记下一次可以写入的位置。颜色变化与下标取模结果一致。
 
-![960](./_assets/2a3ad6e332/ds3_circular_queue_01_0323a845-97d3-434e-8879-fc461cd6c6e8.svg)
-
-*图 120　初始。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_02_284c4578-258b-45fb-a4ee-6b0b7b1581e8.svg)
-
-*图 121　入队 A。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_03_dc46114b-e650-4c77-99c9-2a7ff0d8b5eb.svg)
-
-*图 122　入队 B。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_04_0b7730c5-ef79-4719-bc08-19545179bb3c.svg)
-
-*图 123　入队 C。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_05_17fa32da-16d7-495d-aa0b-022071e08cca.svg)
-
-*图 124　入队 D。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_06_ef19e9c4-8438-4ba1-9778-0ecdbfa1951a.svg)
-
-*图 125　入队 E。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_07_9b9e3ed8-3a89-4e08-a1f7-94496775c6a0.svg)
-
-*图 126　出队 A。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_08_b4972948-d8b7-4d88-8d08-90c1cd840524.svg)
-
-*图 127　出队 B。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_09_f01ea7f6-b413-476a-83e6-9fbeb933c9e4.svg)
-
-*图 128　入队 F。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_10_f8480c5c-241e-4c1d-83e0-fa93299b9c93.svg)
-
-*图 129　入队 G。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_11_86ab49e3-667f-4539-a5e7-32be60dfc331.svg)
-
-*图 130　入队 H。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_12_ca70df20-9a5a-4be2-9a10-942afb8a9738.svg)
-
-*图 131　入队 I。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_13_6d72cd13-80fa-43e5-bd6d-0424156226a6.svg)
-
-*图 132　尝试入队 J（队满）。*
-
-![960](./_assets/2a3ad6e332/ds3_circular_queue_14_a9b5b259-a824-4b90-8463-dcf8721575c0.svg)
-
-*图 133　出队 C。*
+[交互演示 · 循环队列环绕入队与出队](./_assets/queue-visualizations/circular.html)
 
 
 ### 14.3 预留一格法的完整 C++ 实现
@@ -1003,57 +927,7 @@ public:
 
 ### 15.3 13 帧指针前后状态图
 
-![960](./_assets/2a3ad6e332/ds3_linked_queue_01_5fb6c082-ec34-412a-8223-a10f6b740e6a.svg)
-
-*图 134　初始空队列。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_02_9c51aa9c-c1e7-4612-aec5-c4d82f3f8d8b.svg)
-
-*图 135　EnQueue(A) · 分配新结点。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_03_8ab47099-2740-4620-8960-0b9da2e0a64b.svg)
-
-*图 136　EnQueue(A) · 链接结点。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_04_f97486be-a014-4aac-9450-11574db53833.svg)
-
-*图 137　EnQueue(A) · 移动尾指针。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_05_d5be0390-06c5-4cec-b13a-0a6b93f8f995.svg)
-
-*图 138　EnQueue(B) · 准备。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_06_9c917ac2-2db0-4565-b33b-923a44d29c02.svg)
-
-*图 139　EnQueue(B) · 完成。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_07_4b814653-45a0-40c5-a9db-d21211c7f2ee.svg)
-
-*图 140　DeQueue(A) · 定位。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_08_c7610433-0750-4dab-9460-3ff30c732710.svg)
-
-*图 141　DeQueue(A) · 越过 A。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_09_ce73dab0-20c3-458a-8353-3156678bd2e2.svg)
-
-*图 142　DeQueue(A) · 释放。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_10_716b7a4b-a55e-4cd5-a949-a3915659d501.svg)
-
-*图 143　DeQueue(B) · 定位。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_11_e35804ad-f191-4d4f-b293-799e23ae8efd.svg)
-
-*图 144　DeQueue(B) · 越过 B。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_12_01953281-5629-4776-935e-58448fcb122b.svg)
-
-*图 145　DeQueue(B) · 修正 rear。*
-
-![960](./_assets/2a3ad6e332/ds3_linked_queue_13_a0aabd28-351f-4c5d-9284-4cd73a5238b3.svg)
-
-*图 146　DeQueue(B) · 释放。*
+[交互演示 · 链队列指针变化](./_assets/queue-visualizations/linked.html)
 
 
 > [!danger] 最后一个结点出队时的致命遗漏

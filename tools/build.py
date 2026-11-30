@@ -280,6 +280,20 @@ def transform(doc,batch,svg_map):
     dest=ROOT/'assets'/'imported'/safe_slug(doc['course']['id'])/(hashlib.sha1(media_key.encode()).hexdigest()[:10]+'-'+source_candidate.name)
     dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source_candidate,dest)
    node[attr]=os.path.relpath(dest,doc['output'].parent).replace(os.sep,'/')
+ queue_embed_count=0
+ if key=='data-structures/GPT03数据结构第三章：栈和队列.md':
+  for link in list(soup.select('p > a[href]')):
+   if link.parent.name!='p' or len(link.parent.contents)!=1:continue
+   if '/queue-visualizations/' not in link['href'] or not link['href'].endswith('.html'):continue
+   paragraph=link.parent
+   figure=soup.new_tag('figure');figure['class']='queue-embed'
+   caption=soup.new_tag('figcaption');caption.append(link.extract())
+   frame=soup.new_tag('iframe');frame['src']=caption.a['href'];frame['title']=caption.a.get_text(' ',strip=True)
+   frame['loading']='lazy';frame['height']='650'
+   figure.append(caption);figure.append(frame)
+   paragraph.replace_with(figure)
+   queue_embed_count+=1
+  if queue_embed_count!=3:raise ValueError(f'{key}: expected three queue embeds, found {queue_embed_count}')
  heads=[]
  for i,heading in enumerate(soup.select('h1,h2,h3,h4,h5,h6'),1):
   title=heading_label(heading)
@@ -324,7 +338,7 @@ def transform(doc,batch,svg_map):
     img.extract()
     if not paragraph.get_text(strip=True):paragraph.decompose()
    else:img.replace_with(native)
- visual_count=asset_visual_count+source_image_count+social_widget_count
+ visual_count=asset_visual_count+source_image_count+social_widget_count+queue_embed_count
  for spec in visual_specs(key):
   matches=[h for h in soup.select('h1,h2,h3,h4,h5,h6') if spec['match'] in heading_label(h)]
   if len(matches)!=1:raise ValueError(f'{key}: visual heading {spec["match"]!r} matched {len(matches)} sections')
@@ -371,13 +385,13 @@ def transform(doc,batch,svg_map):
  if key in SOCIAL_WIDGETS:extra+=f'<script defer src="{root}assets/social-widgets.js"></script>'
  if key=='social-sciences/05 股票投资与证券交易.md':extra+=f'<script defer src="{root}assets/investment-native.js"></script>'
  if key in STEPS or key in TRUTHS:extra+=f'<script defer src="{root}assets/learning-widgets.js"></script>'
- if key=='data-structures/GPT03数据结构第三章：栈和队列.md':extra+=f'<link rel="stylesheet" href="{root}assets/queens-widget.css"><script defer src="{root}assets/queens-widget.js"></script>'
+ if key=='data-structures/GPT03数据结构第三章：栈和队列.md':extra+=f'<link rel="stylesheet" href="{root}assets/queens-widget.css"><script defer src="{root}assets/queens-widget.js"></script><script defer src="{root}assets/queue-embeds.js"></script>'
  if any(s['kind']=='trace' for s in visual_specs(key)):extra+=f'<script defer src="{root}assets/trace-widgets.js"></script>'
  if key not in ZIP_PHYSICS and any(config[0] in INTERACTIVE_KINDS for config in UPGRADES.get(key,{}).values()):extra+=f'<script defer src="{root}assets/concept-interactions.js"></script>'
  if code_block_count:extra+=f'<script defer src="{root}assets/code-copy.js"></script>'
  doc['output'].parent.mkdir(parents=True,exist_ok=True)
  doc['output'].write_text(wrap(doc['title'],'完整 Markdown 转换',inner,doc['output'],ALL_DOCS,toc=heads,extra_script=extra),encoding='utf-8')
- return {'headings':heads,'source_headings':len(re.findall(r'^#{1,6} ',text,re.M)),'math_count':batch.math_counts.get(key,0),'svg_count':len(soup.select('.math-inline,.math-display')),'callout_count':callout_count,'source_callouts':len(re.findall(r'^>\s*(?:>\s*)*\[!\w+\]',text,re.M)),'tables':len(soup.select('table')),'code_blocks':code_block_count,'visual_count':visual_count,'asset_visual_count':asset_visual_count,'source_image_count':source_image_count,'social_widget_count':social_widget_count,'search':snippet_entries}
+ return {'headings':heads,'source_headings':len(re.findall(r'^#{1,6} ',text,re.M)),'math_count':batch.math_counts.get(key,0),'svg_count':len(soup.select('.math-inline,.math-display')),'callout_count':callout_count,'source_callouts':len(re.findall(r'^>\s*(?:>\s*)*\[!\w+\]',text,re.M)),'tables':len(soup.select('table')),'code_blocks':code_block_count,'visual_count':visual_count,'asset_visual_count':asset_visual_count,'source_image_count':source_image_count,'social_widget_count':social_widget_count,'queue_embed_count':queue_embed_count,'search':snippet_entries}
 
 def map_html(heads):
  def link(prefix):
@@ -491,10 +505,10 @@ if __name__=='__main__':
    if r['source_headings']!=len(r['headings']):errors.append(d['source_rel']+': heading mismatch')
    if r['math_count']!=r['svg_count']:errors.append(d['source_rel']+': math mismatch')
    if r['callout_count']!=r['source_callouts']:errors.append(d['source_rel']+': callout mismatch')
-   if r['visual_count']!=len(visual_specs(d['source_rel']))+len(WIDGETS.get(d['source_rel'],[]))+int(d['source_rel'] in STEPS)+int(d['source_rel'] in TRUTHS)+int(d['source_rel']=='data-structures/GPT03数据结构第三章：栈和队列.md')+r['asset_visual_count']+r['source_image_count']+r['social_widget_count']:errors.append(d['source_rel']+': visual mismatch')
+   if r['visual_count']!=len(visual_specs(d['source_rel']))+len(WIDGETS.get(d['source_rel'],[]))+int(d['source_rel'] in STEPS)+int(d['source_rel'] in TRUTHS)+int(d['source_rel']=='data-structures/GPT03数据结构第三章：栈和队列.md')+r['asset_visual_count']+r['source_image_count']+r['social_widget_count']+r['queue_embed_count']:errors.append(d['source_rel']+': visual mismatch')
    if r['visual_count']<15:errors.append(d['source_rel']+': fewer than 15 teaching figures')
    article=BeautifulSoup(d['output'].read_text(encoding='utf8'),'html.parser')
-   if len(article.select('article figure.concept-visual svg'))+len(article.select('article img[src]'))+len(article.select('article figure.invest-table table'))+len(article.select('article .queens-widget'))!=r['visual_count']:errors.append(d['source_rel']+': figure count mismatch')
+   if len(article.select('article figure.concept-visual svg'))+len(article.select('article img[src]'))+len(article.select('article figure.invest-table table'))+len(article.select('article .queens-widget'))+len(article.select('article .queue-embed iframe'))!=r['visual_count']:errors.append(d['source_rel']+': figure count mismatch')
    map_page=map_output(d)
    if not map_page.is_file() or not BeautifulSoup(map_page.read_text(encoding='utf8'),'html.parser').select('details.map-branch a.map-leaf[href]'):
     errors.append(d['source_rel']+': mind map missing or empty')

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>循环队列（预留一格法）14 帧环绕可视化</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --active: #3b82f6;
+      --front: #f59e0b;
+      --rear: #10b981;
+      --reserved: #a855f7;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    button {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) { background: #334155; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.primary { background: var(--active); border-color: var(--active); }
+    button.primary:hover { background: #2563eb; }
+    button.enqueue { border-color: var(--rear); color: #6ee7b7; }
+    button.dequeue { border-color: var(--front); color: #fcd34d; }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: var(--active);
+      color: #fff;
+    }
+
+    /* 环形图区 */
+    .ring-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 6px 0 14px;
+    }
+
+    svg.ring-svg {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .sector {
+      transition: fill 0.25s ease, stroke 0.25s ease;
+    }
+
+    /* 底层线性数组条 */
+    .linear-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .linear-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+    }
+
+    .lin-cell {
+      background: #0f172a;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 4px;
+      text-align: center;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .lin-cell.active {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--active);
+    }
+
+    .lin-cell.reserved {
+      background: rgba(168, 85, 247, 0.16);
+      border: 1.5px dashed var(--reserved);
+    }
+
+    .lin-cell.rejected {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+    }
+
+    .lin-val { font-size: 16px; font-weight: 700; }
+    .lin-idx { font-size: 11px; color: var(--muted); font-family: ui-monospace, monospace; }
+    .lin-ptrs {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      margin-top: 4px;
+      min-height: 16px;
+    }
+
+    .mini-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-family: ui-monospace, monospace;
+    }
+    .mini-tag.f { background: var(--front); color: #0f172a; }
+    .mini-tag.r { background: var(--rear); color: #0f172a; }
+
+    /* 右侧信息区 */
+    .side-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .desc-box {
+      background: #0f172a;
+      border-left: 4px solid var(--active);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .desc-box.danger {
+      border-left-color: var(--danger);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .desc-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .f-item {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+    }
+
+    .f-name { color: var(--muted); font-size: 11px; margin-bottom: 4px; }
+    .f-val { font-size: 14px; font-weight: 700; }
+
+    .mod-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .code-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 0;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .code-line {
+      padding: 0 12px;
+      white-space: pre;
+      color: #94a3b8;
+    }
+
+    .code-line.active {
+      background: rgba(59, 130, 246, 0.22);
+      color: #f8fafc;
+      border-left: 3px solid var(--active);
+      padding-left: 9px;
+    }
+  </style>
+  <script>
+    function reportHeight() {
+      window.parent.postMessage({ type: 'queue-visual-height', height: document.documentElement.scrollHeight }, '*');
+    }
+    window.addEventListener('load', () => {
+      reportHeight();
+      new ResizeObserver(reportHeight).observe(document.body);
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <!-- 左侧：控制 + 环形视图 + 线性数组 -->
+    <div class="card">
+      <div class="toolbar">
+        <button id="playBtn" class="primary">自动播放</button>
+        <button id="prevBtn">上一步</button>
+        <button id="nextBtn">下一步</button>
+        <button id="resetBtn">重置</button>
+        <div class="divider"></div>
+        <button id="enqueueBtn" class="enqueue">+ 手动入队</button>
+        <button id="dequeueBtn" class="dequeue">- 手动出队</button>
+      </div>
+
+      <div id="pills" class="pills"></div>
+
+      <div class="ring-wrap">
+        <svg id="ringSvg" class="ring-svg" viewBox="0 0 400 400"></svg>
+      </div>
+
+      <div class="linear-label">
+        <span>底层真实数组 data[0..7]（与圆环严格同步）</span>
+        <span style="color: var(--reserved)">虚线紫格 = 队满时的预留空位</span>
+      </div>
+      <div id="linearGrid" class="linear-grid"></div>
+    </div>
+
+    <!-- 右侧：步骤解析 + 公式求值 + C++ 代码高亮 -->
+    <div class="side-col">
+      <div id="descBox" class="desc-box">
+        <div id="descTitle" class="desc-title"></div>
+        <div id="descText"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">实时公式求值（CAP = 8）</div>
+        <div class="formula-grid">
+          <div class="f-item">
+            <div class="f-name">front / rear</div>
+            <div id="fPtrs" class="f-val">0 / 0</div>
+          </div>
+          <div class="f-item">
+            <div class="f-name">size = (rear-front+8)%8</div>
+            <div id="fSize" class="f-val" style="color: var(--active)">0</div>
+          </div>
+          <div class="f-item">
+            <div class="f-name">empty: front == rear</div>
+            <div id="fEmpty" class="f-val">true</div>
+          </div>
+          <div class="f-item">
+            <div class="f-name">full: (rear+1)%8 == front</div>
+            <div id="fFull" class="f-val">false</div>
+          </div>
+        </div>
+        <div id="modBox" class="mod-box" style="margin-top: 10px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">CircularQueue 核心代码</div>
+        <div id="codeBox" class="code-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CAP = 8;
+    const CPP_LINES = [
+      'bool empty() const { return front == rear; }',
+      'bool full()  const { return (rear + 1) % CAP == front; }',
+      'int  size()  const { return (rear - front + CAP) % CAP; }',
+      'bool enqueue(int x) {',
+      '  if (full()) return false; // 预留一格判满',
+      '  data[rear] = x; rear = (rear + 1) % CAP;',
+      '}',
+      'bool dequeue(int& x) {',
+      '  if (empty()) return false;',
+      '  x = data[front]; front = (front + 1) % CAP;',
+      '}'
+    ];
+
+    // 严格对应图 120 至图 133 的 14 帧
+    const FRAMES = [
+      { id: 120, title: '图 120 · 初始', front: 0, rear: 0, data: [null,null,null,null,null,null,null,null], rejected: null, nextChar: 65, codeLine: 0, calc: '初始状态：front = 0, rear = 0', desc: '数组容量 CAP = 8，预留 1 个空位用于区分队空与队满，因此最多可存放 7 个元素。' },
+      { id: 121, title: '图 121 · 入队 A', front: 0, rear: 1, data: ['A',null,null,null,null,null,null,null], rejected: null, nextChar: 66, codeLine: 5, calc: 'data[0] = A; rear = (0 + 1) % 8 = 1', desc: '在 rear = 0 处写入 A，rear 顺时针前进到 1。' },
+      { id: 122, title: '图 122 · 入队 B', front: 0, rear: 2, data: ['A','B',null,null,null,null,null,null], rejected: null, nextChar: 67, codeLine: 5, calc: 'data[1] = B; rear = (1 + 1) % 8 = 2', desc: '在 rear = 1 处写入 B，rear 前进到 2。' },
+      { id: 123, title: '图 123 · 入队 C', front: 0, rear: 3, data: ['A','B','C',null,null,null,null,null], rejected: null, nextChar: 68, codeLine: 5, calc: 'data[2] = C; rear = (2 + 1) % 8 = 3', desc: '在 rear = 2 处写入 C，rear 前进到 3。' },
+      { id: 124, title: '图 124 · 入队 D', front: 0, rear: 4, data: ['A','B','C','D',null,null,null,null], rejected: null, nextChar: 69, codeLine: 5, calc: 'data[3] = D; rear = (3 + 1) % 8 = 4', desc: '在 rear = 3 处写入 D，rear 前进到 4。' },
+      { id: 125, title: '图 125 · 入队 E', front: 0, rear: 5, data: ['A','B','C','D','E',null,null,null], rejected: null, nextChar: 70, codeLine: 5, calc: 'data[4] = E; rear = (4 + 1) % 8 = 5', desc: '在 rear = 4 处写入 E，当前队内有 5 个元素。' },
+      { id: 126, title: '图 126 · 出队 A', front: 1, rear: 5, data: [null,'B','C','D','E',null,null,null], rejected: null, nextChar: 70, codeLine: 9, calc: '取出 data[0] = A; front = (0 + 1) % 8 = 1', desc: '队头 A 出队，front 移至 1，下标 0 变为可复用的空闲槽。' },
+      { id: 127, title: '图 127 · 出队 B', front: 2, rear: 5, data: [null,null,'C','D','E',null,null,null], rejected: null, nextChar: 70, codeLine: 9, calc: '取出 data[1] = B; front = (1 + 1) % 8 = 2', desc: '队头 B 出队，front 移至 2，下标 0、1 均已空出。' },
+      { id: 128, title: '图 128 · 入队 F', front: 2, rear: 6, data: [null,null,'C','D','E','F',null,null], rejected: null, nextChar: 71, codeLine: 5, calc: 'data[5] = F; rear = (5 + 1) % 8 = 6', desc: '在 rear = 5 处写入 F，rear 前进到 6。' },
+      { id: 129, title: '图 129 · 入队 G', front: 2, rear: 7, data: [null,null,'C','D','E','F','G',null], rejected: null, nextChar: 72, codeLine: 5, calc: 'data[6] = G; rear = (6 + 1) % 8 = 7', desc: '在 rear = 6 处写入 G，rear 到达数组末尾下标 7。' },
+      { id: 130, title: '图 130 · 入队 H（环绕！）', front: 2, rear: 0, data: [null,null,'C','D','E','F','G','H'], rejected: null, nextChar: 73, codeLine: 5, calc: 'data[7] = H; rear = (7 + 1) % 8 = 0  ← 环绕回下标 0', desc: '写入 H 后，(7 + 1) % 8 == 0，rear 成功环绕到数组头部，避免普通队列的假溢出。' },
+      { id: 131, title: '图 131 · 入队 I（复用下标 0）', front: 2, rear: 1, data: ['I',null,'C','D','E','F','G','H'], rejected: null, nextChar: 74, codeLine: 5, calc: 'data[0] = I; rear = (0 + 1) % 8 = 1  → (1+1)%8 == front(2) 队满', desc: 'I 复用下标 0 的空闲槽，rear 移至 1。此时队列已有 7 个元素，下标 1 为预留空位，队列已满。' },
+      { id: 132, title: '图 132 · 尝试入队 J（队满拒绝）', front: 2, rear: 1, data: ['I',null,'C','D','E','F','G','H'], rejected: 'J', nextChar: 74, codeLine: 4, calc: '检查 full(): (1 + 1) % 8 == 2 == front → 返回 false，拒绝入队 J', desc: '若强行写入下标 1，rear 会变成 2 并与 front 重合，导致无法区分队空与队满。因此必须预留此格并拒绝 J。' },
+      { id: 133, title: '图 133 · 出队 C', front: 3, rear: 1, data: ['I',null,null,'D','E','F','G','H'], rejected: null, nextChar: 74, codeLine: 9, calc: '取出 data[2] = C; front = (2 + 1) % 8 = 3', desc: '队头 C 出队，front 移至 3。此时 (1 + 1) % 8 != 3，队列解除队满，下标 1 重新可写入。' }
+    ];
+
+    let state = {
+      frameIdx: 0,
+      front: 0,
+      rear: 0,
+      data: Array(CAP).fill(null),
+      rejected: null,
+      nextChar: 65,
+      codeLine: 0,
+      customTitle: '',
+      customDesc: '',
+      customCalc: ''
+    };
+
+    let timer = null;
+
+    const el = {
+      playBtn: document.getElementById('playBtn'),
+      prevBtn: document.getElementById('prevBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      enqueueBtn: document.getElementById('enqueueBtn'),
+      dequeueBtn: document.getElementById('dequeueBtn'),
+      pills: document.getElementById('pills'),
+      ringSvg: document.getElementById('ringSvg'),
+      linearGrid: document.getElementById('linearGrid'),
+      descBox: document.getElementById('descBox'),
+      descTitle: document.getElementById('descTitle'),
+      descText: document.getElementById('descText'),
+      fPtrs: document.getElementById('fPtrs'),
+      fSize: document.getElementById('fSize'),
+      fEmpty: document.getElementById('fEmpty'),
+      fFull: document.getElementById('fFull'),
+      modBox: document.getElementById('modBox'),
+      codeBox: document.getElementById('codeBox')
+    };
+
+    function isEmpty() { return state.front === state.rear; }
+    function isFull() { return (state.rear + 1) % CAP === state.front; }
+    function getSize() { return (state.rear - state.front + CAP) % CAP; }
+
+    function loadFrame(idx) {
+      const f = FRAMES[idx];
+      state = {
+        frameIdx: idx,
+        front: f.front,
+        rear: f.rear,
+        data: [...f.data],
+        rejected: f.rejected,
+        nextChar: f.nextChar,
+        codeLine: f.codeLine,
+        customTitle: '',
+        customDesc: '',
+        customCalc: ''
+      };
+      render();
+    }
+
+    function stopPlay() {
+      if (timer) { clearInterval(timer); timer = null; }
+      el.playBtn.textContent = '自动播放';
+    }
+
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = (angleDeg - 90) * Math.PI / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function describeSector(cx, cy, rInner, rOuter, startAngle, endAngle) {
+      const p1 = polarToCartesian(cx, cy, rOuter, startAngle);
+      const p2 = polarToCartesian(cx, cy, rOuter, endAngle);
+      const p3 = polarToCartesian(cx, cy, rInner, endAngle);
+      const p4 = polarToCartesian(cx, cy, rInner, startAngle);
+      return [
+        `M ${p1.x} ${p1.y}`,
+        `A ${rOuter} ${rOuter} 0 0 1 ${p2.x} ${p2.y}`,
+        `L ${p3.x} ${p3.y}`,
+        `A ${rInner} ${rInner} 0 0 0 ${p4.x} ${p4.y}`,
+        'Z'
+      ].join(' ');
+    }
+
+    function renderRing() {
+      const cx = 200, cy = 200, rIn = 84, rOut = 152;
+      const stepDeg = 360 / CAP;
+      const full = isFull();
+      let svg = '';
+
+      // 顺时针方向提示弧
+      svg += `<circle cx="${cx}" cy="${cy}" r="66" fill="none" stroke="#334155" stroke-dasharray="4 4" />`;
+      svg += `<text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="#94a3b8" font-size="12">CAP = 8</text>`;
+      svg += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="${full ? '#ef4444' : '#f1f5f9'}" font-size="16" font-weight="700">${full ? '队满 (7/7)' : `size = ${getSize()}`}</text>`;
+
+      for (let i = 0; i < CAP; i++) {
+        const startA = i * stepDeg + 1.5;
+        const endA = (i + 1) * stepDeg - 1.5;
+        const midA = (i + 0.5) * stepDeg;
+
+        const hasVal = state.data[i] !== null;
+        const isReserved = full && i === state.rear;
+        const isRejectedCell = state.rejected && i === state.rear;
+
+        let fill = '#0f172a';
+        let stroke = '#334155';
+        let dash = '';
+
+        if (isRejectedCell) {
+          fill = 'rgba(239, 68, 68, 0.28)';
+          stroke = '#ef4444';
+        } else if (isReserved) {
+          fill = 'rgba(168, 85, 247, 0.22)';
+          stroke = '#a855f7';
+          dash = 'stroke-dasharray="5 3"';
+        } else if (hasVal) {
+          fill = 'rgba(59, 130, 246, 0.26)';
+          stroke = '#3b82f6';
+        }
+
+        const path = describeSector(cx, cy, rIn, rOut, startA, endA);
+        svg += `<path class="sector" d="${path}" fill="${fill}" stroke="${stroke}" stroke-width="2" ${dash} />`;
+
+        // 槽位值
+        const valPos = polarToCartesian(cx, cy, (rIn + rOut) / 2, midA);
+        const label = isRejectedCell ? `${state.rejected}✕` : (isReserved ? '预留' : (state.data[i] ?? ''));
+        svg += `<text x="${valPos.x}" y="${valPos.y + 6}" text-anchor="middle" fill="${isRejectedCell ? '#fca5a5' : (isReserved ? '#d8b4fe' : '#f8fafc')}" font-size="${isReserved ? 12 : 20}" font-weight="700">${label}</text>`;
+
+        // 下标号
+        const idxPos = polarToCartesian(cx, cy, rIn - 12, midA);
+        svg += `<text x="${idxPos.x}" y="${idxPos.y + 4}" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="monospace">${i}</text>`;
+
+        // 外圈指针标签
+        const isF = i === state.front;
+        const isR = i === state.rear;
+        if (isF || isR) {
+          const ptrPos = polarToCartesian(cx, cy, rOut + 24, midA);
+          const text = isF && isR ? 'F, R' : (isF ? 'front' : 'rear');
+          const bg = isF && isR ? '#a855f7' : (isF ? '#f59e0b' : '#10b981');
+          const fg = isF && isR ? '#fff' : '#0f172a';
+          svg += `<rect x="${ptrPos.x - 22}" y="${ptrPos.y - 11}" width="44" height="22" rx="6" fill="${bg}" />`;
+          svg += `<text x="${ptrPos.x}" y="${ptrPos.y + 4}" text-anchor="middle" fill="${fg}" font-size="11" font-weight="700" font-family="monospace">${text}</text>`;
+        }
+      }
+
+      el.ringSvg.innerHTML = svg;
+    }
+
+    function render() {
+      // 1. 步骤胶囊
+      el.pills.innerHTML = FRAMES.map((f, i) => `
+        <span class="pill ${!state.customTitle && state.frameIdx === i ? 'active' : ''}" data-idx="${i}">图${f.id}</span>
+      `).join('');
+      el.pills.querySelectorAll('.pill').forEach(p => {
+        p.onclick = () => { stopPlay(); loadFrame(Number(p.dataset.idx)); };
+      });
+
+      // 2. 环形图
+      renderRing();
+
+      // 3. 底层线性数组
+      const full = isFull();
+      el.linearGrid.innerHTML = state.data.map((val, i) => {
+        const isReserved = full && i === state.rear;
+        const isRej = state.rejected && i === state.rear;
+        const cls = isRej ? 'rejected' : (isReserved ? 'reserved' : (val !== null ? 'active' : ''));
+        return `
+          <div class="lin-cell ${cls}">
+            <div class="lin-val">${isRej ? state.rejected + '✕' : (isReserved ? '留' : (val ?? '—'))}</div>
+            <div class="lin-idx">[${i}]</div>
+            <div class="lin-ptrs">
+              ${i === state.front ? '<span class="mini-tag f">F</span>' : ''}
+              ${i === state.rear ? '<span class="mini-tag r">R</span>' : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 4. 公式与说明
+      const f = FRAMES[state.frameIdx];
+      el.descTitle.textContent = state.customTitle || f.title;
+      el.descText.textContent = state.customDesc || f.desc;
+      el.descBox.className = 'desc-box' + (state.rejected ? ' danger' : '');
+
+      el.fPtrs.textContent = `front=${state.front}, rear=${state.rear}`;
+      el.fSize.textContent = getSize();
+      el.fEmpty.textContent = String(isEmpty());
+      el.fEmpty.style.color = isEmpty() ? 'var(--front)' : 'var(--muted)';
+      el.fFull.textContent = String(full);
+      el.fFull.style.color = full ? 'var(--danger)' : 'var(--muted)';
+      el.modBox.textContent = state.customCalc || f.calc;
+
+      // 5. 代码高亮
+      el.codeBox.innerHTML = CPP_LINES.map((line, i) =>
+        `<div class="code-line ${i === state.codeLine ? 'active' : ''}">${line.replace(/</g, '&lt;')}</div>`
+      ).join('');
+
+      el.prevBtn.disabled = !state.customTitle && state.frameIdx === 0;
+      el.nextBtn.disabled = !state.customTitle && state.frameIdx === FRAMES.length - 1;
+    }
+
+    // 手动入队
+    el.enqueueBtn.onclick = () => {
+      stopPlay();
+      const ch = String.fromCharCode(state.nextChar);
+      if (isFull()) {
+        state.rejected = ch;
+        state.codeLine = 4;
+        state.customTitle = `手动入队 ${ch} 被拒绝（队满）`;
+        state.customCalc = `full(): (${state.rear} + 1) % 8 == ${state.front} → true，拒绝写入`;
+        state.customDesc = `下标 ${state.rear} 为预留空位，不能写入，否则 rear 将与 front 重合。`;
+      } else {
+        const oldRear = state.rear;
+        state.data[oldRear] = ch;
+        state.rear = (oldRear + 1) % CAP;
+        state.nextChar = state.nextChar >= 90 ? 65 : state.nextChar + 1;
+        state.rejected = null;
+        state.codeLine = 5;
+        state.customTitle = `手动入队：${ch}`;
+        state.customCalc = `data[${oldRear}] = ${ch}; rear = (${oldRear} + 1) % 8 = ${state.rear}`;
+        state.customDesc = `成功将 ${ch} 写入下标 ${oldRear}，rear 顺时针取模移动至 ${state.rear}。`;
+      }
+      render();
+    };
+
+    // 手动出队
+    el.dequeueBtn.onclick = () => {
+      stopPlay();
+      if (isEmpty()) {
+        state.rejected = null;
+        state.codeLine = 8;
+        state.customTitle = '手动出队失败（队空）';
+        state.customCalc = `empty(): front(${state.front}) == rear(${state.rear}) → true`;
+        state.customDesc = '队列当前为空，无可出队元素。';
+      } else {
+        const oldFront = state.front;
+        const removed = state.data[oldFront];
+        state.data[oldFront] = null;
+        state.front = (oldFront + 1) % CAP;
+        state.rejected = null;
+        state.codeLine = 9;
+        state.customTitle = `手动出队：${removed}`;
+        state.customCalc = `取出 data[${oldFront}] = ${removed}; front = (${oldFront} + 1) % 8 = ${state.front}`;
+        state.customDesc = `队头 ${removed} 出队，下标 ${oldFront} 释放，front 取模移动至 ${state.front}。`;
+      }
+      render();
+    };
+
+    el.prevBtn.onclick = () => { stopPlay(); if (state.frameIdx > 0) loadFrame(state.frameIdx - 1); };
+    el.nextBtn.onclick = () => { stopPlay(); if (state.frameIdx < FRAMES.length - 1) loadFrame(state.frameIdx + 1); };
+    el.resetBtn.onclick = () => { stopPlay(); loadFrame(0); };
+    el.playBtn.onclick = () => {
+      if (timer) { stopPlay(); return; }
+      if (state.frameIdx >= FRAMES.length - 1 || state.customTitle) loadFrame(0);
+      el.playBtn.textContent = '暂停';
+      timer = setInterval(() => {
+        if (state.frameIdx < FRAMES.length - 1) loadFrame(state.frameIdx + 1);
+        else stopPlay();
+      }, 1300);
+    };
+
+    loadFrame(0);
+  </script>
+</body>
+</html>
