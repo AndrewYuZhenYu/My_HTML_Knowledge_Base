@@ -3,8 +3,10 @@
 Run after the site build: python tests/markdown_rendering.py
 """
 from pathlib import Path
+from base64 import b64decode
 import json
 import sys
+import xml.etree.ElementTree as ET
 
 from bs4 import BeautifulSoup
 
@@ -71,7 +73,13 @@ for output in (ROOT / 'subjects').rglob('*.html'):
     brand = document.select_one('a.brand img')
     assert icon and brand and icon['href'] == brand['src'], output
     assert (output.parent / icon['href']).is_file(), output
+    svg_icon = document.select_one('link[rel="icon"][type="image/svg+xml"]')
+    assert svg_icon and (output.parent / svg_icon['href']).is_file(), output
     assert document.select_one('#tocExpandAll') and document.select_one('#tocCollapseAll'), output
     assert document.select_one('#navExpandAll') and document.select_one('#navCollapseAll'), output
 assert math_headings > 0
+favicon = ET.parse(ROOT / 'assets/brand-favicon.svg').getroot()
+assert favicon.attrib['viewBox'] == '159 163 932 932'
+embedded = next(iter(favicon)).attrib['{http://www.w3.org/1999/xlink}href'].split(',', 1)[1]
+assert b64decode(embedded) == (ROOT / 'assets/brand-logo.png').read_bytes()
 print('PASS: CJK emphasis, callout boundaries, four math delimiters, and rendered formulas')

@@ -402,3 +402,39 @@ body[data-current="map"] .map-help{line-height:1.8}
 @media(min-width:1131px) and (max-width:1400px){:root{--left:280px;--right:320px}}
 @media(max-width:760px){.toc-inner{padding:24px 14px 28px}}
 @media(prefers-reduced-motion:reduce){.page-shell,.page-shell>.sidebar,.page-shell>.toc-sidebar,.sidebar-resize,.resize-grip{transition:none!important}}
+
+/* Give the brand artwork its full visual weight at desktop and phone sizes. */
+:root{--top-h:78px}
+.topbar{gap:28px;padding-inline:28px}
+.brand{gap:14px;min-width:236px;font-size:20px;line-height:1.15}
+.brand small{font-size:11px;letter-spacing:.12em;margin-top:4px}
+.brand-mark{flex:0 0 54px;width:54px;height:54px;position:relative;display:block;overflow:hidden;border-radius:12px}
+.brand-mark img{position:absolute;left:50%;top:50%;width:74px;height:74px;max-width:none;object-fit:contain;transform:translate(-50%,-50%)}
+.icon-tool,.plain-tool{min-width:44px;height:44px}
+.icon-tool svg{width:23px;height:23px}
+.plain-tool{font-size:21px}
+.search-icon{font-size:27px}
+.top-search{height:44px}
+.nav-icon{font-size:24px}
+.sidebar-inner .course-emoji{font-size:22px}
+.grip-arrow{font-size:26px}
+#pageToc .toc-section-toggle{font-size:22px}
+@media(min-width:761px) and (max-width:980px){
+ .topbar{gap:12px;padding-inline:16px}
+ .brand{min-width:196px;font-size:18px;gap:9px}
+ .brand-mark{flex-basis:50px;width:50px;height:50px}
+ .brand-mark img{width:68px;height:68px}
+ .top-search{min-width:175px;width:27%}
+ .toolbar{gap:2px}
+ .icon-tool,.plain-tool{min-width:38px;padding-inline:5px}
+}
+@media(max-width:760px){
+ :root{--top-h:66px}
+ .topbar{padding-inline:12px;gap:5px}
+ .brand{min-width:0;gap:7px;font-size:16px}
+ .brand-mark{flex-basis:44px;width:44px;height:44px;border-radius:10px}
+ .brand-mark img{width:60px;height:60px}
+ .toolbar .icon-tool,.toolbar .plain-tool{min-width:36px;height:38px;padding-inline:4px}
+ .icon-tool svg{width:21px;height:21px}
+ .top-search{height:38px}
+}
