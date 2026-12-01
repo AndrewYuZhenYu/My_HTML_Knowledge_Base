@@ -36,6 +36,9 @@ COURSES=sorted(COURSE_CONFIG['courses'],key=lambda c:c.get('order',100))
 CONFIG_IDS={c['id'] for c in COURSES}
 OVERRIDES=COURSE_CONFIG.get('overrides',{})
 md=mistune.create_markdown(escape=True,plugins=['table','strikethrough','url'])
+CALLOUT_START=re.compile(r'^(?P<quote>\s*(?:>\s*)+)\[!(?P<kind>\w+)\](?:[+-])?(?:[ \t].*)?$')
+STRONG_RUN=re.compile(r'(?<!\*)\*\*(?!\s)([^\n]*?\S)\*\*(?!\*)')
+INVISIBLE_BOUNDARY='\u200b'
 ZIP_PHYSICS={f'physics/{name}.md' for name in ('12 气体动理论','13 热力学基础｜知识体系重构版','14 振动 扩充版','15 波动')}
 ZIP_IMPORTED=selected_source_keys() | social_source_keys()
 ZIP_WIDGET_MATCHES={
@@ -166,8 +169,82 @@ class Batch:
    self.formulas[key]={'key':key,'tex':tex.strip(),'display':display}
    self.math_counts[doc_key]=self.math_counts.get(doc_key,0)+1
    return key
-  text=re.sub(r'(?<!\\)\$\$(.*?)(?<!\\)\$\$',lambda m:add(m.group(1),True),text,flags=re.S)
+  # Consume fenced display math a line at a time. In a blockquote the Markdown
+  # quote markers belong to the container, never to the TeX expression.
+  raw_lines=text.splitlines(keepends=True);render_lines=[];i=0
+  display_open=re.compile(r'^(?P<quote>[ \t]*(?:>[ \t]*)*)(?P<mark>\$\$|\\\[)(?P<after>.*)$')
+  def quote_depth(prefix):return prefix.count('>')
+  def unquote_line(line,depth):
+   for _ in range(depth):
+    line=re.sub(r'^[ \t]*>[ \t]?', '',line,count=1)
+   return line
+  while i<len(raw_lines):
+   opening=display_open.match(raw_lines[i].rstrip('\r\n'))
+   if opening:
+    depth=quote_depth(opening.group('quote'))
+    close='$$' if opening.group('mark')=='$$' else r'\]'
+    j=i;tex_lines=[];tail='';closed=False
+    first_line=opening.group('after')
+    first_end=re.search(r'(?<!\\)'+re.escape(close),first_line)
+    if first_end:
+     tex_lines.append(first_line[:first_end.start()]);tail=first_line[first_end.end():]+'\n'
+     closed=True
+    elif first_line.strip():tex_lines.append(first_line+'\n')
+    j+=1
+    while not closed and j<len(raw_lines):
+     candidate=unquote_line(raw_lines[j],depth)
+     end=re.search(r'(?<!\\)'+re.escape(close),candidate)
+     if end:
+      tex_lines.append(candidate[:end.start()]);tail=candidate[end.end():]
+      closed=True;break
+     tex_lines.append(candidate)
+     j+=1
+    if closed:
+     tex=''.join(tex_lines)
+     prefix='> '*depth
+     blank=('>'*depth+'\n') if depth else '\n'
+     render_lines.extend((blank,prefix+add(tex,True)+'\n',blank))
+     if tail.strip():render_lines.append(prefix+tail.lstrip())
+     i=j+1;continue
+   render_lines.append(raw_lines[i]);i+=1
+  text=''.join(render_lines)
+  # Same-line display delimiters are also used in some quoted examples.
+  text=re.sub(r'(?<!\\)\$\$([^\n]*?)(?<!\\)\$\$',lambda m:add(m.group(1),True),text)
+  text=re.sub(r'(?<!\\)\\\[([^\n]*?)(?<!\\)\\\]',lambda m:add(m.group(1),True),text)
   text=re.sub(r'(?<![\\$])\$(?!\$)([^\n$]+?)(?<!\\)\$(?!\$)',lambda m:add(m.group(1),False),text)
+  text=re.sub(r'(?<!\\)\\\(([^\n]*?)(?<!\\)\\\)',lambda m:add(m.group(1),False),text)
+  lines=text.splitlines(keepends=True);separated=[]
+  only_display=re.compile(r'^([ \t]*(?:>[ \t]*)*)(MATHPLACEHOLDER\d{7}END)[ \t]*$')
+  def blank_line(line):return bool(re.fullmatch(r'[ \t]*(?:>[ \t]*)*',line.rstrip('\r\n')))
+  for i,line in enumerate(lines):
+   match=only_display.match(line.rstrip('\r\n'))
+   if match and self.formulas[match.group(2)]['display']:
+    blank='>'*match.group(1).count('>')+'\n' if '>' in match.group(1) else '\n'
+    if i and not blank_line(lines[i-1]):separated.append(blank)
+    separated.append(line)
+    if i+1<len(lines) and not blank_line(lines[i+1]):separated.append(blank)
+   else:separated.append(line)
+  text=''.join(separated)
+  # Mistune treats a strong delimiter touching a CJK letter as part of the
+  # surrounding word. Supply an invisible parsing boundary, then remove it
+  # from the generated DOM so the reader sees the exact original spacing.
+  def strong_boundary(match):
+   start,end=match.span()
+   before=text[start-1] if start else ''
+   after=text[end] if end<len(text) else ''
+   return ((INVISIBLE_BOUNDARY if before and before.isalnum() else '')+
+           match.group(0)+
+           (INVISIBLE_BOUNDARY if after and after.isalnum() else ''))
+  text=STRONG_RUN.sub(strong_boundary,text)
+  # A callout header is a distinct block in Obsidian. A normal Markdown
+  # blockquote joins adjacent quoted lines into one paragraph, swallowing the
+  # title/body boundary. An empty quoted line makes that boundary explicit.
+  lines=text.splitlines(keepends=True)
+  for i in range(len(lines)-1,-1,-1):
+   match=CALLOUT_START.match(lines[i].rstrip('\r\n'))
+   if match and i+1<len(lines) and lines[i+1].lstrip().startswith('>'):
+    lines.insert(i+1,match.group('quote').rstrip()+'\n')
+  text=''.join(lines)
   for placeholder,original in code.items():text=text.replace(placeholder,original)
   return text
  def render_all(self):
@@ -192,6 +269,8 @@ def transform(doc,batch,svg_map):
  text=doc['source'].read_text(encoding='utf8');key=doc['source_rel']
  soup=BeautifulSoup(md(batch.protected[key]),'html.parser')
  for tn in list(soup.find_all(string=True)):
+  if INVISIBLE_BOUNDARY in tn:tn.replace_with(str(tn).replace(INVISIBLE_BOUNDARY,''))
+ for tn in list(soup.find_all(string=True)):
   if not re.search(r'MATHPLACEHOLDER\d{7}END',str(tn)):continue
   parts=re.split(r'(MATHPLACEHOLDER\d{7}END)',str(tn))
   for part in parts:
@@ -203,23 +282,29 @@ def transform(doc,batch,svg_map):
     tn.insert_before(node)
    else:tn.insert_before(NavigableString(part))
   tn.extract()
+ # Standalone display equations are block content. Keeping them in a Markdown
+ # paragraph makes layout and pagination depend on browser handling of a
+ # block-styled span nested inside <p>.
+ for paragraph in list(soup.find_all('p')):
+  children=[n for n in paragraph.contents if not isinstance(n,NavigableString) or n.strip()]
+  if len(children)==1 and getattr(children[0],'name',None)=='span' and 'math-display' in children[0].get('class',[]):
+   formula=children[0].extract();formula.name='div';paragraph.replace_with(formula)
  callout_count=0
  for bq in reversed(soup.find_all('blockquote')):
   firstp=next((p for p in bq.children if getattr(p,'name',None)=='p'),None)
   if firstp is None:continue
-  firsttext=firstp.get_text(' ',strip=True)
-  match=re.match(r'^\[!(\w+)\]([+-])?\s*(.*)',firsttext)
+  first=next((n for n in firstp.descendants if isinstance(n,NavigableString)),None)
+  match=re.match(r'^\[!(\w+)\]([+-])?[ \t]*',str(first or ''))
   if not match:continue
   kind=match.group(1).lower()
-  title=match.group(3).split('\n')[0].strip() or CALL_LABELS.get(kind,kind)
-  first=next((n for n in firstp.descendants if isinstance(n,NavigableString)),None)
-  if first is not None:
-   new=re.sub(r'^\s*\[!\w+\][+-]?\s*[^\n]*\n?', '',str(first),count=1)
-   if new.strip():first.replace_with(new)
-   else:first.extract()
+  first.replace_with(str(first)[match.end():])
   box=soup.new_tag('aside');box['class']=f'callout callout-{kind}';box['data-callout']=kind
-  head=soup.new_tag('div');head['class']='callout-title';head['data-icon']=CALL_ICON.get(kind,'i');head.string=title
+  head=soup.new_tag('div');head['class']='callout-title';head['data-icon']=CALL_ICON.get(kind,'i')
+  for child in list(firstp.contents):head.append(child.extract())
+  if not head.get_text(' ',strip=True) and not head.select('.math-inline,.math-display'):
+   head.string=CALL_LABELS.get(kind,kind)
   body=soup.new_tag('div');body['class']='callout-content'
+  firstp.extract()
   for n in list(bq.contents):body.append(n.extract())
   box.append(head);box.append(body);bq.replace_with(box);callout_count+=1
  # Obsidian tag-only lines are metadata, not ordinary prose paragraphs.
@@ -508,6 +593,20 @@ if __name__=='__main__':
    if r['visual_count']!=len(visual_specs(d['source_rel']))+len(WIDGETS.get(d['source_rel'],[]))+int(d['source_rel'] in STEPS)+int(d['source_rel'] in TRUTHS)+int(d['source_rel']=='data-structures/GPT03数据结构第三章：栈和队列.md')+r['asset_visual_count']+r['source_image_count']+r['social_widget_count']+r['queue_embed_count']:errors.append(d['source_rel']+': visual mismatch')
    if r['visual_count']<15:errors.append(d['source_rel']+': fewer than 15 teaching figures')
    article=BeautifulSoup(d['output'].read_text(encoding='utf8'),'html.parser')
+   body=article.select_one('article.reading-content')
+   for formula in body.select('.math-inline,.math-display'):
+    if not formula.select_one('svg'):
+     errors.append(d['source_rel']+': formula without SVG: '+formula.get('data-tex','')[:80])
+   if body.select('p > .math-display:only-child'):
+    errors.append(d['source_rel']+': display formula left inside paragraph')
+   for code in body.select('pre,code'):
+    code.decompose()
+   if any(INVISIBLE_BOUNDARY in str(node) or re.search(r'\*\*[^*\n]+\*\*',str(node))
+          for node in body.find_all(string=True)):
+    errors.append(d['source_rel']+': unrendered strong delimiter or parsing boundary')
+   if any(re.search(r'\\(?:begin\{|frac\{|mathbb|varnothing|sqrt\{|left|\[|\()',str(node))
+          for node in body.find_all(string=True)):
+    errors.append(d['source_rel']+': raw LaTeX left in article text')
    if len(article.select('article figure.concept-visual svg'))+len(article.select('article img[src]'))+len(article.select('article figure.invest-table table'))+len(article.select('article .queens-widget'))+len(article.select('article .queue-embed iframe'))!=r['visual_count']:errors.append(d['source_rel']+': figure count mismatch')
    map_page=map_output(d)
    if not map_page.is_file() or not BeautifulSoup(map_page.read_text(encoding='utf8'),'html.parser').select('details.map-branch a.map-leaf[href]'):

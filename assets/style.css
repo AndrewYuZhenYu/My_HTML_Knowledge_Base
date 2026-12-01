@@ -40,6 +40,7 @@ body[data-current="lab"] .toc-sidebar{display:none}
   overflow:hidden;
 }
 .reading-content .callout-title {
+  display:block;
   font-size:.88em;
   color:var(--callout-color);
   padding:12px 19px 8px;
@@ -58,7 +59,8 @@ body[data-current="lab"] .toc-sidebar{display:none}
   width:1.6em;
   height:1.6em;
   border-radius:6px;
-  flex:none;
+  vertical-align:middle;
+  margin-right:8px;
 }
 .reading-content .callout-content{padding:4px 20px 15px;font-size:.94em;line-height:1.75;color:var(--text)}
 .reading-content .callout-content>*:last-child{margin-bottom:0}

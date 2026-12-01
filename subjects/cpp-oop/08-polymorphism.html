@@ -39,7 +39,8 @@
   </aside>
   <main class="page-main article-surface" id="mainContent">
     <div class="reading-head"><div class="eyebrow">面向对象 C++ · 完整讲义</div><h1 class="page-title">第8讲 多态性与虚函数</h1><p class="page-deck">按照原始 Markdown 完整保留正文层次、公式和语义提示块。</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/cpp-oop/08 多态性与虚函数.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="08-polymorphism-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="第八讲-多态性与虚函数图解系统笔记"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>第八讲 多态性与虚函数（图解系统笔记）</h1>
-<aside class="callout callout-info" data-callout="info"><div class="callout-title" data-icon="i">资料依据与阅读说明 主要依据 ：《面向对象程序设计与 C++》第八讲《多态性与虚函数》（57 页 PPT，翟高寿）。课件的核心章节为 8.1～8.5 ；第 50～54 页的学生管理程序是附加讲解，整理于本文附录。课程概念、Animal / Bird / Beast / Bat 案例及主要执行结果以 PPT 为依据。文中的 override 、 final 、 std::string 、 dynamic_cast 及部分安全性说明属于 必要的现代 C++ 补充或校订 ，不能当作 PPT 原文。</div><div class="callout-content">
+<aside class="callout callout-info" data-callout="info"><div class="callout-title" data-icon="i">资料依据与阅读说明</div><div class="callout-content">
+
 <p><strong>主要依据</strong>：《面向对象程序设计与 C++》第八讲《多态性与虚函数》（57 页 PPT，翟高寿）。课件的核心章节为 <strong>8.1～8.5</strong>；第 50～54 页的学生管理程序是附加讲解，整理于本文附录。课程概念、Animal / Bird / Beast / Bat 案例及主要执行结果以 PPT 为依据。文中的 <code>override</code>、<code>final</code>、<code>std::string</code>、<code>dynamic_cast</code> 及部分安全性说明属于<strong>必要的现代 C++ 补充或校订</strong>，不能当作 PPT 原文。</p>
 <ul>
 <li>适合 Obsidian，数学公式使用 <code>$...$</code> 或 <code>$$...$$</code>；图中的颜色通常表示 <strong>蓝色：基类/静态接口；青色：派生对象；金色：运行时目标；红色：陷阱或需特别辨析的行为</strong>。</li>
@@ -62,7 +63,7 @@
 <p><img alt="cpp08_same_message_2b98121c-d962-4d65-89d0-4b9b5a0736b0" src="../../sources/cpp-oop/_assets/d0344ab0a2/cpp08_same_message_2b98121c-d962-4d65-89d0-4b9b5a0736b0.png"/></p>
 <p>图：<code>CAnimal</code>、<code>CBeast</code>、<code>CBird</code> 都响应 <code>Who()</code>；“表现不同”是多态的直观现象，是否为<strong>运行时多态</strong>还需要进一步判断。</p>
 <h3 id="12-静态多态编译时联编"><span aria-hidden="true" class="anchor-alias" id="sec-05"></span>1.2 静态多态：编译时联编</h3>
-<p>**联编（binding）**是把某个函数调用表达式与具体函数实现联系起来的过程。<strong>静态联编</strong>在编译期能够确定调用目标，最典型的是函数重载及运算符重载。</p>
+<p><strong>联编（binding）</strong>是把某个函数调用表达式与具体函数实现联系起来的过程。<strong>静态联编</strong>在编译期能够确定调用目标，最典型的是函数重载及运算符重载。</p>
 <div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-type">void</span> <span class="tok-function">Print</span>(<span class="tok-type">int</span> x) {                <span class="tok-comment">// int 版本</span>
     <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> x <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>;       <span class="tok-comment">// 输出整数</span>
 }
@@ -93,7 +94,7 @@ p<span class="tok-operator">-&gt;</span><span class="tok-function">Who</span>();
 <p><img alt="cpp08_static_dynamic_035329c4-48f8-4e75-aecf-5ec66b943c31" src="../../sources/cpp-oop/_assets/d0344ab0a2/cpp08_static_dynamic_035329c4-48f8-4e75-aecf-5ec66b943c31.png"/></p>
 <p>图：指针变量的声明类型与所指对象实际类型并不是同一件事。</p>
 <aside class="callout callout-important" data-callout="important"><div class="callout-title" data-icon="!">三个判断顺序</div><div class="callout-content">
-<p></p>
+
 <ol>
 <li><strong>表达式的静态类型是什么？</strong></li>
 <li>在这个静态类型下，当前调用的函数<strong>是否具有虚特性</strong>？调用是否有显式类名限定？</li>
@@ -212,6 +213,7 @@ CAnimal<span class="tok-operator">&amp;</span> ref <span class="tok-operator">=<
 <p><img alt="cpp08_object_slicing_d3aec9c9-9b79-4238-b893-a49f63101fba" src="../../sources/cpp-oop/_assets/d0344ab0a2/cpp08_object_slicing_d3aec9c9-9b79-4238-b893-a49f63101fba.png"/></p>
 <p>图：<strong>按值复制</strong>让派生部分丢失；<strong>指针或引用绑定</strong>不切片。</p>
 <aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">小心“派生类可当基类使用”的过度理解</div><div class="callout-content">
+
 <p>赋值兼容不等于“派生类所有成员都能通过基类指针直接访问”；也不等于“任何调用都会自动选中派生版本”；更不等于“按值接收派生对象可以保留其派生身份”。</p>
 </div></aside>
 <hr/>
@@ -278,6 +280,7 @@ CAnimal<span class="tok-operator">&amp;</span> ref <span class="tok-operator">=<
 <p><img alt="cpp08_member_dispatch_d009fec9-a97d-4750-8216-2c85eb080d4e" src="../../sources/cpp-oop/_assets/d0344ab0a2/cpp08_member_dispatch_d009fec9-a97d-4750-8216-2c85eb080d4e.png"/></p>
 <p>图：完整对象存活期间，<code>this</code> 保持实际对象身份，普通成员函数内部可调用派生重写版本。</p>
 <aside class="callout callout-important" data-callout="important"><div class="callout-title" data-icon="!">对课件的一处表述做明确校订</div><div class="callout-content">
+
 <p>课件第 26 页“普通成员函数中调用虚函数，原则上调用成员函数所在类中的函数版本”容易引起误解。<strong>对于完整对象上的正常虚调用，实际上仍按动态类型分派</strong>；课件第 22 页和第 32 页的实际运行结果正好证明这一点。不能把它与“构造/析构函数期间的虚调用”混为一谈。</p>
 </div></aside>
 <h3 id="35-重写override重载overload和同名隐藏hiding"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>3.5 重写（override）、重载（overload）和同名隐藏（hiding）</h3>
@@ -336,6 +339,7 @@ CAnimal<span class="tok-operator">&amp;</span> ref <span class="tok-operator">=<
 <p><img alt="cpp08_virtual_table_trace_7ea6da2d-a970-41fd-b099-22166f22496d" src="../../sources/cpp-oop/_assets/d0344ab0a2/cpp08_virtual_table_trace_7ea6da2d-a970-41fd-b099-22166f22496d.png"/></p>
 <p>图：典型实现中“基类指针 → 对象 → 虚表槽位 → 派生函数”的调用链。</p>
 <aside class="callout callout-note" data-callout="note"><div class="callout-title" data-icon="i">vptr 不是标准语法</div><div class="callout-content">
+
 <p>你无法在普通 C++ 源程序中直接写 <code>obj.vptr</code> 去访问编译器内部实现。图中的 <code>vptr</code>、<code>vtable</code> 是<strong>解释常见 ABI 实现机制的教学模型</strong>，不是标准库公开成员或需要手写的字段。</p>
 </div></aside>
 <h3 id="38-构造函数与析构函数中的虚调用非常重要的例外"><span aria-hidden="true" class="anchor-alias" id="sec-22"></span>3.8 构造函数与析构函数中的虚调用：非常重要的例外</h3>
@@ -371,6 +375,7 @@ CAnimal<span class="tok-operator">&amp;</span> ref <span class="tok-operator">=<
 }
 </code></pre></div>
 <aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">重要警惕</div><div class="callout-content">
+
 <p>不要在基类构造或析构函数中依靠虚函数“寻找尚未构造或已经析构的派生行为”。如果必须执行这种行为，应该设计为构造完成后明确调用的普通成员流程。</p>
 </div></aside>
 <h3 id="39-虚析构函数是多态基类的重要设计要求"><span aria-hidden="true" class="anchor-alias" id="sec-23"></span>3.9 虚析构函数是多态基类的重要设计要求</h3>
@@ -480,6 +485,7 @@ pc<span class="tok-operator">-&gt;</span><span class="tok-function">Who</span>()
 <p><img alt="cpp08_mi_static_virtualness_0e1a10d4-f1e7-400e-b61c-f7c43e01e0b5" src="../../sources/cpp-oop/_assets/d0344ab0a2/cpp08_mi_static_virtualness_0e1a10d4-f1e7-400e-b61c-f7c43e01e0b5.png"/></p>
 <p>图：<strong>同一实际对象 + 不同指针静态类型 + 不同虚声明</strong>产生三种调用路径。</p>
 <aside class="callout callout-important" data-callout="important"><div class="callout-title" data-icon="!">第 40 页第一问结论</div><div class="callout-content">
+
 <p>输出次序依次为：<strong>“我不是飞禽就是走兽！” → “我是森林之王！” → “我是蝙蝠大侠！”</strong>。</p>
 </div></aside>
 <h3 id="44-如果-canimalwho-也改为虚函数会怎样"><span aria-hidden="true" class="anchor-alias" id="sec-30"></span>4.4 如果 CAnimal::Who 也改为虚函数，会怎样？</h3>
@@ -487,6 +493,7 @@ pc<span class="tok-operator">-&gt;</span><span class="tok-function">Who</span>()
 <p><img alt="cpp08_mi_all_virtual_91f98b02-8d72-4733-9029-72e056af65f7" src="../../sources/cpp-oop/_assets/d0344ab0a2/cpp08_mi_all_virtual_91f98b02-8d72-4733-9029-72e056af65f7.png"/></p>
 <p>图：经 <code>CAnimal*</code>、<code>CBeast*</code>、<code>CBird*</code> 的虚调用全部执行 <code>CBat::Who()</code>。</p>
 <aside class="callout callout-important" data-callout="important"><div class="callout-title" data-icon="!">第 40 页第二问结论</div><div class="callout-content">
+
 <p>若将 <code>CAnimal::Who()</code> 改为虚函数，三次均输出：<strong>“我是蝙蝠大侠！”</strong>。</p>
 </div></aside>
 <h3 id="45-多重继承对象地址与转换的细节"><span aria-hidden="true" class="anchor-alias" id="sec-31"></span>4.5 多重继承对象地址与转换的细节</h3>
@@ -501,7 +508,8 @@ pc<span class="tok-operator">-&gt;</span><span class="tok-function">Who</span>()
 <p>若两个基类分别提供相同名字的成员，而最派生类没有作出明确统一处理，那么直接 <code>bat.F()</code> 可能发生名称查找二义性。可以在最派生类重新定义合适接口，或通过 <code>Base1::F()</code> / <code>Base2::F()</code> 限定访问。</p>
 <p><img alt="cpp08_mi_ambiguity_21b573ef-887b-49df-a380-95df77511e3c" src="../../sources/cpp-oop/_assets/d0344ab0a2/cpp08_mi_ambiguity_21b573ef-887b-49df-a380-95df77511e3c.png"/></p>
 <p>图：二义性不是虚函数分派本身；它首先属于<strong>成员名称查找与继承结构</strong>的问题。</p>
-<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">多重继承题目必分开两件事 第一步 ：判断菱形里有多少个基类子对象（普通继承 vs 虚继承）。 第二步 ：判断当前指针静态类型下 Who() 是否是虚函数、谁是最终覆盖者。把两个 virtual 的作用混在一起，是本节最常见错误。</div><div class="callout-content">
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">多重继承题目必分开两件事</div><div class="callout-content">
+
 <p><strong>第一步</strong>：判断菱形里有多少个基类子对象（普通继承 vs 虚继承）。<strong>第二步</strong>：判断当前指针静态类型下 <code>Who()</code> 是否是虚函数、谁是最终覆盖者。把两个 <code>virtual</code> 的作用混在一起，是本节最常见错误。</p>
 </div></aside>
 <hr/>
@@ -527,7 +535,7 @@ pc<span class="tok-operator">-&gt;</span><span class="tok-function">Who</span>()
 <p><img alt="cpp08_abstract_derived_24346f37-b48f-459d-a3e1-7a96f39cc785" src="../../sources/cpp-oop/_assets/d0344ab0a2/cpp08_abstract_derived_24346f37-b48f-459d-a3e1-7a96f39cc785.png"/></p>
 <p>图：一个中间派生类可以仍是抽象类，而下一层类完成纯虚函数实现后才变成可实例化类型。</p>
 <aside class="callout callout-important" data-callout="important"><div class="callout-title" data-icon="!">抽象类的使用要点</div><div class="callout-content">
-<p></p>
+
 <ul>
 <li>抽象类本身不能作为<strong>按值</strong>创建的对象、函数形参类型或返回对象类型；但可以用其<strong>引用和指针</strong>作形参或返回类型。</li>
 <li>派生类只有完成所有最终纯虚函数的要求，才是具体类。</li>
@@ -625,7 +633,8 @@ Base<span class="tok-operator">::</span><span class="tok-operator">~</span><span
 }
 </code></pre></div>
 <p>此片段是<strong>在已存在 <code>mNo[9]</code>、<code>mpName</code>、<code>mScore[5]</code> 成员的 CStudent 类环境下的定义</strong>，需要 <code>&lt;cstring&gt;</code> 头文件，且要求源对象成员已正确初始化、姓名满足以 <code>\0</code> 结尾的字符串契约。为了处理异常和赋值，实际现代程序更推荐 <code>std::string</code>。</p>
-<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">课件学生类还缺少一个关键复制控制 有自定义析构与复制构造、又自己管理动态内存的类，通常还必须正确实现复制赋值运算符 operator= （传统 Rule of Three）。否则 a = b; 仍可能复制裸指针，引发重复释放。课堂第 51～54 页的实现应视为教学阶段示例，而不是健壮完整的资源管理方案。</div><div class="callout-content">
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">课件学生类还缺少一个关键复制控制</div><div class="callout-content">
+
 <p><strong>有自定义析构与复制构造、又自己管理动态内存的类，通常还必须正确实现复制赋值运算符 <code>operator=</code></strong>（传统 Rule of Three）。否则 <code>a = b;</code> 仍可能复制裸指针，引发重复释放。课堂第 51～54 页的实现应视为教学阶段示例，而不是健壮完整的资源管理方案。</p>
 </div></aside>
 <h3 id="63-输入与数组越界风险"><span aria-hidden="true" class="anchor-alias" id="sec-44"></span>6.3 输入与数组越界风险</h3>
@@ -636,6 +645,7 @@ Base<span class="tok-operator">::</span><span class="tok-operator">~</span><span
 <p><img alt="cpp08_student_lifetime_6d03dadf-72f6-4147-a007-e035e7f81cb7" src="../../sources/cpp-oop/_assets/d0344ab0a2/cpp08_student_lifetime_6d03dadf-72f6-4147-a007-e035e7f81cb7.png"/></p>
 <p>图：从默认空指针、输入姓名、深拷贝到释放动态数组，梳理资源生命周期。</p>
 <aside class="callout callout-tip" data-callout="tip"><div class="callout-title" data-icon="✦">关于这部分代码的学习顺序</div><div class="callout-content">
+
 <p>先掌握“复制构造与析构为什么要配对思考”；再学习 <code>operator=</code>、异常安全与 Rule of Three；最后对照现代 <code>std::string</code> 和标准库容器如何自动管理存储。这些是对课件示例的必要理解性补充。</p>
 </div></aside>
 <hr/>
@@ -653,19 +663,23 @@ Base<span class="tok-operator">::</span><span class="tok-operator">~</span><span
 <p><img alt="cpp08_exercise_loop_33d52553-d26a-454e-85c6-933d8432ca79" src="../../sources/cpp-oop/_assets/d0344ab0a2/cpp08_exercise_loop_33d52553-d26a-454e-85c6-933d8432ca79.png"/></p>
 <p>图：基类指针数组如何统一处理多种图形并调用派生类面积计算。</p>
 <h3 id="72-四组关键自测"><span aria-hidden="true" class="anchor-alias" id="sec-48"></span>7.2 四组关键自测</h3>
-<aside class="callout callout-question" data-callout="question"><div class="callout-title" data-icon="?">自测 1：基类函数不是虚函数 Base* p = &amp;derived; p-&gt;F(); 其中 Base::F 是普通成员函数、 Derived 有同名同参 F 。执行哪个？</div><div class="callout-content">
+<aside class="callout callout-question" data-callout="question"><div class="callout-title" data-icon="?">自测 1：基类函数不是虚函数</div><div class="callout-content">
+
 <p><code>Base* p = &amp;derived; p-&gt;F();</code> 其中 <code>Base::F</code> 是普通成员函数、<code>Derived</code> 有同名同参 <code>F</code>。执行哪个？</p>
 <p><strong>答案：</strong> <code>Base::F</code>。这里是按静态类型绑定的非虚调用。</p>
 </div></aside>
-<aside class="callout callout-question" data-callout="question"><div class="callout-title" data-icon="?">自测 2：构造函数内部 Base 构造函数内部调用其虚 F() ，随后构造 Derived 对象。构造 Base 的这一阶段执行哪个？</div><div class="callout-content">
+<aside class="callout callout-question" data-callout="question"><div class="callout-title" data-icon="?">自测 2：构造函数内部</div><div class="callout-content">
+
 <p><code>Base</code> 构造函数内部调用其虚 <code>F()</code>，随后构造 <code>Derived</code> 对象。构造 <code>Base</code> 的这一阶段执行哪个？</p>
 <p><strong>答案：</strong> <code>Base::F</code>，不会跳过构造阶段调用尚未完成构造的 <code>Derived::F</code>。</p>
 </div></aside>
-<aside class="callout callout-question" data-callout="question"><div class="callout-title" data-icon="?">自测 3：抽象类 Base 定义了 virtual void F() = 0; ， Derived 继承它但不实现 F() 。可否创建 Derived d; ？</div><div class="callout-content">
+<aside class="callout callout-question" data-callout="question"><div class="callout-title" data-icon="?">自测 3：抽象类</div><div class="callout-content">
+
 <p><code>Base</code> 定义了 <code>virtual void F() = 0;</code>，<code>Derived</code> 继承它但不实现 <code>F()</code>。可否创建 <code>Derived d;</code>？</p>
 <p><strong>答案：</strong> 不可以，<code>Derived</code> 仍是抽象类。</p>
 </div></aside>
-<aside class="callout callout-question" data-callout="question"><div class="callout-title" data-icon="?">自测 4：蝙蝠多继承 Animal::Who 非虚、 Beast::Who 非虚、 Bird::Who 虚、 Bat::Who 正确覆盖；同一 Bat 经三个指针分别调用时的函数版本？</div><div class="callout-content">
+<aside class="callout callout-question" data-callout="question"><div class="callout-title" data-icon="?">自测 4：蝙蝠多继承</div><div class="callout-content">
+
 <p><code>Animal::Who</code> 非虚、<code>Beast::Who</code> 非虚、<code>Bird::Who</code> 虚、<code>Bat::Who</code> 正确覆盖；同一 <code>Bat</code> 经三个指针分别调用时的函数版本？</p>
 <p><strong>答案：</strong> 分别为 <code>Animal::Who</code>、<code>Beast::Who</code>、<code>Bat::Who</code>，与课件第 40 页一致。</p>
 </div></aside>
@@ -795,7 +809,8 @@ Base<span class="tok-operator">::</span><span class="tok-operator">~</span><span
 </tr>
 </tbody>
 </table>
-<aside class="callout callout-summary" data-callout="summary"><div class="callout-title" data-icon="≡">本讲最重要的一句话 多态题首先判断调用表达式是否构成虚调用，然后才看运行时对象到底是什么；不要把同名函数、继承路径和动态对象类型混成一个判断。</div><div class="callout-content">
+<aside class="callout callout-summary" data-callout="summary"><div class="callout-title" data-icon="≡">本讲最重要的一句话</div><div class="callout-content">
+
 <p><strong>多态题首先判断调用表达式是否构成虚调用，然后才看运行时对象到底是什么；不要把同名函数、继承路径和动态对象类型混成一个判断。</strong></p>
 </div></aside>
 <hr/>

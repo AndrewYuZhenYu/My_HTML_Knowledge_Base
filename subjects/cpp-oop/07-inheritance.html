@@ -40,6 +40,7 @@
   <main class="page-main article-surface" id="mainContent">
     <div class="reading-head"><div class="eyebrow">面向对象 C++ · 完整讲义</div><h1 class="page-title">第7讲 继承与派生类</h1><p class="page-deck">按照原始 Markdown 完整保留正文层次、公式和语义提示块。</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/cpp-oop/07 继承与派生类.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="07-inheritance-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="gpt7-c-第七讲继承与派生类图解系统笔记"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>GPT7 C++ 第七讲｜继承与派生类（图解系统笔记）</h1>
 <aside class="callout callout-info" data-callout="info"><div class="callout-title" data-icon="i">来源与整理说明</div><div class="callout-content">
+
 <p>主体依据所附《07_C++ZGS第七讲继承与派生类.pptx》72 页课件，保留课程的 <strong>7.1—7.6</strong> 组织及 CPoint/CCircle、CComplex/CNamedComplex、CPerson/CDate/CChiefExecutive、CBird/CBeast/CBat/CAnimal 四组代表性例程。已按《知识整理 Skills 4.3》重组解释和增加原创图解。</p>
 <p><strong>原课件内容</strong>与<strong>现代标准 C++ 的必要校订</strong>分别说明；旧代码中不规范的 <code>void main()</code>、手动字符数组管理和虚基类构造限制，不能直接照抄为现代 C++ 规范。</p>
 </div></aside>
@@ -83,7 +84,8 @@
 <h2 id="711-继承的意义及类别"><span aria-hidden="true" class="anchor-alias" id="sec-03"></span>7.1.1 继承的意义及类别</h2>
 <p><strong>继承（inheritance）</strong> 是一种类之间的机制：新类（派生类/子类）在已有类（基类/父类）的基础上复用其功能，并添加或修改自己的数据和行为。继承结构通常体现一种 <strong>is-a</strong>（“属于某一类”）关系，而不是“拥有某物”的 <strong>has-a</strong> 关系。</p>
 <p>从课件角度看，它的设计动机有两条：<strong>共享公共特性</strong>与<strong>保留派生类自身差异</strong>。把所有共性都写在不同类中会造成代码重复；抽取一个基类能形成清晰的层次。继承类型分为单一继承（一个直接基类）与多重继承（多个直接基类）。</p>
-<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">不要用“想复用代码”作为继承的唯一理由 is-a 不成立时，成员对象（组合）、函数复用等机制通常更合适。课程里的“圆继承点”是一种便于演示 C++ 语法的设计，真实几何建模中“圆拥有圆心”也可以自然地使用组合。</div><div class="callout-content">
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">不要用“想复用代码”作为继承的唯一理由</div><div class="callout-content">
+
 <p><code>is-a</code> 不成立时，成员对象（组合）、函数复用等机制通常更合适。课程里的“圆继承点”是一种便于演示 C++ 语法的设计，真实几何建模中“圆拥有圆心”也可以自然地使用组合。</p>
 </div></aside>
 <p><strong>图组：继承层级、单继承与多重继承</strong></p>
@@ -103,6 +105,7 @@
 <li>从 <code>CCircle</code> 访问 <code>mX</code>、<code>mY</code> 的前提是它们是 <code>protected</code>（或公开成员），若它们是 <code>private</code>，派生类不能直接读写。</li>
 </ul>
 <aside class="callout callout-important" data-callout="important"><div class="callout-title" data-icon="!">对象子结构</div><div class="callout-content">
+
 <p>“继承来的成员”在对象内部属于基类子对象。继承类型主要改变 <strong>可访问性与转换性质</strong>，不意味着被禁止访问的基类私有数据会从对象中消失。</p>
 </div></aside>
 <p><strong>图组：同一个圆对象从基类与派生类视角观察</strong></p>
@@ -263,12 +266,13 @@ Delete Point!
 <li>派生类构造先初始化基类，再管理自己的名称资源。</li>
 <li>派生类对基类重名 <code>SetValues</code> 需注意名称隐藏，可使用 <code>CComplex::SetValues(r, i)</code>。</li>
 </ol>
-<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">课件手动管理 char* 的安全问题</div><div class="callout-content">
-<p><code>char*</code> 的安全问题
-课件通过 <code>new char[]</code> 和 <code>delete[]</code> 管理名字。这需要仔细处理<strong>复制构造、复制赋值</strong>和异常情况，否则编译器默认浅拷贝可能导致重复释放；<code>SetValues</code> 若传入指向旧内部数组的指针，还可能产生悬空读取。现代 C++ 通常优先 <code>std::string</code>，而不是照抄旧代码。</p>
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">课件手动管理 <code>char*</code> 的安全问题</div><div class="callout-content">
+
+<p>课件通过 <code>new char[]</code> 和 <code>delete[]</code> 管理名字。这需要仔细处理<strong>复制构造、复制赋值</strong>和异常情况，否则编译器默认浅拷贝可能导致重复释放；<code>SetValues</code> 若传入指向旧内部数组的指针，还可能产生悬空读取。现代 C++ 通常优先 <code>std::string</code>，而不是照抄旧代码。</p>
 </div></aside>
 <p><strong>图组：名字指针的分配、替换、释放全过程</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（5 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_named_complex_00_8dc3cd81-951d-42fe-a92b-f8918149d667" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_named_complex_00_8dc3cd81-951d-42fe-a92b-f8918149d667.png"/>
 <em>构造前指针需有明确初始状态</em></p>
@@ -316,6 +320,7 @@ Delete Point!
 <p>派生类声明一个 <code>SetValues(std::string, double, double)</code>，并不自动与基类的 <code>SetValues(double, double)</code> 组成一个跨类重载集。<strong>名称查找先看派生类作用域</strong>；找到同名成员后通常隐藏基类同名声明。需要基类成员时可显式限定 <code>Base::SetValues(...)</code>；也可以在适用情况下使用 <code>using Base::SetValues;</code> 引入重载候选，但本讲以<strong>显式限定</strong>为主。</p>
 <p><strong>图组：名称隐藏与指定调用目标</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（4 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_method_0_c9748fd3-110c-4fd2-a77b-03e20a17200b" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_method_0_c9748fd3-110c-4fd2-a77b-03e20a17200b.png"/>
 <em>Show 在基类中定义</em></p>
@@ -367,6 +372,7 @@ Delete Point!
 <p><strong>“不可直接访问”不表示该数据已被删除。</strong> 基类自己的成员函数仍然可以按其权限操作自己的私有数据。派生类可以调用适当公开或保护的基类接口来间接完成操作。</p>
 <p><strong>图组：公有继承时三类基类成员</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（3 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_access_public_public_baefed14-9df4-492b-b877-be6becdded8f" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_access_public_public_baefed14-9df4-492b-b877-be6becdded8f.png"/>
 <em>基类 public 成员在 public 继承下：public</em></p>
@@ -377,6 +383,7 @@ Delete Point!
 </div></aside>
 <p><strong>图组：保护继承时三类基类成员</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（3 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_access_protected_public_25b1e9b1-fde5-4d09-8339-f0147f4df3a5" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_access_protected_public_25b1e9b1-fde5-4d09-8339-f0147f4df3a5.png"/>
 <em>基类 public 成员在 protected 继承下：protected</em></p>
@@ -387,6 +394,7 @@ Delete Point!
 </div></aside>
 <p><strong>图组：私有继承时三类基类成员</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（3 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_access_private_public_e258d553-cc1c-417d-926d-d27e3f261dbf" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_access_private_public_e258d553-cc1c-417d-926d-d27e3f261dbf.png"/>
 <em>基类 public 成员在 private 继承下：private</em></p>
@@ -403,10 +411,12 @@ Delete Point!
 <li><strong>友元</strong>关系必须明确授予，并非继承获得：<code>Derived</code> 的友元不会自动成为 <code>Base</code> 的友元；<code>Base</code> 的友元可以访问适当的 <code>Base</code> 私有成员。</li>
 </ul>
 <aside class="callout callout-note" data-callout="note"><div class="callout-title" data-icon="i">进阶但直接相关的限制</div><div class="callout-content">
+
 <p>派生类成员并不一定可以经由<strong>任意 Base 对象</strong>访问其保护成员；受保护成员还有对象表达式的限制。初学时先掌握 <code>Derived</code> 自身对象内访问继承来的保护数据，避免误以为“从任何 Base 对象都可以随意读 protected”。</p>
 </div></aside>
 <p><strong>图组：派生类、外部使用者、友元以及更深层派生的访问差异</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（9 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_access_case_00_18c21419-d3fb-4970-966f-07a69585bb12" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_access_case_00_18c21419-d3fb-4970-966f-07a69585bb12.png"/>
 <em>保护成员允许派生类成员函数访问</em></p>
@@ -455,10 +465,12 @@ Delete Point!
 <li><code>Base b = derived;</code> 或 <code>b = derived;</code>：<strong>按值复制基类部分</strong>，派生类新增的数据没有进入 <code>b</code>，称为<strong>对象切片</strong>（slicing）。</li>
 </ul>
 <aside class="callout callout-important" data-callout="important"><div class="callout-title" data-icon="!">关键分界</div><div class="callout-content">
+
 <p>“可以当成 Base 使用”不等于“一个 Base 对象能完整保存 Derived 的所有数据”。指针和引用保存原对象身份；<strong>按值复制会切片</strong>。</p>
 </div></aside>
 <p><strong>图组：赋值兼容与通过不同类型表达式调用 Show</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（7 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_conversion_00_f9593c4e-acbb-4ccc-b1d3-26ba597372de" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_conversion_00_f9593c4e-acbb-4ccc-b1d3-26ba597372de.png"/>
 <em>发生基类部分复制（对象切片）</em></p>
@@ -499,6 +511,7 @@ point.<span class="tok-function">Show</span>();                             <spa
 <p>从 <code>Derived</code> 到公开且无歧义的 <code>Base</code> 可以自动转换；反过来从普通 <code>Base</code> 到 <code>Derived</code> <strong>不能自动进行</strong>，因为基类对象不一定包含派生类额外部分。<code>private</code>/<code>protected</code> 继承也会影响在普通外部代码中能否发生此类隐式转换；普通非虚菱形继承甚至可能使通往共同基类的转换产生歧义。</p>
 <p><strong>图组：不合法、受限或不安全的转换</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（5 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_convert_danger_00_fc6147b6-a34f-48b7-8f83-0cbd8fa31b4a" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_convert_danger_00_fc6147b6-a34f-48b7-8f83-0cbd8fa31b4a.png"/>
 <em>Base 不保证具备 Derived 需要的额外信息</em></p>
@@ -515,13 +528,14 @@ point.<span class="tok-function">Show</span>();                             <spa
 <h2 id="751-最重要的顺序规则"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>7.5.1 最重要的顺序规则</h2>
 <p><strong>一个派生类完整对象的构造顺序：</strong></p>
 <ol>
-<li>**虚基类（如有）**按语言规定的虚基类次序初始化（详见 7.6）；</li>
+<li><strong>虚基类（如有）</strong>按语言规定的虚基类次序初始化（详见 7.6）；</li>
 <li><strong>直接非虚基类子对象</strong>按基类说明列表中的声明次序；</li>
 <li><strong>非静态成员对象</strong>按其在类内的声明次序；</li>
 <li><strong>派生类构造函数体</strong>最后执行。</li>
 </ol>
 <p>析构顺序完全相反（先执行派生类析构函数体，再销毁成员对象及基类子对象）。<strong>构造函数初始化列表的排列顺序，不会改变上述真正执行顺序</strong>。</p>
 <aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">细节：类成员的默认成员初始化与初始化列表</div><div class="callout-content">
+
 <p>有 <code>const</code>、引用或无默认构造函数的成员时，必须确保这些成员被正确初始化。不能指望进入构造函数体后再给引用成员“绑定对象”。</p>
 </div></aside>
 <p>课件中的 <code>CCircle(int x,int y,int r) : CPoint(x,y)</code>，意味着 <strong>调用基类构造函数准备好圆心</strong>，然后才执行派生类构造函数体并处理半径。</p>
@@ -612,6 +626,7 @@ point.<span class="tok-function">Show</span>();                             <spa
 </code></pre></div>
 <p><strong>图组：初始化列表顺序的误区</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（2 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_initlist_order_0_c8dbd368-30bb-480a-bf49-e568614a0d1a" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_initlist_order_0_c8dbd368-30bb-480a-bf49-e568614a0d1a.png"/>
 <em>构造顺序由继承列表和成员声明顺序决定</em></p>
@@ -620,6 +635,7 @@ point.<span class="tok-function">Show</span>();                             <spa
 </div></aside>
 <p><strong>图组：基类与成员的真实初始化顺序、特殊成员要求</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（5 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_order_case_00_0409350c-aeff-457e-a4f3-e435768b0815" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_order_case_00_0409350c-aeff-457e-a4f3-e435768b0815.png"/>
 <em>不能根据初始化列表的文字先后猜测执行顺序</em></p>
@@ -634,6 +650,7 @@ point.<span class="tok-function">Show</span>();                             <spa
 </div></aside>
 <p><strong>图组：把完整构造和析构过程串成时间线</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（6 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_life_trace_00_79f586f6-965e-4ca9-a36a-b73c02357ddb" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_life_trace_00_79f586f6-965e-4ca9-a36a-b73c02357ddb.png"/>
 <em>完整生命周期的第 1 阶段：构造 CPerson</em></p>
@@ -658,6 +675,7 @@ point.<span class="tok-function">Show</span>();                             <spa
 <p>前者可以通过 <code>bat.CBird::ShowBodyFeature()</code> 或 <code>bat.CBeast::ShowBodyFeature()</code> 明确指定；<strong>后者</strong>需要了解虚继承来共享公共祖先。<strong>虚继承不会自动解决两个兄弟基类中同名成员函数的名称查找歧义。</strong></p>
 <p><strong>图组：同名函数、共同基类转换与消歧</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（6 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_ambiguity_0_58854283-a3da-4e57-83d7-cbfced1362ad" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_ambiguity_0_58854283-a3da-4e57-83d7-cbfced1362ad.png"/>
 <em>CBat 无法仅凭同名确定选哪个基类</em></p>
@@ -700,6 +718,7 @@ point.<span class="tok-function">Show</span>();                             <spa
 <p><code>CAnimal → CBird → CBat</code> 与 <code>CAnimal → CBeast → CBat</code>。如果中间两条边只是普通继承，则两条路径带来<strong>两个不同的 <code>CAnimal</code> 基类子对象</strong>。这些子对象虽然类型相同，却位于不同继承路径，并不会因为名字相同自动合并。</p>
 <p><strong>图组：普通菱形中两条不同的继承路径</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（4 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_diamond_plain_00_ee3d10ef-e166-4c3d-84e4-cdcaa2ac4bfd" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_diamond_plain_00_ee3d10ef-e166-4c3d-84e4-cdcaa2ac4bfd.png"/>
 <em>普通菱形结构可能出现两份 CAnimal 基类子对象</em></p>
@@ -721,10 +740,12 @@ point.<span class="tok-function">Show</span>();                             <spa
 <span class="tok-keyword">class</span> CBat <span class="tok-operator">:</span> <span class="tok-keyword">public</span> CBird, <span class="tok-keyword">public</span> CBeast {}; <span class="tok-comment">// 最派生类仅含一份共享 CAnimal</span>
 </code></pre></div>
 <aside class="callout callout-important" data-callout="important"><div class="callout-title" data-icon="!">为什么叫“虚基类”？</div><div class="callout-content">
+
 <p>它改变了<strong>子对象共享方式以及构造责任</strong>，并不要求基类中必须有虚函数。<code>virtual</code> 用在继承列表和用在 <code>virtual void f()</code>，作用完全不同。</p>
 </div></aside>
 <p><strong>图组：引入虚基类后，同一个 Animal 被多个路径共享</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（5 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_diamond_virtual_00_96f19060-e570-4fe3-9e5e-f2720e5ff477" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_diamond_virtual_00_96f19060-e570-4fe3-9e5e-f2720e5ff477.png"/>
 <em>最派生对象仅包含一份共享 CAnimal 虚基类子对象</em></p>
@@ -746,6 +767,7 @@ point.<span class="tok-function">Show</span>();                             <spa
 <p><strong>CAnimal（虚）→ CBird → CBeast → CBat</strong>。</p>
 <p>其析构反向：<strong>CBat → CBeast → CBird → CAnimal</strong>。课件第 55—58 页的示例故意在初始化列表中写出 <code>CBeast()</code> 和 <code>CBird()</code> 的不同顺序，目的正是提醒：<strong>不能根据初始化列表的书写顺序判断实际构造次序。</strong></p>
 <aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">校订课件关于“虚基类一般只允许无参/全默认参数构造”的表述</div><div class="callout-content">
+
 <p>这<strong>不是 C++ 语法限制</strong>。虚基类完全可以定义必须传实参的构造函数。关键在于：<strong>最派生类负责向该虚基类传递参数</strong>。若最派生类不能提供可用的初始化方式，才会产生构造失败。</p>
 </div></aside>
 <p><strong>图组：共享虚基类构造的四步状态</strong></p>
@@ -813,6 +835,7 @@ point.<span class="tok-function">Show</span>();                             <spa
 <p>课件第 60—65 页给出连续的类层次图，比较虚基类与普通基类的不同组合。这里通过图示拆解原则；实际复杂题应先画出类层次，再按虚基类首次出现顺序排出清单，最后排非虚基类和成员。</p>
 <p><strong>图组：一般多继承、声明顺序、最派生类角色</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（4 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_multi_detail_0_3c43f466-05e9-4c08-96e3-92c36279ce6e" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_multi_detail_0_3c43f466-05e9-4c08-96e3-92c36279ce6e.png"/>
 <em>不涉及重复祖先</em></p>
@@ -825,6 +848,7 @@ point.<span class="tok-function">Show</span>();                             <spa
 </div></aside>
 <p><strong>图组：不同多重继承关系的初始化／销毁顺序</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（5 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_multi_trace_0_68aba198-2f00-4301-b282-4056f28e21cc" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_multi_trace_0_68aba198-2f00-4301-b282-4056f28e21cc.png"/>
 <em>完整对象里共享 VBase</em></p>
@@ -839,6 +863,7 @@ point.<span class="tok-function">Show</span>();                             <spa
 </div></aside>
 <p><strong>图组：多重继承三类高频误区</strong></p>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">展开连续插图（3 幅）</div><div class="callout-content">
+
 <p>这些图从不同时间或访问视角展示同一机制，请依次对照。</p>
 <p><img alt="cpp_inherit_multi_warning_0_f2aad90b-512d-4c23-ba96-83bbd849c610" src="../../sources/cpp-oop/_assets/1349eb75f5/cpp_inherit_multi_warning_0_f2aad90b-512d-4c23-ba96-83bbd849c610.png"/>
 <em>ShowBodyFeature() 不应直接等同于 选择 CBird 或 CBeast</em></p>
@@ -889,6 +914,7 @@ point.<span class="tok-function">Show</span>();                             <spa
 </tbody>
 </table>
 <aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">课件中的“继承与封装均属于代码共享手段”</div><div class="callout-content">
+
 <p>课件第 68 页把它们并列比较：<strong>继承</strong>确实是类间代码复用的直接机制；<strong>封装</strong>的主要职责是隐藏表示细节、约束接口与维护不变量，不能简单把它等同为继承那样的代码共享机制。学习时分清两者的设计职责。</p>
 </div></aside>
 <h2 id="练习-1追踪完整对象的构造与析构"><span aria-hidden="true" class="anchor-alias" id="sec-30"></span>练习 1：追踪完整对象的构造与析构</h2>
@@ -910,7 +936,7 @@ circle.CPoint<span class="tok-operator">::</span><span class="tok-function">Show
 <li>通过构造函数初始化列表让 <code>Cylinder</code> 调用 <code>Circle</code> 构造函数，检验继承结构与计算结果。</li>
 </ul>
 <aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">参考实现（独立可编译）</div><div class="callout-content">
-<p></p>
+
 <div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">&lt;iostream&gt;</span>                        <span class="tok-comment">// 标准输出</span>
 <span class="tok-keyword">class</span> Circle {
     <span class="tok-type">double</span> radius;                         <span class="tok-comment">// 圆半径</span>
@@ -940,7 +966,8 @@ circle.CPoint<span class="tok-operator">::</span><span class="tok-function">Show
 <li><strong>虚基类：</strong> 不禁止带参数构造；关键是由最派生类初始化。</li>
 <li><strong>析构安全：</strong> 若未来要通过基类指针删除派生对象，基类析构函数通常应当为 <code>virtual</code>；本讲直接局部对象不涉及这类删除。</li>
 </ol>
-<aside class="callout callout-summary" data-callout="summary"><div class="callout-title" data-icon="≡">考前六句话 继承看 is-a，组合看 has-a；访问看成员权限与继承方式；向上转换分引用指针与对象切片；构造看虚基类→基类→成员→自身；析构反向；普通菱形会重复祖先，虚继承共享祖先。</div><div class="callout-content">
+<aside class="callout callout-summary" data-callout="summary"><div class="callout-title" data-icon="≡">考前六句话</div><div class="callout-content">
+
 <p><strong>继承看 is-a，组合看 has-a；访问看成员权限与继承方式；向上转换分引用指针与对象切片；构造看虚基类→基类→成员→自身；析构反向；普通菱形会重复祖先，虚继承共享祖先。</strong></p>
 </div></aside>
 <p><em>整理基于所上传 72 页课件；图解均为本次重新绘制，没有直接截取 PPT 图像。编译验证的 C++17 测试源码与检查记录随 ZIP 附带。</em></p>
