@@ -177,6 +177,9 @@ for(const group of document.querySelectorAll('.sidebar .course-group')){
   animation.onfinish=()=>{if(closing)group.open=false;content.style.overflow='';delete group.dataset.animating};
  });
 }
+function setAllCourses(open){for(const group of document.querySelectorAll('.sidebar details.course-group'))group.open=open}
+$('navExpandAll').onclick=()=>setAllCourses(true);
+$('navCollapseAll').onclick=()=>setAllCourses(false);
 const overlay=$('searchOverlay');const searchInput=$('searchInput');
 function searchOpen(){overlay.hidden=false;typography(false);searchInput.focus();renderResults(searchInput.value)}
 function searchClose(){overlay.hidden=true}

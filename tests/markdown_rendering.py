@@ -72,5 +72,6 @@ for output in (ROOT / 'subjects').rglob('*.html'):
     assert icon and brand and icon['href'] == brand['src'], output
     assert (output.parent / icon['href']).is_file(), output
     assert document.select_one('#tocExpandAll') and document.select_one('#tocCollapseAll'), output
+    assert document.select_one('#navExpandAll') and document.select_one('#navCollapseAll'), output
 assert math_headings > 0
 print('PASS: CJK emphasis, callout boundaries, four math delimiters, and rendered formulas')
