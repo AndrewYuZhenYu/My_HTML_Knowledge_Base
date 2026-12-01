@@ -382,11 +382,12 @@ def transform(doc,batch,svg_map):
  heads=[]
  for i,heading in enumerate(soup.select('h1,h2,h3,h4,h5,h6'),1):
   title=heading_label(heading)
+  title_html=heading.decode_contents()
   slug=heading_slug(title)
   count=sum(h['id']==slug or h['id'].startswith(slug+'-') for h in heads)
   heading['id']=slug if not count else f'{slug}-{count}'
   alias=soup.new_tag('span');alias['id']=f'sec-{i:02d}';alias['class']='anchor-alias';alias['aria-hidden']='true';heading.insert(0,alias)
-  heads.append({'id':heading['id'],'level':int(heading.name[1]),'title':title})
+  heads.append({'id':heading['id'],'level':int(heading.name[1]),'title':title,'html':title_html})
  first=soup.find('h1')
  if first:
   links=f'<a href="{esc(map_output(doc).name)}">◈ 本章思维导图</a>'

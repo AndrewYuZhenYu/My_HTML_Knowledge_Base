@@ -3,6 +3,7 @@
 Run after the site build: python tests/markdown_rendering.py
 """
 from pathlib import Path
+import json
 import sys
 
 from bs4 import BeautifulSoup
@@ -56,4 +57,20 @@ quote_page = BeautifulSoup((ROOT / 'subjects/discrete-math/11-set-identities.htm
 quote_math = quote_page.find(class_='math-display', attrs={'data-tex': lambda value: value and 'A\\cup(\\sim A\\cap B)' in value})
 assert quote_math and quote_math.name == 'div' and quote_math.find_parent(class_='callout-content')
 assert '>' not in quote_math['data-tex']
+math_headings = 0
+for output in (ROOT / 'subjects').rglob('*.html'):
+    document = BeautifulSoup(output.read_text(encoding='utf8'), 'html.parser')
+    toc_data = document.select_one('#tocData')
+    if not toc_data:
+        continue
+    for item in json.loads(toc_data.string):
+        if '$' in item['title']:
+            math_headings += 1
+            assert '<svg' in item['html'], (output, item['title'])
+    icon = document.select_one('link[rel="icon"]')
+    brand = document.select_one('a.brand img')
+    assert icon and brand and icon['href'] == brand['src'], output
+    assert (output.parent / icon['href']).is_file(), output
+    assert document.select_one('#tocExpandAll') and document.select_one('#tocCollapseAll'), output
+assert math_headings > 0
 print('PASS: CJK emphasis, callout boundaries, four math delimiters, and rendered formulas')

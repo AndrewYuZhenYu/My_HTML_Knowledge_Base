@@ -135,7 +135,7 @@ body[data-current="map"] .map-help{line-height:1.8}
 .nav-overview{font-weight:700;color:var(--accent)}
 
 /* Resizable side panels and a clearer navigation hierarchy. */
-:root{--right:282px;--nav-drawer-width:266px;--toc-drawer-width:282px}
+:root{--left:290px;--right:340px;--nav-drawer-width:290px;--toc-drawer-width:340px}
 .page-shell{transition:grid-template-columns .28s cubic-bezier(.2,.7,.2,1)}
 .page-shell>.sidebar,.page-shell>.toc-sidebar{min-width:0;width:100%;overflow-x:hidden;transition:opacity .22s ease,visibility .22s ease}
 .page-shell>.sidebar{grid-column:1;grid-row:1}
@@ -365,3 +365,40 @@ body[data-current="map"] .map-help{line-height:1.8}
 .code-panel .tok-operator{color:#d4d4d4}
 @media(max-width:760px){.reading-content .code-panel pre{padding:16px 17px 20px;font-size:15px;line-height:1.6}.code-panel-toolbar{top:var(--top-h);padding-left:15px}}
 @media print{.code-panel-toolbar{display:none}.reading-content .code-panel{border-color:#aaa;box-shadow:none;break-inside:avoid}.reading-content .code-panel pre{background:#fff;color:#111;font-size:11pt;white-space:pre-wrap;overflow:visible}.code-panel .tok-comment,.code-panel .tok-string,.code-panel .tok-keyword,.code-panel .tok-type,.code-panel .tok-directive,.code-panel .tok-number,.code-panel .tok-function,.code-panel .tok-namespace,.code-panel .tok-variable{color:#111}}
+
+/* Reader chrome: clear, scalable outline and direct manipulation of both rails. */
+.brand-mark{border:0;background:none;overflow:visible}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain}
+.page-shell{transition:grid-template-columns .2s cubic-bezier(.22,.8,.25,1)}
+.page-shell>.sidebar,.page-shell>.toc-sidebar{transition:opacity .16s ease,visibility .16s ease}
+.sidebar-resize{transition:left .2s cubic-bezier(.22,.8,.25,1),right .2s cubic-bezier(.22,.8,.25,1)}
+.resize-grip{width:22px;height:54px;border-radius:11px;display:grid;place-items:center;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease}
+.resize-grip:hover,.sidebar-resize:focus-visible .resize-grip{background:var(--accent-bg);border-color:var(--accent);box-shadow:0 4px 15px rgba(22,37,49,.18)}
+.resize-grip::before{content:none}
+.grip-arrow{display:block;color:var(--accent);font-size:23px;font-weight:600;line-height:1}
+.sidebar-resize-left .grip-arrow::before{content:"‹"}
+.sidebar-resize-right .grip-arrow::before{content:"›"}
+.sidebar-resize-left[data-open="false"] .grip-arrow::before{content:"›"}
+.sidebar-resize-right[data-open="false"] .grip-arrow::before{content:"‹"}
+.toc-inner{padding:30px 16px 32px}
+.toc-heading{align-items:center;margin-bottom:10px}
+.toc-title{font-size:20px}
+.toc-title span{font-size:11px}
+.toc-current{font-size:12px;align-items:center}
+.toc-current strong{font-size:14px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.toc-actions{display:flex;gap:8px;margin:0 4px 15px}
+.toc-actions button{flex:1;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--soft);font-size:13px;font-weight:650}
+.toc-actions button:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-bg)}
+#pageToc .toc-section{margin:8px 0;border-radius:11px}
+#pageToc .toc-section.current{background:color-mix(in srgb,var(--accent-bg) 36%,var(--paper))}
+#pageToc .toc-link.level-1{font-size:16px;line-height:1.5;margin:0 0 14px}
+#pageToc .toc-section-row>.toc-link.level-2{font-size:15.5px;line-height:1.5;padding:11px 7px 11px 13px;font-weight:720}
+#pageToc .toc-children{margin:0 7px 8px 17px}
+#pageToc .toc-children .toc-link.level-3{font-size:14.5px;line-height:1.55;padding:8px 8px 8px 18px;color:var(--text);font-weight:520}
+#pageToc .toc-children .toc-link.level-3::before{top:16px;width:5px;height:5px}
+#pageToc .toc-section-toggle{flex-basis:30px;width:30px;height:32px;font-size:19px;color:var(--soft)}
+#pageToc .toc-link .math-inline,.toc-current .math-inline{display:inline-flex;max-width:100%;overflow-x:auto;vertical-align:-.12em;line-height:1.1;font-size:1em}
+#pageToc .toc-link .math-inline svg,.toc-current .math-inline svg{max-width:none}
+@media(min-width:1131px) and (max-width:1400px){:root{--left:280px;--right:320px}}
+@media(max-width:760px){.toc-inner{padding:24px 14px 28px}}
+@media(prefers-reduced-motion:reduce){.page-shell,.page-shell>.sidebar,.page-shell>.toc-sidebar,.sidebar-resize,.resize-grip{transition:none!important}}

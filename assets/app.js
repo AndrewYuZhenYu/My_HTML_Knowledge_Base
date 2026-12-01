@@ -37,7 +37,7 @@ document.addEventListener('fullscreenchange',syncFocus);
 syncFocus();
 const mobileNav=matchMedia('(max-width:760px)'),compactToc=matchMedia('(max-width:1130px)');
 const panels={left:get('leftOpen','true')!=='false',right:get('rightOpen','true')!=='false'};
-const widths={left:Number(get('leftWidth',innerWidth<=1400?'240':'266')),right:Number(get('rightWidth',innerWidth<=1400?'260':'282'))};
+const widths={left:Number(get('leftWidth',innerWidth<=1400?'280':'290')),right:Number(get('rightWidth',innerWidth<=1400?'320':'340'))};
 let navDrawerOpen=false,tocDrawerOpen=false;
 const pageShell=document.querySelector('.page-shell');
 const handles={};
@@ -46,14 +46,14 @@ for(const side of ['left','right']){
  handle.className=`sidebar-resize sidebar-resize-${side}`;
  handle.setAttribute('role','separator');handle.setAttribute('aria-orientation','vertical');
  handle.setAttribute('tabindex','0');handle.setAttribute('aria-controls',side==='left'?'sidebar':'tocSidebar');
- handle.innerHTML='<span class="resize-grip" aria-hidden="true"></span>';
+ handle.innerHTML='<span class="resize-grip" aria-hidden="true"><span class="grip-arrow"></span></span>';
  pageShell.append(handle);handles[side]=handle;
 }
 function widthLimits(side){
  const overlay=side==='left'?mobileNav.matches:compactToc.matches;
- const min=side==='left'?180:190;
+ const min=side==='left'?210:230;
  const other=side==='left'?(compactToc.matches||html.classList.contains('no-toc')?0:panels.right?widths.right:0):(mobileNav.matches?0:panels.left?widths.left:0);
- const max=Math.min(side==='left'?520:480,overlay?innerWidth-32:innerWidth-other-420);
+ const max=overlay?innerWidth-32:innerWidth-other-340;
  return {min,max:Math.max(min,max)};
 }
 function setWidth(side,value,save=false){
@@ -116,17 +116,23 @@ for(const side of ['left','right']){
  handle.addEventListener('pointerdown',event=>{
   if(event.button!==0||html.classList.contains('focused')||side==='right'&&html.classList.contains('no-toc'))return;
   event.preventDefault();handle.setPointerCapture(event.pointerId);
-  const start=event.clientX;let moved=false;
+  const start=event.clientX;let moved=false;let frame=0;let pending=start;
   html.classList.add('resizing-sidebars');
   const move=e=>{
    if(Math.abs(e.clientX-start)>3)moved=true;
    if(!moved)return;
-   const raw=side==='left'?e.clientX:innerWidth-e.clientX;
-   if(raw<48){setOpen(side,false,false);return}
-   setWidth(side,raw);setOpen(side,true,false);
+   pending=e.clientX;
+   if(frame)return;
+   frame=requestAnimationFrame(()=>{
+    frame=0;
+    const raw=side==='left'?pending:innerWidth-pending;
+    if(raw<48){setOpen(side,false,false);return}
+    setWidth(side,raw);setOpen(side,true,false);
+   });
   };
   const finish=e=>{
    handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',finish);handle.removeEventListener('pointercancel',finish);
+   if(frame){cancelAnimationFrame(frame);frame=0;const raw=side==='left'?pending:innerWidth-pending;if(moved){if(raw<48)setOpen(side,false,false);else{setWidth(side,raw);setOpen(side,true,false)}}}
    html.classList.remove('resizing-sidebars');
    if(e.type==='pointerup'&&!moved)setOpen(side,!isOpen(side));
    if(moved&&!mobileNav.matches&&side==='left')set('leftOpen',panels.left);
@@ -195,7 +201,7 @@ if(headings.length){
  let section=null,children=null;
  function makeLink(h){
   const a=document.createElement('a');a.className=`toc-link level-${h.level}`;
-  a.href=`#${h.id}`;a.dataset.headingId=h.id;a.textContent=h.title;
+  a.href=`#${h.id}`;a.dataset.headingId=h.id;a.innerHTML=h.html||esc(h.title);
   linkById.set(h.id,a);
   return a;
  }
@@ -203,11 +209,11 @@ if(headings.length){
   if(h.level===2){
    section=document.createElement('div');section.className='toc-section';section.dataset.headingId=h.id;
    const row=document.createElement('div');row.className='toc-section-row';row.append(makeLink(h));
-   children=document.createElement('div');children.className='toc-children';children.hidden=true;
+   children=document.createElement('div');children.className='toc-children';
    const toggle=document.createElement('button');toggle.type='button';toggle.className='toc-section-toggle';
    toggle.setAttribute('aria-label',`展开 ${h.title} 的子目录`);toggle.setAttribute('aria-expanded','false');
    toggle.textContent='⌄';
-   toggle.onclick=()=>{sectionFor(toggle).dataset.manualOpen=String(childrenFor(toggle).hidden);setExpanded(sectionFor(toggle),childrenFor(toggle).hidden)};
+   toggle.onclick=()=>setExpanded(sectionFor(toggle),childrenFor(toggle).hidden);
    row.append(toggle);section.append(row,children);toc.append(section);
   }else if(h.level===3&&children){children.append(makeLink(h))}
   else toc.append(makeLink(h));
@@ -221,7 +227,9 @@ if(headings.length){
   const button=group.querySelector('.toc-section-toggle');button.setAttribute('aria-expanded',String(open));
   button.setAttribute('aria-label',`${open?'收起':'展开'} ${group.querySelector('.level-2').textContent} 的子目录`);
  }
- for(const group of toc.querySelectorAll('.toc-section'))setExpanded(group,false);
+ for(const group of toc.querySelectorAll('.toc-section'))setExpanded(group,true);
+ $('tocExpandAll').onclick=()=>{for(const group of toc.querySelectorAll('.toc-section'))setExpanded(group,true)};
+ $('tocCollapseAll').onclick=()=>{for(const group of toc.querySelectorAll('.toc-section'))setExpanded(group,false)};
  let currentId=null,currentSection=null,scheduled=false;
  const sidebar=$('tocSidebar');
  function reveal(link){
@@ -244,14 +252,10 @@ if(headings.length){
    const old=linkById.get(currentId);if(old){old.classList.remove('active');old.removeAttribute('aria-current')}
    const next=linkById.get(current.id);next.classList.add('active');next.setAttribute('aria-current','location');
    const group=next.closest('.toc-section');
-   if(currentSection!==group){
-    if(currentSection&&currentSection.dataset.manualOpen!=='true')setExpanded(currentSection,false);
-    if(group)setExpanded(group,true);
-    currentSection=group;
-   }
+   currentSection=group;
    for(const node of toc.querySelectorAll('.toc-section.current'))node.classList.remove('current');
    if(group)group.classList.add('current');
-   $('tocCurrent').textContent=current.title;
+   $('tocCurrent').innerHTML=next.innerHTML;
    currentId=current.id;
   }
   if(changed||forceReveal)reveal(linkById.get(current.id));
@@ -263,7 +267,7 @@ if(headings.length){
  window.addEventListener('load',schedule);
  window.addEventListener('toc-reveal',()=>updateToc(true));
  updateToc(true);
-}else{toc.innerHTML='<div class="toc-foot">此页面无需页内目录。</div>';html.classList.add('no-toc');$('tocToggle').hidden=true;$('tocClose').hidden=true}
+}else{toc.innerHTML='<div class="toc-foot">此页面无需页内目录。</div>';html.classList.add('no-toc');$('tocToggle').hidden=true;$('tocClose').hidden=true;$('tocActions').hidden=true}
 
 if(document.body.dataset.current==='home')$('sidebar').querySelector('.nav-home')?.classList.add('active');
 function revealActiveNav(){
