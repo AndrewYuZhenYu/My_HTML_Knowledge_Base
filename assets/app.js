@@ -5,17 +5,28 @@ const $=id=>document.getElementById(id);
 const html=document.documentElement;
 const get=(key,fallback)=>{try{return localStorage.getItem('hkb:'+key)??fallback}catch(e){return fallback}};
 const set=(key,val)=>{try{localStorage.setItem('hkb:'+key,String(val))}catch(e){}};
-const read={font:Math.max(16,Math.min(26,+get('font','19'))),line:+get('line','1.85'),wide:get('wide','false')==='true',theme:get('theme','light')};
-function apply(){html.style.setProperty('--reading-size',read.font+'px');html.style.setProperty('--reading-leading',read.line);html.classList.toggle('site-wide',read.wide);html.dataset.theme=read.theme;$('fontRange').value=read.font;$('lineRange').value=read.line;$('fontVal').textContent=read.font+'px';$('lineVal').textContent=read.line.toFixed(2);$('wideToggle').textContent=read.wide?'关闭':'开启'}
+const read={font:Math.max(16,Math.min(26,+get('font','19'))),line:+get('line','1.85'),wide:get('wide','false')==='true',theme:html.dataset.theme||'light'};
+function apply(){html.style.setProperty('--reading-size',read.font+'px');html.style.setProperty('--reading-leading',read.line);html.classList.toggle('site-wide',read.wide);html.dataset.theme=read.theme;$('fontRange').value=read.font;$('lineRange').value=read.line;$('fontVal').textContent=read.font+'px';$('lineVal').textContent=read.line.toFixed(2);$('wideToggle').textContent=read.wide?'关闭':'开启';const night=read.theme==='dark',label=night?'切换为日间阅读':'切换为夜间阅读';$('themeToggle').setAttribute('aria-label',label);$('themeToggle').title=label;$('themeSetting').textContent=night?'关闭':'开启';$('themeSetting').setAttribute('aria-pressed',String(night))}
 apply();
+requestAnimationFrame(()=>html.classList.add('theme-ready'));
 $('fontRange').addEventListener('input',e=>{read.font=+e.target.value;set('font',read.font);apply()});
 $('lineRange').addEventListener('input',e=>{read.line=+e.target.value;set('line',read.line);apply()});
 $('wideToggle').onclick=()=>{read.wide=!read.wide;set('wide',read.wide);apply()};
 function theme(){read.theme=read.theme==='dark'?'light':'dark';set('theme',read.theme);apply()}
 $('themeToggle').onclick=theme;$('themeSetting').onclick=theme;
 $('restoreDefaults').onclick=()=>{read.font=19;read.line=1.85;read.wide=false;['font','line','wide'].forEach(k=>set(k,read[k]));apply()};
-function typography(show){$('typePanel').hidden=show===undefined?!$('typePanel').hidden:!show}
-$('openTypography').onclick=()=>typography($('typePanel').hidden);$('closeTypography').onclick=()=>typography(false);
+const typePanel=$('typePanel');
+function typography(show){
+ if(show){typePanel.classList.remove('closing');typePanel.hidden=false}
+ else if(!typePanel.hidden){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)typePanel.hidden=true;
+  else typePanel.classList.add('closing');
+ }
+ $('openTypography').setAttribute('aria-expanded',String(show));
+}
+typePanel.addEventListener('animationend',event=>{if(event.target===typePanel&&typePanel.classList.contains('closing')){typePanel.hidden=true;typePanel.classList.remove('closing')}});
+$('openTypography').onclick=()=>typography(typePanel.hidden||typePanel.classList.contains('closing'));
+$('closeTypography').onclick=()=>typography(false);
 let fallbackFocus=false;
 function syncFocus(){
  const native=!!document.fullscreenElement,active=native||fallbackFocus,button=$('focusToggle');
