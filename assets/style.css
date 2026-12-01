@@ -243,6 +243,8 @@ body[data-current="map"] .map-help{line-height:1.8}
 @media print{.sidebar-resize{display:none!important}}
 
 /* Obsidian tag-only paragraphs become quiet, readable metadata chips. */
+.reading-content mark{background:#fff0b9;color:inherit;border-radius:.16em;padding:.03em .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:root[data-theme="dark"] .reading-content mark{background:#66501d}
 .reading-content .note-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:1.15em 0 1.45em;padding:12px 15px;border-left:3px solid var(--accent);border-radius:0 9px 9px 0;background:color-mix(in srgb,var(--accent-bg) 45%,var(--paper));font-size:14px;line-height:1.5}
 .note-tags-label{color:var(--soft);font-size:12px;font-weight:700;margin-right:3px}
 .note-tag{display:inline-block;padding:4px 10px;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--border));border-radius:999px;background:var(--paper);color:var(--accent);font-size:13px;font-weight:650;overflow-wrap:anywhere}
@@ -438,3 +440,21 @@ body[data-current="map"] .map-help{line-height:1.8}
  .icon-tool svg{width:21px;height:21px}
  .top-search{height:38px}
 }
+
+/* Selected archive figures are rebuilt as responsive, selectable page content. */
+.reading-content .archive-native{margin:1.35em 0 1.8em;border:1px solid var(--border);border-radius:13px;background:var(--paper);overflow:hidden;font-size:15px;line-height:1.55;box-shadow:0 7px 26px rgba(31,54,74,.05)}
+.archive-native-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 18px;background:color-mix(in srgb,var(--accent-bg) 35%,var(--paper));border-bottom:1px solid var(--border)}
+.archive-native-head strong{font-size:17px}.archive-native-head span{font-size:11px;color:var(--accent);font-weight:700;white-space:nowrap}
+.archive-native figcaption{padding:9px 18px 13px;color:var(--soft);font-size:12px;border-top:1px solid var(--border)}
+.archive-flow{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:17px 14px}
+.archive-card{min-width:100px;padding:10px 12px;border:1px solid var(--viz-blue);border-radius:8px;background:var(--viz-blue-bg);text-align:center;color:var(--text)}
+.archive-card.accent{border-color:var(--viz-green);background:var(--viz-green-bg)}
+.archive-card b,.archive-card small{display:block}.archive-card b{font-size:14px}.archive-card small{color:var(--soft);font-size:11px;margin-top:2px}
+.archive-arrow{color:var(--viz-orange);font-size:20px;font-weight:700}
+.archive-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:15px}.archive-two>div{border:1px solid var(--border);border-radius:8px;padding:10px;min-width:0}.archive-two>div>strong{display:block;font-size:13px;color:var(--accent);padding:2px 4px}.archive-two .archive-flow{padding:12px 2px}
+.archive-native .archive-rule{margin:0;padding:10px 18px 15px;font-size:13px;color:var(--soft)}
+.archive-array{display:flex;justify-content:center;align-items:stretch;gap:4px;padding:18px 12px}.archive-array .archive-card{min-width:0;flex:1;padding:9px 5px}.archive-cell{flex:1;max-width:98px;padding:12px;border:1px solid var(--viz-blue);background:var(--viz-blue-bg);text-align:center;font-weight:700}.archive-cell.ghost{border-style:dashed;background:var(--paper);color:var(--soft);font-size:12px}
+.archive-labels{display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;padding:0 15px 16px;color:var(--soft);font-size:12px;text-align:center}
+.archive-grating{display:flex;justify-content:center;padding:28px 18px 16px;overflow-x:auto}.archive-slit,.archive-opaque{flex:1;min-width:50px;max-width:90px;text-align:center;padding:17px 4px;font-size:12px}.archive-slit{background:var(--viz-blue-bg);border:1px solid var(--viz-blue)}.archive-opaque{background:var(--sidebar);border:1px solid var(--border)}
+.archive-plot{display:block;width:100%;max-width:770px;margin:10px auto}.archive-plot line{stroke:var(--soft);stroke-width:1}.archive-plot text{fill:var(--soft);font-size:12px;font-family:inherit}.archive-plot polyline{fill:none;stroke:var(--viz-blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:680px){.archive-two{grid-template-columns:1fr}.archive-flow{gap:5px}.archive-card{min-width:80px}.archive-native-head{display:block}.archive-native-head span{display:block;margin-top:3px}.archive-plot{min-width:570px}.archive-native:has(.archive-plot){overflow-x:auto}}

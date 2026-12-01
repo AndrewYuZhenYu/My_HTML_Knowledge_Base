@@ -44,6 +44,15 @@ assert len(batch.formulas) == 8, 'both dollar and LaTeX delimiters must be recog
 assert all('>' not in item['tex'] for item in batch.formulas.values())
 assert '$not_a_formula$ **not strong**' in parsed.select_one('pre code').get_text()
 
+highlight = Batch()
+highlight_sample = '前文。==注意 $A$ 与 **重点**==后文；`==代码==`，a == b。'
+highlight_html = BeautifulSoup(md(highlight.protect(highlight_sample, 'highlight')), 'html.parser')
+marked = highlight_html.select_one('p > mark')
+assert marked and marked.select_one('strong').get_text() == '重点'
+assert 'MATHPLACEHOLDER' in marked.get_text()
+assert highlight_html.select_one('code').get_text() == '==代码=='
+assert 'a == b' in highlight_html.get_text()
+
 page = BeautifulSoup((ROOT / 'subjects/discrete-math/09-sets.html').read_text(encoding='utf8'), 'html.parser')
 heading = page.find(id='61-空集')
 assert heading is not None
@@ -59,6 +68,9 @@ quote_page = BeautifulSoup((ROOT / 'subjects/discrete-math/11-set-identities.htm
 quote_math = quote_page.find(class_='math-display', attrs={'data-tex': lambda value: value and 'A\\cup(\\sim A\\cap B)' in value})
 assert quote_math and quote_math.name == 'div' and quote_math.find_parent(class_='callout-content')
 assert '>' not in quote_math['data-tex']
+note = next(mark for mark in quote_page.select('article.reading-content mark')
+            if '减去并集' in mark.get_text())
+assert '减去交集' in note.get_text() and '==' not in note.get_text()
 math_headings = 0
 for output in (ROOT / 'subjects').rglob('*.html'):
     document = BeautifulSoup(output.read_text(encoding='utf8'), 'html.parser')

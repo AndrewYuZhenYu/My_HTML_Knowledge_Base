@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>第10讲 库与模块开发基础 · 知栈</title>
+<link rel="icon" type="image/png" href="../../assets/brand-logo.png">
+<link rel="icon" type="image/svg+xml" href="../../assets/brand-favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/brand-logo.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script defer src="../../assets/search-data.js"></script>
+<script defer src="../../assets/app.js"></script>
+<script defer src="../../assets/code-copy.js"></script>
+</head>
+<body data-current="note">
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="返回知识库首页"><span class="brand-mark"><img src="../../assets/brand-logo.png" alt=""></span><span>知栈 <small>Knowledge Library</small></span></a>
+  <button class="top-search" id="openSearch" aria-label="搜索知识库"><span class="search-icon">⌕</span><span>搜索知识、公式与章节...</span><kbd>⌘ K</kbd></button>
+  <div class="toolbar">
+    <button class="icon-tool panel-tool" id="navToggle" title="收起课程导航" aria-label="收起课程导航" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 9h1M5.5 13h1"/></svg></button>
+    <button class="icon-tool panel-tool" id="tocToggle" title="收起本页目录" aria-label="收起本页目录" aria-controls="tocSidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M17.5 9h1M17.5 13h1"/></svg></button>
+    <button class="plain-tool" id="openTypography" title="调整字体与行距" aria-label="阅读设置">Aa <span class="tool-arrow">⌄</span></button>
+    <button class="icon-tool focus-tool" id="focusToggle" title="进入全屏阅读" aria-label="进入全屏阅读" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span id="focusLabel">全屏</span></button>
+    <button class="icon-tool" id="themeToggle" title="切换深色模式" aria-label="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 15.6A8.5 8.5 0 0 1 8.4 3.5 8.8 8.8 0 1 0 20.5 15.6Z"/></svg></button>
+  </div>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-heading"><div class="side-caption">知识空间</div><button class="side-collapse" id="sidebarClose" type="button" aria-label="收起课程导航" hidden>收起 ‹</button></div>
+      <a class="nav-link nav-home" href="../../index.html"><span class="nav-icon">⌂</span> 总览</a>
+      <div class="side-caption second">我的课程</div>
+      <div class="nav-actions"><button id="navExpandAll" type="button">全部展开</button><button id="navCollapseAll" type="button">全部收起</button></div>
+      <details class="course-group" open><summary class="course-title"><span class="course-emoji">◉</span>大学物理<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/physics/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/physics/12-gas-theory.html"><span class="nav-dot"></span>第12章 气体动理论</a><a class="nav-sub nav-map" href="../../subjects/physics/12-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/12-lab.html"><span class="nav-dot"></span>交互函数实验室</a><a class="nav-sub" href="../../subjects/physics/13-thermodynamics.html"><span class="nav-dot"></span>第13章 热力学基础</a><a class="nav-sub nav-map" href="../../subjects/physics/13-thermodynamics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/14-oscillations.html"><span class="nav-dot"></span>第14章 振动</a><a class="nav-sub nav-map" href="../../subjects/physics/14-oscillations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/15-waves.html"><span class="nav-dot"></span>第15章 波动</a><a class="nav-sub nav-map" href="../../subjects/physics/15-waves-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/17-wave-optics.html"><span class="nav-dot"></span>第17章 波动光学</a><a class="nav-sub nav-map" href="../../subjects/physics/17-wave-optics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◇</span>离散数学<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/discrete-math/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/discrete-math/01-propositional-logic.html"><span class="nav-dot"></span>第1讲 命题逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/01-propositional-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/02-equivalence.html"><span class="nav-dot"></span>第2讲 逻辑等值式与完备集</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/02-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/03-normal-forms.html"><span class="nav-dot"></span>第3讲 范式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/03-normal-forms-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-inference.html"><span class="nav-dot"></span>第4讲 推理与有效性</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/05-natural-deduction.html"><span class="nav-dot"></span>第5讲 自然推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/05-natural-deduction-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-05-inference-review.html"><span class="nav-dot"></span>推理与自然推理综合复习</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-05-inference-review-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/06-first-order-logic.html"><span class="nav-dot"></span>一阶逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/06-first-order-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/07-first-order-equivalence.html"><span class="nav-dot"></span>一阶逻辑等值式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/07-first-order-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/08-predicate-inference.html"><span class="nav-dot"></span>谓词逻辑推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/08-predicate-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/09-sets.html"><span class="nav-dot"></span>集合的基本概念</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/09-sets-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/10-set-operations.html"><span class="nav-dot"></span>集合运算与计数</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/10-set-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/11-set-identities.html"><span class="nav-dot"></span>集合恒等式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/11-set-identities-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▦</span>数据结构<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/data-structures/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/data-structures/02-linear-lists.html"><span class="nav-dot"></span>第2章 线性表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/02-linear-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/03-stacks-queues.html"><span class="nav-dot"></span>第3章 栈和队列</a><a class="nav-sub nav-map" href="../../subjects/data-structures/03-stacks-queues-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/04-strings.html"><span class="nav-dot"></span>第4章 串</a><a class="nav-sub nav-map" href="../../subjects/data-structures/04-strings-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/05-arrays-generalized-lists.html"><span class="nav-dot"></span>第5章 数组和广义表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/05-arrays-generalized-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/06-trees.html"><span class="nav-dot"></span>第6章 树和二叉树</a><a class="nav-sub nav-map" href="../../subjects/data-structures/06-trees-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/07-graphs.html"><span class="nav-dot"></span>第7章 图</a><a class="nav-sub nav-map" href="../../subjects/data-structures/07-graphs-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/09-search.html"><span class="nav-dot"></span>第9章 查找</a><a class="nav-sub nav-map" href="../../subjects/data-structures/09-search-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌘</span>面向对象 C++<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/cpp-oop/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/cpp-oop/05-friends-organization.html"><span class="nav-dot"></span>第5讲 友元与程序组织</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/05-friends-organization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/06-overloading-conversion.html"><span class="nav-dot"></span>第6讲 重载与类型转换</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/06-overloading-conversion-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/07-inheritance.html"><span class="nav-dot"></span>第7讲 继承与派生类</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/07-inheritance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/08-polymorphism.html"><span class="nav-dot"></span>第8讲 多态性与虚函数</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/08-polymorphism-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/09-templates.html"><span class="nav-dot"></span>第9讲 模板与类属机制</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/09-templates-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub active" href="../../subjects/cpp-oop/10-libraries-modules.html"><span class="nav-dot"></span>第10讲 库与模块开发基础</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/10-libraries-modules-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/11-stl.html"><span class="nav-dot"></span>第11讲 泛型算法与标准容器</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/11-stl-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◎</span>社会科学 · 认知拓展<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/social-sciences/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/social-sciences/01-world-law.html"><span class="nav-dot"></span>世界法学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/01-world-law-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/02-political-science.html"><span class="nav-dot"></span>政治学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/02-political-science-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/03-economics.html"><span class="nav-dot"></span>经济学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/03-economics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/04-finance.html"><span class="nav-dot"></span>金融学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/04-finance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/05-investing.html"><span class="nav-dot"></span>股票投资与证券交易</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/05-investing-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/06-accounting.html"><span class="nav-dot"></span>会计学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/06-accounting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/07-management.html"><span class="nav-dot"></span>管理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/07-management-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/08-psychology.html"><span class="nav-dot"></span>心理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/08-psychology-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+      <div class="sidebar-note"><span>知识从原始 Markdown 导入，保留完整内容。阅读样式和知识正文分开维护。</span></div>
+    </div>
+  </aside>
+  <main class="page-main article-surface" id="mainContent">
+    <div class="reading-head"><div class="eyebrow">面向对象 C++ · 完整讲义</div><h1 class="page-title">第10讲 库与模块开发基础</h1><p class="page-deck">多文件编译链接、异常处理与面向对象设计</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/cpp-oop/10 库与模块开发基础.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="10-libraries-modules-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="第十讲-库与模块开发基础"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>第十讲 库与模块开发基础</h1>
+<aside class="callout callout-tip" data-callout="tip"><div class="callout-title" data-icon="✦">阅读路线</div><div class="callout-content">
+
+<p>从声明、定义与链接建立多文件工程模型，再看异常传播和 RAII；后半章把这些机制放回面向对象设计流程。</p>
+</div></aside>
+<div aria-label="笔记标签" class="note-tags"><span class="note-tags-label">标签</span><span class="note-tag">#C++/模块开发</span><span class="note-tag">#C++/异常处理</span><span class="note-tag">#C++/面向对象</span></div>
+<aside class="callout callout-info" data-callout="info"><div class="callout-title" data-icon="i">资料范围与阅读方式</div><div class="callout-content">
+
+<p>依据翟高寿老师《第十讲 库与模块开发基础》65 页课件整理。第一部分覆盖第 3—39 页的多文件程序、命名空间、预处理及异常；第二部分覆盖第 41—63 页的面向对象基础理论。第 40 页仅为下一讲预告。正文中标注“补充”的内容用于解释标准 C++ 规则或工程实践，未将其冒充课件原文。示例以 C++17 为基准；课件中旧式 <code>void main()</code> 等写法已经注明修正。</p>
+</div></aside>
+<h2 id="知识结构"><span aria-hidden="true" class="anchor-alias" id="sec-02"></span>知识结构</h2>
+<p><img alt="图 1　本讲知识依赖图" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_map_95eef64f-f3cd-4c52-bc9f-616b1541ce46.svg"/></p>
+<p><em>图 1　本讲知识依赖图</em></p>
+<p>本讲的「模块」主要指函数、类、程序文件和库的组织方式，并不是专指 C++20 <code>module</code> 语法。理解接口与实现的分离之后，进一步理解跨模块名称冲突、编译时组织及运行时错误传播。后半部分从代码组织上升到对象建模和软件开发方法。</p>
+<h2 id="1-程序结构与文件组织101课件-34-页"><span aria-hidden="true" class="anchor-alias" id="sec-03"></span>1. 程序结构与文件组织（10.1，课件 3—4 页）</h2>
+<h3 id="11-模块化与接口"><span aria-hidden="true" class="anchor-alias" id="sec-04"></span>1.1 模块化与接口</h3>
+<p>随着程序规模扩大，函数调用形成多层依赖，一个开发者难以负责全部工作。<strong>模块化</strong>把软件划分为职责明确、接口稳定的组成部分，使团队可以独立开发、编译、测试和维护。</p>
+<table>
+<thead>
+<tr>
+<th>模块层次</th>
+<th>接口</th>
+<th>实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>函数</td>
+<td>函数原型（参数和返回类型等）</td>
+<td>函数体</td>
+</tr>
+<tr>
+<td>文件</td>
+<td>对外可用的声明</td>
+<td>文件内部定义和辅助函数</td>
+</tr>
+<tr>
+<td>类</td>
+<td>公有成员函数等</td>
+<td>私有状态与成员函数实现</td>
+</tr>
+<tr>
+<td>库（补充）</td>
+<td>对外头文件及使用约定</td>
+<td>可链接的目标代码等</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="图 2　模块接口与实现的边界" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_interface_5af197a1-ff31-451e-8be8-439ca9cd504a.svg"/></p>
+<p><em>图 2　模块接口与实现的边界</em></p>
+<p>设计接口时首先明确调用者需要提供什么、模块承诺什么结果、出现错误如何反馈。调用方不应依赖实现中无关的细节。</p>
+<h3 id="12-多文件工程与编译链接必要补充"><span aria-hidden="true" class="anchor-alias" id="sec-05"></span>1.2 多文件工程与编译链接（必要补充）</h3>
+<p>头文件 <code>.h</code> 通常保存共享声明、类型定义、模板等；源文件 <code>.cpp</code> 保存普通非内联函数定义、需要唯一实体的全局数据定义等。预处理后，每个源文件及它包含的头文件共同形成一个翻译单元，独立编译为目标文件，最后链接为可执行程序或库。</p>
+<figure class="archive-native"><div class="archive-native-head"><strong>多翻译单元的编译与链接</strong><span>网页原生图示</span></div><div class="archive-two"><div><div class="archive-flow"><div class="archive-card"><b>main.cpp + 头文件</b><small>翻译单元 A</small></div><span aria-hidden="true" class="archive-arrow">→</span><div class="archive-card accent"><b>main.o</b><small>独立编译</small></div></div></div><div><div class="archive-flow"><div class="archive-card"><b>math.cpp + 头文件</b><small>翻译单元 B</small></div><span aria-hidden="true" class="archive-arrow">→</span><div class="archive-card accent"><b>math.o</b><small>独立编译</small></div></div></div></div><div class="archive-flow"><div class="archive-card"><b>main.o + math.o</b><small>目标文件</small></div><span aria-hidden="true" class="archive-arrow">→</span><div class="archive-card accent"><b>链接器</b><small>解析外部符号</small></div><span aria-hidden="true" class="archive-arrow">→</span><div class="archive-card"><b>程序 / 库</b><small>最终产物</small></div></div><figcaption>图 3　多翻译单元的编译与链接</figcaption></figure>
+
+<aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">三文件工程：整数加法</div><div class="callout-content">
+
+<p><code>math.h</code> 声明接口，<code>math.cpp</code> 实现接口，<code>main.cpp</code> 调用接口。</p>
+</div></aside>
+<p><code>math.h</code>：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#ifndef</span> PROJECT_MATH_H
+<span class="tok-directive">#define</span> PROJECT_MATH_H
+<span class="tok-type">int</span> <span class="tok-function">add</span>(<span class="tok-type">int</span> a, <span class="tok-type">int</span> b); <span class="tok-comment">// 声明函数接口</span>
+<span class="tok-directive">#endif</span>
+</code></pre></div>
+<p><code>math.cpp</code>：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">"math.h"</span> <span class="tok-comment">// 使编译器核对声明与定义</span>
+<span class="tok-type">int</span> <span class="tok-function">add</span>(<span class="tok-type">int</span> a, <span class="tok-type">int</span> b)
+{
+    <span class="tok-keyword">return</span> a <span class="tok-operator">+</span> b; <span class="tok-comment">// 返回两个参数之和</span>
+}
+</code></pre></div>
+<p><code>main.cpp</code>：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">&lt;iostream&gt;</span>
+<span class="tok-directive">#include</span> <span class="tok-string">"math.h"</span> <span class="tok-comment">// 获得 add 声明</span>
+<span class="tok-type">int</span> <span class="tok-function">main</span>()
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-function">add</span>(<span class="tok-number">2</span>, <span class="tok-number">3</span>) <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 输出 5</span>
+    <span class="tok-keyword">return</span> <span class="tok-number">0</span>;
+}
+</code></pre></div>
+<p>终端编译与运行：</p>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">g++ -std<span class="tok-operator">=</span>c++<span class="tok-number">17</span> -c math.cpp -o math.o
+g++ -std<span class="tok-operator">=</span>c++<span class="tok-number">17</span> -c main.cpp -o main.o
+g++ math.o main.o -o app
+./app
+</code></pre></div>
+<p>也可一次执行 <code>g++ -std=c++17 math.cpp main.cpp -o app</code>。头文件不应作为独立普通源文件加入上述命令。补充：静态库通常将目标代码打包供链接使用，动态库由系统和程序按平台机制加载；两者都需要清楚的接口。本讲未展开具体库制作工具。</p>
+<h3 id="13-声明定义与链接"><span aria-hidden="true" class="anchor-alias" id="sec-06"></span>1.3 声明、定义与链接</h3>
+<p><strong>声明</strong>告诉编译器名称和类型；<strong>定义</strong>提供实体（例如函数体、对象存储）。兼容的函数声明可以多次出现，普通非内联函数的定义通常在整个程序中只能有一个（ODR，单一定义规则）。允许多个翻译单元具有满足 ODR 条件的类定义、模板定义和内联函数定义，不能将「定义一次」机械应用于所有定义。</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-type">int</span> <span class="tok-function">add</span>(<span class="tok-type">int</span>, <span class="tok-type">int</span>); <span class="tok-comment">// 函数声明</span>
+<span class="tok-keyword">extern</span> <span class="tok-type">int</span> total; <span class="tok-comment">// 变量声明，不在此处分配该变量存储</span>
+<span class="tok-type">int</span> total <span class="tok-operator">=</span> <span class="tok-number">0</span>; <span class="tok-comment">// 变量定义，通常放在一个 .cpp 中</span>
+</code></pre></div>
+<p><img alt="图 4　内部链接与外部链接的可见边界" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_linkage_b999da7e-e408-4c17-b003-ee161b638ffe.svg"/></p>
+<p><em>图 4　内部链接与外部链接的可见边界</em></p>
+<ul>
+<li>文件作用域的 <code>static</code> 全局变量/函数具有内部链接，同名实体可分别存在于不同翻译单元。匿名命名空间也常用于源文件内部辅助实体。</li>
+<li>普通非 <code>const</code> 全局变量和普通命名空间作用域函数通常具有外部链接。其他文件需通过可见声明使用它们。</li>
+<li>命名空间作用域非 <code>volatile</code> 的普通 <code>const</code> 变量默认通常具有内部链接（存在 <code>extern</code>、<code>inline</code> 等例外）。</li>
+</ul>
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">编译错误和链接错误不同</div><div class="callout-content">
+
+<p>调用未声明的函数通常在编译阶段报错；有声明但遗漏提供定义的源文件通常在链接阶段出现 undefined reference / unresolved external symbol；多个普通非内联定义可能引发 multiple definition。不要通过 <code>#include "xxx.cpp"</code> 来掩盖错误的构建配置。</p>
+</div></aside>
+<h3 id="14-作用域生命周期与静态成员"><span aria-hidden="true" class="anchor-alias" id="sec-07"></span>1.4 作用域、生命周期与静态成员</h3>
+<p>作用域描述名称在源代码中可被查找的区域；生命周期描述对象从初始化完成到销毁的期间；存储期描述存储存在的时间；链接属性描述不同声明是否能指向同一实体。四者不能混为一谈。</p>
+<table>
+<thead>
+<tr>
+<th>对象/名称</th>
+<th>典型作用域</th>
+<th>存储期/性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通全局对象</td>
+<td>命名空间</td>
+<td>静态存储期</td>
+</tr>
+<tr>
+<td><code>static</code> 全局对象</td>
+<td>命名空间</td>
+<td>静态存储期、内部链接</td>
+</tr>
+<tr>
+<td>普通局部对象</td>
+<td>块</td>
+<td>自动存储期</td>
+</tr>
+<tr>
+<td><code>static</code> 局部对象</td>
+<td>块</td>
+<td>静态存储期；首次执行声明时初始化（若未更早完成静态初始化）</td>
+</tr>
+<tr>
+<td>非静态成员</td>
+<td>类</td>
+<td>随所属对象存在</td>
+</tr>
+<tr>
+<td>静态数据成员</td>
+<td>类</td>
+<td>不属于某个实例、静态存储期</td>
+</tr>
+<tr>
+<td><code>new</code> 创建的对象</td>
+<td>名称作用域取决于指针</td>
+<td>动态存储期，需正确管理</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="图 5　自动对象与静态对象的存储时间线" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_lifetime_790f684d-c915-4938-b1b1-01dba09e7180.svg"/></p>
+<p><em>图 5　自动对象与静态对象的存储时间线</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-type">int</span> <span class="tok-function">next</span>()
+{
+    static <span class="tok-type">int</span> count <span class="tok-operator">=</span> <span class="tok-number">0</span>; <span class="tok-comment">// 跨调用保存状态</span>
+    <span class="tok-type">int</span> step <span class="tok-operator">=</span> <span class="tok-number">1</span>; <span class="tok-comment">// 每次调用创建新的局部变量</span>
+    count <span class="tok-operator">+</span><span class="tok-operator">=</span> step; <span class="tok-comment">// 更新持久计数</span>
+    <span class="tok-keyword">return</span> count;
+}
+</code></pre></div>
+<p>连续调用 <code>next()</code> 三次分别返回 1、2、3。<code>count</code> 在函数外不可通过其局部名称访问，但它并不会在每次返回时销毁。</p>
+<p>全局函数可用 <code>static</code> 限制链接；非静态成员函数有隐式 <code>this</code> 指针，静态成员函数没有 <code>this</code>，不能直接访问特定对象的非静态成员。静态数据成员在类中声明后，普通情况下需在一个 <code>.cpp</code> 中定义；C++17 可使用 <code>inline static</code> 在类内定义。</p>
+<h2 id="2-命名空间102课件-69-页"><span aria-hidden="true" class="anchor-alias" id="sec-08"></span>2. 命名空间（10.2，课件 6—9 页）</h2>
+<h3 id="21-定义与访问"><span aria-hidden="true" class="anchor-alias" id="sec-09"></span>2.1 定义与访问</h3>
+<p><strong>命名空间</strong>为声明提供命名作用域，解决跨文件、跨模块的标识符冲突。它不是一个运行时对象，也不强制对应单个文件；同名命名空间可以在多个文件中扩展。</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">namespace</span> NS_ZGS
+{
+    <span class="tok-type">void</span> <span class="tok-function">FuncInNS_ZGS</span>(); <span class="tok-comment">// 命名空间内声明</span>
+}
+<span class="tok-type">void</span> <span class="tok-function">Function_ZGS</span>(); <span class="tok-comment">// 全局命名空间内声明</span>
+</code></pre></div>
+<p>命名空间通常在头文件公开接口，在源文件定义函数；<code>::</code> 是作用域解析运算符。</p>
+<p><img alt="图 6　同名函数在不同命名空间中是不同实体" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_namespace_9bb50978-fdce-4c02-822a-f9608a3df39a.svg"/></p>
+<p><em>图 6　同名函数在不同命名空间中是不同实体</em></p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NS_ZGS::FuncInNS_ZGS()</code></td>
+<td>显式限定命名空间</td>
+</tr>
+<tr>
+<td><code>::Function_ZGS()</code></td>
+<td>从全局命名空间查找</td>
+</tr>
+<tr>
+<td><code>using NS_ZGS::FuncInNS_ZGS;</code></td>
+<td>using 声明，引入指定名称</td>
+</tr>
+<tr>
+<td><code>using namespace NS_ZGS;</code></td>
+<td>using 指令，影响非限定名称查找</td>
+</tr>
+<tr>
+<td><code>namespace ns = NS_ZGS;</code></td>
+<td>命名空间别名，不是类型别名</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-课件例程-a不同名称"><span aria-hidden="true" class="anchor-alias" id="sec-10"></span>2.2 课件例程 A：不同名称</h3>
+<p><code>NS_ZGS.h</code> 的核心声明如上，以下为实现：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">&lt;iostream&gt;</span>
+<span class="tok-directive">#include</span> <span class="tok-string">"NS_ZGS.h"</span>
+<span class="tok-type">void</span> <span class="tok-function">Function_ZGS</span>()
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"global Function_ZGS\n"</span>; <span class="tok-comment">// 全局函数</span>
+}
+<span class="tok-type">void</span> NS_ZGS<span class="tok-operator">::</span><span class="tok-function">FuncInNS_ZGS</span>()
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"NS_ZGS::FuncInNS_ZGS\n"</span>; <span class="tok-comment">// 命名空间成员定义</span>
+}
+</code></pre></div>
+<p>调用文件先包含 <code>NS_ZGS.h</code>，再使用以下语句：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">using</span> <span class="tok-keyword">namespace</span> NS_ZGS; <span class="tok-comment">// 仅为演示课件的查找规则</span>
+<span class="tok-operator">::</span><span class="tok-function">Function_ZGS</span>(); <span class="tok-comment">// 全局函数</span>
+<span class="tok-function">Function_ZGS</span>(); <span class="tok-comment">// 同一个全局函数</span>
+NS_ZGS<span class="tok-operator">::</span><span class="tok-function">FuncInNS_ZGS</span>(); <span class="tok-comment">// 显式限定</span>
+<span class="tok-function">FuncInNS_ZGS</span>(); <span class="tok-comment">// 通过 using 指令查找</span>
+</code></pre></div>
+<p>前两次调用同一函数，后两次调用同一命名空间函数。上述调用片段应放在函数体中。</p>
+<h3 id="23-课件例程-b同名冲突"><span aria-hidden="true" class="anchor-alias" id="sec-11"></span>2.3 课件例程 B：同名冲突</h3>
+<p>如果头文件同时声明全局 <code>Function_ZGS()</code> 和 <code>NS_ZGS::Function_ZGS()</code>，且调用文件写了 <code>using namespace NS_ZGS;</code>，非限定调用 <code>Function_ZGS()</code> 就可能同时找到两个同样匹配的函数。</p>
+<p><img alt="图 7　using 指令与非限定名称查找的冲突" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_ambiguity_c23d1cfc-0c9a-45c3-9f7f-f2c1d4987682.svg"/></p>
+<p><em>图 7　using 指令与非限定名称查找的冲突</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-operator">::</span><span class="tok-function">Function_ZGS</span>(); <span class="tok-comment">// 明确调用全局版本</span>
+NS_ZGS<span class="tok-operator">::</span><span class="tok-function">Function_ZGS</span>(); <span class="tok-comment">// 明确调用 NS_ZGS 版本</span>
+</code></pre></div>
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">头文件不宜写 using namespace std</div><div class="callout-content">
+
+<p>因为头文件被文本包含，using 指令会影响每个包含它的翻译单元，可能引入意外名称冲突。推荐在头文件中使用 <code>std::string</code>、<code>std::ostream</code> 等限定名称。</p>
+</div></aside>
+<h3 id="24-课件例程-c仅公开命名空间内声明"><span aria-hidden="true" class="anchor-alias" id="sec-12"></span>2.4 课件例程 C：仅公开命名空间内声明</h3>
+<p>C 例程将头文件的全局函数声明注释掉，但实现文件仍定义全局函数。调用文件中没有全局函数的可见声明，因此 <code>Function_ZGS()</code>（有 using 指令时）与 <code>NS_ZGS::Function_ZGS()</code> 均找到命名空间版本。全局函数的定义并未消失，它只是没有被调用文件的名称查找发现。</p>
+<p><img alt="图 8　课件 A/B/C：名称查找差异" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_ns_cases_b326fd17-62da-4ff5-8f37-c077ccd2b5b6.svg"/></p>
+<p><em>图 8　课件 A/B/C：名称查找差异</em></p>
+<aside class="callout callout-important" data-callout="important"><div class="callout-title" data-icon="!">名称查找发生于编译阶段</div><div class="callout-content">
+
+<p>链接器能找到某个外部符号，不等于编译器在当前翻译单元可以直接使用一个未声明的名称。</p>
+</div></aside>
+<h2 id="3-头文件及预处理指令103课件-11-页"><span aria-hidden="true" class="anchor-alias" id="sec-13"></span>3. 头文件及预处理指令（10.3，课件 11 页）</h2>
+<h3 id="31-头文件应当包含什么"><span aria-hidden="true" class="anchor-alias" id="sec-14"></span>3.1 头文件应当包含什么</h3>
+<p>通常包括函数和全局实体声明、类定义、模板定义、需要内联的函数定义、常量声明或合规的内联变量等；还应包含使用这些类型所需的标准头文件。头文件应自包含，不依赖调用者碰巧先包含其他文件。</p>
+<p><code>#include &lt;iostream&gt;</code> 通常用于系统/标准库头文件；<code>#include "math.h"</code> 通常用于项目头文件，具体查找顺序由实现规定。预处理阶段会将被包含内容纳入翻译单元。</p>
+<p><img alt="图 9　头文件文本展开与翻译单元" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_include_930ce758-dfa4-4386-b6ab-8cf3636e995e.svg"/></p>
+<p><em>图 9　头文件文本展开与翻译单元</em></p>
+<h3 id="32-防止重复包含"><span aria-hidden="true" class="anchor-alias" id="sec-15"></span>3.2 防止重复包含</h3>
+<p>同一个头文件可能经由不同路径进入一个翻译单元，使类定义等重复出现。包含保护宏解决这一问题。</p>
+<p><img alt="图 10　菱形包含依赖与 include guard" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_guard_2999467f-e60e-45cc-8da5-d99d1636351b.svg"/></p>
+<p><em>图 10　菱形包含依赖与 include guard</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#ifndef</span> PROJECT_COMPLEX_H <span class="tok-comment">// 若保护宏还未定义</span>
+<span class="tok-directive">#define</span> PROJECT_COMPLEX_H <span class="tok-comment">// 标记当前翻译单元已包含该头文件</span>
+<span class="tok-keyword">class</span> CComplex
+{
+<span class="tok-keyword">public</span><span class="tok-operator">:</span>
+    <span class="tok-function">CComplex</span>() <span class="tok-operator">=</span> <span class="tok-keyword">default</span>; <span class="tok-comment">// 默认构造函数</span>
+};
+<span class="tok-directive">#endif</span> <span class="tok-comment">// 结束条件编译</span>
+</code></pre></div>
+<p><code>#pragma once</code> 是广泛支持但非 ISO C++ 标准保证的替代方式。包含保护仅避免同一翻译单元重复展开，不会自动解决跨翻译单元的多重定义。</p>
+<h3 id="33-定义替换与撤销宏"><span aria-hidden="true" class="anchor-alias" id="sec-16"></span>3.3 定义、替换与撤销宏</h3>
+<p><code>#define</code> 定义对象式或函数式宏，<code>#undef</code> 撤销宏；宏在预处理阶段进行记号替换，没有普通变量类型检查，也不是正常函数调用。</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#define</span> BUFFER_SIZE <span class="tok-number">100</span> <span class="tok-comment">// 对象式宏</span>
+<span class="tok-directive">#define</span> <span class="tok-function">SQUARE</span>(x) ((x) <span class="tok-operator">*</span> (x)) <span class="tok-comment">// 用括号保护运算优先级</span>
+<span class="tok-directive">#undef</span> BUFFER_SIZE <span class="tok-comment">// 取消宏定义</span>
+</code></pre></div>
+<p><img alt="图 11　宏替换不是函数调用" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_macro_74cb69cc-a9e8-454b-afe1-86ab59ff7e20.svg"/></p>
+<p><em>图 11　宏替换不是函数调用</em></p>
+<p>即使括号正确，<code>SQUARE(i++)</code> 仍可能展开为两次自增并产生未定义行为。现代 C++ 更推荐有类型的 <code>constexpr</code> 常量、内联函数或函数模板。</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">constexpr</span> <span class="tok-type">int</span> bufferSize <span class="tok-operator">=</span> <span class="tok-number">100</span>; <span class="tok-comment">// 有类型的编译期常量</span>
+<span class="tok-keyword">constexpr</span> <span class="tok-type">int</span> <span class="tok-function">square</span>(<span class="tok-type">int</span> x)
+{
+    <span class="tok-keyword">return</span> x <span class="tok-operator">*</span> x; <span class="tok-comment">// 参数表达式只求值一次</span>
+}
+</code></pre></div>
+<h3 id="34-条件编译"><span aria-hidden="true" class="anchor-alias" id="sec-17"></span>3.4 条件编译</h3>
+<p>条件编译是按编译配置选择源码分支，与运行时 <code>if</code> 不同。<code>#if</code>、<code>#elif</code>、<code>#else</code>、<code>#endif</code> 组成条件结构；<code>#ifdef X</code> 等价于 <code>#if defined(X)</code>，<code>#ifndef X</code> 则测试未定义。<code>defined</code> 是预处理条件中的运算符。</p>
+<p><img alt="图 12　条件编译：两个分支只有一个进入编译" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_conditional_2f2100cc-d975-426d-9390-54de58868527.svg"/></p>
+<p><em>图 12　条件编译：两个分支只有一个进入编译</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#if</span> <span class="tok-function">defined</span>(DEBUG)
+<span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"debug\n"</span>; <span class="tok-comment">// 此分支只在 DEBUG 已定义时保留</span>
+<span class="tok-directive">#elif</span> <span class="tok-function">defined</span>(RELEASE)
+<span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"release\n"</span>; <span class="tok-comment">// RELEASE 已定义时保留</span>
+<span class="tok-directive">#else</span>
+<span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"default\n"</span>; <span class="tok-comment">// 其他情况</span>
+<span class="tok-directive">#endif</span>
+</code></pre></div>
+<p>以上片段放在包含 <code>&lt;iostream&gt;</code> 的函数体内。可以用 <code>g++ -DDEBUG ...</code> 定义宏。<code>#ifdef DEBUG</code> 在 <code>DEBUG</code> 被定义为 0 时仍为真；判断数值则可用 <code>#if DEBUG</code>。</p>
+<h3 id="35-诊断与实现相关指令"><span aria-hidden="true" class="anchor-alias" id="sec-18"></span>3.5 诊断与实现相关指令</h3>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#error 信息</code></td>
+<td>生成预处理诊断，使不满足构建条件的程序失败</td>
+</tr>
+<tr>
+<td><code>#line 行号 "文件名"</code></td>
+<td>改变后续源码的逻辑行号和可选逻辑文件名</td>
+</tr>
+<tr>
+<td><code>#pragma message("...")</code></td>
+<td>部分编译器支持的编译期消息</td>
+</tr>
+<tr>
+<td><code>#pragma once</code></td>
+<td>广泛支持的单次包含机制</td>
+</tr>
+<tr>
+<td><code>#pragma code_seg(...)</code></td>
+<td>MSVC 特定指令，用于指定代码段；不应当作可移植语法</td>
+</tr>
+</tbody>
+</table>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#ifndef</span> __cplusplus
+<span class="tok-directive">#error</span> C<span class="tok-operator">+</span><span class="tok-operator">+</span> compiler required
+<span class="tok-directive">#endif</span>
+</code></pre></div>
+<p>课件 <code>LineRoutine.cpp</code> 使用 <code>__FILE__</code> 和 <code>__LINE__</code> 显示当前逻辑文件名与行号。两者是预定义宏。以下为标准化示例：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">&lt;iostream&gt;</span>
+<span class="tok-type">int</span> <span class="tok-function">main</span>()
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> __FILE__ <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">':'</span> <span class="tok-operator">&lt;&lt;</span> __LINE__ <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 初始位置</span>
+<span class="tok-directive">#line</span> <span class="tok-number">10</span>
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> __FILE__ <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">':'</span> <span class="tok-operator">&lt;&lt;</span> __LINE__ <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 行号为 10</span>
+<span class="tok-directive">#line</span> <span class="tok-number">20</span> <span class="tok-string">"LineRoutineZGS.cpp"</span>
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> __FILE__ <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">':'</span> <span class="tok-operator">&lt;&lt;</span> __LINE__ <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 虚拟文件名及行号 20</span>
+    <span class="tok-keyword">return</span> <span class="tok-number">0</span>;
+}
+</code></pre></div>
+<p><img alt="图 13　逻辑行号与文件名的重新映射" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_line_034e1ee6-16a4-45e6-a437-81cc75a71456.svg"/></p>
+<p><em>图 13　逻辑行号与文件名的重新映射</em></p>
+<p><code>#line</code> 不会重命名磁盘文件，只会改变逻辑位置映射；文件路径的具体显示形式由实现和调用方式决定。</p>
+<h2 id="4-异常处理机制的引入104课件-13-页"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>4. 异常处理机制的引入（10.4，课件 13 页）</h2>
+<h3 id="41-程序错误及反馈困难"><span aria-hidden="true" class="anchor-alias" id="sec-20"></span>4.1 程序错误及反馈困难</h3>
+<p>语法或类型错误通常在编译时检测；链接错误出现在符号解析等链接过程；运行时异常是程序执行时出现的非正常情况，例如文件无法打开、资源耗尽、业务前置条件不成立。逻辑错误可能使程序正常运行却得到错误结果。C++ 异常机制不会自动捕捉所有错误，例如原生整数除零、越界和空指针解引用可能产生未定义行为，而非自动抛出 C++ 异常。</p>
+<p>传统错误反馈通常用返回码、布尔值或状态字段。调用链越深，越需要逐层判断、转交错误，正常业务与异常分支可能交织。</p>
+<p><img alt="图 14　错误码的逐层检查与转交" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_returns_312db75e-23ec-43ed-8d48-59b7967d8388.svg"/></p>
+<p><em>图 14　错误码的逐层检查与转交</em></p>
+<p>错误码仍适用于可预期的普通失败（例如查找元素不存在），并非必须用异常替换。异常适合无法按当前函数契约完成工作的失败，尤其需要把处理决策交给更高层调用者时。</p>
+<h2 id="5-异常处理机制及编程105课件-1532-页"><span aria-hidden="true" class="anchor-alias" id="sec-21"></span>5. 异常处理机制及编程（10.5，课件 15—32 页）</h2>
+<h3 id="51-try-throw-catch-三部曲"><span aria-hidden="true" class="anchor-alias" id="sec-22"></span>5.1 try / throw / catch 三部曲</h3>
+<ul>
+<li><code>try</code>：标识可能产生异常的一组语句。</li>
+<li><code>throw</code>：抛出异常对象，将控制流转移给匹配的处理器。</li>
+<li><code>catch</code>：声明匹配类型并执行异常处理。</li>
+</ul>
+<figure class="archive-native"><div class="archive-native-head"><strong>异常处理的两条控制路径</strong><span>网页原生图示</span></div><div class="archive-two"><div><strong>正常返回</strong><div class="archive-flow"><div class="archive-card"><b>try</b><small>执行受保护代码</small></div><span aria-hidden="true" class="archive-arrow">→</span><div class="archive-card accent"><b>后续语句</b><small>跳过 catch</small></div></div></div><div><strong>抛出异常</strong><div class="archive-flow"><div class="archive-card"><b>throw</b><small>创建异常对象</small></div><span aria-hidden="true" class="archive-arrow">→</span><div class="archive-card"><b>栈展开</b><small>销毁局部对象</small></div><span aria-hidden="true" class="archive-arrow">→</span><div class="archive-card accent"><b>匹配 catch</b><small>处理异常</small></div></div></div></div><figcaption>图 15　try / throw / catch 的正常与异常路径</figcaption></figure>
+
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">&lt;stdexcept&gt;</span>
+<span class="tok-type">int</span> <span class="tok-function">divide</span>(<span class="tok-type">int</span> a, <span class="tok-type">int</span> b)
+{
+    <span class="tok-keyword">if</span> (b <span class="tok-operator">==</span> <span class="tok-number">0</span>) <span class="tok-comment">// 先检查除数，避免执行非法运算</span>
+        <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-function">domain_error</span>(<span class="tok-string">"division by zero"</span>); <span class="tok-comment">// 抛出异常对象</span>
+    <span class="tok-keyword">return</span> a <span class="tok-operator">/</span> b; <span class="tok-comment">// 整数除法</span>
+}
+</code></pre></div>
+<p>调用方（需包含 <code>&lt;iostream&gt;</code> 和 <code>&lt;stdexcept&gt;</code>）：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">try</span>
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-function">divide</span>(<span class="tok-number">10</span>, <span class="tok-number">0</span>) <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 这里抛出异常</span>
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"success\n"</span>; <span class="tok-comment">// 本次不执行</span>
+}
+<span class="tok-keyword">catch</span> (<span class="tok-type">const</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span>domain_error<span class="tok-operator">&amp;</span> e)
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> e.<span class="tok-function">what</span>() <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 输出异常说明</span>
+}
+</code></pre></div>
+<p>若没有抛出异常，所有 <code>catch</code> 都跳过；若抛出异常，跳过当前 try 中余下的语句，从匹配的 catch 执行。正常结束处理器后继续执行整个 try/catch 结构之后的语句，不会回到 throw 位置。例子只演示零除检查；有符号整数最小值除以 -1 也需在通用整数除法实现中另外防止溢出。</p>
+<h3 id="52-异常传播与栈展开"><span aria-hidden="true" class="anchor-alias" id="sec-23"></span>5.2 异常传播与栈展开</h3>
+<p>异常沿函数调用链向外寻找可匹配的处理器。离开作用域时，已完整构造的自动对象按相应逆构造顺序析构；这称为<strong>栈展开</strong>。若没有匹配处理器，最终调用 <code>std::terminate()</code>；未捕获时终止前是否栈展开由实现决定。</p>
+<p><img alt="图 16　调用栈展开：异常越过中间函数" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_unwind_b1944615-b352-4515-9e08-3395f2be625e.svg"/></p>
+<p><em>图 16　调用栈展开：异常越过中间函数</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-type">void</span> <span class="tok-function">inner</span>()
+{
+    <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-function">runtime_error</span>(<span class="tok-string">"failed"</span>); <span class="tok-comment">// 不要求 inner 自己处理</span>
+}
+<span class="tok-type">void</span> <span class="tok-function">middle</span>()
+{
+    <span class="tok-function">inner</span>(); <span class="tok-comment">// 异常经过 middle 向外传播</span>
+}
+</code></pre></div>
+<p>外层可以在 try 块中调用 <code>middle()</code>，并使用 <code>catch (const std::exception&amp; e)</code> 记录 <code>e.what()</code> 或完成适当的恢复操作。</p>
+<h3 id="53-例程一读取并显示指定文件课件-1517-页"><span aria-hidden="true" class="anchor-alias" id="sec-24"></span>5.3 例程一：读取并显示指定文件（课件 15—17 页）</h3>
+<p>命令行 <code>argc</code> 表示参数个数，<code>argv</code> 为参数字符串数组，<code>argv[0]</code> 通常是程序名，<code>argv[1]</code> 是第一个用户参数。检查数量后才能访问。</p>
+<p><img alt="图 17　命令行参数与文件流的关系" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_fileargs_791218c7-37c1-4eb7-859a-9886bcb17af0.svg"/></p>
+<p><em>图 17　命令行参数与文件流的关系</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">&lt;string&gt;</span>
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;iostream&gt;</span>
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;fstream&gt;</span>
+<span class="tok-type">int</span> <span class="tok-function">main</span>(<span class="tok-type">int</span> argc, <span class="tok-type">char</span><span class="tok-operator">*</span> argv[])
+{
+    <span class="tok-keyword">if</span> (argc <span class="tok-operator">&lt;=</span> <span class="tok-number">1</span>) <span class="tok-comment">// 没有提供文件名</span>
+    {
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"Usage: show &lt;filename&gt;\n"</span>;
+        <span class="tok-keyword">return</span> <span class="tok-number">1</span>;
+    }
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>ifstream <span class="tok-function">zDataFile</span>(argv[<span class="tok-number">1</span>]); <span class="tok-comment">// 尝试以输入方式打开</span>
+    <span class="tok-keyword">try</span>
+    {
+        <span class="tok-keyword">if</span> (<span class="tok-operator">!</span>zDataFile) <span class="tok-comment">// 文件流状态表示打开失败</span>
+            <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span>(argv[<span class="tok-number">1</span>]); <span class="tok-comment">// 保留课件的 string 异常方式</span>
+    }
+    <span class="tok-keyword">catch</span> (<span class="tok-type">const</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span><span class="tok-operator">&amp;</span> zFileName) <span class="tok-comment">// 避免不必要复制</span>
+    {
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"Cannot open: "</span> <span class="tok-operator">&lt;&lt;</span> zFileName <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>;
+        <span class="tok-keyword">return</span> <span class="tok-number">1</span>; <span class="tok-comment">// 提前结束程序，避免继续读无效流</span>
+    }
+    <span class="tok-keyword">for</span> (<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span> zLine; <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-function">getline</span>(zDataFile, zLine); )
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> zLine <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 每次输出一行</span>
+    <span class="tok-keyword">if</span> (zDataFile.<span class="tok-function">bad</span>() <span class="tok-operator">||</span> (<span class="tok-operator">!</span>zDataFile.<span class="tok-function">eof</span>() <span class="tok-operator">&amp;&amp;</span> zDataFile.<span class="tok-function">fail</span>())) <span class="tok-comment">// 区分 I/O 故障与 EOF</span>
+        <span class="tok-keyword">return</span> <span class="tok-number">2</span>;
+    <span class="tok-keyword">return</span> <span class="tok-number">0</span>;
+}
+</code></pre></div>
+<p><img alt="图 18　逐行读取文件：成功、EOF 与打开失败" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_fileread_bc8f96bc-1c4a-4a54-836c-a5b0bf727c96.svg"/></p>
+<p><em>图 18　逐行读取文件：成功、EOF 与打开失败</em></p>
+<p>课件使用 <code>void main</code> 以及按值捕获字符串；这里改为标准入口 <code>int main</code> 和常量引用捕获，并增加读取错误检查。<code>getline</code> 的返回值是输入流引用，作为条件时检查流状态。不要用 <code>while (!file.eof())</code> 作为逐行读取的条件，EOF 只有在读取操作遇到文件末尾时才被设置。</p>
+<p>运行：<code>./show sample.txt</code>。文件存在时逐行显示，无法打开时输出文件名并结束。</p>
+<aside class="callout callout-note" data-callout="note"><div class="callout-title" data-icon="i">流与异常</div><div class="callout-content">
+
+<p>文件流默认用状态位报告失败，并不必然自动抛异常。课件通过 <code>if (!zDataFile)</code> 主动抛出。补充：可用流的 <code>exceptions()</code> 设置异常掩码，例如对 <code>badbit</code> 启用 <code>std::ios_base::failure</code>；不要不加区分地把正常 EOF 当作故障。</p>
+</div></aside>
+<h3 id="54-例程二复数除法和除零异常课件-1824-页"><span aria-hidden="true" class="anchor-alias" id="sec-25"></span>5.4 例程二：复数除法和除零异常（课件 18—24 页）</h3>
+<p>令被除数为 <span class="math-inline" data-tex="a+bi"><mjx-container class="MathJax" jax="SVG"><svg focusable="false" height="1.756ex" role="img" style="vertical-align: -0.186ex;" viewbox="0 -694 2525.4 776" width="5.714ex" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" stroke="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" data-c="1D44E"></path></g><g data-mml-node="mo" transform="translate(751.2,0)"><path d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" data-c="2B"></path></g><g data-mml-node="mi" transform="translate(1751.4,0)"><path d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z" data-c="1D44F"></path></g><g data-mml-node="mi" transform="translate(2180.4,0)"><path d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z" data-c="1D456"></path></g></g></g></svg></mjx-container></span>，除数为 <span class="math-inline" data-tex="c+di"><mjx-container class="MathJax" jax="SVG"><svg focusable="false" height="1.756ex" role="img" style="vertical-align: -0.186ex;" viewbox="0 -694 2520.4 776" width="5.702ex" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" stroke="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z" data-c="1D450"></path></g><g data-mml-node="mo" transform="translate(655.2,0)"><path d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" data-c="2B"></path></g><g data-mml-node="mi" transform="translate(1655.4,0)"><path d="M366 683Q367 683 438 688T511 694Q523 694 523 686Q523 679 450 384T375 83T374 68Q374 26 402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487H491Q506 153 506 145Q506 140 503 129Q490 79 473 48T445 8T417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157Q33 205 53 255T101 341Q148 398 195 420T280 442Q336 442 364 400Q369 394 369 396Q370 400 396 505T424 616Q424 629 417 632T378 637H357Q351 643 351 645T353 664Q358 683 366 683ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z" data-c="1D451"></path></g><g data-mml-node="mi" transform="translate(2175.4,0)"><path d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z" data-c="1D456"></path></g></g></g></svg></mjx-container></span>，当除数非零时，通过乘共轭复数得到：</p>
+<div class="math-display" data-tex="\frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{c^2+d^2}=\frac{ac+bd}{c^2+d^2}+\frac{bc-ad}{c^2+d^2}i"><mjx-container class="MathJax" display="true" jax="SVG"><svg focusable="false" height="5.117ex" role="img" style="vertical-align: -1.814ex;" viewbox="0 -1460 21388.8 2261.9" width="48.391ex" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" stroke="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mfrac"><g data-mml-node="mrow" transform="translate(220,676)"><g data-mml-node="mi"><path d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" data-c="1D44E"></path></g><g data-mml-node="mo" transform="translate(751.2,0)"><path d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" data-c="2B"></path></g><g data-mml-node="mi" transform="translate(1751.4,0)"><path d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z" data-c="1D44F"></path></g><g data-mml-node="mi" transform="translate(2180.4,0)"><path d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z" data-c="1D456"></path></g></g><g data-mml-node="mrow" transform="translate(222.5,-686)"><g data-mml-node="mi"><path d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z" data-c="1D450"></path></g><g data-mml-node="mo" transform="translate(655.2,0)"><path d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" data-c="2B"></path></g><g data-mml-node="mi" transform="translate(1655.4,0)"><path d="M366 683Q367 683 438 688T511 694Q523 694 523 686Q523 679 450 384T375 83T374 68Q374 26 402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487H491Q506 153 506 145Q506 140 503 129Q490 79 473 48T445 8T417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157Q33 205 53 255T101 341Q148 398 195 420T280 442Q336 442 364 400Q369 394 369 396Q370 400 396 505T424 616Q424 629 417 632T378 637H357Q351 643 351 645T353 664Q358 683 366 683ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z" data-c="1D451"></path></g><g data-mml-node="mi" transform="translate(2175.4,0)"><path d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z" data-c="1D456"></path></g></g><rect height="60" width="2725.4" x="120" y="220"></rect></g><g data-mml-node="mo" transform="translate(3243.2,0)"><path d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" data-c="3D"></path></g><g data-mml-node="mfrac" transform="translate(4299,0)"><g data-mml-node="mrow" transform="translate(220,710)"><g data-mml-node="mo"><path d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" data-c="28"></path></g><g data-mml-node="mi" transform="translate(389,0)"><path d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" data-c="1D44E"></path></g><g data-mml-node="mo" transform="translate(1140.2,0)"><path d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" data-c="2B"></path></g><g data-mml-node="mi" transform="translate(2140.4,0)"><path d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z" data-c="1D44F"></path></g><g data-mml-node="mi" transform="translate(2569.4,0)"><path d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z" data-c="1D456"></path></g><g data-mml-node="mo" transform="translate(2914.4,0)"><path d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" data-c="29"></path></g><g data-mml-node="mo" transform="translate(3303.4,0)"><path d="M94 250Q94 319 104 381T127 488T164 576T202 643T244 695T277 729T302 750H315H319Q333 750 333 741Q333 738 316 720T275 667T226 581T184 443T167 250T184 58T225 -81T274 -167T316 -220T333 -241Q333 -250 318 -250H315H302L274 -226Q180 -141 137 -14T94 250Z" data-c="28"></path></g><g data-mml-node="mi" transform="translate(3692.4,0)"><path d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z" data-c="1D450"></path></g><g data-mml-node="mo" transform="translate(4347.7,0)"><path d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z" data-c="2212"></path></g><g data-mml-node="mi" transform="translate(5347.9,0)"><path d="M366 683Q367 683 438 688T511 694Q523 694 523 686Q523 679 450 384T375 83T374 68Q374 26 402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487H491Q506 153 506 145Q506 140 503 129Q490 79 473 48T445 8T417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157Q33 205 53 255T101 341Q148 398 195 420T280 442Q336 442 364 400Q369 394 369 396Q370 400 396 505T424 616Q424 629 417 632T378 637H357Q351 643 351 645T353 664Q358 683 366 683ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z" data-c="1D451"></path></g><g data-mml-node="mi" transform="translate(5867.9,0)"><path d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z" data-c="1D456"></path></g><g data-mml-node="mo" transform="translate(6212.9,0)"><path d="M60 749L64 750Q69 750 74 750H86L114 726Q208 641 251 514T294 250Q294 182 284 119T261 12T224 -76T186 -143T145 -194T113 -227T90 -246Q87 -249 86 -250H74Q66 -250 63 -250T58 -247T55 -238Q56 -237 66 -225Q221 -64 221 250T66 725Q56 737 55 738Q55 746 60 749Z" data-c="29"></path></g></g><g data-mml-node="mrow" transform="translate(1996.7,-719.9)"><g data-mml-node="msup"><g data-mml-node="mi"><path d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z" data-c="1D450"></path></g><g data-mml-node="mn" transform="translate(466,289) scale(0.707)"><path d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" data-c="32"></path></g></g><g data-mml-node="mo" transform="translate(1091.8,0)"><path d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" data-c="2B"></path></g><g data-mml-node="msup" transform="translate(2092,0)"><g data-mml-node="mi"><path d="M366 683Q367 683 438 688T511 694Q523 694 523 686Q523 679 450 384T375 83T374 68Q374 26 402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487H491Q506 153 506 145Q506 140 503 129Q490 79 473 48T445 8T417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157Q33 205 53 255T101 341Q148 398 195 420T280 442Q336 442 364 400Q369 394 369 396Q370 400 396 505T424 616Q424 629 417 632T378 637H357Q351 643 351 645T353 664Q358 683 366 683ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z" data-c="1D451"></path></g><g data-mml-node="mn" transform="translate(553,289) scale(0.707)"><path d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" data-c="32"></path></g></g></g><rect height="60" width="6801.9" x="120" y="220"></rect></g><g data-mml-node="mo" transform="translate(11618.7,0)"><path d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" data-c="3D"></path></g><g data-mml-node="mfrac" transform="translate(12674.4,0)"><g data-mml-node="mrow" transform="translate(220,676)"><g data-mml-node="mi"><path d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" data-c="1D44E"></path></g><g data-mml-node="mi" transform="translate(529,0)"><path d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z" data-c="1D450"></path></g><g data-mml-node="mo" transform="translate(1184.2,0)"><path d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" data-c="2B"></path></g><g data-mml-node="mi" transform="translate(2184.4,0)"><path d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z" data-c="1D44F"></path></g><g data-mml-node="mi" transform="translate(2613.4,0)"><path d="M366 683Q367 683 438 688T511 694Q523 694 523 686Q523 679 450 384T375 83T374 68Q374 26 402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487H491Q506 153 506 145Q506 140 503 129Q490 79 473 48T445 8T417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157Q33 205 53 255T101 341Q148 398 195 420T280 442Q336 442 364 400Q369 394 369 396Q370 400 396 505T424 616Q424 629 417 632T378 637H357Q351 643 351 645T353 664Q358 683 366 683ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z" data-c="1D451"></path></g></g><g data-mml-node="mrow" transform="translate(262.4,-719.9)"><g data-mml-node="msup"><g data-mml-node="mi"><path d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z" data-c="1D450"></path></g><g data-mml-node="mn" transform="translate(466,289) scale(0.707)"><path d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" data-c="32"></path></g></g><g data-mml-node="mo" transform="translate(1091.8,0)"><path d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" data-c="2B"></path></g><g data-mml-node="msup" transform="translate(2092,0)"><g data-mml-node="mi"><path d="M366 683Q367 683 438 688T511 694Q523 694 523 686Q523 679 450 384T375 83T374 68Q374 26 402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487H491Q506 153 506 145Q506 140 503 129Q490 79 473 48T445 8T417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157Q33 205 53 255T101 341Q148 398 195 420T280 442Q336 442 364 400Q369 394 369 396Q370 400 396 505T424 616Q424 629 417 632T378 637H357Q351 643 351 645T353 664Q358 683 366 683ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z" data-c="1D451"></path></g><g data-mml-node="mn" transform="translate(553,289) scale(0.707)"><path d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" data-c="32"></path></g></g></g><rect height="60" width="3333.4" x="120" y="220"></rect></g><g data-mml-node="mo" transform="translate(16470.1,0)"><path d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" data-c="2B"></path></g><g data-mml-node="mfrac" transform="translate(17470.3,0)"><g data-mml-node="mrow" transform="translate(220,676)"><g data-mml-node="mi"><path d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z" data-c="1D44F"></path></g><g data-mml-node="mi" transform="translate(429,0)"><path d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z" data-c="1D450"></path></g><g data-mml-node="mo" transform="translate(1084.2,0)"><path d="M84 237T84 250T98 270H679Q694 262 694 250T679 230H98Q84 237 84 250Z" data-c="2212"></path></g><g data-mml-node="mi" transform="translate(2084.4,0)"><path d="M33 157Q33 258 109 349T280 441Q331 441 370 392Q386 422 416 422Q429 422 439 414T449 394Q449 381 412 234T374 68Q374 43 381 35T402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487Q506 153 506 144Q506 138 501 117T481 63T449 13Q436 0 417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157ZM351 328Q351 334 346 350T323 385T277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q217 26 254 59T298 110Q300 114 325 217T351 328Z" data-c="1D44E"></path></g><g data-mml-node="mi" transform="translate(2613.4,0)"><path d="M366 683Q367 683 438 688T511 694Q523 694 523 686Q523 679 450 384T375 83T374 68Q374 26 402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487H491Q506 153 506 145Q506 140 503 129Q490 79 473 48T445 8T417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157Q33 205 53 255T101 341Q148 398 195 420T280 442Q336 442 364 400Q369 394 369 396Q370 400 396 505T424 616Q424 629 417 632T378 637H357Q351 643 351 645T353 664Q358 683 366 683ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z" data-c="1D451"></path></g></g><g data-mml-node="mrow" transform="translate(262.4,-719.9)"><g data-mml-node="msup"><g data-mml-node="mi"><path d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z" data-c="1D450"></path></g><g data-mml-node="mn" transform="translate(466,289) scale(0.707)"><path d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" data-c="32"></path></g></g><g data-mml-node="mo" transform="translate(1091.8,0)"><path d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z" data-c="2B"></path></g><g data-mml-node="msup" transform="translate(2092,0)"><g data-mml-node="mi"><path d="M366 683Q367 683 438 688T511 694Q523 694 523 686Q523 679 450 384T375 83T374 68Q374 26 402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487H491Q506 153 506 145Q506 140 503 129Q490 79 473 48T445 8T417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157Q33 205 53 255T101 341Q148 398 195 420T280 442Q336 442 364 400Q369 394 369 396Q370 400 396 505T424 616Q424 629 417 632T378 637H357Q351 643 351 645T353 664Q358 683 366 683ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z" data-c="1D451"></path></g><g data-mml-node="mn" transform="translate(553,289) scale(0.707)"><path d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" data-c="32"></path></g></g></g><rect height="60" width="3333.4" x="120" y="220"></rect></g><g data-mml-node="mi" transform="translate(21043.8,0)"><path d="M184 600Q184 624 203 642T247 661Q265 661 277 649T290 619Q290 596 270 577T226 557Q211 557 198 567T184 600ZM21 287Q21 295 30 318T54 369T98 420T158 442Q197 442 223 419T250 357Q250 340 236 301T196 196T154 83Q149 61 149 51Q149 26 166 26Q175 26 185 29T208 43T235 78T260 137Q263 149 265 151T282 153Q302 153 302 143Q302 135 293 112T268 61T223 11T161 -11Q129 -11 102 10T74 74Q74 91 79 106T122 220Q160 321 166 341T173 380Q173 404 156 404H154Q124 404 99 371T61 287Q60 286 59 284T58 281T56 279T53 278T49 278T41 278H27Q21 284 21 287Z" data-c="1D456"></path></g></g></g></svg></mjx-container></div>
+<p><img alt="图 19　复数除法：共轭相乘消去分母虚部" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_complex_a0f6f6cd-7681-4a93-8071-1d95cae670d5.svg"/></p>
+<p><em>图 19　复数除法：共轭相乘消去分母虚部</em></p>
+<p>要求先验证除数，若 <span class="math-inline" data-tex="c=d=0"><mjx-container class="MathJax" jax="SVG"><svg focusable="false" height="1.756ex" role="img" style="vertical-align: -0.186ex;" viewbox="0 -694 4120.1 776" width="9.322ex" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" stroke="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path d="M34 159Q34 268 120 355T306 442Q362 442 394 418T427 355Q427 326 408 306T360 285Q341 285 330 295T319 325T330 359T352 380T366 386H367Q367 388 361 392T340 400T306 404Q276 404 249 390Q228 381 206 359Q162 315 142 235T121 119Q121 73 147 50Q169 26 205 26H209Q321 26 394 111Q403 121 406 121Q410 121 419 112T429 98T420 83T391 55T346 25T282 0T202 -11Q127 -11 81 37T34 159Z" data-c="1D450"></path></g><g data-mml-node="mo" transform="translate(710.8,0)"><path d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" data-c="3D"></path></g><g data-mml-node="mi" transform="translate(1766.6,0)"><path d="M366 683Q367 683 438 688T511 694Q523 694 523 686Q523 679 450 384T375 83T374 68Q374 26 402 26Q411 27 422 35Q443 55 463 131Q469 151 473 152Q475 153 483 153H487H491Q506 153 506 145Q506 140 503 129Q490 79 473 48T445 8T417 -8Q409 -10 393 -10Q359 -10 336 5T306 36L300 51Q299 52 296 50Q294 48 292 46Q233 -10 172 -10Q117 -10 75 30T33 157Q33 205 53 255T101 341Q148 398 195 420T280 442Q336 442 364 400Q369 394 369 396Q370 400 396 505T424 616Q424 629 417 632T378 637H357Q351 643 351 645T353 664Q358 683 366 683ZM352 326Q329 405 277 405Q242 405 210 374T160 293Q131 214 119 129Q119 126 119 118T118 106Q118 61 136 44T179 26Q233 26 290 98L298 109L352 326Z" data-c="1D451"></path></g><g data-mml-node="mo" transform="translate(2564.3,0)"><path d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" data-c="3D"></path></g><g data-mml-node="mn" transform="translate(3620.1,0)"><path d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z" data-c="30"></path></g></g></g></svg></mjx-container></span>，则除法无定义，抛出异常。以下保持课件三文件结构、类名、成员名和运算符接口，并修正输出运算符实现。</p>
+<p><code>CComplex.h</code>：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#ifndef</span> CCOMPLEX_H
+<span class="tok-directive">#define</span> CCOMPLEX_H
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;iostream&gt;</span>
+<span class="tok-keyword">class</span> CComplex
+{
+    <span class="tok-type">double</span> mR, mI; <span class="tok-comment">// 实部和虚部，默认 private</span>
+<span class="tok-keyword">public</span><span class="tok-operator">:</span>
+    <span class="tok-function">CComplex</span>(<span class="tok-type">double</span> zR <span class="tok-operator">=</span> <span class="tok-number">0</span>, <span class="tok-type">double</span> zI <span class="tok-operator">=</span> <span class="tok-number">0</span>); <span class="tok-comment">// 默认值只在声明处指定</span>
+    <span class="tok-type">void</span> <span class="tok-function">SetValue</span>(); <span class="tok-comment">// 从输入读取实部和虚部</span>
+    CComplex <span class="tok-keyword">operator</span><span class="tok-operator">/</span>(<span class="tok-type">const</span> CComplex<span class="tok-operator">&amp;</span> zC) <span class="tok-type">const</span>; <span class="tok-comment">// 不修改两操作数</span>
+    <span class="tok-keyword">friend</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">ostream</span><span class="tok-operator">&amp;</span> <span class="tok-keyword">operator</span><span class="tok-operator">&lt;&lt;</span>(<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">ostream</span><span class="tok-operator">&amp;</span> zOut, <span class="tok-type">const</span> CComplex<span class="tok-operator">&amp;</span> zC);
+};
+<span class="tok-directive">#endif</span>
+</code></pre></div>
+<p><code>CComplex.cpp</code>（构造、输入和输出）：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">"CComplex.h"</span>
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;string&gt;</span>
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;stdexcept&gt;</span>
+CComplex<span class="tok-operator">::</span><span class="tok-function">CComplex</span>(<span class="tok-type">double</span> zR, <span class="tok-type">double</span> zI) <span class="tok-operator">:</span> <span class="tok-function">mR</span>(zR), <span class="tok-function">mI</span>(zI) <span class="tok-comment">// 初始化成员</span>
+{
+}
+<span class="tok-type">void</span> CComplex<span class="tok-operator">::</span><span class="tok-function">SetValue</span>()
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"Input real and imaginary: "</span>;
+    <span class="tok-keyword">if</span> (<span class="tok-operator">!</span>(<span class="tok-namespace">std</span><span class="tok-operator">::</span>cin <span class="tok-operator">&gt;&gt;</span> mR <span class="tok-operator">&gt;&gt;</span> mI)) <span class="tok-comment">// 检查输入流</span>
+        <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-function">runtime_error</span>(<span class="tok-string">"invalid complex input"</span>);
+}
+<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">ostream</span><span class="tok-operator">&amp;</span> <span class="tok-keyword">operator</span><span class="tok-operator">&lt;&lt;</span>(<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">ostream</span><span class="tok-operator">&amp;</span> zOut, <span class="tok-type">const</span> CComplex<span class="tok-operator">&amp;</span> zC)
+{
+    zOut <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'['</span> <span class="tok-operator">&lt;&lt;</span> zC.mR <span class="tok-operator">&lt;&lt;</span> (zC.mI <span class="tok-operator">&lt;</span> <span class="tok-number">0</span> <span class="tok-operator">?</span> <span class="tok-string">""</span> <span class="tok-operator">:</span> <span class="tok-string">"+"</span>) <span class="tok-operator">&lt;&lt;</span> zC.mI <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"i]"</span>;
+    <span class="tok-keyword">return</span> zOut; <span class="tok-comment">// 返回原流，以支持连续输出</span>
+}
+</code></pre></div>
+<p><code>CComplex.cpp</code>（接着定义除法）：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp">CComplex CComplex<span class="tok-operator">::</span><span class="tok-keyword">operator</span><span class="tok-operator">/</span>(<span class="tok-type">const</span> CComplex<span class="tok-operator">&amp;</span> zC) <span class="tok-type">const</span>
+{
+    <span class="tok-keyword">if</span> (zC.mR <span class="tok-operator">==</span> <span class="tok-number">0</span> <span class="tok-operator">&amp;&amp;</span> zC.mI <span class="tok-operator">==</span> <span class="tok-number">0</span>) <span class="tok-comment">// 实部与虚部同时为零</span>
+        <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span>(<span class="tok-string">"zero complex divisor"</span>); <span class="tok-comment">// 课件采用 string 异常</span>
+    <span class="tok-type">double</span> denominator <span class="tok-operator">=</span> zC.mR <span class="tok-operator">*</span> zC.mR <span class="tok-operator">+</span> zC.mI <span class="tok-operator">*</span> zC.mI; <span class="tok-comment">// 模的平方</span>
+    <span class="tok-type">double</span> real <span class="tok-operator">=</span> (mR <span class="tok-operator">*</span> zC.mR <span class="tok-operator">+</span> mI <span class="tok-operator">*</span> zC.mI) <span class="tok-operator">/</span> denominator; <span class="tok-comment">// 商实部</span>
+    <span class="tok-type">double</span> imag <span class="tok-operator">=</span> (mI <span class="tok-operator">*</span> zC.mR <span class="tok-operator">-</span> mR <span class="tok-operator">*</span> zC.mI) <span class="tok-operator">/</span> denominator; <span class="tok-comment">// 商虚部</span>
+    <span class="tok-keyword">return</span> <span class="tok-function">CComplex</span>(real, imag); <span class="tok-comment">// 返回新对象</span>
+}
+</code></pre></div>
+<p><code>CComplexRoutine.cpp</code>：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">"CComplex.h"</span>
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;string&gt;</span>
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;exception&gt;</span>
+<span class="tok-type">int</span> <span class="tok-function">main</span>()
+{
+    <span class="tok-keyword">try</span>
+    {
+        CComplex zC1, zC2; <span class="tok-comment">// 两个复数操作数</span>
+        zC1.<span class="tok-function">SetValue</span>(); <span class="tok-comment">// 读取被除数</span>
+        zC2.<span class="tok-function">SetValue</span>(); <span class="tok-comment">// 读取除数</span>
+        CComplex zQuotient <span class="tok-operator">=</span> zC1 <span class="tok-operator">/</span> zC2; <span class="tok-comment">// 调用重载运算符</span>
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"Quotient: "</span> <span class="tok-operator">&lt;&lt;</span> zQuotient <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>;
+    }
+    <span class="tok-keyword">catch</span> (<span class="tok-type">const</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span><span class="tok-operator">&amp;</span> e) <span class="tok-comment">// 捕获除零异常</span>
+    {
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> e <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>;
+        <span class="tok-keyword">return</span> <span class="tok-number">1</span>;
+    }
+    <span class="tok-keyword">catch</span> (<span class="tok-type">const</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span>exception<span class="tok-operator">&amp;</span> e) <span class="tok-comment">// 捕获输入等标准异常</span>
+    {
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> e.<span class="tok-function">what</span>() <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>;
+        <span class="tok-keyword">return</span> <span class="tok-number">1</span>;
+    }
+    <span class="tok-keyword">return</span> <span class="tok-number">0</span>;
+}
+</code></pre></div>
+<p><img alt="图 20　复数除法的两条执行路径" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_complexrun_51167d28-41fe-4efc-a72b-b253adee671b.svg"/></p>
+<p><em>图 20　复数除法的两条执行路径</em></p>
+<table>
+<thead>
+<tr>
+<th>输入（两组实虚部）</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1 2</code>、<code>1 2</code></td>
+<td><code>[1+0i]</code>（课件第 23 页）</td>
+</tr>
+<tr>
+<td><code>2 3</code>、<code>0 0</code></td>
+<td>捕获除零异常（课件第 24 页）</td>
+</tr>
+<tr>
+<td><code>3 4</code>、<code>1 -2</code></td>
+<td><code>[-1+2i]</code>（补充测试）</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">课件代码修正与限制</div><div class="callout-content">
+
+<p>第 20 页的 <code>operator&lt;&lt;</code> 内部直接使用 <code>cout</code>，会使传入其他输出流时仍向控制台输出；应改为 <code>zOut</code>。本例朴素公式适用于一般范围有限的浮点数，极端大/小数值可能使中间量溢出或下溢；工程中优先使用 <code>std::complex</code> 并根据需求检查数值条件。标准异常可改为 <code>std::domain_error</code>，但此处保留课件 string 类型以便对照。</p>
+</div></aside>
+<h3 id="55-例程三多层函数调用中的批量文件读写课件-2532-页"><span aria-hidden="true" class="anchor-alias" id="sec-26"></span>5.5 例程三：多层函数调用中的批量文件读写（课件 25—32 页）</h3>
+<p>目标：依次处理 <code>iFile0.txt</code> 到 <code>iFile9.txt</code>（读取）以及 <code>oFile0.txt</code> 到 <code>oFile9.txt</code>（写入）。按前缀选择读写方式，底层打开失败时抛出带文件名与方式的字符串，由 <code>ProcessFileName</code> 统一处理。</p>
+<p><img alt="图 21　批量读写文件的四层调用关系" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_batch_c66d9b5a-c5ef-4a45-b4c3-211410f9f981.svg"/></p>
+<p><em>图 21　批量读写文件的四层调用关系</em></p>
+<p>以下是同一源文件的分段实现。头部与主函数：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">&lt;iostream&gt;</span>
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;fstream&gt;</span>
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;string&gt;</span>
+<span class="tok-type">void</span> <span class="tok-function">ProcessFileName</span>(<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span> zFileNamePrefix); <span class="tok-comment">// 批量生成文件名</span>
+<span class="tok-type">void</span> <span class="tok-function">ProcessOpenMode</span>(<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span> zFileName); <span class="tok-comment">// 分派读写方式</span>
+<span class="tok-type">void</span> <span class="tok-function">OpenInputFile</span>(<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span> zFileName); <span class="tok-comment">// 读取一个文件</span>
+<span class="tok-type">void</span> <span class="tok-function">OpenOutputFile</span>(<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span> zFileName); <span class="tok-comment">// 写入一个文件</span>
+<span class="tok-type">int</span> <span class="tok-function">main</span>()
+{
+    <span class="tok-function">ProcessFileName</span>(<span class="tok-string">"iFile"</span>); <span class="tok-comment">// 先处理输入文件</span>
+    <span class="tok-function">ProcessFileName</span>(<span class="tok-string">"oFile"</span>); <span class="tok-comment">// 再处理输出文件</span>
+    <span class="tok-keyword">return</span> <span class="tok-number">0</span>;
+}
+</code></pre></div>
+<p>文件名生成、统一捕获及分派：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-type">void</span> <span class="tok-function">ProcessFileName</span>(<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span> zFileNamePrefix)
+{
+    <span class="tok-keyword">try</span>
+    {
+        <span class="tok-keyword">for</span> (<span class="tok-type">char</span> zChar <span class="tok-operator">=</span> <span class="tok-string">'0'</span>; zChar <span class="tok-operator">&lt;=</span> <span class="tok-string">'9'</span>; <span class="tok-operator">+</span><span class="tok-operator">+</span>zChar) <span class="tok-comment">// 编号 0—9</span>
+        {
+            <span class="tok-function">ProcessOpenMode</span>(zFileNamePrefix <span class="tok-operator">+</span> zChar <span class="tok-operator">+</span> <span class="tok-string">".txt"</span>); <span class="tok-comment">// 生成名称</span>
+            <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"--------------------\n"</span>;
+        }
+    }
+    <span class="tok-keyword">catch</span> (<span class="tok-type">const</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span><span class="tok-operator">&amp;</span> e) <span class="tok-comment">// 捕获本组第一次打开失败</span>
+    {
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"Open failed: "</span> <span class="tok-operator">&lt;&lt;</span> e <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>;
+    }
+}
+<span class="tok-type">void</span> <span class="tok-function">ProcessOpenMode</span>(<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span> zFileName)
+{
+    <span class="tok-keyword">if</span> (<span class="tok-operator">!</span>zFileName.<span class="tok-function">empty</span>() <span class="tok-operator">&amp;&amp;</span> zFileName[<span class="tok-number">0</span>] <span class="tok-operator">==</span> <span class="tok-string">'i'</span>) <span class="tok-comment">// 由前缀决定读写</span>
+        <span class="tok-function">OpenInputFile</span>(zFileName);
+    <span class="tok-keyword">else</span>
+        <span class="tok-function">OpenOutputFile</span>(zFileName);
+}
+</code></pre></div>
+<p>读取和写入函数：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-type">void</span> <span class="tok-function">OpenInputFile</span>(<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span> zFileName)
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>ifstream <span class="tok-function">zDataFile</span>(zFileName); <span class="tok-comment">// 打开既有文件</span>
+    <span class="tok-keyword">if</span> (<span class="tok-operator">!</span>zDataFile)
+        <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span>(zFileName <span class="tok-operator">+</span> <span class="tok-string">" (read)"</span>); <span class="tok-comment">// 向上报告打开失败</span>
+    <span class="tok-keyword">for</span> (<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span> zLine; <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-function">getline</span>(zDataFile, zLine); )
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> zLine <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 显示每行</span>
+    <span class="tok-keyword">if</span> (zDataFile.<span class="tok-function">bad</span>() <span class="tok-operator">||</span> (<span class="tok-operator">!</span>zDataFile.<span class="tok-function">eof</span>() <span class="tok-operator">&amp;&amp;</span> zDataFile.<span class="tok-function">fail</span>()))
+        <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span>(zFileName <span class="tok-operator">+</span> <span class="tok-string">" (read error)"</span>);
+}
+<span class="tok-type">void</span> <span class="tok-function">OpenOutputFile</span>(<span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span> zFileName)
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>ofstream <span class="tok-function">zDataFile</span>(zFileName, <span class="tok-namespace">std</span><span class="tok-operator">::</span>ios<span class="tok-operator">::</span>in <span class="tok-operator">|</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span>ios<span class="tok-operator">::</span>out <span class="tok-operator">|</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span>ios<span class="tok-operator">::</span>ate);
+    <span class="tok-keyword">if</span> (<span class="tok-operator">!</span>zDataFile)
+        <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span>(zFileName <span class="tok-operator">+</span> <span class="tok-string">" (write)"</span>); <span class="tok-comment">// 既有文件打开失败</span>
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"Opened: "</span> <span class="tok-operator">&lt;&lt;</span> zFileName <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>;
+    zDataFile <span class="tok-operator">&lt;&lt;</span> zFileName <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">" is here!\n"</span>; <span class="tok-comment">// 从当前位置写入</span>
+    zDataFile.<span class="tok-function">close</span>(); <span class="tok-comment">// 显式关闭，检查缓冲写入等错误</span>
+    <span class="tok-keyword">if</span> (<span class="tok-operator">!</span>zDataFile)
+        <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span>(zFileName <span class="tok-operator">+</span> <span class="tok-string">" (write error)"</span>);
+}
+</code></pre></div>
+<p><code>std::ios::in | std::ios::out | std::ios::ate</code> 按读写方式打开既有文件并在打开时定位末尾；它与 <code>app</code> 不同。由于 <code>in | out</code> 不会自动创建不存在的文件，课件第 32 页中缺失的 <code>oFile1.txt</code> 会打开失败。</p>
+<p><img alt="图 22　ate 与 app：定位策略差别" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_filemode_919c5b4d-3598-42dc-875a-80fae68c93c7.svg"/></p>
+<p><em>图 22　ate 与 app：定位策略差别</em></p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in</code></td>
+<td>输入</td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td>输出</td>
+</tr>
+<tr>
+<td><code>trunc</code></td>
+<td>打开时截断既有内容</td>
+</tr>
+<tr>
+<td><code>app</code></td>
+<td>每次写入前定位末尾</td>
+</tr>
+<tr>
+<td><code>ate</code></td>
+<td>打开成功后立即定位末尾，随后可以改变位置</td>
+</tr>
+<tr>
+<td><code>binary</code></td>
+<td>二进制模式</td>
+</tr>
+</tbody>
+</table>
+<p>课件条件：只有 <code>iFile0.txt</code>、<code>iFile1.txt</code>、<code>oFile0.txt</code> 存在，初始内容都是三行 <code>12312313</code>、<code>1231231</code>、<code>werwer</code>。输入组读两个文件，然后在编号 2 失败；输出组写入编号 0，随后在编号 1 失败。</p>
+<p><img alt="图 23　课件给定文件集合的实际控制流" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_batchrun_5edc3700-799c-4302-961e-0e46318220c0.svg"/></p>
+<p><em>图 23　课件给定文件集合的实际控制流</em></p>
+<aside class="callout callout-important" data-callout="important"><div class="callout-title" data-icon="!">try 的范围决定失败后的继续位置</div><div class="callout-content">
+
+<p>本例的 try 在循环外。任意一次失败会终止整个当前 for 循环，catch 执行完后返回 main，main 再处理下一组。若需求是跳过失败文件、继续处理剩余编号，必须把 try/catch 移进 for 循环体。</p>
+</div></aside>
+<h3 id="56-捕获匹配异常对象与重新抛出必要补充"><span aria-hidden="true" class="anchor-alias" id="sec-27"></span>5.6 捕获匹配、异常对象与重新抛出（必要补充）</h3>
+<p>处理器按书写顺序尝试匹配。异常类型可以是基本类型、<code>std::string</code>、类对象等；通常推荐抛出标准异常对象并用常量引用捕获。匹配并不是普通赋值转换，例如抛出 <code>int</code> 不会被 <code>catch(double)</code> 捕获。可访问、无歧义的公有基类可匹配派生类异常。</p>
+<p><img alt="图 24　按顺序匹配 catch 处理器" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_catchorder_af1f83f6-692c-49c9-b8e9-49e885f479ea.svg"/></p>
+<p><em>图 24　按顺序匹配 catch 处理器</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">try</span>
+{
+    <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-function">out_of_range</span>(<span class="tok-string">"invalid index"</span>); <span class="tok-comment">// 派生类异常</span>
+}
+<span class="tok-keyword">catch</span> (<span class="tok-type">const</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span>out_of_range<span class="tok-operator">&amp;</span> e)
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> e.<span class="tok-function">what</span>() <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 优先处理特定异常</span>
+}
+<span class="tok-keyword">catch</span> (<span class="tok-type">const</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span>exception<span class="tok-operator">&amp;</span> e)
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> e.<span class="tok-function">what</span>() <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 处理其他标准异常</span>
+}
+<span class="tok-keyword">catch</span> (...)
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">"unknown error\n"</span>; <span class="tok-comment">// 捕获其他异常</span>
+}
+</code></pre></div>
+<p>片段需置于函数中并包含 <code>&lt;iostream&gt;</code>、<code>&lt;stdexcept&gt;</code>、<code>&lt;exception&gt;</code>。<code>catch (...)</code> 必须在最后；不能通过它直接获取异常对象。</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">try</span>
+{
+    <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-function">runtime_error</span>(<span class="tok-string">"operation failed"</span>); <span class="tok-comment">// 模拟底层失败</span>
+}
+<span class="tok-keyword">catch</span> (<span class="tok-type">const</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span>exception<span class="tok-operator">&amp;</span> e)
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> e.<span class="tok-function">what</span>() <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 先记录</span>
+    <span class="tok-keyword">throw</span>; <span class="tok-comment">// 重新抛出原异常，让外层处理</span>
+}
+</code></pre></div>
+<p><code>throw;</code> 在正在处理异常时重新抛出原异常对象，避免 <code>throw e;</code> 可能产生的对象切片。若没有正在处理的异常，执行裸 <code>throw;</code> 会终止程序。<code>noexcept</code> 声明函数不允许异常逃逸；若异常逃逸，调用 <code>std::terminate()</code>，不表示函数内部绝不会产生或捕获异常。</p>
+<h3 id="57-栈展开资源管理与-raii理解性补充"><span aria-hidden="true" class="anchor-alias" id="sec-28"></span>5.7 栈展开、资源管理与 RAII（理解性补充）</h3>
+<p>RAII（Resource Acquisition Is Initialization）把资源的取得与对象初始化关联，把释放与析构关联。文件流、<code>std::vector</code> 和智能指针都能自动管理对应资源。</p>
+<figure class="archive-native"><div class="archive-native-head"><strong>RAII 在异常路径上释放资源</strong><span>网页原生图示</span></div><div class="archive-flow"><div class="archive-card"><b>构造对象</b><small>取得资源</small></div><span aria-hidden="true" class="archive-arrow">→</span><div class="archive-card"><b>执行操作</b><small>可能抛出异常</small></div><span aria-hidden="true" class="archive-arrow">→</span><div class="archive-card"><b>栈展开</b><small>对象离开作用域</small></div><span aria-hidden="true" class="archive-arrow">→</span><div class="archive-card accent"><b>析构函数</b><small>自动释放资源</small></div></div><figcaption>图 25　异常路径下的 RAII 资源释放</figcaption></figure>
+
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">&lt;fstream&gt;</span>
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;stdexcept&gt;</span>
+<span class="tok-type">void</span> <span class="tok-function">process</span>()
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span>ifstream <span class="tok-function">file</span>(<span class="tok-string">"data.txt"</span>); <span class="tok-comment">// 自动对象持有文件资源</span>
+    <span class="tok-keyword">if</span> (<span class="tok-operator">!</span>file)
+        <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-function">runtime_error</span>(<span class="tok-string">"open failed"</span>);
+    <span class="tok-keyword">throw</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-function">runtime_error</span>(<span class="tok-string">"processing failed"</span>); <span class="tok-comment">// 离开作用域时 file 析构</span>
+}
+</code></pre></div>
+<p>用裸 <code>new</code> 获得的资源不会仅因指针变量离开作用域就自动释放；如果中途 throw，可能泄漏。异常安全设计通常区分不抛异常保证、强保证（失败时状态不变）和基本保证（保持有效状态、无资源泄漏）。析构函数通常不应让异常逃逸，尤其正在处理其他异常时。</p>
+<h2 id="6-标准异常及应用编程106课件-3436-页"><span aria-hidden="true" class="anchor-alias" id="sec-29"></span>6. 标准异常及应用编程（10.6，课件 34—36 页）</h2>
+<h3 id="61-标准异常体系课件重点-bad_alloc其他为必要补充"><span aria-hidden="true" class="anchor-alias" id="sec-30"></span>6.1 标准异常体系（课件重点 bad_alloc；其他为必要补充）</h3>
+<p><code>std::exception</code> 定义于 <code>&lt;exception&gt;</code>，提供虚成员函数 <code>what()</code>，可返回描述异常的以空字符结束的字符串。标准库的常见异常具有继承关系，因而可用基类常量引用统一处理。</p>
+<p><img alt="图 26　常见标准异常的继承关系" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_stdexception_945a6415-1b90-4b9c-897d-a185ca4c01c7.svg"/></p>
+<p><em>图 26　常见标准异常的继承关系</em></p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>头文件</th>
+<th>典型含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>std::bad_alloc</code></td>
+<td><code>&lt;new&gt;</code></td>
+<td>动态内存分配失败</td>
+</tr>
+<tr>
+<td><code>std::logic_error</code></td>
+<td><code>&lt;stdexcept&gt;</code></td>
+<td>程序逻辑或契约相关错误</td>
+</tr>
+<tr>
+<td><code>std::invalid_argument</code></td>
+<td><code>&lt;stdexcept&gt;</code></td>
+<td>参数不合法</td>
+</tr>
+<tr>
+<td><code>std::domain_error</code></td>
+<td><code>&lt;stdexcept&gt;</code></td>
+<td>超出定义域</td>
+</tr>
+<tr>
+<td><code>std::out_of_range</code></td>
+<td><code>&lt;stdexcept&gt;</code></td>
+<td>超出有效范围</td>
+</tr>
+<tr>
+<td><code>std::runtime_error</code></td>
+<td><code>&lt;stdexcept&gt;</code></td>
+<td>运行期才能确定的错误</td>
+</tr>
+<tr>
+<td><code>std::overflow_error</code></td>
+<td><code>&lt;stdexcept&gt;</code></td>
+<td>算术上溢（由程序或特定库报告）</td>
+</tr>
+<tr>
+<td><code>std::range_error</code></td>
+<td><code>&lt;stdexcept&gt;</code></td>
+<td>运行期范围错误</td>
+</tr>
+<tr>
+<td><code>std::ios_base::failure</code></td>
+<td><code>&lt;ios&gt;</code></td>
+<td>启用了相应异常掩码的流操作失败等</td>
+</tr>
+</tbody>
+</table>
+<p>这些类型不表示语言会在所有同名错误发生时自动抛出。例如 <code>vector.at()</code> 可检查越界并抛出 <code>out_of_range</code>，但普通数组下标以及 <code>vector[]</code> 在 C++17 中没有同样的保证。</p>
+<h3 id="62-bad_alloc动态数组分配失败"><span aria-hidden="true" class="anchor-alias" id="sec-31"></span>6.2 bad_alloc：动态数组分配失败</h3>
+<p>课件两次尝试申请 <code>200000001</code> 个 <code>int</code>，分别用 try/catch 处理，最后释放成功申请的数组。若 <code>sizeof(int)==4</code>，每次数组大小约为 800 MB（约 763 MiB），但申请是否成功取决于运行环境、实现、内存管理等，不能保证第二次必然失败；某些系统还可能发生进程被系统终止等情况。</p>
+<p><img alt="图 27　两次申请的指针状态（成功一次、失败一次）" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_alloc_c46085de-8eea-4765-81d4-ad6841eacebd.svg"/></p>
+<p><em>图 27　两次申请的指针状态（成功一次、失败一次）</em></p>
+<p>以下保留独立申请、捕获和释放结构，默认使用小规模数组以避免故意耗尽真实内存：</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">&lt;iostream&gt;</span>
+<span class="tok-directive">#include</span> <span class="tok-string">&lt;new&gt;</span>
+<span class="tok-type">int</span> <span class="tok-function">main</span>()
+{
+    <span class="tok-type">int</span><span class="tok-operator">*</span> pTemp1 <span class="tok-operator">=</span> <span class="tok-keyword">nullptr</span>; <span class="tok-comment">// 初始不持有数组</span>
+    <span class="tok-type">int</span><span class="tok-operator">*</span> pTemp2 <span class="tok-operator">=</span> <span class="tok-keyword">nullptr</span>;
+    <span class="tok-keyword">constexpr</span> <span class="tok-type">int</span> count <span class="tok-operator">=</span> <span class="tok-number">1000</span>; <span class="tok-comment">// 安全的教学规模</span>
+    <span class="tok-keyword">try</span>
+    {
+        pTemp1 <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">int</span>[count]; <span class="tok-comment">// 普通 new 失败时抛 bad_alloc</span>
+        pTemp1[count <span class="tok-operator">-</span> <span class="tok-number">1</span>] <span class="tok-operator">=</span> <span class="tok-number">1000</span>; <span class="tok-comment">// 末元素下标为 count-1</span>
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> pTemp1[count <span class="tok-operator">-</span> <span class="tok-number">1</span>] <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>;
+    }
+    <span class="tok-keyword">catch</span> (<span class="tok-type">const</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span>bad_alloc<span class="tok-operator">&amp;</span> e)
+    {
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> e.<span class="tok-function">what</span>() <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>; <span class="tok-comment">// 申请失败时仍为空</span>
+    }
+    <span class="tok-keyword">try</span>
+    {
+        pTemp2 <span class="tok-operator">=</span> <span class="tok-keyword">new</span> <span class="tok-type">int</span>[count]; <span class="tok-comment">// 独立尝试第二次申请</span>
+        pTemp2[count <span class="tok-operator">-</span> <span class="tok-number">1</span>] <span class="tok-operator">=</span> <span class="tok-number">1000</span>;
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cout <span class="tok-operator">&lt;&lt;</span> pTemp2[count <span class="tok-operator">-</span> <span class="tok-number">1</span>] <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>;
+    }
+    <span class="tok-keyword">catch</span> (<span class="tok-type">const</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span>bad_alloc<span class="tok-operator">&amp;</span> e)
+    {
+        <span class="tok-namespace">std</span><span class="tok-operator">::</span>cerr <span class="tok-operator">&lt;&lt;</span> e.<span class="tok-function">what</span>() <span class="tok-operator">&lt;&lt;</span> <span class="tok-string">'\n'</span>;
+    }
+    <span class="tok-keyword">delete</span>[] pTemp1; <span class="tok-comment">// 释放数组，空指针也是安全的</span>
+    <span class="tok-keyword">delete</span>[] pTemp2;
+    <span class="tok-keyword">return</span> <span class="tok-number">0</span>;
+}
+</code></pre></div>
+<p>普通 <code>new</code> 失败会抛异常；<code>new (std::nothrow)</code> 在分配失败时通常返回空指针，必须检查返回值（构造函数自身抛出的异常仍可传播）。数组用 <code>delete[]</code>，单个对象用 <code>delete</code>。课件使用 <code>NULL</code>、<code>void main</code> 和按值捕获；这里使用 <code>nullptr</code>、<code>int main</code>、<code>const&amp;</code>，并包含正确的 <code>&lt;new&gt;</code>。</p>
+<aside class="callout callout-tip" data-callout="tip"><div class="callout-title" data-icon="✦">不耗尽内存地练习捕获</div><div class="callout-content">
+
+<p>可以在独立测试中主动 <code>throw std::bad_alloc();</code> 检验错误处理路径。这是人为模拟，不是实际内存分配失败。课件运行截图中第一次成功、第二次失败只是特定环境的结果。</p>
+</div></aside>
+<h2 id="7-面向对象方法的由来发展及编程方法课件-4146-页"><span aria-hidden="true" class="anchor-alias" id="sec-32"></span>7. 面向对象方法的由来、发展及编程方法（课件 41—46 页）</h2>
+<h3 id="71-从软件危机到对象建模"><span aria-hidden="true" class="anchor-alias" id="sec-33"></span>7.1 从软件危机到对象建模</h3>
+<p>计算机技术由硬件发展到软件，程序规模扩大后，需求分析、设计、编程、测试与团队协作变得复杂。软件危机反映了需求不明确、复杂性失控、成本和维护难以控制等问题，软件工程旨在规范开发过程。</p>
+<p>结构化程序设计采用自顶向下、逐步求精、模块化和功能抽象，把问题分解为可执行的功能步骤。面向对象方法强调从实际问题域识别事物、属性、行为与关系，并将数据和操作在对象层面结合，缩小问题分析与代码成分之间的距离。课件用「个体→归纳→分类→演绎」说明这种思维方式；并非 OOP 否定所有结构化方法，成员函数内部仍需要良好结构化控制。</p>
+<p><img alt="图 28　从问题域到程序成分的两种建模视角" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_ooorigin_24d0df0e-6055-4faf-9aa8-f8c3b9368ca0.svg"/></p>
+<p><em>图 28　从问题域到程序成分的两种建模视角</em></p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>结构化方法</th>
+<th>面向对象方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分解依据</td>
+<td>主要功能与步骤</td>
+<td>对象及职责协作</td>
+</tr>
+<tr>
+<td>抽象重点</td>
+<td>函数、过程</td>
+<td>类、对象和接口</td>
+</tr>
+<tr>
+<td>状态组织</td>
+<td>数据可能由多个过程处理</td>
+<td>相关状态由对象维护</td>
+</tr>
+<tr>
+<td>适合场景</td>
+<td>明确的算法、流程</td>
+<td>状态复杂、实体交互、多模块演化</td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-发展与建模技术"><span aria-hidden="true" class="anchor-alias" id="sec-34"></span>7.2 发展与建模技术</h3>
+<p>课件列举 G. Booch、J. Rumbaugh 与 E. Yourdon、P. Coad 等早期面向对象分析与设计方法。更准确地说，Booch 方法、Rumbaugh 的 OMT、Coad–Yourdon 方法均是重要历史流派；UML 的统一工作通常与 Booch、Rumbaugh、Ivar Jacobson（OOSE）相关，不能将课件的简略并列直接理解为 UML 创始人名单。</p>
+<ul>
+<li>UML（统一建模语言）：提供用于描述分析与设计结果的图形语言，如类图、顺序图、状态图等；不是一套强制开发过程。</li>
+<li>CRC（Class–Responsibility–Collaborator）卡：记录类名、职责及为完成职责所需的协作者。</li>
+<li>领域建模：识别特定业务中的对象、概念及其关系，形成可讨论的模型。</li>
+</ul>
+<p><img alt="图 29　CRC 卡与协作对象：订单结算" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_crc_5823cf42-2dc9-4b2a-bdf9-f58bc2dfc804.svg"/></p>
+<p><em>图 29　CRC 卡与协作对象：订单结算</em></p>
+<h2 id="8-面向对象的基本概念课件-4851-页"><span aria-hidden="true" class="anchor-alias" id="sec-35"></span>8. 面向对象的基本概念（课件 48—51 页）</h2>
+<h3 id="81-对象与类"><span aria-hidden="true" class="anchor-alias" id="sec-36"></span>8.1 对象与类</h3>
+<p>对象是具有状态（属性）和行为（方法）的实体，在程序运行中由对象协同完成工作。其要素包括可辨别的身份、状态及对内/对外操作；课件强调模块独立性、动态连接性和易维护性。类抽象一组具有共同性质的对象，定义这些对象的数据和操作；对象是类的实例。类定义描述公共结构，而每个普通实例具有独立的非静态成员状态。</p>
+<p><img alt="图 30　类与对象：共享结构、独立状态" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_classobject_efd6d5de-86cb-4017-8638-243e0160b14b.svg"/></p>
+<p><em>图 30　类与对象：共享结构、独立状态</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-directive">#include</span> <span class="tok-string">&lt;string&gt;</span>
+<span class="tok-keyword">class</span> Student
+{
+    <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span> name; <span class="tok-comment">// 每个对象自己的姓名</span>
+    <span class="tok-type">int</span> score; <span class="tok-comment">// 每个对象自己的分数</span>
+<span class="tok-keyword">public</span><span class="tok-operator">:</span>
+    <span class="tok-function">Student</span>(<span class="tok-type">const</span> <span class="tok-namespace">std</span><span class="tok-operator">::</span><span class="tok-type">string</span><span class="tok-operator">&amp;</span> n, <span class="tok-type">int</span> s) <span class="tok-operator">:</span> <span class="tok-function">name</span>(n), <span class="tok-function">score</span>(s) {}
+    <span class="tok-type">void</span> <span class="tok-function">setScore</span>(<span class="tok-type">int</span> s) <span class="tok-comment">// 提供维护状态的公有接口</span>
+    {
+        <span class="tok-keyword">if</span> (s <span class="tok-operator">&gt;=</span> <span class="tok-number">0</span> <span class="tok-operator">&amp;&amp;</span> s <span class="tok-operator">&lt;=</span> <span class="tok-number">100</span>) score <span class="tok-operator">=</span> s; <span class="tok-comment">// 检查有效范围</span>
+    }
+    <span class="tok-type">int</span> <span class="tok-function">getScore</span>() <span class="tok-type">const</span> { <span class="tok-keyword">return</span> score; } <span class="tok-comment">// 查询对象状态</span>
+};
+</code></pre></div>
+<p>示例中的 <code>Student student1("Li", 90);</code> 与 <code>Student student2("Wang", 80);</code> 是两个独立对象。调用 <code>student2.setScore(95)</code> 不会改变 <code>student1</code>。此处构造函数简化演示，实际项目应统一验证初始分数。课件将复用提升概括为“数据类型 = 数据结构 + 算法”。</p>
+<h3 id="82-消息及对象交互"><span aria-hidden="true" class="anchor-alias" id="sec-37"></span>8.2 消息及对象交互</h3>
+<p>课件将消息理解为对象间沟通的途径，其在 C++ 中通常体现为成员函数调用（更广义的系统还包括事件、网络消息等）。对象对外提供公有服务，私有操作用于内部实现。消息用于查询状态、修改状态、维持对象间关系；问题求解过程可描述为一系列对象协作的消息。</p>
+<p><img alt="图 31　消息传递改变对象状态" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_message_2cd14bdb-d0fe-4cf4-9590-b27708b9d5b2.svg"/></p>
+<p><em>图 31　消息传递改变对象状态</em></p>
+<p>例如 <code>student2.setScore(95)</code> 包含接收者 student2、操作 setScore、参数 95；接收对象通过验证后改变自身状态。查询型接口可加 <code>const</code>，表示不通过该接口修改普通成员状态。</p>
+<h3 id="83-关联聚合组合与持久性"><span aria-hidden="true" class="anchor-alias" id="sec-38"></span>8.3 关联、聚合、组合与持久性</h3>
+<p><strong>关联</strong>表示对象之间存在语义关系；<strong>聚合</strong>表达整体与部分的关系，部分可独立存在（UML 共享聚合语义较弱）；<strong>组合</strong>是更强的整体—部分关系，整体对部分有排他性拥有和生命周期责任（补充）。在 C++ 中，普通成员对象可表示组合，引用/非拥有指针可表达某些关联或聚合；具体含义必须由所有权设计确定，不仅由某个语法形式决定。</p>
+<p><img alt="图 32　关联、聚合与组合的 UML 关系" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_relations_74a261fe-f76b-46d7-b88c-c7c196ff9548.svg"/></p>
+<p><em>图 32　关联、聚合与组合的 UML 关系</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">class</span> Engine
+{
+<span class="tok-keyword">public</span><span class="tok-operator">:</span>
+    <span class="tok-type">void</span> <span class="tok-function">start</span>() {} <span class="tok-comment">// 发动机服务</span>
+};
+<span class="tok-keyword">class</span> Car
+{
+    Engine engine; <span class="tok-comment">// 成员对象，随 Car 对象构造与析构</span>
+<span class="tok-keyword">public</span><span class="tok-operator">:</span>
+    <span class="tok-type">void</span> <span class="tok-function">start</span>() { engine.<span class="tok-function">start</span>(); } <span class="tok-comment">// 委托给成员对象</span>
+};
+</code></pre></div>
+<p>持久性指对象或关联的状态在程序退出后仍可保存并恢复，而临时对象/关联只需在一定运行阶段存在。内存对象本身不会因存在类定义而自动持久化，须通过文件、数据库等保存必要数据并重建关系。</p>
+<p><img alt="图 33　对象状态从内存到持久存储" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_persistence_fde53d52-786a-45bc-b308-f797f82436d7.svg"/></p>
+<p><em>图 33　对象状态从内存到持久存储</em></p>
+<h3 id="84-高内聚低耦合"><span aria-hidden="true" class="anchor-alias" id="sec-39"></span>8.4 高内聚、低耦合</h3>
+<p>内聚描述模块内部职责与元素的紧密程度；耦合描述模块之间的依赖程度。高内聚要求模块承担相对明确且相关的职责；低耦合要求模块通过有限稳定的接口协作，尽量不依赖对方内部表示。</p>
+<p><img alt="图 34　低耦合：依赖接口而非其他模块内部数据" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_coupling_c6655860-162a-4146-8ab0-f8905418cc8f.svg"/></p>
+<p><em>图 34　低耦合：依赖接口而非其他模块内部数据</em></p>
+<p>友元可访问类的私有与保护成员，适用于确有需要的紧密协作（如对称运算符重载），但不应将友元作为随意绕过封装的办法。课件提醒性能、成本等现实条件可能使系统突破常规（如数据库驱动与操作系统文件子系统的关系）；设计时需依据实际收益与维护成本权衡。</p>
+<h2 id="9-面向对象系统的基本特征课件-53-页"><span aria-hidden="true" class="anchor-alias" id="sec-40"></span>9. 面向对象系统的基本特征（课件 53 页）</h2>
+<h3 id="91-封装抽象信息隐藏"><span aria-hidden="true" class="anchor-alias" id="sec-41"></span>9.1 封装、抽象、信息隐藏</h3>
+<p>抽象是抓住与问题有关的关键性质，忽略不必要细节；封装将数据与相关操作组合为对象；信息隐藏限制外部访问内部细节，只暴露必要的公有接口。课件所称协议是对象对外服务的说明，不专指网络协议。</p>
+<p><img alt="图 35　封装：公有接口控制对私有状态的访问" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_encapsulation_d7d10dc1-69ed-4873-b3ea-162fe219d8b4.svg"/></p>
+<p><em>图 35　封装：公有接口控制对私有状态的访问</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">class</span> BankAccount
+{
+    <span class="tok-type">int</span> balance <span class="tok-operator">=</span> <span class="tok-number">0</span>; <span class="tok-comment">// 私有状态，此处用整数单位简化</span>
+<span class="tok-keyword">public</span><span class="tok-operator">:</span>
+    <span class="tok-type">void</span> <span class="tok-function">deposit</span>(<span class="tok-type">int</span> amount)
+    {
+        <span class="tok-keyword">if</span> (amount <span class="tok-operator">&gt;</span> <span class="tok-number">0</span> <span class="tok-operator">&amp;&amp;</span> amount <span class="tok-operator">&lt;=</span> <span class="tok-number">1000000</span> <span class="tok-operator">&amp;&amp;</span> balance <span class="tok-operator">&lt;=</span> <span class="tok-number">1000000</span> <span class="tok-operator">-</span> amount)
+            balance <span class="tok-operator">+</span><span class="tok-operator">=</span> amount; <span class="tok-comment">// 约束金额与上限，避免本例溢出</span>
+    }
+    <span class="tok-type">int</span> <span class="tok-function">getBalance</span>() <span class="tok-type">const</span> { <span class="tok-keyword">return</span> balance; } <span class="tok-comment">// 只读接口</span>
+};
+</code></pre></div>
+<p><code>public</code> 成员可由外部按规则访问；<code>private</code> 成员限类成员、友元等访问；<code>protected</code> 允许相应派生类成员在 C++ 访问规则下使用。封装与信息隐藏并非完全等价，所有数据设为 public 虽有类的组织形式，却削弱了隐藏和状态约束能力。</p>
+<h3 id="92-继承与复用"><span aria-hidden="true" class="anchor-alias" id="sec-42"></span>9.2 继承与复用</h3>
+<p>继承描述类之间的一般化/特殊化关系，公有继承通常应表达合理的 is-a（是一种）关系，既复用接口，也可能复用实现。单继承只有一个直接基类；多继承有多个直接基类。</p>
+<p><img alt="图 36　单继承、多继承及 is-a 关系" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_inheritance_df587e38-d9b1-40b3-9076-65f9132b0519.svg"/></p>
+<p><em>图 36　单继承、多继承及 is-a 关系</em></p>
+<p>继承与封装可能存在张力：派生类若过多依赖基类受保护的实现细节，修改基类会影响派生类；设计时不要为复用少量代码就破坏语义。has-a（拥有/包含）通常更适合组合。多继承可能涉及名称冲突、菱形继承及虚基类等问题，本讲不深入展开。</p>
+<h3 id="93-多态抽象类与具体类"><span aria-hidden="true" class="anchor-alias" id="sec-43"></span>9.3 多态、抽象类与具体类</h3>
+<p>多态是同一接口在不同对象或参数下表现为不同行为。静态多态在编译时确定，如函数重载、运算符重载和模板；动态多态通常通过虚函数与基类指针或引用在运行时分派。</p>
+<p><img alt="图 37　同一虚函数调用在运行时分派" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_polymorphism_fd063d13-8e93-4495-9046-f19fbe6e2ad3.svg"/></p>
+<p><em>图 37　同一虚函数调用在运行时分派</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">class</span> Shape
+{
+<span class="tok-keyword">public</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">virtual</span> <span class="tok-type">double</span> <span class="tok-function">area</span>() <span class="tok-type">const</span> <span class="tok-operator">=</span> <span class="tok-number">0</span>; <span class="tok-comment">// 纯虚函数，定义抽象接口</span>
+    <span class="tok-keyword">virtual</span> <span class="tok-operator">~</span><span class="tok-function">Shape</span>() <span class="tok-operator">=</span> <span class="tok-keyword">default</span>; <span class="tok-comment">// 多态基类应具有合适析构方式</span>
+};
+<span class="tok-keyword">class</span> Circle <span class="tok-operator">:</span> <span class="tok-keyword">public</span> Shape
+{
+    <span class="tok-type">double</span> radius; <span class="tok-comment">// 圆的基本属性</span>
+<span class="tok-keyword">public</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">explicit</span> <span class="tok-function">Circle</span>(<span class="tok-type">double</span> r) <span class="tok-operator">:</span> <span class="tok-function">radius</span>(r) {}
+    <span class="tok-type">double</span> <span class="tok-function">area</span>() <span class="tok-type">const</span> override
+    {
+        <span class="tok-keyword">return</span> <span class="tok-number">3.141592653589793</span> <span class="tok-operator">*</span> radius <span class="tok-operator">*</span> radius;
+    }
+};
+<span class="tok-keyword">class</span> Rectangle <span class="tok-operator">:</span> <span class="tok-keyword">public</span> Shape
+{
+    <span class="tok-type">double</span> width, height;
+<span class="tok-keyword">public</span><span class="tok-operator">:</span>
+    <span class="tok-function">Rectangle</span>(<span class="tok-type">double</span> w, <span class="tok-type">double</span> h) <span class="tok-operator">:</span> <span class="tok-function">width</span>(w), <span class="tok-function">height</span>(h) {}
+    <span class="tok-type">double</span> <span class="tok-function">area</span>() <span class="tok-type">const</span> override { <span class="tok-keyword">return</span> width <span class="tok-operator">*</span> height; }
+};
+<span class="tok-type">double</span> <span class="tok-function">getArea</span>(<span class="tok-type">const</span> Shape<span class="tok-operator">&amp;</span> s)
+{
+    <span class="tok-keyword">return</span> s.<span class="tok-function">area</span>(); <span class="tok-comment">// 由实际对象动态决定调用哪个版本</span>
+}
+</code></pre></div>
+<p>抽象类具有最终覆盖函数仍为纯虚函数的虚成员函数，不能直接创建该类对象；具体类可实例化（还需满足构造条件）。以上示例通过 <code>Shape&amp;</code> 统一接口，可传入 <code>Circle(2)</code> 或 <code>Rectangle(2, 3)</code>，结果分别约 12.5664 与 6。示例假定尺寸有效，工程中应检查输入。</p>
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">多态与对象切片</div><div class="callout-content">
+
+<p>将派生类对象按值复制到可实例化的基类对象会丢失派生部分。动态多态通常使用基类引用、指针或适当的智能指针；仅仅函数同名而没有虚函数机制，不能实现这种运行时分派。</p>
+</div></aside>
+<h2 id="10-面向对象软件开发过程与模型课件-5560-页"><span aria-hidden="true" class="anchor-alias" id="sec-44"></span>10. 面向对象软件开发过程与模型（课件 55—60 页）</h2>
+<h3 id="101-从客户输入到维护"><span aria-hidden="true" class="anchor-alias" id="sec-45"></span>10.1 从客户输入到维护</h3>
+<p>第 55 页给出的流程以客户输入为源头，形成信息系统描述及应用分析；经过论域分析、应用分析、高层设计、类开发、实例建立、组装测试，最终进入维护。</p>
+<p><img alt="图 38　面向对象软件开发过程（课件第 55 页重绘）" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_development_a764d8f7-420d-49fe-805b-e5df4c02ffd1.svg"/></p>
+<p><em>图 38　面向对象软件开发过程（课件第 55 页重绘）</em></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>主要任务及产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>信息系统描述</td>
+<td>明确系统背景、范围与需求</td>
+</tr>
+<tr>
+<td>论域分析</td>
+<td>识别领域概念、规则与对象</td>
+</tr>
+<tr>
+<td>应用分析</td>
+<td>围绕本应用确定功能、服务和约束</td>
+</tr>
+<tr>
+<td>高层设计</td>
+<td>划分层次、子系统和模块接口</td>
+</tr>
+<tr>
+<td>类开发</td>
+<td>实现类及其方法、数据和约束</td>
+</tr>
+<tr>
+<td>实例建立</td>
+<td>创建对象，配置初始状态与协作关系</td>
+</tr>
+<tr>
+<td>组装测试</td>
+<td>集成模块，验证完整业务及异常路径</td>
+</tr>
+<tr>
+<td>维护</td>
+<td>修正缺陷并适应需求演化</td>
+</tr>
+</tbody>
+</table>
+<p>课件给出主要先后依赖，并非要求现实开发只能严格一次走完；实际工程常有反馈和迭代（补充）。</p>
+<h3 id="102-模型层次体系结构"><span aria-hidden="true" class="anchor-alias" id="sec-46"></span>10.2 模型层次体系结构</h3>
+<p>课件第 56 页显示用户界面类、控制器/处理类、业务/领域类、持久类、系统类及持久存储。用户界面接收输入、呈现结果；控制器组织应用操作；领域类处理业务概念与规则；持久类处理保存及读取；系统类提供跨层通用服务。课件图中还展示用户界面到领域类的直接路径，以及各层使用系统类。</p>
+<p><img alt="图 39　模型层次体系：业务、控制、持久与系统服务" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_architecture_c64841bc-e9e8-4372-bb7c-56a852a1510b.svg"/></p>
+<p><em>图 39　模型层次体系：业务、控制、持久与系统服务</em></p>
+<p>例如教务课表系统：界面显示课表，控制器处理选周请求，领域对象计算课程时间冲突，持久类查询课程数据，通用系统类可提供日志等服务。分层不意味着所有项目必须完全照搬这五类，每类的具体职责取决于系统规模和需求。</p>
+<h3 id="103-对象识别的依据和原则"><span aria-hidden="true" class="anchor-alias" id="sec-47"></span>10.3 对象识别的依据和原则</h3>
+<p>对象候选应来自实际问题域有意义的个体或概念实体，具有系统关注的属性，与其他对象发生关联、传递消息、提供服务；其属性和操作应适合于所属类的各实例。课件提出具有两种及以上属性作为识别经验，不是 C++ 类必须具有两个字段的硬性规则。</p>
+<p>例如课表系统可识别 Student、Course、Classroom、ScheduleEntry 等；「课程颜色」通常仅是一个显示属性，不一定成为独立对象。候选对象如果职责不统一，应重新考虑划分子类或引入协作对象。只有属性没有业务行为的数据记录仍可能合理，取决于任务。</p>
+<h3 id="104-属性识别"><span aria-hidden="true" class="anchor-alias" id="sec-48"></span>10.4 属性识别</h3>
+<p>属性应围绕当前问题、具有实际取值意义，并能描述对象状态。若一个候选属性本身有独立身份、生命周期及复杂行为，应考虑是否建模为关联对象。基本属性能够刻画系统关心的状态；导出属性可以根据基本属性计算获得，通常不需要重复存储。</p>
+<p><img alt="图 40　圆的基本属性与导出属性" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_attributes_cb94fd9a-8242-40dc-8648-4e08152a4599.svg"/></p>
+<p><em>图 40　圆的基本属性与导出属性</em></p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">class</span> CircleModel
+{
+    <span class="tok-type">double</span> radius; <span class="tok-comment">// 基本属性</span>
+<span class="tok-keyword">public</span><span class="tok-operator">:</span>
+    <span class="tok-keyword">explicit</span> <span class="tok-function">CircleModel</span>(<span class="tok-type">double</span> r) <span class="tok-operator">:</span> <span class="tok-function">radius</span>(r) {}
+    <span class="tok-type">double</span> <span class="tok-function">area</span>() <span class="tok-type">const</span> { <span class="tok-keyword">return</span> <span class="tok-number">3.141592653589793</span> <span class="tok-operator">*</span> radius <span class="tok-operator">*</span> radius; }
+    <span class="tok-type">double</span> <span class="tok-function">circumference</span>() <span class="tok-type">const</span> { <span class="tok-keyword">return</span> <span class="tok-number">2</span> <span class="tok-operator">*</span> <span class="tok-number">3.141592653589793</span> <span class="tok-operator">*</span> radius; }
+};
+</code></pre></div>
+<p>半径变化后面积与周长直接重新计算，避免存三份数据导致不一致。学生对象的基本属性可包括姓名、学号等；年龄是否存储，取决于是否需要按出生日期和当前时间推导。需求模型应删除外界无需关心的实现细节，而设计模型仍可引入必要的内部状态。属性识别也会反过来促使对象模型调整。</p>
+<h3 id="105-对象行为识别"><span aria-hidden="true" class="anchor-alias" id="sec-49"></span>10.5 对象行为识别</h3>
+<p>分析问题陈述、对象生命周期、计算需求、系统状态及外部事件，初步列出外部服务的名称和功能，再精化前置条件、参数、结果与对象之间的消息。</p>
+<table>
+<thead>
+<tr>
+<th>行为</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生命周期行为</td>
+<td>创建、维护（设置和提取）、删除</td>
+</tr>
+<tr>
+<td>计算性行为</td>
+<td>计算面积、总价、成绩</td>
+</tr>
+<tr>
+<td>监视性行为（状态—事件—响应）</td>
+<td>支付事件引起订单状态转换</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="图 41　对象行为：订单状态与外部事件" src="../../sources/cpp-oop/_assets/84a7511dbb/cpp10_state_faec4016-ada8-45dd-84ae-5c7d78833e88.svg"/></p>
+<p><em>图 41　对象行为：订单状态与外部事件</em></p>
+<p>监视性行为要明确当前状态、事件、条件、目标状态和必要动作。例图为补充的简化订单模型：未支付可以取消，支付成功后可以发货，不是完整商业订单规则。</p>
+<h3 id="106-类识别及类间关系建立"><span aria-hidden="true" class="anchor-alias" id="sec-50"></span>10.6 类识别及类间关系建立</h3>
+<p>从对象的共同属性和行为归纳类，再寻找父类、子类、部分类和整体类。类图表达类的属性、行为及继承、关联、聚合等关系。类的划分应遵循语义，而非只看数据字段是否相似。</p>
+<p>课件提出圆类与圆柱体类的属性处理问题：圆柱体需要底面半径与高度，体积 <span class="math-inline" data-tex="V=\pi r^2h"><mjx-container class="MathJax" jax="SVG"><svg focusable="false" height="2.072ex" role="img" style="vertical-align: -0.186ex;" viewbox="0 -833.9 4136.1 915.9" width="9.358ex" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" stroke="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path d="M52 648Q52 670 65 683H76Q118 680 181 680Q299 680 320 683H330Q336 677 336 674T334 656Q329 641 325 637H304Q282 635 274 635Q245 630 242 620Q242 618 271 369T301 118L374 235Q447 352 520 471T595 594Q599 601 599 609Q599 633 555 637Q537 637 537 648Q537 649 539 661Q542 675 545 679T558 683Q560 683 570 683T604 682T668 681Q737 681 755 683H762Q769 676 769 672Q769 655 760 640Q757 637 743 637Q730 636 719 635T698 630T682 623T670 615T660 608T652 599T645 592L452 282Q272 -9 266 -16Q263 -18 259 -21L241 -22H234Q216 -22 216 -15Q213 -9 177 305Q139 623 138 626Q133 637 76 637H59Q52 642 52 648Z" data-c="1D449"></path></g><g data-mml-node="mo" transform="translate(1046.8,0)"><path d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z" data-c="3D"></path></g><g data-mml-node="mi" transform="translate(2102.6,0)"><path d="M132 -11Q98 -11 98 22V33L111 61Q186 219 220 334L228 358H196Q158 358 142 355T103 336Q92 329 81 318T62 297T53 285Q51 284 38 284Q19 284 19 294Q19 300 38 329T93 391T164 429Q171 431 389 431Q549 431 553 430Q573 423 573 402Q573 371 541 360Q535 358 472 358H408L405 341Q393 269 393 222Q393 170 402 129T421 65T431 37Q431 20 417 5T381 -10Q370 -10 363 -7T347 17T331 77Q330 86 330 121Q330 170 339 226T357 318T367 358H269L268 354Q268 351 249 275T206 114T175 17Q164 -11 132 -11Z" data-c="1D70B"></path></g><g data-mml-node="msup" transform="translate(2672.6,0)"><g data-mml-node="mi"><path d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z" data-c="1D45F"></path></g><g data-mml-node="mn" transform="translate(484,363) scale(0.707)"><path d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" data-c="32"></path></g></g><g data-mml-node="mi" transform="translate(3560.1,0)"><path d="M137 683Q138 683 209 688T282 694Q294 694 294 685Q294 674 258 534Q220 386 220 383Q220 381 227 388Q288 442 357 442Q411 442 444 415T478 336Q478 285 440 178T402 50Q403 36 407 31T422 26Q450 26 474 56T513 138Q516 149 519 151T535 153Q555 153 555 145Q555 144 551 130Q535 71 500 33Q466 -10 419 -10H414Q367 -10 346 17T325 74Q325 90 361 192T398 345Q398 404 354 404H349Q266 404 205 306L198 293L164 158Q132 28 127 16Q114 -11 83 -11Q69 -11 59 -2T48 16Q48 30 121 320L195 616Q195 629 188 632T149 637H128Q122 643 122 645T124 664Q129 683 137 683Z" data-c="210E"></path></g></g></g></svg></mjx-container></span>；它并不是一种平面圆，因此从几何语义出发，圆柱体可以拥有一个圆形底面或共享几何计算，而不必公有继承 Circle。应区分 is-a 与 has-a。</p>
+<h2 id="11-编程技术与可维护性课件-61-页"><span aria-hidden="true" class="anchor-alias" id="sec-51"></span>11. 编程技术与可维护性（课件 61 页）</h2>
+<p>源程序文档化强调见名识义的标识符、模块说明和局部注释；视觉组织强调一行一句、合理缩进、空格、空行；方法模块保持短小、职责明确，通常采用易于理解的结构化控制。课件提倡单入/出口结构，现代实践也允许清楚的提前返回、RAII 及异常处理，关键是控制流和资源管理易于分析。</p>
+<p>优先简单、直接、正确的方案，再依据测量结果优化；对输入检查和友好错误信息、结果可视化也应重视。</p>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-type">bool</span> <span class="tok-function">isValidScore</span>(<span class="tok-type">int</span> score)
+{
+    <span class="tok-keyword">return</span> score <span class="tok-operator">&gt;=</span> <span class="tok-number">0</span> <span class="tok-operator">&amp;&amp;</span> score <span class="tok-operator">&lt;=</span> <span class="tok-number">100</span>; <span class="tok-comment">// 明确表达分数约束</span>
+}
+</code></pre></div>
+<p>示例中函数名表达判断目的，无需通过多层嵌套或晦涩标识符描述同一个逻辑。工程中还应区分核心业务逻辑与界面输出，保证单个模块可测试。</p>
+<h2 id="12-复习速查与作业提示"><span aria-hidden="true" class="anchor-alias" id="sec-52"></span>12. 复习速查与作业提示</h2>
+<table>
+<thead>
+<tr>
+<th>易混概念</th>
+<th>核心辨析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>声明 / 定义</td>
+<td>编译可知名称与类型 / 提供实体</td>
+</tr>
+<tr>
+<td>作用域 / 生命周期</td>
+<td>名称可查找区域 / 对象存在期间</td>
+</tr>
+<tr>
+<td><code>static</code> 文件实体 / 局部对象</td>
+<td>内部链接 / 跨调用保存状态</td>
+</tr>
+<tr>
+<td>命名空间 / 类</td>
+<td>名称组织作用域 / 对象类型</td>
+</tr>
+<tr>
+<td><code>#if</code> / <code>if</code></td>
+<td>预处理选择 / 程序运行控制</td>
+</tr>
+<tr>
+<td><code>#include</code> / 链接</td>
+<td>引入文本 / 解析跨翻译单元符号</td>
+</tr>
+<tr>
+<td><code>throw</code> / <code>return</code></td>
+<td>向匹配处理器传播 / 正常返回调用者</td>
+</tr>
+<tr>
+<td><code>ate</code> / <code>app</code></td>
+<td>打开后定位末尾 / 每次写前定位末尾</td>
+</tr>
+<tr>
+<td><code>bad_alloc</code> / <code>nullptr</code></td>
+<td>普通 new 分配失败异常 / nothrow 分配失败时可能返回空指针</td>
+</tr>
+<tr>
+<td>类 / 对象</td>
+<td>类型抽象 / 具体实例</td>
+</tr>
+<tr>
+<td>抽象 / 封装 / 信息隐藏</td>
+<td>抓住本质 / 组织数据与操作 / 约束内部细节访问</td>
+</tr>
+<tr>
+<td>继承 / 组合</td>
+<td>is-a / has-a（拥有关系）</td>
+</tr>
+<tr>
+<td>静态 / 动态多态</td>
+<td>编译时选择 / 运行时虚函数分派</td>
+</tr>
+</tbody>
+</table>
+<aside class="callout callout-question" data-callout="question"><div class="callout-title" data-icon="?">复习自测（答案见下）</div><div class="callout-content">
+
+<ol>
+<li>两个源文件都包含一个类定义，为什么通常合法？若头文件含普通全局函数的定义又如何？</li>
+<li>全局和命名空间中都有同名同参数函数，using 指令后怎样消除歧义？</li>
+<li>文件流打开失败是否一定自动抛异常？批量示例为何没有尝试 iFile3.txt？</li>
+<li>catch 按值捕获派生异常为基类会产生什么问题？</li>
+<li>设计一个课程表对象，哪些属性是基本属性，哪些可以计算得到？</li>
+</ol>
+</div></aside>
+<aside class="callout callout-example" data-callout="example"><div class="callout-title" data-icon="◇">自测参考答案</div><div class="callout-content">
+
+<ol>
+<li>满足 ODR 的相同类定义允许出现在多个翻译单元；普通非内联函数不能如此，应移入单独源文件或采用合规的 inline 定义。</li>
+<li><code>::Function_ZGS()</code> 或 <code>NS_ZGS::Function_ZGS()</code> 显式限定。</li>
+<li>默认不一定抛出；示例显式检查并 throw。try 在循环外，因此编号 2 失败后整个输入循环退出。</li>
+<li>可能造成对象切片，应优先用基类常量引用。</li>
+<li>可将课程名称、开始节次、结束节次等作为基本属性，将持续节数、是否冲突等作为计算服务；应根据实际需求决定。</li>
+</ol>
+</div></aside>
+<aside class="callout callout-note" data-callout="note"><div class="callout-title" data-icon="i">课件作业及下一讲</div><div class="callout-content">
+
+<p>第 39 页布置作业 17：字符串异常处理源程序阅读分析与修改，课件未给出完整题干或对应源程序，因此不虚构题目。第 40 页预告下一讲泛型算法与标准容器，包括容器概念、标准容器应用、算法分类及应用；此处不超出本讲继续展开。</p>
+</div></aside>
+</article>
+    <footer class="site-footer">知栈 · 专注内容与阅读　<span>HTML 阅读优先 V3</span></footer>
+  </main>
+  <aside class="toc-sidebar" id="tocSidebar"><div class="toc-inner"><div class="toc-heading"><div><div class="toc-title">本页目录 <span>ON THIS PAGE</span></div><div class="toc-current" aria-live="off">正在阅读 <strong id="tocCurrent">—</strong></div></div><button class="side-collapse" id="tocClose" type="button" aria-label="收起本页目录" hidden>收起 ›</button></div><div class="toc-actions" id="tocActions"><button id="tocExpandAll" type="button">全部展开</button><button id="tocCollapseAll" type="button">全部收起</button></div><nav id="pageToc" aria-label="页内目录"></nav><div class="toc-foot">滚动正文，自动追踪所在章节</div></div></aside>
+</div>
+<div id="typePanel" class="type-panel" hidden>
+ <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
+ <label for="fontRange">正文字号 <output id="fontVal">19px</output></label>
+ <input id="fontRange" type="range" min="16" max="26" value="19" step="1">
+ <div class="small-scale"><span>A</span><span style="font-size:23px">A</span></div>
+ <label for="lineRange">行距 <output id="lineVal">1.85</output></label>
+ <input id="lineRange" type="range" min="1.5" max="2.15" value="1.85" step="0.05">
+ <div class="settings-row"><span>宽屏阅读</span><button id="wideToggle" class="switch-btn">开启</button></div>
+ <div class="settings-row"><span>夜间阅读</span><button id="themeSetting" class="switch-btn">切换</button></div>
+ <button id="restoreDefaults" class="reset-button">恢复默认排版</button>
+</div>
+<div id="searchOverlay" class="search-overlay" hidden>
+ <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+  <div class="dialog-search"><span>⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="输入公式、章节名称、概念..." aria-label="搜索关键词"><kbd>Esc</kbd></div>
+  <div class="search-results" id="searchResults"><div class="search-empty">输入关键词后，可搜索整篇已导入的《气体动理论》正文。</div></div>
+  <div class="dialog-foot">支持中文关键词和章节定位 · 本地离线索引</div>
+ </div>
+</div>
+<div id="mobileShade" class="mobile-shade" hidden></div>
+<script type="application/json" id="tocData">[{"id": "第十讲-库与模块开发基础", "level": 1, "title": "第十讲 库与模块开发基础", "html": "第十讲 库与模块开发基础"}, {"id": "知识结构", "level": 2, "title": "知识结构", "html": "知识结构"}, {"id": "1-程序结构与文件组织101课件-34-页", "level": 2, "title": "1. 程序结构与文件组织（10.1，课件 3—4 页）", "html": "1. 程序结构与文件组织（10.1，课件 3—4 页）"}, {"id": "11-模块化与接口", "level": 3, "title": "1.1 模块化与接口", "html": "1.1 模块化与接口"}, {"id": "12-多文件工程与编译链接必要补充", "level": 3, "title": "1.2 多文件工程与编译链接（必要补充）", "html": "1.2 多文件工程与编译链接（必要补充）"}, {"id": "13-声明定义与链接", "level": 3, "title": "1.3 声明、定义与链接", "html": "1.3 声明、定义与链接"}, {"id": "14-作用域生命周期与静态成员", "level": 3, "title": "1.4 作用域、生命周期与静态成员", "html": "1.4 作用域、生命周期与静态成员"}, {"id": "2-命名空间102课件-69-页", "level": 2, "title": "2. 命名空间（10.2，课件 6—9 页）", "html": "2. 命名空间（10.2，课件 6—9 页）"}, {"id": "21-定义与访问", "level": 3, "title": "2.1 定义与访问", "html": "2.1 定义与访问"}, {"id": "22-课件例程-a不同名称", "level": 3, "title": "2.2 课件例程 A：不同名称", "html": "2.2 课件例程 A：不同名称"}, {"id": "23-课件例程-b同名冲突", "level": 3, "title": "2.3 课件例程 B：同名冲突", "html": "2.3 课件例程 B：同名冲突"}, {"id": "24-课件例程-c仅公开命名空间内声明", "level": 3, "title": "2.4 课件例程 C：仅公开命名空间内声明", "html": "2.4 课件例程 C：仅公开命名空间内声明"}, {"id": "3-头文件及预处理指令103课件-11-页", "level": 2, "title": "3. 头文件及预处理指令（10.3，课件 11 页）", "html": "3. 头文件及预处理指令（10.3，课件 11 页）"}, {"id": "31-头文件应当包含什么", "level": 3, "title": "3.1 头文件应当包含什么", "html": "3.1 头文件应当包含什么"}, {"id": "32-防止重复包含", "level": 3, "title": "3.2 防止重复包含", "html": "3.2 防止重复包含"}, {"id": "33-定义替换与撤销宏", "level": 3, "title": "3.3 定义、替换与撤销宏", "html": "3.3 定义、替换与撤销宏"}, {"id": "34-条件编译", "level": 3, "title": "3.4 条件编译", "html": "3.4 条件编译"}, {"id": "35-诊断与实现相关指令", "level": 3, "title": "3.5 诊断与实现相关指令", "html": "3.5 诊断与实现相关指令"}, {"id": "4-异常处理机制的引入104课件-13-页", "level": 2, "title": "4. 异常处理机制的引入（10.4，课件 13 页）", "html": "4. 异常处理机制的引入（10.4，课件 13 页）"}, {"id": "41-程序错误及反馈困难", "level": 3, "title": "4.1 程序错误及反馈困难", "html": "4.1 程序错误及反馈困难"}, {"id": "5-异常处理机制及编程105课件-1532-页", "level": 2, "title": "5. 异常处理机制及编程（10.5，课件 15—32 页）", "html": "5. 异常处理机制及编程（10.5，课件 15—32 页）"}, {"id": "51-try-throw-catch-三部曲", "level": 3, "title": "5.1 try / throw / catch 三部曲", "html": "5.1 try / throw / catch 三部曲"}, {"id": "52-异常传播与栈展开", "level": 3, "title": "5.2 异常传播与栈展开", "html": "5.2 异常传播与栈展开"}, {"id": "53-例程一读取并显示指定文件课件-1517-页", "level": 3, "title": "5.3 例程一：读取并显示指定文件（课件 15—17 页）", "html": "5.3 例程一：读取并显示指定文件（课件 15—17 页）"}, {"id": "54-例程二复数除法和除零异常课件-1824-页", "level": 3, "title": "5.4 例程二：复数除法和除零异常（课件 18—24 页）", "html": "5.4 例程二：复数除法和除零异常（课件 18—24 页）"}, {"id": "55-例程三多层函数调用中的批量文件读写课件-2532-页", "level": 3, "title": "5.5 例程三：多层函数调用中的批量文件读写（课件 25—32 页）", "html": "5.5 例程三：多层函数调用中的批量文件读写（课件 25—32 页）"}, {"id": "56-捕获匹配异常对象与重新抛出必要补充", "level": 3, "title": "5.6 捕获匹配、异常对象与重新抛出（必要补充）", "html": "5.6 捕获匹配、异常对象与重新抛出（必要补充）"}, {"id": "57-栈展开资源管理与-raii理解性补充", "level": 3, "title": "5.7 栈展开、资源管理与 RAII（理解性补充）", "html": "5.7 栈展开、资源管理与 RAII（理解性补充）"}, {"id": "6-标准异常及应用编程106课件-3436-页", "level": 2, "title": "6. 标准异常及应用编程（10.6，课件 34—36 页）", "html": "6. 标准异常及应用编程（10.6，课件 34—36 页）"}, {"id": "61-标准异常体系课件重点-bad_alloc其他为必要补充", "level": 3, "title": "6.1 标准异常体系（课件重点 bad_alloc；其他为必要补充）", "html": "6.1 标准异常体系（课件重点 bad_alloc；其他为必要补充）"}, {"id": "62-bad_alloc动态数组分配失败", "level": 3, "title": "6.2 bad_alloc：动态数组分配失败", "html": "6.2 bad_alloc：动态数组分配失败"}, {"id": "7-面向对象方法的由来发展及编程方法课件-4146-页", "level": 2, "title": "7. 面向对象方法的由来、发展及编程方法（课件 41—46 页）", "html": "7. 面向对象方法的由来、发展及编程方法（课件 41—46 页）"}, {"id": "71-从软件危机到对象建模", "level": 3, "title": "7.1 从软件危机到对象建模", "html": "7.1 从软件危机到对象建模"}, {"id": "72-发展与建模技术", "level": 3, "title": "7.2 发展与建模技术", "html": "7.2 发展与建模技术"}, {"id": "8-面向对象的基本概念课件-4851-页", "level": 2, "title": "8. 面向对象的基本概念（课件 48—51 页）", "html": "8. 面向对象的基本概念（课件 48—51 页）"}, {"id": "81-对象与类", "level": 3, "title": "8.1 对象与类", "html": "8.1 对象与类"}, {"id": "82-消息及对象交互", "level": 3, "title": "8.2 消息及对象交互", "html": "8.2 消息及对象交互"}, {"id": "83-关联聚合组合与持久性", "level": 3, "title": "8.3 关联、聚合、组合与持久性", "html": "8.3 关联、聚合、组合与持久性"}, {"id": "84-高内聚低耦合", "level": 3, "title": "8.4 高内聚、低耦合", "html": "8.4 高内聚、低耦合"}, {"id": "9-面向对象系统的基本特征课件-53-页", "level": 2, "title": "9. 面向对象系统的基本特征（课件 53 页）", "html": "9. 面向对象系统的基本特征（课件 53 页）"}, {"id": "91-封装抽象信息隐藏", "level": 3, "title": "9.1 封装、抽象、信息隐藏", "html": "9.1 封装、抽象、信息隐藏"}, {"id": "92-继承与复用", "level": 3, "title": "9.2 继承与复用", "html": "9.2 继承与复用"}, {"id": "93-多态抽象类与具体类", "level": 3, "title": "9.3 多态、抽象类与具体类", "html": "9.3 多态、抽象类与具体类"}, {"id": "10-面向对象软件开发过程与模型课件-5560-页", "level": 2, "title": "10. 面向对象软件开发过程与模型（课件 55—60 页）", "html": "10. 面向对象软件开发过程与模型（课件 55—60 页）"}, {"id": "101-从客户输入到维护", "level": 3, "title": "10.1 从客户输入到维护", "html": "10.1 从客户输入到维护"}, {"id": "102-模型层次体系结构", "level": 3, "title": "10.2 模型层次体系结构", "html": "10.2 模型层次体系结构"}, {"id": "103-对象识别的依据和原则", "level": 3, "title": "10.3 对象识别的依据和原则", "html": "10.3 对象识别的依据和原则"}, {"id": "104-属性识别", "level": 3, "title": "10.4 属性识别", "html": "10.4 属性识别"}, {"id": "105-对象行为识别", "level": 3, "title": "10.5 对象行为识别", "html": "10.5 对象行为识别"}, {"id": "106-类识别及类间关系建立", "level": 3, "title": "10.6 类识别及类间关系建立", "html": "10.6 类识别及类间关系建立"}, {"id": "11-编程技术与可维护性课件-61-页", "level": 2, "title": "11. 编程技术与可维护性（课件 61 页）", "html": "11. 编程技术与可维护性（课件 61 页）"}, {"id": "12-复习速查与作业提示", "level": 2, "title": "12. 复习速查与作业提示", "html": "12. 复习速查与作业提示"}]</script>
+</body></html>

@@ -24,6 +24,7 @@ from social_widgets import WIDGETS as SOCIAL_WIDGETS, render_widget as render_so
 from redraw_social_vectors import recreate as recreate_social_svg
 from investment_native import render as render_investment_native
 from archive_visuals import SUPPLEMENTS
+from archive_native import NATIVE as ARCHIVE_NATIVE, render as render_archive_native
 from queens_widget import render as render_queens_widget
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -35,12 +36,25 @@ CALL_ICON={'abstract':'≡','tldr':'≡','note':'i','info':'i','todo':'□','imp
 COURSES=sorted(COURSE_CONFIG['courses'],key=lambda c:c.get('order',100))
 CONFIG_IDS={c['id'] for c in COURSES}
 OVERRIDES=COURSE_CONFIG.get('overrides',{})
-md=mistune.create_markdown(escape=True,plugins=['table','strikethrough','url'])
+def obsidian_highlight(markdown):
+ def parse_highlight(inline, match, state):
+  if state.depth >= inline.max_nested_level:return None
+  start=match.end()
+  close=state.delimiters.find('==',start,formatting=True)
+  if close is None:return None
+  nested=state.copy();nested.src=state.src[start:close]
+  state.append_token({'type':'highlight','children':inline.render(nested)})
+  return close+2
+ markdown.inline.register('highlight',r'==(?=[^\s=])',parse_highlight,before='link')
+ if markdown.renderer and markdown.renderer.NAME=='html':
+  markdown.renderer.register('highlight',lambda renderer,content:'<mark>'+content+'</mark>')
+
+md=mistune.create_markdown(escape=True,plugins=['table','strikethrough','url',obsidian_highlight])
 CALLOUT_START=re.compile(r'^(?P<quote>\s*(?:>\s*)+)\[!(?P<kind>\w+)\](?:[+-])?(?:[ \t].*)?$')
 STRONG_RUN=re.compile(r'(?<!\*)\*\*(?!\s)([^\n]*?\S)\*\*(?!\*)')
 INVISIBLE_BOUNDARY='\u200b'
 ZIP_PHYSICS={f'physics/{name}.md' for name in ('12 气体动理论','13 热力学基础｜知识体系重构版','14 振动 扩充版','15 波动')}
-ZIP_IMPORTED=selected_source_keys() | social_source_keys()
+ZIP_IMPORTED=selected_source_keys() | social_source_keys() | set(ARCHIVE_NATIVE)
 ZIP_WIDGET_MATCHES={
  'data-structures/GPT02 数据结构第二章：线性表.md':'在第 $i$ 个位置之前插入',
  'data-structures/GPT03数据结构第三章：栈和队列.md':'14. 循环队列：空间复用与取模运算',
@@ -399,6 +413,19 @@ def transform(doc,batch,svg_map):
     embed='''<div class="inline-viz"><div class="inline-viz-head"><div><b>交互插图 · 麦克斯韦速率分布</b><small>在知识点旁直接调节气体和温度</small></div><a href="12-lab.html">全屏查看 ↗</a></div><div class="inline-viz-controls"><label>气体 <select id="gasSelect"><option value="o2">氧气 O₂</option><option value="n2">氮气 N₂</option><option value="h2">氢气 H₂</option><option value="he">氦气 He</option></select></label><label>温度 <input type="range" id="tempSelect" min="200" max="900" step="25" value="300"><strong id="tempLabel">300 K</strong></label></div><svg id="maxwellPlot" viewBox="0 0 820 365" aria-label="随参数变化的麦克斯韦速率分布函数图"></svg><div class="plot-legend"><span><i style="background:#3675bd"></i><span id="legend1">300 K</span></span><span><i style="background:#d39959"></i><span id="legend2">510 K 对照</span></span></div><div class="inline-viz-stats"><span>最概然速率<b id="statVp">—</b></span><span>平均速率<b id="statMean">—</b></span><span>方均根速率<b id="statRms">—</b></span></div><p id="formulaSummary" class="inline-viz-tip">拖动滑块观察曲线变化。</p></div>'''
     h.insert_after(BeautifulSoup(embed,'html.parser'));break
  source_image_count=len(soup.select('img[src]'))
+ archive_native_count=0
+ for prefix in ARCHIVE_NATIVE.get(key,()):
+  matches=[img for img in soup.select('img[src]') if prefix in img['src']]
+  if len(matches)!=1:raise ValueError(f'{key}: native image {prefix!r} matched {len(matches)} figures')
+  img=matches[0];paragraph=img.parent
+  caption_node=paragraph.find_next_sibling() if paragraph.name=='p' else None
+  caption=caption_node.get_text(' ',strip=True) if caption_node and caption_node.name=='p' and caption_node.get_text(' ',strip=True).startswith('图') else img.get('alt','图示')
+  native=BeautifulSoup(render_archive_native(prefix,caption),'html.parser').figure
+  if paragraph.name=='p' and len(paragraph.find_all('img'))==1:
+   paragraph.replace_with(native)
+  else:img.replace_with(native)
+  if caption_node and caption_node.name=='p' and caption_node.get_text(' ',strip=True)==caption:caption_node.decompose()
+  archive_native_count+=1
  social_widget_count=0
  for spec in SOCIAL_WIDGETS.get(key,[]):
   matches=[img for img in soup.select('img[src]') if spec['prefix'] in img.get('src','')]
@@ -477,7 +504,7 @@ def transform(doc,batch,svg_map):
  if code_block_count:extra+=f'<script defer src="{root}assets/code-copy.js"></script>'
  doc['output'].parent.mkdir(parents=True,exist_ok=True)
  doc['output'].write_text(wrap(doc['title'],'完整 Markdown 转换',inner,doc['output'],ALL_DOCS,toc=heads,extra_script=extra),encoding='utf-8')
- return {'headings':heads,'source_headings':len(re.findall(r'^#{1,6} ',text,re.M)),'math_count':batch.math_counts.get(key,0),'svg_count':len(soup.select('.math-inline,.math-display')),'callout_count':callout_count,'source_callouts':len(re.findall(r'^>\s*(?:>\s*)*\[!\w+\]',text,re.M)),'tables':len(soup.select('table')),'code_blocks':code_block_count,'visual_count':visual_count,'asset_visual_count':asset_visual_count,'source_image_count':source_image_count,'social_widget_count':social_widget_count,'queue_embed_count':queue_embed_count,'search':snippet_entries}
+ return {'headings':heads,'source_headings':len(re.findall(r'^#{1,6} ',text,re.M)),'math_count':batch.math_counts.get(key,0),'svg_count':len(soup.select('.math-inline,.math-display')),'callout_count':callout_count,'source_callouts':len(re.findall(r'^>\s*(?:>\s*)*\[!\w+\]',text,re.M)),'tables':len(soup.select('table')),'code_blocks':code_block_count,'visual_count':visual_count,'asset_visual_count':asset_visual_count,'source_image_count':source_image_count,'native_visual_count':archive_native_count,'social_widget_count':social_widget_count,'queue_embed_count':queue_embed_count,'search':snippet_entries}
 
 def map_html(heads):
  def link(prefix):
@@ -608,7 +635,7 @@ if __name__=='__main__':
    if any(re.search(r'\\(?:begin\{|frac\{|mathbb|varnothing|sqrt\{|left|\[|\()',str(node))
           for node in body.find_all(string=True)):
     errors.append(d['source_rel']+': raw LaTeX left in article text')
-   if len(article.select('article figure.concept-visual svg'))+len(article.select('article img[src]'))+len(article.select('article figure.invest-table table'))+len(article.select('article .queens-widget'))+len(article.select('article .queue-embed iframe'))!=r['visual_count']:errors.append(d['source_rel']+': figure count mismatch')
+   if len(article.select('article figure.concept-visual svg'))+len(article.select('article img[src]'))+len(article.select('article figure.archive-native'))+len(article.select('article figure.invest-table table'))+len(article.select('article .queens-widget'))+len(article.select('article .queue-embed iframe'))!=r['visual_count']:errors.append(d['source_rel']+': figure count mismatch')
    map_page=map_output(d)
    if not map_page.is_file() or not BeautifulSoup(map_page.read_text(encoding='utf8'),'html.parser').select('details.map-branch a.map-leaf[href]'):
     errors.append(d['source_rel']+': mind map missing or empty')
