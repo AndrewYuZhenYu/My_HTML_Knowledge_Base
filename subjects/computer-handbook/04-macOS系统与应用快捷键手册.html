@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>04 macOS系统与应用快捷键手册 · 知栈</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hkb:theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" type="image/png" href="../../assets/brand-logo.png">
+<link rel="icon" type="image/svg+xml" href="../../assets/brand-favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/brand-logo.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script defer src="../../assets/search-data.js"></script>
+<script defer src="../../assets/app.js"></script>
+
+</head>
+<body data-current="note">
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="返回知识库首页"><span class="brand-mark"><img src="../../assets/brand-logo.png" alt=""></span><span>知栈 <small>Knowledge Library</small></span></a>
+  <button class="top-search" id="openSearch" aria-label="搜索知识库"><span class="search-icon">⌕</span><span>搜索知识、公式与章节...</span><kbd>⌘ K</kbd></button>
+  <div class="toolbar">
+    <button class="icon-tool panel-tool" id="navToggle" title="收起课程导航" aria-label="收起课程导航" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 9h1M5.5 13h1"/></svg></button>
+    <button class="icon-tool panel-tool" id="tocToggle" title="收起本页目录" aria-label="收起本页目录" aria-controls="tocSidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M17.5 9h1M17.5 13h1"/></svg></button>
+    <button class="plain-tool" id="openTypography" title="调整字体与行距" aria-label="阅读设置" aria-controls="typePanel" aria-expanded="false">Aa <span class="tool-arrow">⌄</span></button>
+    <button class="icon-tool focus-tool" id="focusToggle" title="进入全屏阅读" aria-label="进入全屏阅读" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span id="focusLabel">全屏</span></button>
+    <button class="icon-tool theme-toggle" id="themeToggle" type="button" title="切换为夜间阅读" aria-label="切换为夜间阅读"><span class="theme-icon" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.7A8.7 8.7 0 0 1 8.3 3.5a8.8 8.8 0 1 0 12.2 12.2Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span></button>
+  </div>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-heading"><div class="side-caption">知识空间</div><button class="side-collapse" id="sidebarClose" type="button" aria-label="收起课程导航" hidden>收起 ‹</button></div>
+      <a class="nav-link nav-home" href="../../index.html"><span class="nav-icon">⌂</span> 总览</a>
+      <div class="side-caption second">我的课程</div>
+      <div class="nav-actions"><button id="navExpandAll" type="button">全部展开</button><button id="navCollapseAll" type="button">全部收起</button></div>
+      <details class="course-group" open><summary class="course-title"><span class="course-emoji">◉</span>大学物理<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/physics/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/physics/12-gas-theory.html"><span class="nav-dot"></span>第12章 气体动理论</a><a class="nav-sub nav-map" href="../../subjects/physics/12-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/12-lab.html"><span class="nav-dot"></span>交互函数实验室</a><a class="nav-sub" href="../../subjects/physics/13-thermodynamics.html"><span class="nav-dot"></span>第13章 热力学基础</a><a class="nav-sub nav-map" href="../../subjects/physics/13-thermodynamics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/14-oscillations.html"><span class="nav-dot"></span>第14章 振动</a><a class="nav-sub nav-map" href="../../subjects/physics/14-oscillations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/15-waves.html"><span class="nav-dot"></span>第15章 波动</a><a class="nav-sub nav-map" href="../../subjects/physics/15-waves-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/17-wave-optics.html"><span class="nav-dot"></span>第17章 波动光学</a><a class="nav-sub nav-map" href="../../subjects/physics/17-wave-optics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/18-polarization.html"><span class="nav-dot"></span>光的偏振（§17-6）</a><a class="nav-sub nav-map" href="../../subjects/physics/18-polarization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">∫</span>微积分<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/calculus/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/calculus/calculus.html"><span class="nav-dot"></span>高等数学与微积分总笔记</a><a class="nav-sub nav-map" href="../../subjects/calculus/calculus-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▧</span>线性代数<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/linear-algebra/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/linear-algebra/linear-algebra.html"><span class="nav-dot"></span>线性代数与高等代数总笔记</a><a class="nav-sub nav-map" href="../../subjects/linear-algebra/linear-algebra-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◈</span>概率论<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/probability/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/probability/probability-statistics.html"><span class="nav-dot"></span>概率论与数理统计总笔记</a><a class="nav-sub nav-map" href="../../subjects/probability/probability-statistics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◇</span>离散数学<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/discrete-math/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/discrete-math/01-propositional-logic.html"><span class="nav-dot"></span>第1讲 命题逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/01-propositional-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/02-equivalence.html"><span class="nav-dot"></span>第2讲 逻辑等值式与完备集</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/02-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/03-normal-forms.html"><span class="nav-dot"></span>第3讲 范式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/03-normal-forms-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-inference.html"><span class="nav-dot"></span>第4讲 推理与有效性</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/05-natural-deduction.html"><span class="nav-dot"></span>第5讲 自然推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/05-natural-deduction-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-05-inference-review.html"><span class="nav-dot"></span>推理与自然推理综合复习</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-05-inference-review-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/06-first-order-logic.html"><span class="nav-dot"></span>一阶逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/06-first-order-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/07-first-order-equivalence.html"><span class="nav-dot"></span>一阶逻辑等值式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/07-first-order-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/08-predicate-inference.html"><span class="nav-dot"></span>谓词逻辑推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/08-predicate-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/09-sets.html"><span class="nav-dot"></span>集合的基本概念</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/09-sets-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/10-set-operations.html"><span class="nav-dot"></span>集合运算与计数</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/10-set-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/11-set-identities.html"><span class="nav-dot"></span>集合恒等式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/11-set-identities-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/12-ordered-pairs-relations.html"><span class="nav-dot"></span>序偶与笛卡尔积、二元关系</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/12-ordered-pairs-relations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/13-relation-properties.html"><span class="nav-dot"></span>二元关系的运算与性质</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/13-relation-properties-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/14-relation-operations.html"><span class="nav-dot"></span>关系的运算（补充讲义）</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/14-relation-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▦</span>数据结构<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/data-structures/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/data-structures/02-linear-lists.html"><span class="nav-dot"></span>第2章 线性表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/02-linear-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/03-stacks-queues.html"><span class="nav-dot"></span>第3章 栈和队列</a><a class="nav-sub nav-map" href="../../subjects/data-structures/03-stacks-queues-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/04-strings.html"><span class="nav-dot"></span>第4章 串</a><a class="nav-sub nav-map" href="../../subjects/data-structures/04-strings-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/05-arrays-generalized-lists.html"><span class="nav-dot"></span>第5章 数组和广义表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/05-arrays-generalized-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/06-trees.html"><span class="nav-dot"></span>第6章 树和二叉树</a><a class="nav-sub nav-map" href="../../subjects/data-structures/06-trees-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/07-graphs.html"><span class="nav-dot"></span>第7章 图</a><a class="nav-sub nav-map" href="../../subjects/data-structures/07-graphs-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/09-search.html"><span class="nav-dot"></span>第9章 查找</a><a class="nav-sub nav-map" href="../../subjects/data-structures/09-search-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/10-sorting.html"><span class="nav-dot"></span>第10章 内部排序与外部排序</a><a class="nav-sub nav-map" href="../../subjects/data-structures/10-sorting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌘</span>面向对象 C++<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/cpp-oop/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/cpp-oop/05-friends-organization.html"><span class="nav-dot"></span>第5讲 友元与程序组织</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/05-friends-organization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/06-overloading-conversion.html"><span class="nav-dot"></span>第6讲 重载与类型转换</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/06-overloading-conversion-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/07-inheritance.html"><span class="nav-dot"></span>第7讲 继承与派生类</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/07-inheritance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/08-polymorphism.html"><span class="nav-dot"></span>第8讲 多态性与虚函数</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/08-polymorphism-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/09-templates.html"><span class="nav-dot"></span>第9讲 模板与类属机制</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/09-templates-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/10-libraries-modules.html"><span class="nav-dot"></span>第10讲 库与模块开发基础</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/10-libraries-modules-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/11-stl.html"><span class="nav-dot"></span>第11讲 泛型算法与标准容器</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/11-stl-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌨</span>计算机命令与快捷键手册<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/computer-handbook/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/computer-handbook/01-Git与GitHub操作手册.html"><span class="nav-dot"></span>01 Git与GitHub操作手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/01-Git与GitHub操作手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册.html"><span class="nav-dot"></span>02 Windows CMD与系统命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册.html"><span class="nav-dot"></span>03 macOS终端与zsh命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub active" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册.html"><span class="nav-dot"></span>04 macOS系统与应用快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册.html"><span class="nav-dot"></span>05 iPadOS外接键盘与效率手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册.html"><span class="nav-dot"></span>06 Microsoft365跨平台快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册.html"><span class="nav-dot"></span>07 编程命名规范与项目命名手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/08-linux-commands.html"><span class="nav-dot"></span>Linux 命令与系统管理手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/08-linux-commands-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◎</span>社会科学 · 认知拓展<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/social-sciences/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/social-sciences/01-world-law.html"><span class="nav-dot"></span>世界法学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/01-world-law-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/02-political-science.html"><span class="nav-dot"></span>政治学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/02-political-science-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/03-economics.html"><span class="nav-dot"></span>经济学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/03-economics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/04-finance.html"><span class="nav-dot"></span>金融学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/04-finance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/05-investing.html"><span class="nav-dot"></span>股票投资与证券交易</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/05-investing-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/06-accounting.html"><span class="nav-dot"></span>会计学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/06-accounting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/07-management.html"><span class="nav-dot"></span>管理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/07-management-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/08-psychology.html"><span class="nav-dot"></span>心理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/08-psychology-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+    </div>
+  </aside>
+  <main class="page-main article-surface" id="mainContent">
+    <div class="reading-head"><div class="eyebrow">计算机命令与快捷键手册 · 完整讲义</div><h1 class="page-title">04 macOS系统与应用快捷键手册</h1><p class="page-deck">按照原始 Markdown 完整保留正文层次、公式和语义提示块。</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/computer-handbook/04 macOS系统与应用快捷键手册.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="04-macOS系统与应用快捷键手册-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="macos-系统与应用快捷键手册"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>macOS 系统与应用快捷键手册</h1>
+<aside class="callout callout-note" data-callout="note"><div class="callout-title" data-icon="i">键位与平台</div><div class="callout-content">
+
+<p><code>⌘</code>=Command，<code>⌥</code>=Option，<code>⌃</code>=Control，<code>⇧</code>=Shift，<code>Fn/🌐</code>=功能/地球仪键。组合键需要同时按住修饰键；用“→”连接的表示分步操作。外接 Windows 键盘默认 Win 通常映射 Command、Alt 映射 Option，也可在系统设置中修改。以下为常用默认绑定；应用、键盘布局、系统版本和自定义配置可能改变效果。</p>
+</div></aside>
+<h2 id="核心差异速览从win到mac的关键转变"><span aria-hidden="true" class="anchor-alias" id="sec-02"></span>核心差异速览：从Win到Mac的关键转变</h2>
+<p>在开始记忆快捷键之前，先记住以下几条黄金法则，能让你事半功倍：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">操作场景</th>
+<th style="text-align:left">Windows 习惯</th>
+<th style="text-align:left">macOS 对应操作</th>
+<th style="text-align:left">特别说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>复制/粘贴/剪切</strong></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>C</code> / <code>V</code> / <code>X</code></td>
+<td style="text-align:left"><strong><code>Command</code></strong> + <code>C</code> / <code>V</code> / <code>X</code></td>
+<td style="text-align:left">最频繁的改动。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>切换应用</strong></td>
+<td style="text-align:left"><code>Alt</code> + <code>Tab</code></td>
+<td style="text-align:left"><code>Command</code> + <code>Tab</code></td>
+<td style="text-align:left">功能类似，但macOS是<strong>切换应用</strong>，而非应用内的单个窗口。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>删除文件/文字</strong></td>
+<td style="text-align:left"><code>Delete</code> 键向后删除</td>
+<td style="text-align:left">两种删除方式：&lt;br&gt;• <code>Delete</code> = 向前删除（Windows的退格键）&lt;br&gt;• <code>Fn</code> + <code>Delete</code> = 向后删除（Windows的Delete键）</td>
+<td style="text-align:left">这是初期最容易混淆的点之一。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>退出应用</strong></td>
+<td style="text-align:left"><code>Alt</code> + <code>F4</code></td>
+<td style="text-align:left"><code>Command</code> + <code>Q</code></td>
+<td style="text-align:left">在macOS中，<strong>关闭窗口 (<code>Command</code> + <code>W</code>) 不等于退出应用</strong>。点击红点是关窗，应用仍在后台。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>锁定屏幕</strong></td>
+<td style="text-align:left"><code>Win</code> + <code>L</code></td>
+<td style="text-align:left"><code>Control</code> + <code>Command</code> + <code>Q</code></td>
+<td style="text-align:left">休息或离开时，记得用这个组合键保护隐私。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开文件/程序</strong></td>
+<td style="text-align:left">选中后按 <code>Enter</code> 打开</td>
+<td style="text-align:left">选中后按 <code>Command</code> + <code>O</code> 打开</td>
+<td style="text-align:left">在Finder（访达）中，<strong><code>Enter</code> 键的作用是重命名文件</strong>，这是新用户最容易“踩坑”的地方。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话总结</strong>：当你想执行复制、粘贴等编辑操作时，下意识地把左手小指从<code>Ctrl</code>键移到相邻的<code>Command</code>键上。</p>
+<hr/>
+<h2 id="通用编辑与系统快捷键"><span aria-hidden="true" class="anchor-alias" id="sec-03"></span>通用编辑与系统快捷键</h2>
+<p>这是日常使用频率最高的快捷键类别，适用于绝大部分应用（文本编辑、浏览器、设计软件等）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">功能</th>
+<th style="text-align:left">macOS 快捷键</th>
+<th style="text-align:left">Windows 对照</th>
+<th style="text-align:left">备注与操作提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>撤销</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>Z</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>Z</code></td>
+<td style="text-align:left">撤销上一步操作。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>重做</strong></td>
+<td style="text-align:left"><code>Shift</code> + <code>Command</code> + <code>Z</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>Y</code></td>
+<td style="text-align:left">恢复被撤销的操作。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>剪切</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>X</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>X</code></td>
+<td style="text-align:left">剪切文本等内容；Finder 移动文件用复制后 Option+Command+V。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>复制</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>C</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>C</code></td>
+<td style="text-align:left">复制文本或文件。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>粘贴</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>V</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>V</code></td>
+<td style="text-align:left">粘贴。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>全选</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>A</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>A</code></td>
+<td style="text-align:left">选中当前页面或文档的所有内容。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>保存</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>S</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>S</code></td>
+<td style="text-align:left">保存当前文档。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>查找</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>F</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>F</code></td>
+<td style="text-align:left">在当前页面或文档中搜索。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开新窗口</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>N</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>N</code></td>
+<td style="text-align:left">在多数应用中新建文稿或窗口。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开新标签页</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>T</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>T</code></td>
+<td style="text-align:left">在浏览器或Finder中新建标签页。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>关闭当前标签/窗口</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>W</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>W</code></td>
+<td style="text-align:left">关闭当前活动的标签页或窗口，但<strong>不退出应用</strong>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>退出当前应用</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>Q</code></td>
+<td style="text-align:left"><code>Alt</code> + <code>F4</code></td>
+<td style="text-align:left"><strong>完全关闭应用程序</strong>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>隐藏当前应用</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>H</code></td>
+<td style="text-align:left">无直接对应</td>
+<td style="text-align:left">快速隐藏最前方应用的所有窗口，让桌面变干净。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开应用偏好设置</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>,</code> (逗号)</td>
+<td style="text-align:left"><code>Ctrl</code> + <code>,</code></td>
+<td style="text-align:left">快速进入当前应用的设置界面。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开Emoji表情面板</strong></td>
+<td style="text-align:left"><code>Control</code> + <code>Command</code> + <code>空格</code></td>
+<td style="text-align:left"><code>Win</code> + <code>句号(.)</code></td>
+<td style="text-align:left">在聊天或编辑时快速插入表情符号。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>强制退出应用</strong></td>
+<td style="text-align:left"><code>Option</code> + <code>Command</code> + <code>Esc</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>Alt</code> + <code>Delete</code></td>
+<td style="text-align:left">当程序无响应时，打开强制退出窗口。</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="系统与屏幕管理"><span aria-hidden="true" class="anchor-alias" id="sec-04"></span>系统与屏幕管理</h2>
+<p>这些快捷键能帮你高效地管理窗口、显示器，并执行系统级操作。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">功能</th>
+<th style="text-align:left">macOS 快捷键</th>
+<th style="text-align:left">Windows 对照</th>
+<th style="text-align:left">备注与操作提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>显示/隐藏Dock栏</strong></td>
+<td style="text-align:left"><code>Option</code> + <code>Command</code> + <code>D</code></td>
+<td style="text-align:left">无直接对应</td>
+<td style="text-align:left">快速获得全屏空间。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开Spotlight搜索</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>空格</code></td>
+<td style="text-align:left"><code>Win</code> + <code>S</code></td>
+<td style="text-align:left">强大的全局搜索，可搜文件、计算器、查单词、启动App。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>切换应用</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>Tab</code></td>
+<td style="text-align:left"><code>Alt</code> + <code>Tab</code></td>
+<td style="text-align:left">在已开启的<strong>应用程序</strong>之间切换（注意：是切换应用，不是切换窗口）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>切换同应用的窗口</strong></td>
+<td style="text-align:left"><code>Command</code> + 反引号键</td>
+<td style="text-align:left"><code>Alt</code> + <code>Tab</code></td>
+<td style="text-align:left">例如，在多个Finder窗口或多个Chrome窗口间切换，非常实用。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>截取全屏</strong></td>
+<td style="text-align:left"><code>Shift</code> + <code>Command</code> + <code>3</code></td>
+<td style="text-align:left"><code>PrtSc</code></td>
+<td style="text-align:left">截图保存到桌面。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>截取区域</strong></td>
+<td style="text-align:left"><code>Shift</code> + <code>Command</code> + <code>4</code></td>
+<td style="text-align:left"><code>Win</code> + <code>Shift</code> + <code>S</code></td>
+<td style="text-align:left">光标变为十字，拖拽选择区域截图。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>截取窗口</strong></td>
+<td style="text-align:left">先按 <code>Shift</code> + <code>Command</code> + <code>4</code>，<strong>再按空格</strong></td>
+<td style="text-align:left">无直接对应</td>
+<td style="text-align:left">相机图标出现后，点击任意窗口即可精准截图，带阴影效果。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开截图工具栏</strong></td>
+<td style="text-align:left"><code>Shift</code> + <code>Command</code> + <code>5</code></td>
+<td style="text-align:left">部分系统支持</td>
+<td style="text-align:left">调出功能更全的截图和录屏控制面板，可设置定时、保存位置等。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>进入/退出全屏</strong></td>
+<td style="text-align:left"><code>Control</code> + <code>Command</code> + <code>F</code></td>
+<td style="text-align:left"><code>F11</code></td>
+<td style="text-align:left">让当前应用全屏显示，在顶部菜单栏可以快速退出。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>锁屏</strong></td>
+<td style="text-align:left"><code>Control</code> + <code>Command</code> + <code>Q</code></td>
+<td style="text-align:left"><code>Win</code> + <code>L</code></td>
+<td style="text-align:left">立即锁定屏幕，需要密码才能唤醒。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>将Mac关机（部分无 Touch ID 键盘）</strong></td>
+<td style="text-align:left"><code>Control</code> + <code>Option</code> + <code>Command</code> + <code>电源键</code></td>
+<td style="text-align:left">通过开始菜单</td>
+<td style="text-align:left">立即退出所有应用并关机，系统会提示是否保存未存储的文件。</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="finder-访达-与文件管理"><span aria-hidden="true" class="anchor-alias" id="sec-05"></span>Finder (访达) 与文件管理</h2>
+<p>Finder就是Windows里的“资源管理器”，这些快捷键能让你成为文件管理大师。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">功能</th>
+<th style="text-align:left">macOS 快捷键</th>
+<th style="text-align:left">Windows 对照</th>
+<th style="text-align:left">备注与操作提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>打开新Finder窗口</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>N</code></td>
+<td style="text-align:left"><code>Win</code> + <code>E</code></td>
+<td style="text-align:left">打开一个新的文件管理窗口。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>复制文件</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>C</code> / <code>Command</code> + <code>V</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>C</code> / <code>Ctrl</code> + <code>V</code></td>
+<td style="text-align:left">标准的复制粘贴。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>移动文件</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>C</code> → <code>Option</code> + <code>Command</code> + <code>V</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>X</code> → <code>Ctrl</code> + <code>V</code></td>
+<td style="text-align:left"><strong>注意</strong>：macOS的“剪切”文件是这个组合，而非<code>Command</code>+<code>X</code>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>复制/备份文件</strong></td>
+<td style="text-align:left">选中文件，按 <code>Command</code> + <code>D</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>C</code> 再 <code>Ctrl</code> + <code>V</code></td>
+<td style="text-align:left">立即在原地生成一个名为“文件名称 copy”的副本。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>新建文件夹</strong></td>
+<td style="text-align:left"><code>Shift</code> + <code>Command</code> + <code>N</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>Shift</code> + <code>N</code></td>
+<td style="text-align:left">在当前目录下创建一个新文件夹。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>查看文件简介</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>I</code></td>
+<td style="text-align:left"><code>Alt</code> + <code>Enter</code></td>
+<td style="text-align:left">查看文件或文件夹的详细信息、大小、权限等。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>快速查看</strong></td>
+<td style="text-align:left">选中文件，按 <code>空格键</code></td>
+<td style="text-align:left">资源管理器预览窗格；具体预览能力因版本而异</td>
+<td style="text-align:left">无需打开程序，直接按空格预览图片、视频、文档内容，再按空格关闭。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>删除文件/移至废纸篓</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>Delete</code></td>
+<td style="text-align:left"><code>Delete</code></td>
+<td style="text-align:left">将选中的文件移至废纸篓。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>清空废纸篓</strong></td>
+<td style="text-align:left"><code>Shift</code> + <code>Command</code> + <code>Delete</code></td>
+<td style="text-align:left">右键清空回收站</td>
+<td style="text-align:left">永久删除废纸篓中的所有文件。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开当前文件的上级文件夹</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>向上箭头</code></td>
+<td style="text-align:left"><code>Backspace</code> / <code>Alt</code> + <code>向上</code></td>
+<td style="text-align:left">返回上一级目录。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>进入所选文件夹</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>向下箭头</code></td>
+<td style="text-align:left"><code>Enter</code></td>
+<td style="text-align:left">相当于“打开”操作。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开个人文件夹</strong></td>
+<td style="text-align:left"><code>Shift</code> + <code>Command</code> + <code>H</code></td>
+<td style="text-align:left"><code>C:\Users\用户名</code></td>
+<td style="text-align:left">快速跳转到你的用户目录（通常是/Users/你的名字/）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开桌面文件夹</strong></td>
+<td style="text-align:left"><code>Shift</code> + <code>Command</code> + <code>D</code></td>
+<td style="text-align:left">快速访问桌面</td>
+<td style="text-align:left">无论你身在何处，一键打开桌面文件夹。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开“实用工具”文件夹</strong></td>
+<td style="text-align:left"><code>Shift</code> + <code>Command</code> + <code>U</code></td>
+<td style="text-align:left">控制面板</td>
+<td style="text-align:left">快速找到“终端”、“磁盘工具”、“活动监视器”等系统工具。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>显示/隐藏隐藏文件</strong></td>
+<td style="text-align:left"><code>Shift</code> + <code>Command</code> + <code>.</code> (句号)</td>
+<td style="text-align:left">需要在文件夹选项中设置</td>
+<td style="text-align:left">一键显示被隐藏的文件夹（如<code>~/.ssh</code>， <code>~/.bash_profile</code>）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>前往指定文件夹</strong></td>
+<td style="text-align:left"><code>Shift</code> + <code>Command</code> + <code>G</code></td>
+<td style="text-align:left">在地址栏直接输入</td>
+<td style="text-align:left">打开“前往文件夹”窗口，输入路径（如<code>/Library/</code>）直接跳转。</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="文本编辑与导航"><span aria-hidden="true" class="anchor-alias" id="sec-06"></span>文本编辑与导航</h2>
+<p>在编辑文档或代码时，这些快捷键能让你手不离键盘，效率倍增。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">功能</th>
+<th style="text-align:left">macOS 快捷键</th>
+<th style="text-align:left">Windows 对照</th>
+<th style="text-align:left">备注与操作提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>光标移至行首/行尾</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>左箭头</code> / <code>右箭头</code></td>
+<td style="text-align:left"><code>Home</code> / <code>End</code></td>
+<td style="text-align:left">快速跳转到当前行的开头或结尾。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>光标移至文档首/尾</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>上箭头</code> / <code>下箭头</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>Home</code> / <code>End</code></td>
+<td style="text-align:left">快速跳到整个文档的最前面或最后面。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>光标按单词移动</strong></td>
+<td style="text-align:left"><code>Option</code> + <code>左箭头</code> / <code>右箭头</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>左箭头</code> / <code>右箭头</code></td>
+<td style="text-align:left">按住<code>Option</code>键时按左右键，光标会以“单词”为单位跳跃。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>删除光标前一个词</strong></td>
+<td style="text-align:left"><code>Option</code> + <code>Delete</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>Backspace</code></td>
+<td style="text-align:left">一次性删除光标前的一个词，而不是一个字母。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>将文字加粗/倾斜</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>B</code> / <code>Command</code> + <code>I</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>B</code> / <code>Ctrl</code> + <code>I</code></td>
+<td style="text-align:left">在Pages、Word等文字处理软件中通用。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>粘贴并匹配样式</strong></td>
+<td style="text-align:left"><code>Option</code> + <code>Shift</code> + <code>Command</code> + <code>V</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>Shift</code> + <code>V</code></td>
+<td style="text-align:left">匹配目标样式；不是所有应用都等同于仅粘贴纯文本。</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="特定应用场景-safariapp-store"><span aria-hidden="true" class="anchor-alias" id="sec-07"></span>特定应用场景 (Safari/App Store)</h2>
+<p>这些快捷键在特定应用中非常实用。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">功能</th>
+<th style="text-align:left">macOS 快捷键</th>
+<th style="text-align:left">Windows 对照</th>
+<th style="text-align:left">备注与操作提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>刷新页面</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>R</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>R</code> / <code>F5</code></td>
+<td style="text-align:left">重新加载当前网页。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>强行刷新（忽略缓存）</strong></td>
+<td style="text-align:left">Chrome/Edge：<code>Command</code> + <code>Shift</code> + <code>R</code>；Safari：<code>Option</code> + <code>Command</code> + <code>R</code>（从源站重新载入）</td>
+<td style="text-align:left"><code>Ctrl</code> + <code>Shift</code> + <code>R</code></td>
+<td style="text-align:left">在开发调试或页面显示异常时使用。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开网页源代码</strong></td>
+<td style="text-align:left"><code>Option</code> + <code>Command</code> + <code>U</code></td>
+<td style="text-align:left"><code>Ctrl</code> + <code>U</code></td>
+<td style="text-align:left">查看当前网站的HTML代码。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>打开Web检查器</strong></td>
+<td style="text-align:left"><code>Option</code> + <code>Command</code> + <code>I</code></td>
+<td style="text-align:left"><code>F12</code></td>
+<td style="text-align:left">网页开发调试的关键工具。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>前往上一页/下一页</strong></td>
+<td style="text-align:left"><code>Command</code> + <code>[</code> 或 <code>Command</code> + <code>]</code></td>
+<td style="text-align:left"><code>Alt</code> + <code>左箭头</code> / <code>右箭头</code></td>
+<td style="text-align:left">在浏览器浏览历史中前进后退。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>显示/隐藏书签边栏</strong></td>
+<td style="text-align:left"><code>Control</code> + <code>Command</code> + <code>1</code> (在Safari中)</td>
+<td style="text-align:left"><code>Ctrl</code> + <code>Shift</code> + <code>B</code></td>
+<td style="text-align:left">快速访问你的书签。</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="键盘修饰键映射-对于windows键盘"><span aria-hidden="true" class="anchor-alias" id="sec-08"></span>键盘修饰键映射 (对于Windows键盘)</h2>
+<p>如果你在Mac上使用标准的Windows键盘（如大部分机械键盘），键位会有些不同，但完全可用。你可以在 <strong>系统设置 &gt; 键盘 &gt; 键盘快捷键 &gt; 修饰键</strong> 中重新映射，但默认的对应关系如下：</p>
+<ul>
+<li><strong><code>Win</code>键 → <code>Command</code> (⌘) 键</strong></li>
+<li><strong><code>Alt</code>键 → <code>Option</code> (⌥) 键</strong></li>
+</ul>
+<p><strong>这意味着</strong>：当你看到快捷键是<code>Command</code>+<code>C</code>时，就按下键盘上的<code>Win</code>键和<code>C</code>键；当你看到<code>Option</code>+<code>Command</code>+<code>D</code>时，就按下<code>Alt</code>+<code>Win</code>+<code>D</code>。右上角的<code>Delete</code>键功能不变。</p>
+<h2 id="补充窗口调度finder-与截图"><span aria-hidden="true" class="anchor-alias" id="sec-09"></span>补充：窗口调度、Finder 与截图</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>快捷键</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mission Control</td>
+<td><code>Control + ↑</code></td>
+<td>展示窗口与桌面，依系统设置</td>
+</tr>
+<tr>
+<td>App Exposé</td>
+<td><code>Control + ↓</code></td>
+<td>展示当前应用的窗口，依设置</td>
+</tr>
+<tr>
+<td>切换桌面</td>
+<td><code>Control + ←/→</code></td>
+<td>在 Spaces 间移动</td>
+</tr>
+<tr>
+<td>最小化当前窗口</td>
+<td><code>Command + M</code></td>
+<td>不等于退出</td>
+</tr>
+<tr>
+<td>隐藏其他应用</td>
+<td><code>Option + Command + H</code></td>
+<td>当前应用保留</td>
+</tr>
+<tr>
+<td>注销（确认）</td>
+<td><code>Shift + Command + Q</code></td>
+<td>先保存文档</td>
+</tr>
+<tr>
+<td>注销（不确认）</td>
+<td><code>Option + Shift + Command + Q</code></td>
+<td>可能丢失未保存内容，谨慎</td>
+</tr>
+<tr>
+<td>Finder 重命名</td>
+<td>Return</td>
+<td>选中文件后按回车</td>
+</tr>
+<tr>
+<td>Finder 视图</td>
+<td><code>Command + 1/2/3/4</code></td>
+<td>图标/列表/分栏/画廊</td>
+</tr>
+<tr>
+<td>Finder 历史</td>
+<td><code>Command + [ / ]</code></td>
+<td>后退/前进</td>
+</tr>
+<tr>
+<td>Finder 下载目录</td>
+<td><code>Option + Command + L</code></td>
+<td>快速定位下载</td>
+</tr>
+<tr>
+<td>Finder 应用程序</td>
+<td><code>Shift + Command + A</code></td>
+<td>打开 Applications</td>
+</tr>
+<tr>
+<td>显示路径栏</td>
+<td><code>Option + Command + P</code></td>
+<td>查看所在目录层级</td>
+</tr>
+<tr>
+<td>新建 Finder 标签</td>
+<td><code>Command + T</code></td>
+<td>同一窗口浏览多个目录</td>
+</tr>
+<tr>
+<td>复制文件路径</td>
+<td><code>Option + Command + C</code></td>
+<td>Finder 选中文件时</td>
+</tr>
+<tr>
+<td>剪贴板截图</td>
+<td>截图组合再加 <code>Control</code></td>
+<td>例如 <code>Control + Shift + Command + 4</code></td>
+</tr>
+<tr>
+<td>强制退出</td>
+<td><code>Option + Command + Esc</code></td>
+<td>优先正常退出，避免丢失未保存内容</td>
+</tr>
+</tbody>
+</table>
+<h3 id="窗口平铺与启动选项"><span aria-hidden="true" class="anchor-alias" id="sec-10"></span>窗口平铺与启动选项</h3>
+<p>较新 macOS 的窗口菜单提供移动、平铺及缩放选项；不同系统版本、显示器布局和第三方窗口工具的快捷键有差异，请查看应用的“窗口”菜单及系统设置→键盘→键盘快捷键。不要将 <code>Command + F</code> 当作通用全屏键，它在多数应用用于查找。</p>
+<p>恢复模式并非所有 Mac 都用 <code>Command + R</code>：Intel Mac 通常在启动时按住该组合；Apple Silicon Mac 应先关机，再按住电源键直至启动选项出现，选择“选项”。普通运行状态长按电源可能强制关机。</p>
+<h2 id="补充浏览器与输入法"><span aria-hidden="true" class="anchor-alias" id="sec-11"></span>补充：浏览器与输入法</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>快捷键</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新建标签 / 关闭标签</td>
+<td><code>Command + T / W</code></td>
+<td>Safari、Chrome、Edge 常用</td>
+</tr>
+<tr>
+<td>恢复关闭的标签</td>
+<td><code>Shift + Command + T</code></td>
+<td>依浏览器历史和隐私模式而定</td>
+</tr>
+<tr>
+<td>地址栏</td>
+<td><code>Command + L</code></td>
+<td>URL 或搜索</td>
+</tr>
+<tr>
+<td>新建隐私浏览窗口</td>
+<td><code>Shift + Command + N</code></td>
+<td>Safari、Chrome、Edge</td>
+</tr>
+<tr>
+<td>下一个/上一个标签</td>
+<td><code>Control + Tab</code> / <code>Control + Shift + Tab</code></td>
+<td>依浏览器</td>
+</tr>
+<tr>
+<td>查找下一项/上一项</td>
+<td><code>Command + G</code> / <code>Shift + Command + G</code></td>
+<td>查找状态下</td>
+</tr>
+<tr>
+<td>添加书签</td>
+<td><code>Command + D</code></td>
+<td>浏览器页面</td>
+</tr>
+<tr>
+<td>切换输入法</td>
+<td><code>Control + Space</code></td>
+<td>依输入源设置；Fn/地球仪键也可设为切换</td>
+</tr>
+<tr>
+<td>粘贴无格式</td>
+<td>应用菜单中的“粘贴纯文本”或“粘贴并匹配样式”</td>
+<td>组合键因应用不同；勿机械套用</td>
+</tr>
+</tbody>
+</table>
+<p>Safari 开发者工具可能需要在 Safari 设置的“高级”中启用开发者功能；Chrome/Edge 的 DevTools 通常可用 <code>Option + Command + I</code>。网页强制刷新不等于清空全部网站数据。</p>
+<h2 id="应用内快捷键与冲突排查"><span aria-hidden="true" class="anchor-alias" id="sec-12"></span>应用内快捷键与冲突排查</h2>
+<ul>
+<li>打开应用菜单，查看命令右侧的实际快捷键。系统级绑定不一定在编辑器、游戏、远程桌面中生效。</li>
+<li>VS Code 用 <code>Command + Shift + P</code> 打开命令面板，用 <code>Command + K</code> 后 <code>Command + S</code> 打开键盘快捷方式。JetBrains 系列可在 Settings → Keymap 中搜索动作，不同 IDE 和键位方案可能有差异。</li>
+<li>若组合键被 Spotlight、输入法、截图工具等抢占，在系统设置 → 键盘 → 键盘快捷键检查冲突。改变应用快捷键时先确定菜单标题和作用范围。</li>
+<li>Finder 的“快速查看”只是预览，真正打开文件用 <code>Command + O</code>；Windows 到 Mac 的迁移中尤其要区分移动、复制与退出应用。</li>
+</ul>
+<h2 id="官方参考与版本核验"><span aria-hidden="true" class="anchor-alias" id="sec-13"></span>官方参考与版本核验</h2>
+<ul>
+<li><a href="https://support.apple.com/en-sg/102650">https://support.apple.com/en-sg/102650</a></li>
+<li><a href="https://support.apple.com/en-sg/102323">https://support.apple.com/en-sg/102323</a></li>
+<li><a href="https://support.apple.com/guide/mac-help/mchlp1034/mac">https://support.apple.com/guide/mac-help/mchlp1034/mac</a></li>
+</ul>
+</article>
+    <footer class="site-footer">知栈 · 个人知识库</footer>
+  </main>
+  <aside class="toc-sidebar" id="tocSidebar"><div class="toc-inner"><div class="toc-heading"><div><div class="toc-title">本页目录 <span>ON THIS PAGE</span></div><div class="toc-current" aria-live="off">正在阅读 <strong id="tocCurrent">—</strong></div></div><button class="side-collapse" id="tocClose" type="button" aria-label="收起本页目录" hidden>收起 ›</button></div><div class="toc-actions" id="tocActions"><button id="tocExpandAll" type="button">全部展开</button><button id="tocCollapseAll" type="button">全部收起</button></div><nav id="pageToc" aria-label="页内目录"></nav><div class="toc-foot">滚动正文，自动追踪所在章节</div></div></aside>
+</div>
+<div id="typePanel" class="type-panel" hidden>
+ <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
+ <label for="fontRange">正文字号 <output id="fontVal">19px</output></label>
+ <input id="fontRange" type="range" min="16" max="26" value="19" step="1">
+ <div class="small-scale"><span>A</span><span style="font-size:23px">A</span></div>
+ <label for="lineRange">行距 <output id="lineVal">1.85</output></label>
+ <input id="lineRange" type="range" min="1.5" max="2.15" value="1.85" step="0.05">
+ <div class="settings-row"><span>宽屏阅读</span><button id="wideToggle" class="switch-btn">开启</button></div>
+ <div class="settings-row"><span>夜间阅读</span><button id="themeSetting" class="switch-btn" type="button" aria-label="夜间阅读" aria-pressed="false">开启</button></div>
+ <button id="restoreDefaults" class="reset-button">恢复默认排版</button>
+</div>
+<div id="searchOverlay" class="search-overlay" hidden>
+ <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+  <div class="dialog-search"><span>⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="输入公式、章节名称、概念..." aria-label="搜索关键词"><kbd>Esc</kbd></div>
+  <div class="search-results" id="searchResults"><div class="search-empty">输入关键词后，可搜索整篇已导入的《气体动理论》正文。</div></div>
+  <div class="dialog-foot">支持中文关键词和章节定位 · 本地离线索引</div>
+ </div>
+</div>
+<div id="mobileShade" class="mobile-shade" hidden></div>
+<script type="application/json" id="tocData">[{"id": "macos-系统与应用快捷键手册", "level": 1, "title": "macOS 系统与应用快捷键手册", "html": "macOS 系统与应用快捷键手册"}, {"id": "核心差异速览从win到mac的关键转变", "level": 2, "title": "核心差异速览：从Win到Mac的关键转变", "html": "核心差异速览：从Win到Mac的关键转变"}, {"id": "通用编辑与系统快捷键", "level": 2, "title": "通用编辑与系统快捷键", "html": "通用编辑与系统快捷键"}, {"id": "系统与屏幕管理", "level": 2, "title": "系统与屏幕管理", "html": "系统与屏幕管理"}, {"id": "finder-访达-与文件管理", "level": 2, "title": "Finder (访达) 与文件管理", "html": "Finder (访达) 与文件管理"}, {"id": "文本编辑与导航", "level": 2, "title": "文本编辑与导航", "html": "文本编辑与导航"}, {"id": "特定应用场景-safariapp-store", "level": 2, "title": "特定应用场景 (Safari/App Store)", "html": "特定应用场景 (Safari/App Store)"}, {"id": "键盘修饰键映射-对于windows键盘", "level": 2, "title": "键盘修饰键映射 (对于Windows键盘)", "html": "键盘修饰键映射 (对于Windows键盘)"}, {"id": "补充窗口调度finder-与截图", "level": 2, "title": "补充：窗口调度、Finder 与截图", "html": "补充：窗口调度、Finder 与截图"}, {"id": "窗口平铺与启动选项", "level": 3, "title": "窗口平铺与启动选项", "html": "窗口平铺与启动选项"}, {"id": "补充浏览器与输入法", "level": 2, "title": "补充：浏览器与输入法", "html": "补充：浏览器与输入法"}, {"id": "应用内快捷键与冲突排查", "level": 2, "title": "应用内快捷键与冲突排查", "html": "应用内快捷键与冲突排查"}, {"id": "官方参考与版本核验", "level": 2, "title": "官方参考与版本核验", "html": "官方参考与版本核验"}]</script>
+</body></html>

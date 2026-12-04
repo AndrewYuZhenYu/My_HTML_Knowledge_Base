@@ -413,6 +413,29 @@ def transform(doc,batch,svg_map):
   heading['id']=slug if not count else f'{slug}-{count}'
   alias=soup.new_tag('span');alias['id']=f'sec-{i:02d}';alias['class']='anchor-alias';alias['aria-hidden']='true';heading.insert(0,alias)
   heads.append({'id':heading['id'],'level':int(heading.name[1]),'title':title,'html':title_html})
+ # Resolve Obsidian's same-page heading links in the generated page. Shell
+ # conditionals such as [[ -f file ]] remain ordinary code and text.
+ heading_targets={h['title']:h['id'] for h in heads}
+ wiki_heading=re.compile(r'\[\[#([^\]]+)\]\]')
+ for text_node in list(soup.find_all(string=wiki_heading)):
+  if text_node.find_parent(['pre','code','h1','h2','h3','h4','h5','h6']):continue
+  raw_text=str(text_node)
+  matches=list(wiki_heading.finditer(raw_text))
+  if not matches:continue
+  cursor=0
+  for match in matches:
+   if match.start()>cursor:text_node.insert_before(NavigableString(raw_text[cursor:match.start()]))
+   target,_,label=match.group(1).partition('|')
+   target=target.strip()
+   if target not in heading_targets:
+    batch.warnings.append(key+': missing heading target '+target)
+    text_node.insert_before(NavigableString(match.group(0)))
+   else:
+    link=soup.new_tag('a',href='#'+heading_targets[target]);link.string=label.strip() or target
+    text_node.insert_before(link)
+   cursor=match.end()
+  if cursor<len(raw_text):text_node.insert_before(NavigableString(raw_text[cursor:]))
+  text_node.extract()
  first=soup.find('h1')
  if first:
   links=f'<a href="{esc(map_output(doc).name)}">◈ 本章思维导图</a>'

@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>03 macOS终端与zsh命令手册 · 知栈</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hkb:theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" type="image/png" href="../../assets/brand-logo.png">
+<link rel="icon" type="image/svg+xml" href="../../assets/brand-favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/brand-logo.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script defer src="../../assets/search-data.js"></script>
+<script defer src="../../assets/app.js"></script>
+<script defer src="../../assets/code-copy.js"></script>
+</head>
+<body data-current="note">
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="返回知识库首页"><span class="brand-mark"><img src="../../assets/brand-logo.png" alt=""></span><span>知栈 <small>Knowledge Library</small></span></a>
+  <button class="top-search" id="openSearch" aria-label="搜索知识库"><span class="search-icon">⌕</span><span>搜索知识、公式与章节...</span><kbd>⌘ K</kbd></button>
+  <div class="toolbar">
+    <button class="icon-tool panel-tool" id="navToggle" title="收起课程导航" aria-label="收起课程导航" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 9h1M5.5 13h1"/></svg></button>
+    <button class="icon-tool panel-tool" id="tocToggle" title="收起本页目录" aria-label="收起本页目录" aria-controls="tocSidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M17.5 9h1M17.5 13h1"/></svg></button>
+    <button class="plain-tool" id="openTypography" title="调整字体与行距" aria-label="阅读设置" aria-controls="typePanel" aria-expanded="false">Aa <span class="tool-arrow">⌄</span></button>
+    <button class="icon-tool focus-tool" id="focusToggle" title="进入全屏阅读" aria-label="进入全屏阅读" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span id="focusLabel">全屏</span></button>
+    <button class="icon-tool theme-toggle" id="themeToggle" type="button" title="切换为夜间阅读" aria-label="切换为夜间阅读"><span class="theme-icon" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.7A8.7 8.7 0 0 1 8.3 3.5a8.8 8.8 0 1 0 12.2 12.2Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span></button>
+  </div>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-heading"><div class="side-caption">知识空间</div><button class="side-collapse" id="sidebarClose" type="button" aria-label="收起课程导航" hidden>收起 ‹</button></div>
+      <a class="nav-link nav-home" href="../../index.html"><span class="nav-icon">⌂</span> 总览</a>
+      <div class="side-caption second">我的课程</div>
+      <div class="nav-actions"><button id="navExpandAll" type="button">全部展开</button><button id="navCollapseAll" type="button">全部收起</button></div>
+      <details class="course-group" open><summary class="course-title"><span class="course-emoji">◉</span>大学物理<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/physics/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/physics/12-gas-theory.html"><span class="nav-dot"></span>第12章 气体动理论</a><a class="nav-sub nav-map" href="../../subjects/physics/12-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/12-lab.html"><span class="nav-dot"></span>交互函数实验室</a><a class="nav-sub" href="../../subjects/physics/13-thermodynamics.html"><span class="nav-dot"></span>第13章 热力学基础</a><a class="nav-sub nav-map" href="../../subjects/physics/13-thermodynamics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/14-oscillations.html"><span class="nav-dot"></span>第14章 振动</a><a class="nav-sub nav-map" href="../../subjects/physics/14-oscillations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/15-waves.html"><span class="nav-dot"></span>第15章 波动</a><a class="nav-sub nav-map" href="../../subjects/physics/15-waves-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/17-wave-optics.html"><span class="nav-dot"></span>第17章 波动光学</a><a class="nav-sub nav-map" href="../../subjects/physics/17-wave-optics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/18-polarization.html"><span class="nav-dot"></span>光的偏振（§17-6）</a><a class="nav-sub nav-map" href="../../subjects/physics/18-polarization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">∫</span>微积分<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/calculus/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/calculus/calculus.html"><span class="nav-dot"></span>高等数学与微积分总笔记</a><a class="nav-sub nav-map" href="../../subjects/calculus/calculus-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▧</span>线性代数<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/linear-algebra/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/linear-algebra/linear-algebra.html"><span class="nav-dot"></span>线性代数与高等代数总笔记</a><a class="nav-sub nav-map" href="../../subjects/linear-algebra/linear-algebra-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◈</span>概率论<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/probability/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/probability/probability-statistics.html"><span class="nav-dot"></span>概率论与数理统计总笔记</a><a class="nav-sub nav-map" href="../../subjects/probability/probability-statistics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◇</span>离散数学<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/discrete-math/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/discrete-math/01-propositional-logic.html"><span class="nav-dot"></span>第1讲 命题逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/01-propositional-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/02-equivalence.html"><span class="nav-dot"></span>第2讲 逻辑等值式与完备集</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/02-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/03-normal-forms.html"><span class="nav-dot"></span>第3讲 范式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/03-normal-forms-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-inference.html"><span class="nav-dot"></span>第4讲 推理与有效性</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/05-natural-deduction.html"><span class="nav-dot"></span>第5讲 自然推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/05-natural-deduction-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-05-inference-review.html"><span class="nav-dot"></span>推理与自然推理综合复习</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-05-inference-review-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/06-first-order-logic.html"><span class="nav-dot"></span>一阶逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/06-first-order-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/07-first-order-equivalence.html"><span class="nav-dot"></span>一阶逻辑等值式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/07-first-order-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/08-predicate-inference.html"><span class="nav-dot"></span>谓词逻辑推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/08-predicate-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/09-sets.html"><span class="nav-dot"></span>集合的基本概念</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/09-sets-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/10-set-operations.html"><span class="nav-dot"></span>集合运算与计数</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/10-set-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/11-set-identities.html"><span class="nav-dot"></span>集合恒等式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/11-set-identities-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/12-ordered-pairs-relations.html"><span class="nav-dot"></span>序偶与笛卡尔积、二元关系</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/12-ordered-pairs-relations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/13-relation-properties.html"><span class="nav-dot"></span>二元关系的运算与性质</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/13-relation-properties-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/14-relation-operations.html"><span class="nav-dot"></span>关系的运算（补充讲义）</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/14-relation-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▦</span>数据结构<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/data-structures/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/data-structures/02-linear-lists.html"><span class="nav-dot"></span>第2章 线性表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/02-linear-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/03-stacks-queues.html"><span class="nav-dot"></span>第3章 栈和队列</a><a class="nav-sub nav-map" href="../../subjects/data-structures/03-stacks-queues-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/04-strings.html"><span class="nav-dot"></span>第4章 串</a><a class="nav-sub nav-map" href="../../subjects/data-structures/04-strings-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/05-arrays-generalized-lists.html"><span class="nav-dot"></span>第5章 数组和广义表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/05-arrays-generalized-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/06-trees.html"><span class="nav-dot"></span>第6章 树和二叉树</a><a class="nav-sub nav-map" href="../../subjects/data-structures/06-trees-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/07-graphs.html"><span class="nav-dot"></span>第7章 图</a><a class="nav-sub nav-map" href="../../subjects/data-structures/07-graphs-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/09-search.html"><span class="nav-dot"></span>第9章 查找</a><a class="nav-sub nav-map" href="../../subjects/data-structures/09-search-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/10-sorting.html"><span class="nav-dot"></span>第10章 内部排序与外部排序</a><a class="nav-sub nav-map" href="../../subjects/data-structures/10-sorting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌘</span>面向对象 C++<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/cpp-oop/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/cpp-oop/05-friends-organization.html"><span class="nav-dot"></span>第5讲 友元与程序组织</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/05-friends-organization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/06-overloading-conversion.html"><span class="nav-dot"></span>第6讲 重载与类型转换</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/06-overloading-conversion-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/07-inheritance.html"><span class="nav-dot"></span>第7讲 继承与派生类</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/07-inheritance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/08-polymorphism.html"><span class="nav-dot"></span>第8讲 多态性与虚函数</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/08-polymorphism-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/09-templates.html"><span class="nav-dot"></span>第9讲 模板与类属机制</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/09-templates-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/10-libraries-modules.html"><span class="nav-dot"></span>第10讲 库与模块开发基础</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/10-libraries-modules-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/11-stl.html"><span class="nav-dot"></span>第11讲 泛型算法与标准容器</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/11-stl-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌨</span>计算机命令与快捷键手册<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/computer-handbook/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/computer-handbook/01-Git与GitHub操作手册.html"><span class="nav-dot"></span>01 Git与GitHub操作手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/01-Git与GitHub操作手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册.html"><span class="nav-dot"></span>02 Windows CMD与系统命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub active" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册.html"><span class="nav-dot"></span>03 macOS终端与zsh命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册.html"><span class="nav-dot"></span>04 macOS系统与应用快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册.html"><span class="nav-dot"></span>05 iPadOS外接键盘与效率手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册.html"><span class="nav-dot"></span>06 Microsoft365跨平台快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册.html"><span class="nav-dot"></span>07 编程命名规范与项目命名手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/08-linux-commands.html"><span class="nav-dot"></span>Linux 命令与系统管理手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/08-linux-commands-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◎</span>社会科学 · 认知拓展<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/social-sciences/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/social-sciences/01-world-law.html"><span class="nav-dot"></span>世界法学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/01-world-law-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/02-political-science.html"><span class="nav-dot"></span>政治学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/02-political-science-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/03-economics.html"><span class="nav-dot"></span>经济学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/03-economics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/04-finance.html"><span class="nav-dot"></span>金融学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/04-finance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/05-investing.html"><span class="nav-dot"></span>股票投资与证券交易</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/05-investing-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/06-accounting.html"><span class="nav-dot"></span>会计学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/06-accounting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/07-management.html"><span class="nav-dot"></span>管理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/07-management-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/08-psychology.html"><span class="nav-dot"></span>心理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/08-psychology-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+    </div>
+  </aside>
+  <main class="page-main article-surface" id="mainContent">
+    <div class="reading-head"><div class="eyebrow">计算机命令与快捷键手册 · 完整讲义</div><h1 class="page-title">03 macOS终端与zsh命令手册</h1><p class="page-deck">按照原始 Markdown 完整保留正文层次、公式和语义提示块。</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/computer-handbook/03 macOS终端与zsh命令手册.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="03-macOS终端与zsh命令手册-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="macos-终端与-zsh-命令手册"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>macOS 终端与 zsh 命令手册</h1>
+<p>macOS 使用 Darwin/Unix 工具链；Catalina 及以后新建账户默认 Shell 通常为 zsh。Terminal、iTerm2、VS Code 终端只是入口，具体命令由所选 Shell 解释。许多命令与 Linux 相似，但 BSD <code>sed</code>、<code>date</code>、<code>stat</code> 等参数不能一概套用 GNU 教程。</p>
+<h2 id="0-先建立安全的命令行习惯"><span aria-hidden="true" class="anchor-alias" id="sec-02"></span>0. 先建立安全的命令行习惯</h2>
+<div class="code-panel" data-language="zsh"><div class="code-panel-toolbar"><span class="code-panel-language">ZSH</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-zsh">pwd
+printf '%s\n' "$SHELL"
+mkdir -p ~/Documents/terminal-practice
+cd ~/Documents/terminal-practice
+printf 'Hello\n' &gt; hello.txt
+ls -la
+cat hello.txt
+</code></pre></div>
+<p><code>~</code> 是主目录，<code>.</code> 是当前目录，<code>..</code> 是上级。<code>/</code> 是整个文件系统的根。路径含空格使用双引号，例如 <code>cd "$HOME/My Projects"</code>；变量也应加引号，避免被解释成多个参数。<code>"~/Documents"</code> 不会展开波浪号，应用 <code>"$HOME/Documents"</code>。</p>
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">执行前检查</div><div class="callout-content">
+
+<p><code>rm</code> 默认不进废纸篓；<code>rm -rf</code>、<code>diskutil eraseDisk</code>、递归修改权限和 <code>rsync --delete</code> 有数据风险。先 <code>pwd</code>、<code>ls</code>，必要时备份。不要复制来源不明的 <code>curl ... | sh</code> 安装命令。</p>
+</div></aside>
+<h2 id="一文件与目录管理"><span aria-hidden="true" class="anchor-alias" id="sec-03"></span>一、文件与目录管理</h2>
+<p>这些是与 Linux 通用的基础命令，用于日常文件浏览、创建、删除和查找。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">命令</th>
+<th style="text-align:left">功能说明</th>
+<th style="text-align:left">使用示例</th>
+<th style="text-align:left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>ls</code></strong></td>
+<td style="text-align:left">列出目录内容</td>
+<td style="text-align:left"><code>ls</code>&lt;br&gt;<code>ls -la</code>（显示隐藏文件及详细信息）&lt;br&gt;<code>ls -lh</code>（人类可读的文件大小）</td>
+<td style="text-align:left"><code>-a</code> 显示隐藏文件，<code>-l</code> 长格式，<code>-h</code> 易读大小</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>cd</code></strong></td>
+<td style="text-align:left">切换当前目录</td>
+<td style="text-align:left"><code>cd /Users/xxx/Documents</code>&lt;br&gt;<code>cd ..</code>（返回上级）&lt;br&gt;<code>cd ~</code>（返回用户主目录）&lt;br&gt;<code>cd -</code>（返回上一个目录）</td>
+<td style="text-align:left"><code>~</code> 代表当前用户的主目录 <code>/Users/用户名</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>pwd</code></strong></td>
+<td style="text-align:left">显示当前工作目录的完整路径</td>
+<td style="text-align:left"><code>pwd</code></td>
+<td style="text-align:left">Print Working Directory</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>mkdir</code></strong></td>
+<td style="text-align:left">创建新目录</td>
+<td style="text-align:left"><code>mkdir MyFolder</code>&lt;br&gt;<code>mkdir -p a/b/c</code>（递归创建多级目录）</td>
+<td style="text-align:left"><code>-p</code> 自动创建父级目录</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>rmdir</code></strong></td>
+<td style="text-align:left">删除空目录</td>
+<td style="text-align:left"><code>rmdir emptyFolder</code></td>
+<td style="text-align:left">只能删除空目录</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>rm</code></strong></td>
+<td style="text-align:left">删除文件或目录</td>
+<td style="text-align:left"><code>rm file.txt</code>&lt;br&gt;<code>rm -rf folder/</code>（强制递归删除）&lt;br&gt;<code>rm -i *.txt</code>（逐个确认删除）</td>
+<td style="text-align:left"><strong>⚠️ 谨慎使用 <code>-rf</code>，不可恢复</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>cp</code></strong></td>
+<td style="text-align:left">复制文件或目录</td>
+<td style="text-align:left"><code>cp src.txt dest.txt</code>&lt;br&gt;<code>cp -r folder/ backup/</code>（递归复制目录）&lt;br&gt;<code>cp -a src/ dst/</code>（保留属性完整复制）</td>
+<td style="text-align:left"><code>-r</code> 递归，<code>-a</code> 归档模式</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>mv</code></strong></td>
+<td style="text-align:left">移动或重命名文件/目录</td>
+<td style="text-align:left"><code>mv old.txt new.txt</code>（重命名）&lt;br&gt;<code>mv file.txt ~/Documents/</code>（移动）</td>
+<td style="text-align:left">同盘移动极快（只改元数据）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>touch</code></strong></td>
+<td style="text-align:left">创建空文件或更新文件时间戳</td>
+<td style="text-align:left"><code>touch newfile.txt</code>&lt;br&gt;<code>touch -t 202501011200 file.txt</code>（指定时间戳）</td>
+<td style="text-align:left">文件已存在时只更新时间戳</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>cat</code></strong></td>
+<td style="text-align:left">查看/拼接文件内容</td>
+<td style="text-align:left"><code>cat file.txt</code>&lt;br&gt;<code>cat a.txt b.txt &gt; c.txt</code>（合并文件）</td>
+<td style="text-align:left">适合小文件</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>less</code></strong></td>
+<td style="text-align:left">分页查看文件内容</td>
+<td style="text-align:left"><code>less large.log</code>&lt;br&gt;<code>less -N file.txt</code>（显示行号）</td>
+<td style="text-align:left">按 <code>q</code> 退出，<code>/</code> 搜索，<code>n</code> 下一个</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>head</code></strong> / <strong><code>tail</code></strong></td>
+<td style="text-align:left">查看文件头/尾部</td>
+<td style="text-align:left"><code>head -n 20 file.txt</code>（前20行）&lt;br&gt;<code>tail -f app.log</code>（实时追踪日志）</td>
+<td style="text-align:left"><code>tail -f</code> 极常用，<code>Ctrl+C</code> 退出</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>ln</code></strong></td>
+<td style="text-align:left">创建链接</td>
+<td style="text-align:left"><code>ln -s /path/to/target linkname</code>（软链接）&lt;br&gt;<code>ln target hardlink</code>（硬链接）</td>
+<td style="text-align:left">macOS 也支持 Finder 的"替身"（Alias），与软链接不同</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>open</code></strong></td>
+<td style="text-align:left">用默认应用打开文件/目录/URL</td>
+<td style="text-align:left"><code>open .</code>（在 Finder 中打开当前目录）&lt;br&gt;<code>open -a "Visual Studio Code" file.txt</code>&lt;br&gt;<code>open https://google.com</code></td>
+<td style="text-align:left"><strong>macOS 特有命令</strong>，非常实用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>find</code></strong></td>
+<td style="text-align:left">搜索文件</td>
+<td style="text-align:left"><code>find . -name "*.txt"</code>&lt;br&gt;<code>find . -type d -name "node_modules"</code>&lt;br&gt;<code>find . -mtime -7</code>（最近7天修改的文件）</td>
+<td style="text-align:left">功能强大，配合 <code>-exec</code> 可执行操作</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>mdfind</code></strong></td>
+<td style="text-align:left">Spotlight 搜索（按内容/元数据）</td>
+<td style="text-align:left"><code>mdfind "kind:pdf"</code>&lt;br&gt;<code>mdfind -name "报告"</code>&lt;br&gt;<code>mdfind -onlyin ~/Documents "关键词"</code></td>
+<td style="text-align:left"><strong>macOS 特有</strong>，比 <code>find</code> 更快（基于索引）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>fd</code></strong></td>
+<td style="text-align:left">更快的文件搜索（需 brew 安装）</td>
+<td style="text-align:left"><code>fd pattern</code>&lt;br&gt;<code>fd -e txt</code>（按扩展名）&lt;br&gt;<code>fd --type d</code>（只搜目录）</td>
+<td style="text-align:left">需要预先安装 <code>fd</code>；搜索默认可能忽略隐藏文件和 ignore 规则</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="二文件内容处理"><span aria-hidden="true" class="anchor-alias" id="sec-04"></span>二、文件内容处理</h2>
+<p>查看、搜索、编辑文件内容的常用命令。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">命令</th>
+<th style="text-align:left">功能说明</th>
+<th style="text-align:left">使用示例</th>
+<th style="text-align:left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>grep</code></strong></td>
+<td style="text-align:left">文本搜索（支持正则）</td>
+<td style="text-align:left"><code>grep "error" app.log</code>&lt;br&gt;<code>grep -R "TODO" ./src/</code>（递归搜索）&lt;br&gt;<code>grep -i -n "warning" *.log</code>（忽略大小写+行号）</td>
+<td style="text-align:left"><code>-v</code> 反向匹配，<code>-c</code> 计数，<code>-A/-B</code> 上下文行</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>ripgrep</code> (rg)</strong></td>
+<td style="text-align:left">极快的文本搜索（需 brew）</td>
+<td style="text-align:left"><code>rg "pattern"</code>&lt;br&gt;<code>rg -t py "import"</code>（只搜 Python 文件）&lt;br&gt;<code>rg --hidden "TODO"</code></td>
+<td style="text-align:left"><code>brew install ripgrep</code>，默认遵循 .gitignore 等规则，并跳过多数隐藏文件</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>wc</code></strong></td>
+<td style="text-align:left">统计行数/单词数/字节数</td>
+<td style="text-align:left"><code>wc -l file.txt</code>（行数）&lt;br&gt;<code>wc -w file.txt</code>（单词数）&lt;br&gt;<code>wc -c file.txt</code>（字节数）</td>
+<td style="text-align:left">常配合管道使用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sort</code></strong></td>
+<td style="text-align:left">排序文本行</td>
+<td style="text-align:left"><code>sort file.txt</code>&lt;br&gt;<code>sort -n numbers.txt</code>（按数值排序）&lt;br&gt;<code>sort -u file.txt</code>（去重排序）</td>
+<td style="text-align:left"><code>-r</code> 逆序，<code>-k</code> 按列排序</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>uniq</code></strong></td>
+<td style="text-align:left">合并相邻重复行</td>
+<td style="text-align:left"><code>sort file.txt</code> 后再接 <code>uniq -c</code></td>
+<td style="text-align:left">不排序也能处理相邻重复，但不是全局去重</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>cut</code></strong></td>
+<td style="text-align:left">按列截取文本</td>
+<td style="text-align:left"><code>cut -d',' -f1,3 data.csv</code>（简单逗号分隔文本取第1、3字段；不适用于含引号和嵌入逗号的完整 CSV）&lt;br&gt;<code>cut -c1-10 file.txt</code>（每行前10字符）</td>
+<td style="text-align:left"><code>-d</code> 分隔符，<code>-f</code> 字段</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sed</code></strong></td>
+<td style="text-align:left">流编辑器，文本替换处理</td>
+<td style="text-align:left"><code>sed 's/old/new/g' file.txt</code>（全局替换）&lt;br&gt;<code>sed -i '' 's/foo/bar/g' *.txt</code>（原地替换）</td>
+<td style="text-align:left"><strong>macOS 注意：使用 BSD sed 的 <code>-i ''</code> 表示无备份；也可给出备份后缀</strong>（与 Linux 不同）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>awk</code></strong></td>
+<td style="text-align:left">强大的文本处理语言</td>
+<td style="text-align:left"><code>awk '{print $1, $3}' data.txt</code>&lt;br&gt;<code>awk -F',' '{sum+=$2} END{print sum}' data.csv</code></td>
+<td style="text-align:left">适合规则分隔的文本；复杂 CSV 用专门解析器</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>diff</code></strong></td>
+<td style="text-align:left">比较两个文件的差异</td>
+<td style="text-align:left"><code>diff file1.txt file2.txt</code>&lt;br&gt;<code>diff -r dir1/ dir2/</code>（递归比较目录）</td>
+<td style="text-align:left">输出格式可选 <code>-u</code>（unified）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>vim</code></strong> / <strong><code>nano</code></strong></td>
+<td style="text-align:left">终端文本编辑器</td>
+<td style="text-align:left"><code>vim file.txt</code>&lt;br&gt;<code>nano file.txt</code></td>
+<td style="text-align:left">macOS 自带 vim 和 nano</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="三系统信息与管理"><span aria-hidden="true" class="anchor-alias" id="sec-05"></span>三、系统信息与管理</h2>
+<p>查询 macOS 系统状态、硬件信息、进程管理。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">命令</th>
+<th style="text-align:left">功能说明</th>
+<th style="text-align:left">使用示例</th>
+<th style="text-align:left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>uname</code></strong></td>
+<td style="text-align:left">显示系统信息</td>
+<td style="text-align:left"><code>uname -a</code>（全部信息）&lt;br&gt;<code>uname -m</code>（硬件架构，如 arm64）&lt;br&gt;<code>uname -r</code>（内核版本）</td>
+<td style="text-align:left">macOS 返回 Darwin 内核版本</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sw_vers</code></strong></td>
+<td style="text-align:left">显示 macOS 版本信息</td>
+<td style="text-align:left"><code>sw_vers</code>&lt;br&gt;<code>sw_vers -productVersion</code>（仅版本号）</td>
+<td style="text-align:left"><strong>macOS 特有</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>system_profiler</code></strong></td>
+<td style="text-align:left">详细系统报告</td>
+<td style="text-align:left"><code>system_profiler SPHardwareDataType</code>（硬件概览）&lt;br&gt;<code>system_profiler SPDisplaysDataType</code>（显示器信息）&lt;br&gt;<code>system_profiler SPSoftwareDataType</code>（软件信息）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，相当于"系统信息"App</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sysctl</code></strong></td>
+<td style="text-align:left">读取/设置内核参数</td>
+<td style="text-align:left"><code>sysctl -a \| grep cpu</code>（CPU 相关信息）&lt;br&gt;<code>sysctl hw.memsize</code>（物理内存大小）&lt;br&gt;<code>sysctl machdep.cpu.brand_string</code>（若系统提供该键）</td>
+<td style="text-align:left">大量硬件信息可通过此命令获取</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>top</code></strong></td>
+<td style="text-align:left">实时查看进程和系统资源</td>
+<td style="text-align:left"><code>top</code>&lt;br&gt;<code>top -u -s 5</code>（每5秒刷新按CPU排序）</td>
+<td style="text-align:left">按 <code>q</code> 退出，<code>?</code> 查看帮助</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>htop</code></strong></td>
+<td style="text-align:left">增强版进程管理器（需 brew）</td>
+<td style="text-align:left"><code>htop</code></td>
+<td style="text-align:left"><code>brew install htop</code>，界面更友好</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>ps</code></strong></td>
+<td style="text-align:left">显示当前进程状态</td>
+<td style="text-align:left"><code>ps aux</code>（所有用户所有进程）&lt;br&gt;<code>ps aux \| grep chrome</code>（查找特定进程）</td>
+<td style="text-align:left"><code>a</code>所有用户，<code>u</code>用户格式，<code>x</code>无终端进程</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>kill</code></strong></td>
+<td style="text-align:left">向进程发送信号</td>
+<td style="text-align:left"><code>kill -TERM 1234</code>；<code>kill -KILL 1234</code>（最后手段）</td>
+<td style="text-align:left">TERM 可让进程自行收尾但不保证；KILL 无法清理，先确认 PID</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>lsof</code></strong></td>
+<td style="text-align:left">列出打开的文件/端口</td>
+<td style="text-align:left"><code>lsof -i :8080</code>（查看占用8080端口的进程）&lt;br&gt;<code>lsof -p 1234</code>（某进程打开的文件）&lt;br&gt;<code>lsof -u $(whoami)</code>（当前用户打开的文件）</td>
+<td style="text-align:left">排查端口占用时最常用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>du</code></strong></td>
+<td style="text-align:left">磁盘用量统计</td>
+<td style="text-align:left"><code>du -sh *</code>（当前目录各文件/夹大小）&lt;br&gt;<code>du -sh .</code>（当前目录总大小）&lt;br&gt;<code>du -d 1 -h ~/</code>（主目录一级子目录大小）</td>
+<td style="text-align:left"><code>-s</code> 汇总，<code>-h</code> 人类可读</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>df</code></strong></td>
+<td style="text-align:left">磁盘空间查看</td>
+<td style="text-align:left"><code>df -h</code>（已挂载磁盘的可用空间）</td>
+<td style="text-align:left"><code>-h</code> 人类可读格式</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>ncdu</code></strong></td>
+<td style="text-align:left">交互式磁盘用量分析（需 brew）</td>
+<td style="text-align:left"><code>ncdu ~/</code></td>
+<td style="text-align:left"><code>brew install ncdu</code>，比 <code>du</code> 直观</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>diskutil</code></strong></td>
+<td style="text-align:left">磁盘管理工具</td>
+<td style="text-align:left"><code>diskutil list</code>（列出所有磁盘和分区）&lt;br&gt;<code>diskutil info /</code>（根卷信息）&lt;br&gt;<code>diskutil verifyVolume /</code>（验证磁盘）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，相当于"磁盘工具"App 的命令行版</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>vm_stat</code></strong></td>
+<td style="text-align:left">查看虚拟内存统计</td>
+<td style="text-align:left"><code>vm_stat</code>&lt;br&gt;<code>vm_stat 1</code>（每秒刷新）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，类似 Linux 的 <code>vmstat</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>pmset</code></strong></td>
+<td style="text-align:left">电源管理设置</td>
+<td style="text-align:left"><code>pmset -g</code>（查看当前电源设置）&lt;br&gt;<code>pmset -g batt</code>（电池状态）&lt;br&gt;<code>pmset sleepnow</code>（立即睡眠）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，<code>caffeinate</code> 可阻止睡眠</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>caffeinate</code></strong></td>
+<td style="text-align:left">阻止系统睡眠</td>
+<td style="text-align:left"><code>caffeinate -i make</code>（编译期间禁止空闲睡眠）&lt;br&gt;<code>caffeinate -d -t 3600</code>（禁止显示器休眠1小时）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，运行长时间任务时很有用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>nettop</code></strong></td>
+<td style="text-align:left">实时网络流量监控</td>
+<td style="text-align:left"><code>nettop -m tcp</code>（只看TCP连接）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，按 <code>q</code> 退出</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>hostname</code></strong></td>
+<td style="text-align:left">显示/设置主机名</td>
+<td style="text-align:left"><code>hostname</code>&lt;br&gt;<code>sudo scutil --set HostName "my-mac"</code></td>
+<td style="text-align:left">也用于网络识别</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="四网络相关命令"><span aria-hidden="true" class="anchor-alias" id="sec-06"></span>四、网络相关命令</h2>
+<p>网络诊断、配置和测试的必备命令。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">命令</th>
+<th style="text-align:left">功能说明</th>
+<th style="text-align:left">使用示例</th>
+<th style="text-align:left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>ifconfig</code></strong></td>
+<td style="text-align:left">查看/配置网络接口</td>
+<td style="text-align:left"><code>ifconfig</code>&lt;br&gt;<code>ifconfig en0</code>（查看 Wi-Fi 接口详情）</td>
+<td style="text-align:left">接口名称因机型、扩展坞及配置而异，用 <code>networksetup -listallhardwareports</code> 确认</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>networksetup</code></strong></td>
+<td style="text-align:left">管理网络配置</td>
+<td style="text-align:left"><code>networksetup -listallhardwareports</code>（列出所有网络接口）&lt;br&gt;<code>networksetup -getdnsservers Wi-Fi</code>（查看DNS）&lt;br&gt;<code>sudo networksetup -setdnsservers Wi-Fi 8.8.8.8</code>（设置DNS）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，命令行版"网络"偏好设置</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>ping</code></strong></td>
+<td style="text-align:left">测试网络连通性</td>
+<td style="text-align:left"><code>ping google.com</code>&lt;br&gt;<code>ping -c 4 8.8.8.8</code>（发送4个包后停止）</td>
+<td style="text-align:left">macOS 默认持续 ping，<code>-c</code> 指定次数</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>traceroute</code></strong></td>
+<td style="text-align:left">追踪网络路径</td>
+<td style="text-align:left"><code>traceroute google.com</code>&lt;br&gt;<code>traceroute -n 8.8.8.8</code>（不解析主机名）</td>
+<td style="text-align:left">对应 Windows 的 <code>tracert</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>nslookup</code></strong> / <strong><code>dig</code></strong></td>
+<td style="text-align:left">DNS 查询工具</td>
+<td style="text-align:left"><code>nslookup google.com</code>&lt;br&gt;<code>dig google.com</code>（更详细）&lt;br&gt;<code>dig -x 8.8.8.8</code>（反向查询）</td>
+<td style="text-align:left"><code>dig</code> 信息更丰富</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>curl</code></strong></td>
+<td style="text-align:left">发送 HTTP 请求/下载文件</td>
+<td style="text-align:left"><code>curl https://api.example.com</code>&lt;br&gt;<code>curl -O https://example.com/file.zip</code>（下载）&lt;br&gt;<code>curl -X POST -d '{"key":"val"}' https://api.example.com</code></td>
+<td style="text-align:left">功能极强，支持多种协议</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>wget</code></strong></td>
+<td style="text-align:left">下载文件（需 brew）</td>
+<td style="text-align:left"><code>wget https://example.com/file.zip</code></td>
+<td style="text-align:left"><code>brew install wget</code>，支持递归下载</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>ssh</code></strong></td>
+<td style="text-align:left">远程登录</td>
+<td style="text-align:left"><code>ssh user@192.168.1.1</code>&lt;br&gt;<code>ssh -i ~/.ssh/key user@host</code>（指定私钥）&lt;br&gt;<code>ssh -p 2222 user@host</code>（指定端口）</td>
+<td style="text-align:left">macOS 自带 OpenSSH</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>scp</code></strong></td>
+<td style="text-align:left">远程文件拷贝</td>
+<td style="text-align:left"><code>scp file.txt user@host:/path/</code>&lt;br&gt;<code>scp -r folder/ user@host:/path/</code>（递归拷贝）&lt;br&gt;<code>scp user@host:/path/file.txt .</code>（从远程下载）</td>
+<td style="text-align:left">基于 SSH 协议</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>rsync</code></strong></td>
+<td style="text-align:left">高效的远程/本地同步</td>
+<td style="text-align:left"><code>rsync -avz src/ dst/</code>&lt;br&gt;<code>rsync -avz -e ssh src/ user@host:/path/</code>（远程同步）</td>
+<td style="text-align:left"><code>-a</code> 归档，<code>-v</code> 详细，<code>-z</code> 压缩，<code>--delete</code> 删除目标多余文件</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>netstat</code></strong></td>
+<td style="text-align:left">查看网络连接和统计</td>
+<td style="text-align:left"><code>netstat -an \| grep LISTEN</code>（查看监听端口）&lt;br&gt;<code>netstat -rn</code>（查看路由表）</td>
+<td style="text-align:left">部分功能已被 <code>lsof -i</code> 替代</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>arp</code></strong></td>
+<td style="text-align:left">ARP 缓存管理</td>
+<td style="text-align:left"><code>arp -a</code>（查看 ARP 表）</td>
+<td style="text-align:left">查看局域网设备</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>tcpdump</code></strong></td>
+<td style="text-align:left">抓包分析</td>
+<td style="text-align:left"><code>sudo tcpdump -i en0</code>（示例接口，先核实接口名；只分析授权网络）&lt;br&gt;<code>sudo tcpdump -i en0 port 443</code>（只抓443端口）</td>
+<td style="text-align:left">需 root 权限，功能强大</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>airport</code>（旧版）</strong></td>
+<td style="text-align:left">历史 Wi-Fi 私有工具</td>
+<td style="text-align:left">新系统可能已删除；用 <code>system_profiler SPAirPortDataType</code>、无线诊断或 <code>wdutil</code>（查看本机帮助）</td>
+<td style="text-align:left">不依赖私有路径；各版本输出和权限不同</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="五用户与权限管理"><span aria-hidden="true" class="anchor-alias" id="sec-07"></span>五、用户与权限管理</h2>
+<p>管理用户账户、文件权限和 ACL。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">命令</th>
+<th style="text-align:left">功能说明</th>
+<th style="text-align:left">使用示例</th>
+<th style="text-align:left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>whoami</code></strong></td>
+<td style="text-align:left">显示当前登录用户名</td>
+<td style="text-align:left"><code>whoami</code></td>
+<td style="text-align:left">快速确认身份</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>who</code></strong></td>
+<td style="text-align:left">显示当前登录的用户</td>
+<td style="text-align:left"><code>who</code></td>
+<td style="text-align:left">列出所有登录会话</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>id</code></strong></td>
+<td style="text-align:left">显示用户ID和组信息</td>
+<td style="text-align:left"><code>id</code>&lt;br&gt;<code>id username</code></td>
+<td style="text-align:left">UID、GID 及所属组</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>chmod</code></strong></td>
+<td style="text-align:left">修改权限位</td>
+<td style="text-align:left"><code>chmod u+x script.sh</code>；<code>chmod 644 file.txt</code>；<code>chmod 755 folder</code></td>
+<td style="text-align:left">目录的 x 表示可进入；不要对目录树统一递归设 644 或 777</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>chown</code></strong></td>
+<td style="text-align:left">修改文件/目录所有者</td>
+<td style="text-align:left"><code>sudo chown user:staff file.txt</code>&lt;br&gt;<code>sudo chown -R user:staff folder/</code>（递归）</td>
+<td style="text-align:left">macOS 默认用户组是 <code>staff</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>sudo</code></strong></td>
+<td style="text-align:left">按授权提升权限执行</td>
+<td style="text-align:left"><code>sudo -v</code>；<code>sudo -k</code></td>
+<td style="text-align:left">密码输入通常不显示字符；核对命令后再执行，不盲目使用 <code>sudo !!</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>dscl</code></strong></td>
+<td style="text-align:left">目录服务命令行工具</td>
+<td style="text-align:left"><code>dscl . -list /Users</code>（列出所有用户）&lt;br&gt;<code>dscl . -read /Users/username</code>（读取用户信息）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，操作 Open Directory</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>passwd</code></strong></td>
+<td style="text-align:left">修改密码</td>
+<td style="text-align:left"><code>passwd</code>（修改自己的密码）</td>
+<td style="text-align:left">macOS 建议通过"系统设置"修改</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>su</code></strong></td>
+<td style="text-align:left">切换用户</td>
+<td style="text-align:left"><code>su - username</code></td>
+<td style="text-align:left">macOS 上 root 用户默认禁用</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="六软件包管理homebrew"><span aria-hidden="true" class="anchor-alias" id="sec-08"></span>六、软件包管理（Homebrew）</h2>
+<p><a href="https://brew.sh">Homebrew</a> 是 macOS 上事实标准的包管理器，几乎必备。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">命令</th>
+<th style="text-align:left">功能说明</th>
+<th style="text-align:left">使用示例</th>
+<th style="text-align:left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>brew install</code></strong></td>
+<td style="text-align:left">安装软件包</td>
+<td style="text-align:left"><code>brew install git</code>&lt;br&gt;<code>brew install --cask google-chrome</code>（安装 GUI 应用）</td>
+<td style="text-align:left"><code>--cask</code> 用于 GUI 应用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>brew uninstall</code></strong></td>
+<td style="text-align:left">卸载软件包</td>
+<td style="text-align:left"><code>brew uninstall git</code></td>
+<td style="text-align:left"><code>--zap</code> 同时清除相关文件</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>brew search</code></strong></td>
+<td style="text-align:left">搜索软件包</td>
+<td style="text-align:left"><code>brew search python</code></td>
+<td style="text-align:left">搜索 formulae 和 casks</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>brew info</code></strong></td>
+<td style="text-align:left">查看软件包信息</td>
+<td style="text-align:left"><code>brew info git</code></td>
+<td style="text-align:left">版本、依赖、安装选项等</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>brew update</code></strong></td>
+<td style="text-align:left">更新 Homebrew 及软件包定义</td>
+<td style="text-align:left"><code>brew update</code></td>
+<td style="text-align:left">不等于升级所有已安装软件；升级用 <code>brew upgrade</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>brew upgrade</code></strong></td>
+<td style="text-align:left">升级已安装的软件包</td>
+<td style="text-align:left"><code>brew upgrade</code>（升级全部）&lt;br&gt;<code>brew upgrade git</code>（升级特定包）</td>
+<td style="text-align:left">定期执行以保持软件最新</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>brew list</code></strong></td>
+<td style="text-align:left">列出已安装的包</td>
+<td style="text-align:left"><code>brew list</code>&lt;br&gt;<code>brew list --cask</code>（只列 GUI 应用）</td>
+<td style="text-align:left">查看安装了哪些软件</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>brew cleanup</code></strong></td>
+<td style="text-align:left">清理旧版本和缓存</td>
+<td style="text-align:left"><code>brew cleanup</code>&lt;br&gt;<code>brew cleanup -n</code>（模拟，不实际删除）</td>
+<td style="text-align:left">释放磁盘空间</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>brew doctor</code></strong></td>
+<td style="text-align:left">诊断 Homebrew 问题</td>
+<td style="text-align:left"><code>brew doctor</code></td>
+<td style="text-align:left">排查安装/配置问题</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>brew services</code></strong></td>
+<td style="text-align:left">管理后台服务</td>
+<td style="text-align:left"><code>brew services list</code>&lt;br&gt;<code>brew services start mysql</code>&lt;br&gt;<code>brew services stop nginx</code></td>
+<td style="text-align:left">如 MySQL、Redis 等服务的启动/停止</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="七shell-与终端操作"><span aria-hidden="true" class="anchor-alias" id="sec-09"></span>七、Shell 与终端操作</h2>
+<p>zsh 环境操作、历史命令、别名等。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">命令</th>
+<th style="text-align:left">功能说明</th>
+<th style="text-align:left">使用示例</th>
+<th style="text-align:left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>history</code></strong></td>
+<td style="text-align:left">查看命令历史</td>
+<td style="text-align:left"><code>history</code>&lt;br&gt;<code>history \| grep git</code>（搜索历史中的 git 命令）&lt;br&gt;<code>!123</code>（执行历史中第123条）</td>
+<td style="text-align:left"><code>!!</code> 执行上一条，<code>!$</code> 上一条的最后参数</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>alias</code></strong></td>
+<td style="text-align:left">创建命令别名</td>
+<td style="text-align:left"><code>alias ll='ls -la'</code>&lt;br&gt;<code>alias gs='git status'</code>&lt;br&gt;<code>alias</code>（查看所有别名）</td>
+<td style="text-align:left">永久生效需写入 <code>~/.zshrc</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>unalias</code></strong></td>
+<td style="text-align:left">删除命令别名</td>
+<td style="text-align:left"><code>unalias ll</code></td>
+<td style="text-align:left">恢复默认行为</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>echo</code></strong></td>
+<td style="text-align:left">输出文本/变量</td>
+<td style="text-align:left"><code>echo "Hello"</code>&lt;br&gt;<code>echo $PATH</code>（查看环境变量）&lt;br&gt;<code>echo $?</code>（上一条命令的退出状态码）</td>
+<td style="text-align:left"><code>$?</code> 为 0 表示上一条命令成功</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>export</code></strong></td>
+<td style="text-align:left">设置环境变量</td>
+<td style="text-align:left"><code>export PATH="/usr/local/bin:$PATH"</code>&lt;br&gt;<code>export JAVA_HOME="/Library/Java/Home"</code></td>
+<td style="text-align:left">写入 <code>~/.zshrc</code> 以永久生效</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>source</code></strong></td>
+<td style="text-align:left">在当前 Shell 中执行脚本</td>
+<td style="text-align:left"><code>source ~/.zshrc</code>&lt;br&gt;<code>. ~/.zshrc</code>（<code>.</code> 是 <code>source</code> 的简写）</td>
+<td style="text-align:left">使配置立即生效</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>which</code></strong></td>
+<td style="text-align:left">查找命令的完整路径</td>
+<td style="text-align:left"><code>which python</code>&lt;br&gt;<code>which -a python</code>（显示所有匹配）</td>
+<td style="text-align:left">查看使用的是哪个版本的命令</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>where</code></strong></td>
+<td style="text-align:left">zsh 内置命令查找</td>
+<td style="text-align:left"><code>where python3</code>；<code>command -v python3</code></td>
+<td style="text-align:left"><code>type -a</code> 可检查别名、函数及路径；不一定适用于 bash</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>whatis</code></strong></td>
+<td style="text-align:left">显示命令的简要说明</td>
+<td style="text-align:left"><code>whatis ls</code></td>
+<td style="text-align:left">一行描述</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>man</code></strong></td>
+<td style="text-align:left">查看命令手册</td>
+<td style="text-align:left"><code>man ls</code>&lt;br&gt;<code>man -k keyword</code>（按关键词搜索手册）</td>
+<td style="text-align:left">按 <code>q</code> 退出，<code>/</code> 搜索</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>type</code></strong></td>
+<td style="text-align:left">显示命令的类型</td>
+<td style="text-align:left"><code>type ls</code>（是否为别名/内置命令/二进制）</td>
+<td style="text-align:left">zsh 中比 <code>which</code> 更精确</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>clear</code></strong></td>
+<td style="text-align:left">清屏</td>
+<td style="text-align:left"><code>clear</code>&lt;br&gt;<code>Cmd+K</code></td>
+<td style="text-align:left"><code>Cmd+K</code> 是终端快捷键</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>tee</code></strong></td>
+<td style="text-align:left">同时输出到屏幕和文件</td>
+<td style="text-align:left"><code>make 2&gt;&amp;1 \| tee build.log</code></td>
+<td style="text-align:left">想看输出又想保存日志时使用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>xargs</code></strong></td>
+<td style="text-align:left">将标准输入转为命令参数</td>
+<td style="text-align:left"><code>find . -name "*.txt" \| xargs rm</code>&lt;br&gt;<code>ls \| xargs -I {} echo "File: {}"</code></td>
+<td style="text-align:left">适合管道中需要参数的命令</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="八文件压缩与归档"><span aria-hidden="true" class="anchor-alias" id="sec-10"></span>八、文件压缩与归档</h2>
+<p>macOS 支持多种压缩格式。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">命令</th>
+<th style="text-align:left">功能说明</th>
+<th style="text-align:left">使用示例</th>
+<th style="text-align:left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>tar</code></strong></td>
+<td style="text-align:left">打包/解包 tar 归档</td>
+<td style="text-align:left"><code>tar -czf archive.tar.gz folder/</code>（打包并 gzip 压缩）&lt;br&gt;<code>tar -xzf archive.tar.gz</code>（解压）&lt;br&gt;<code>tar -xvf archive.tar</code>（解压并显示文件列表）</td>
+<td style="text-align:left"><code>-c</code>创建 <code>-x</code>解压 <code>-z</code>gzip <code>-v</code>详细 <code>-f</code>文件</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>gzip</code></strong> / <strong><code>gunzip</code></strong></td>
+<td style="text-align:left">gzip 压缩/解压</td>
+<td style="text-align:left"><code>gzip file.txt</code>（生成 file.txt.gz）&lt;br&gt;<code>gunzip file.txt.gz</code>（解压）&lt;br&gt;<code>gzip -d file.txt.gz</code>（等同于 gunzip）</td>
+<td style="text-align:left">只能压缩单个文件，常配合 tar 使用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>zip</code></strong> / <strong><code>unzip</code></strong></td>
+<td style="text-align:left">zip 格式压缩/解压</td>
+<td style="text-align:left"><code>zip -r archive.zip folder/</code>（递归压缩）&lt;br&gt;<code>unzip archive.zip</code>&lt;br&gt;<code>unzip -l archive.zip</code>（列出内容不解压）</td>
+<td style="text-align:left">跨平台兼容性好</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>ditto</code></strong></td>
+<td style="text-align:left">归档/复制（保留 macOS 特性）</td>
+<td style="text-align:left"><code>ditto -c -k --keepParent folder/ archive.zip</code>&lt;br&gt;<code>ditto -x -k archive.zip target/</code>（解压）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，保留资源分叉和 HFS+ 元数据</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>bzip2</code></strong></td>
+<td style="text-align:left">bzip2 压缩（压缩比和速度取决于数据）</td>
+<td style="text-align:left"><code>bzip2 file.txt</code>&lt;br&gt;<code>bunzip2 file.txt.bz2</code>&lt;br&gt;<code>tar -cjf archive.tar.bz2 folder/</code></td>
+<td style="text-align:left">压缩率更高但速度较慢</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="九开发者常用命令"><span aria-hidden="true" class="anchor-alias" id="sec-11"></span>九、开发者常用命令</h2>
+<p>程序开发中高频使用的命令。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">命令</th>
+<th style="text-align:left">功能说明</th>
+<th style="text-align:left">使用示例</th>
+<th style="text-align:left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>xcode-select</code></strong></td>
+<td style="text-align:left">管理 Xcode 命令行工具</td>
+<td style="text-align:left"><code>xcode-select --install</code>（安装命令行工具）&lt;br&gt;<code>xcode-select -p</code>（查看路径）&lt;br&gt;<code>sudo xcode-select --reset</code>（重置路径）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，编译软件前必备</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>make</code></strong></td>
+<td style="text-align:left">构建自动化工具</td>
+<td style="text-align:left"><code>make</code>&lt;br&gt;<code>make -j8</code>（8线程并行编译）&lt;br&gt;<code>make install</code></td>
+<td style="text-align:left">需先安装 Xcode 命令行工具</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>gcc</code></strong> / <strong><code>clang</code></strong></td>
+<td style="text-align:left">C/C++ 编译器</td>
+<td style="text-align:left"><code>clang hello.c -o hello</code>&lt;br&gt;<code>clang++ -std=c++17 main.cpp -o main</code></td>
+<td style="text-align:left">macOS 的 <code>gcc</code> 实际上是 clang</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>python3</code></strong></td>
+<td style="text-align:left">Python 解释器</td>
+<td style="text-align:left"><code>python3 script.py</code>&lt;br&gt;<code>python3 -m http.server 8000</code>（快速启动 HTTP 服务器）&lt;br&gt;<code>python3 -m venv venv</code>（创建虚拟环境）</td>
+<td style="text-align:left">macOS 自带 python3</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>pip3</code></strong></td>
+<td style="text-align:left">Python 包管理器</td>
+<td style="text-align:left"><code>python3 -m pip list</code>；在虚拟环境中 <code>python -m pip install requests</code></td>
+<td style="text-align:left">避免直接修改系统或 Homebrew 管理的 Python</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>git</code></strong></td>
+<td style="text-align:left">版本控制</td>
+<td style="text-align:left"><code>git clone https://github.com/...</code>&lt;br&gt;<code>git status</code> / <code>git add</code> / <code>git commit</code> / <code>git push</code></td>
+<td style="text-align:left"><code>brew install git</code> 获取最新版</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>nvm</code></strong></td>
+<td style="text-align:left">Node.js 版本管理器</td>
+<td style="text-align:left"><code>nvm install 20</code>&lt;br&gt;<code>nvm use 20</code>&lt;br&gt;<code>nvm ls</code>（列出已安装版本）</td>
+<td style="text-align:left"><code>brew install nvm</code>，初次使用需配置 <code>~/.zshrc</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>npm</code></strong> / <strong><code>npx</code></strong></td>
+<td style="text-align:left">Node.js 包管理/运行</td>
+<td style="text-align:left"><code>npm install</code>&lt;br&gt;<code>npm run dev</code>&lt;br&gt;<code>npx create-react-app my-app</code></td>
+<td style="text-align:left">Node.js 项目必备</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>docker</code></strong></td>
+<td style="text-align:left">容器管理</td>
+<td style="text-align:left"><code>docker ps</code>&lt;br&gt;<code>docker-compose up</code>&lt;br&gt;<code>docker build -t myapp .</code></td>
+<td style="text-align:left"><a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a> 或 <code>brew install docker</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>defaults</code></strong></td>
+<td style="text-align:left">读写 macOS 偏好设置</td>
+<td style="text-align:left"><code>defaults read com.apple.finder</code>（查看 Finder 偏好）&lt;br&gt;<code>defaults write com.apple.finder AppleShowAllFiles -bool true</code>（显示隐藏文件）&lt;br&gt;<code>killall Finder</code>（偏好改后重启 Finder）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，可配置大量隐藏选项</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>plutil</code></strong></td>
+<td style="text-align:left">操作 plist 文件</td>
+<td style="text-align:left"><code>plutil -p file.plist</code>（以可读格式打印）&lt;br&gt;<code>plutil -convert json file.plist -o file.json</code>（转 JSON）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，plist 是 macOS 的配置格式</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>xcrun</code></strong></td>
+<td style="text-align:left">运行 Xcode 工具链命令</td>
+<td style="text-align:left"><code>xcrun simctl list</code>（列出 iOS 模拟器）&lt;br&gt;<code>xcrun altool --upload-app ...</code>（上传应用到 App Store）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，iOS/macOS 开发必备</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="十macos-实用技巧"><span aria-hidden="true" class="anchor-alias" id="sec-12"></span>十、macOS 实用技巧</h2>
+<p>一些 macOS 特有的高效操作。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">命令</th>
+<th style="text-align:left">功能说明</th>
+<th style="text-align:left">使用示例</th>
+<th style="text-align:left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>pbcopy</code></strong> / <strong><code>pbpaste</code></strong></td>
+<td style="text-align:left">与系统剪贴板交互</td>
+<td style="text-align:left"><code>cat file.txt \| pbcopy</code>（内容复制到剪贴板）&lt;br&gt;<code>pbpaste &gt; file.txt</code>（剪贴板内容保存到文件）&lt;br&gt;<code>pbpaste \| sort \| pbcopy</code>（剪贴板内容排序后放回）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，超实用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>screencapture</code></strong></td>
+<td style="text-align:left">命令行截图</td>
+<td style="text-align:left"><code>screencapture screenshot.png</code>（全屏截图）&lt;br&gt;<code>screencapture -i -c</code>（交互截图并复制到剪贴板）&lt;br&gt;<code>screencapture -T 5 screen.png</code>（5秒后截图）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，可脚本化</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>say</code></strong></td>
+<td style="text-align:left">文字转语音</td>
+<td style="text-align:left"><code>say "Hello World"</code>&lt;br&gt;<code>say -v "Tingting" "你好"</code>（中文语音）&lt;br&gt;<code>say -o output.aiff "Hello"</code>（输出音频文件）</td>
+<td style="text-align:left"><strong>macOS 特有</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>osascript</code></strong></td>
+<td style="text-align:left">执行 AppleScript/JavaScript 脚本</td>
+<td style="text-align:left"><code>osascript -e 'display notification "完成" with title "提醒"'</code>（发送通知）&lt;br&gt;<code>osascript -e 'tell app "Finder" to display dialog "Hello"'</code>（弹出对话框）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，可自动化 macOS 原生操作</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>mdfind</code> + <code>mdls</code></strong></td>
+<td style="text-align:left">Spotlight 搜索 + 查看元数据</td>
+<td style="text-align:left"><code>mdfind "kMDItemKind == 'PDF'"</code>&lt;br&gt;<code>mdls file.pdf</code>（查看文件所有元数据）</td>
+<td style="text-align:left"><strong>macOS 特有</strong>，深层搜索</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>softwareupdate</code></strong></td>
+<td style="text-align:left">管理 macOS 系统更新</td>
+<td style="text-align:left"><code>softwareupdate -l</code>（列出可用更新）&lt;br&gt;<code>sudo softwareupdate -i -a</code>（安装所有更新）&lt;br&gt;<code>softwareupdate --fetch-full-installer</code>（下载完整安装器）</td>
+<td style="text-align:left"><strong>macOS 特有</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>pkgutil</code></strong></td>
+<td style="text-align:left">管理已安装的 .pkg 包</td>
+<td style="text-align:left"><code>pkgutil --pkgs</code>（列出所有已安装的 .pkg 包）&lt;br&gt;<code>pkgutil --files com.apple.pkg.Safari</code>（列出某包的文件）</td>
+<td style="text-align:left"><strong>macOS 特有</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>launchctl</code></strong></td>
+<td style="text-align:left">管理 launchd 任务</td>
+<td style="text-align:left"><code>launchctl print gui/$(id -u)</code></td>
+<td style="text-align:left"><code>bootstrap</code>/<code>bootout</code> 为现代接口；旧 <code>load</code>/<code>unload</code> 属于兼容用法</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>tmutil</code></strong></td>
+<td style="text-align:left">Time Machine 备份管理</td>
+<td style="text-align:left"><code>tmutil startbackup</code>（手动开始备份）&lt;br&gt;<code>tmutil listbackups</code>（列出备份）&lt;br&gt;<code>tmutil compare</code>（比较当前与备份差异）</td>
+<td style="text-align:left"><strong>macOS 特有</strong></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="附录常用快捷键终端内"><span aria-hidden="true" class="anchor-alias" id="sec-13"></span>附录：常用快捷键（终端内）</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">快捷键</th>
+<th style="text-align:left">功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>Ctrl + A</code></td>
+<td style="text-align:left">光标移到行首</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Ctrl + E</code></td>
+<td style="text-align:left">光标移到行尾</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Ctrl + U</code></td>
+<td style="text-align:left">在常见 zsh emacs 键位中清除整条当前编辑行；具体取决于绑定</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Ctrl + K</code></td>
+<td style="text-align:left">清除光标后的内容</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Ctrl + W</code></td>
+<td style="text-align:left">删除前一个单词</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Ctrl + L</code></td>
+<td style="text-align:left">清屏（同 <code>clear</code>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Ctrl + C</code></td>
+<td style="text-align:left">终止当前运行的程序</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Ctrl + D</code></td>
+<td style="text-align:left">发送 EOF；空命令行时通常退出 Shell，非空时可能删除光标处字符</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Ctrl + R</code></td>
+<td style="text-align:left">搜索历史命令</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Tab</code></td>
+<td style="text-align:left">自动补全路径或命令</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Cmd + K</code></td>
+<td style="text-align:left">在终端中清屏</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Cmd + T</code></td>
+<td style="text-align:left">新建标签页</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>Cmd + +/-</code></td>
+<td style="text-align:left">放大/缩小字体</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<blockquote>
+<p><strong>提示</strong>：</p>
+<ul>
+<li>macOS 终端默认使用 <strong>zsh</strong>，配置文件为 <code>~/.zshrc</code>。</li>
+<li>安装 <a href="https://brew.sh">Homebrew</a> 可以极大扩展命令生态。</li>
+<li>推荐配合 <a href="https://iterm2.com">iTerm2</a> + <a href="https://ohmyz.sh">Oh My Zsh</a> 使用，体验更佳。</li>
+<li>安装 Xcode 命令行工具：<code>xcode-select --install</code></li>
+</ul>
+</blockquote>
+<h2 id="十一管道重定向通配符与搜索"><span aria-hidden="true" class="anchor-alias" id="sec-14"></span>十一、管道、重定向、通配符与搜索</h2>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&gt;</code></td>
+<td>覆盖写标准输出</td>
+<td><code>ls &gt; files.txt</code></td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>追加输出</td>
+<td><code>printf 'done\n' &gt;&gt; log.txt</code></td>
+</tr>
+<tr>
+<td><code>2&gt;</code></td>
+<td>单独记录标准错误</td>
+<td><code>ls missing 2&gt; error.txt</code></td>
+</tr>
+<tr>
+<td><code>2&gt;&amp;1</code></td>
+<td>将标准错误并入当前标准输出</td>
+<td><code>command &gt; run.log 2&gt;&amp;1</code></td>
+</tr>
+<tr>
+<td><code>&amp;&amp;</code> / <code>\|\|</code></td>
+<td>前命令成功/失败时继续</td>
+<td><code>mkdir work &amp;&amp; cd work</code></td>
+</tr>
+<tr>
+<td><code>*</code> / <code>?</code></td>
+<td>匹配任意长度/一个字符</td>
+<td><code>ls *.md</code>（zsh 无匹配时默认报错）</td>
+</tr>
+<tr>
+<td><code>$(...)</code></td>
+<td>用命令输出替换</td>
+<td><code>printf '%s\n' "$(date +%F)"</code></td>
+</tr>
+</tbody>
+</table>
+<div class="code-panel" data-language="zsh"><div class="code-panel-toolbar"><span class="code-panel-language">ZSH</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-zsh"># 文本管道：提取错误日志并计数
+grep -i 'error' app.log | sort | uniq -c
+# 安全查找含空格的文件：每个匹配独立传参
+find . -type f -name '*.md' -exec wc -l {} +
+</code></pre></div>
+<p><code>find</code> 的模式应加引号，防止 Shell 先展开。<code>xargs</code> 处理任意文件名时使用 <code>find ... -print0 | xargs -0 ...</code>，或直接 <code>find -exec</code>。查找和删除分成两个阶段，先确认列表。</p>
+<h2 id="十二系统与开发环境的实际排障"><span aria-hidden="true" class="anchor-alias" id="sec-15"></span>十二、系统与开发环境的实际排障</h2>
+<h3 id="查看环境和-path"><span aria-hidden="true" class="anchor-alias" id="sec-16"></span>查看环境和 PATH</h3>
+<div class="code-panel" data-language="zsh"><div class="code-panel-toolbar"><span class="code-panel-language">ZSH</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-zsh">print -l ${(s/:/)PATH}
+command -v python3
+type -a git
+python3 --version
+</code></pre></div>
+<p>Shell 配置常用 <code>~/.zshrc</code>（交互 Shell）和 <code>~/.zprofile</code>（登录 Shell）。需要常驻 PATH 时按用途编辑相应文件，不重复追加同一目录。更改前备份配置；<code>source ~/.zshrc</code> 重新执行该文件。</p>
+<p>Homebrew 通常在 Apple Silicon 的 <code>/opt/homebrew</code>、Intel 的 <code>/usr/local</code> 下；实际以 <code>brew --prefix</code> 为准。若安装后找不到 brew，按官方安装程序提供的 shellenv 指令设置，而不是硬编码不适用的架构路径。</p>
+<h3 id="python-虚拟环境"><span aria-hidden="true" class="anchor-alias" id="sec-17"></span>Python 虚拟环境</h3>
+<div class="code-panel" data-language="zsh"><div class="code-panel-toolbar"><span class="code-panel-language">ZSH</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-zsh">python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install requests
+python -m pip freeze &gt; requirements.txt
+deactivate
+</code></pre></div>
+<p>虚拟环境为项目隔离依赖；<code>.venv/</code> 通常加入 Git 忽略规则。若出现 externally-managed-environment，使用 venv 或适合 CLI 工具的 pipx，不应默认绕过系统保护。</p>
+<h3 id="磁盘端口网络"><span aria-hidden="true" class="anchor-alias" id="sec-18"></span>磁盘、端口、网络</h3>
+<div class="code-panel" data-language="zsh"><div class="code-panel-toolbar"><span class="code-panel-language">ZSH</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-zsh">df -h
+du -sh ~/Downloads
+lsof -nP -iTCP:8080 -sTCP:LISTEN
+ps -p 1234 -o pid,ppid,comm
+scutil --dns
+route -n get default
+curl -I https://example.com
+</code></pre></div>
+<p>PID 必须从实际输出取得。<code>df</code> 查看文件系统余量，<code>du</code> 估算目录实际占用；APFS 快照、共享块和权限可能使二者数字不同。<code>scutil --dns</code> 展示当前 DNS 配置，<code>dig</code> 查询某个 DNS 服务器的行为不一定等于应用实际解析路径。</p>
+<h3 id="安全同步和校验"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>安全同步和校验</h3>
+<div class="code-panel" data-language="zsh"><div class="code-panel-toolbar"><span class="code-panel-language">ZSH</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-zsh">rsync -avn "./project/" "$HOME/Documents/backup/"
+# 检查预览后去掉 n
+rsync -av "./project/" "$HOME/Documents/backup/"
+shasum -a 256 archive.zip
+unzip -t archive.zip
+</code></pre></div>
+<p><code>src/</code> 表示同步目录内容，<code>src</code> 表示目录本身，目标路径的存在状态也影响结果。若计划使用 <code>--delete</code>，必须先做 dry-run 并理解将删除哪些目标文件。<code>unzip -t</code> 检查归档可读性，SHA-256 校验仅在能与可信的参考值比较时才验证来源一致性。</p>
+<h2 id="十三homebrew-常用维护与迁移"><span aria-hidden="true" class="anchor-alias" id="sec-20"></span>十三、Homebrew 常用维护与迁移</h2>
+<div class="code-panel" data-language="zsh"><div class="code-panel-toolbar"><span class="code-panel-language">ZSH</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-zsh">brew --version
+brew --prefix
+brew list --formula
+brew list --cask
+brew outdated
+brew cleanup -n
+brew bundle dump --file=./Brewfile
+brew bundle check --file=./Brewfile
+</code></pre></div>
+<p>Brewfile 可记录软件清单，换机后可通过 <code>brew bundle --file=./Brewfile</code> 安装；它不是应用数据或全部配置的备份。清理命令先 <code>-n</code> 预览；不要直接执行 <code>brew bundle cleanup --force</code> 来处理不熟悉的配置。升级前检查项目对 Python、Node、数据库等版本的依赖。</p>
+<h2 id="十四权限进程与特殊工具"><span aria-hidden="true" class="anchor-alias" id="sec-21"></span>十四、权限、进程与特殊工具</h2>
+<ul>
+<li>文件权限 <code>r/w/x</code> 对应 4/2/1，<code>chmod 640 file</code> 是所有者读写、组只读、其他人无权限；目录必须具有适当的执行权限才能遍历。</li>
+<li><code>ls -leO@ file</code> 查看 ACL、文件标志和扩展属性；<code>xattr -l file</code> 查看属性。不要为了运行未知软件随意删除隔离属性或关闭 Gatekeeper。</li>
+<li><code>jobs</code>、<code>fg %1</code>、<code>bg %1</code> 用于 Shell 自己的任务；<code>Ctrl+Z</code> 通常暂停前台任务而非终止。关闭终端不一定等于终止全部后台任务。</li>
+<li><code>man 1 sed</code> 查看用户命令，<code>man 5 crontab</code> 查看文件格式。优先使用当前系统手册，而非依赖其他系统的参数。</li>
+</ul>
+<h2 id="官方参考与版本核验"><span aria-hidden="true" class="anchor-alias" id="sec-22"></span>官方参考与版本核验</h2>
+<ul>
+<li><a href="https://support.apple.com/guide/terminal/welcome/mac">https://support.apple.com/guide/terminal/welcome/mac</a></li>
+<li><a href="https://docs.brew.sh/Manpage">https://docs.brew.sh/Manpage</a></li>
+<li><a href="https://docs.brew.sh/Brew-Bundle-and-Brewfile">https://docs.brew.sh/Brew-Bundle-and-Brewfile</a></li>
+<li><a href="https://docs.python.org/3/library/venv.html">https://docs.python.org/3/library/venv.html</a></li>
+</ul>
+</article>
+    <footer class="site-footer">知栈 · 个人知识库</footer>
+  </main>
+  <aside class="toc-sidebar" id="tocSidebar"><div class="toc-inner"><div class="toc-heading"><div><div class="toc-title">本页目录 <span>ON THIS PAGE</span></div><div class="toc-current" aria-live="off">正在阅读 <strong id="tocCurrent">—</strong></div></div><button class="side-collapse" id="tocClose" type="button" aria-label="收起本页目录" hidden>收起 ›</button></div><div class="toc-actions" id="tocActions"><button id="tocExpandAll" type="button">全部展开</button><button id="tocCollapseAll" type="button">全部收起</button></div><nav id="pageToc" aria-label="页内目录"></nav><div class="toc-foot">滚动正文，自动追踪所在章节</div></div></aside>
+</div>
+<div id="typePanel" class="type-panel" hidden>
+ <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
+ <label for="fontRange">正文字号 <output id="fontVal">19px</output></label>
+ <input id="fontRange" type="range" min="16" max="26" value="19" step="1">
+ <div class="small-scale"><span>A</span><span style="font-size:23px">A</span></div>
+ <label for="lineRange">行距 <output id="lineVal">1.85</output></label>
+ <input id="lineRange" type="range" min="1.5" max="2.15" value="1.85" step="0.05">
+ <div class="settings-row"><span>宽屏阅读</span><button id="wideToggle" class="switch-btn">开启</button></div>
+ <div class="settings-row"><span>夜间阅读</span><button id="themeSetting" class="switch-btn" type="button" aria-label="夜间阅读" aria-pressed="false">开启</button></div>
+ <button id="restoreDefaults" class="reset-button">恢复默认排版</button>
+</div>
+<div id="searchOverlay" class="search-overlay" hidden>
+ <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+  <div class="dialog-search"><span>⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="输入公式、章节名称、概念..." aria-label="搜索关键词"><kbd>Esc</kbd></div>
+  <div class="search-results" id="searchResults"><div class="search-empty">输入关键词后，可搜索整篇已导入的《气体动理论》正文。</div></div>
+  <div class="dialog-foot">支持中文关键词和章节定位 · 本地离线索引</div>
+ </div>
+</div>
+<div id="mobileShade" class="mobile-shade" hidden></div>
+<script type="application/json" id="tocData">[{"id": "macos-终端与-zsh-命令手册", "level": 1, "title": "macOS 终端与 zsh 命令手册", "html": "macOS 终端与 zsh 命令手册"}, {"id": "0-先建立安全的命令行习惯", "level": 2, "title": "0. 先建立安全的命令行习惯", "html": "0. 先建立安全的命令行习惯"}, {"id": "一文件与目录管理", "level": 2, "title": "一、文件与目录管理", "html": "一、文件与目录管理"}, {"id": "二文件内容处理", "level": 2, "title": "二、文件内容处理", "html": "二、文件内容处理"}, {"id": "三系统信息与管理", "level": 2, "title": "三、系统信息与管理", "html": "三、系统信息与管理"}, {"id": "四网络相关命令", "level": 2, "title": "四、网络相关命令", "html": "四、网络相关命令"}, {"id": "五用户与权限管理", "level": 2, "title": "五、用户与权限管理", "html": "五、用户与权限管理"}, {"id": "六软件包管理homebrew", "level": 2, "title": "六、软件包管理（Homebrew）", "html": "六、软件包管理（Homebrew）"}, {"id": "七shell-与终端操作", "level": 2, "title": "七、Shell 与终端操作", "html": "七、Shell 与终端操作"}, {"id": "八文件压缩与归档", "level": 2, "title": "八、文件压缩与归档", "html": "八、文件压缩与归档"}, {"id": "九开发者常用命令", "level": 2, "title": "九、开发者常用命令", "html": "九、开发者常用命令"}, {"id": "十macos-实用技巧", "level": 2, "title": "十、macOS 实用技巧", "html": "十、macOS 实用技巧"}, {"id": "附录常用快捷键终端内", "level": 2, "title": "附录：常用快捷键（终端内）", "html": "附录：常用快捷键（终端内）"}, {"id": "十一管道重定向通配符与搜索", "level": 2, "title": "十一、管道、重定向、通配符与搜索", "html": "十一、管道、重定向、通配符与搜索"}, {"id": "十二系统与开发环境的实际排障", "level": 2, "title": "十二、系统与开发环境的实际排障", "html": "十二、系统与开发环境的实际排障"}, {"id": "查看环境和-path", "level": 3, "title": "查看环境和 PATH", "html": "查看环境和 PATH"}, {"id": "python-虚拟环境", "level": 3, "title": "Python 虚拟环境", "html": "Python 虚拟环境"}, {"id": "磁盘端口网络", "level": 3, "title": "磁盘、端口、网络", "html": "磁盘、端口、网络"}, {"id": "安全同步和校验", "level": 3, "title": "安全同步和校验", "html": "安全同步和校验"}, {"id": "十三homebrew-常用维护与迁移", "level": 2, "title": "十三、Homebrew 常用维护与迁移", "html": "十三、Homebrew 常用维护与迁移"}, {"id": "十四权限进程与特殊工具", "level": 2, "title": "十四、权限、进程与特殊工具", "html": "十四、权限、进程与特殊工具"}, {"id": "官方参考与版本核验", "level": 2, "title": "官方参考与版本核验", "html": "官方参考与版本核验"}]</script>
+</body></html>

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>07 编程命名规范与项目命名手册 · 知栈</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hkb:theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" type="image/png" href="../../assets/brand-logo.png">
+<link rel="icon" type="image/svg+xml" href="../../assets/brand-favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/brand-logo.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script defer src="../../assets/search-data.js"></script>
+<script defer src="../../assets/app.js"></script>
+<script defer src="../../assets/code-copy.js"></script>
+</head>
+<body data-current="note">
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="返回知识库首页"><span class="brand-mark"><img src="../../assets/brand-logo.png" alt=""></span><span>知栈 <small>Knowledge Library</small></span></a>
+  <button class="top-search" id="openSearch" aria-label="搜索知识库"><span class="search-icon">⌕</span><span>搜索知识、公式与章节...</span><kbd>⌘ K</kbd></button>
+  <div class="toolbar">
+    <button class="icon-tool panel-tool" id="navToggle" title="收起课程导航" aria-label="收起课程导航" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 9h1M5.5 13h1"/></svg></button>
+    <button class="icon-tool panel-tool" id="tocToggle" title="收起本页目录" aria-label="收起本页目录" aria-controls="tocSidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M17.5 9h1M17.5 13h1"/></svg></button>
+    <button class="plain-tool" id="openTypography" title="调整字体与行距" aria-label="阅读设置" aria-controls="typePanel" aria-expanded="false">Aa <span class="tool-arrow">⌄</span></button>
+    <button class="icon-tool focus-tool" id="focusToggle" title="进入全屏阅读" aria-label="进入全屏阅读" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span id="focusLabel">全屏</span></button>
+    <button class="icon-tool theme-toggle" id="themeToggle" type="button" title="切换为夜间阅读" aria-label="切换为夜间阅读"><span class="theme-icon" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.7A8.7 8.7 0 0 1 8.3 3.5a8.8 8.8 0 1 0 12.2 12.2Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span></button>
+  </div>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-heading"><div class="side-caption">知识空间</div><button class="side-collapse" id="sidebarClose" type="button" aria-label="收起课程导航" hidden>收起 ‹</button></div>
+      <a class="nav-link nav-home" href="../../index.html"><span class="nav-icon">⌂</span> 总览</a>
+      <div class="side-caption second">我的课程</div>
+      <div class="nav-actions"><button id="navExpandAll" type="button">全部展开</button><button id="navCollapseAll" type="button">全部收起</button></div>
+      <details class="course-group" open><summary class="course-title"><span class="course-emoji">◉</span>大学物理<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/physics/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/physics/12-gas-theory.html"><span class="nav-dot"></span>第12章 气体动理论</a><a class="nav-sub nav-map" href="../../subjects/physics/12-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/12-lab.html"><span class="nav-dot"></span>交互函数实验室</a><a class="nav-sub" href="../../subjects/physics/13-thermodynamics.html"><span class="nav-dot"></span>第13章 热力学基础</a><a class="nav-sub nav-map" href="../../subjects/physics/13-thermodynamics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/14-oscillations.html"><span class="nav-dot"></span>第14章 振动</a><a class="nav-sub nav-map" href="../../subjects/physics/14-oscillations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/15-waves.html"><span class="nav-dot"></span>第15章 波动</a><a class="nav-sub nav-map" href="../../subjects/physics/15-waves-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/17-wave-optics.html"><span class="nav-dot"></span>第17章 波动光学</a><a class="nav-sub nav-map" href="../../subjects/physics/17-wave-optics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/18-polarization.html"><span class="nav-dot"></span>光的偏振（§17-6）</a><a class="nav-sub nav-map" href="../../subjects/physics/18-polarization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">∫</span>微积分<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/calculus/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/calculus/calculus.html"><span class="nav-dot"></span>高等数学与微积分总笔记</a><a class="nav-sub nav-map" href="../../subjects/calculus/calculus-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▧</span>线性代数<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/linear-algebra/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/linear-algebra/linear-algebra.html"><span class="nav-dot"></span>线性代数与高等代数总笔记</a><a class="nav-sub nav-map" href="../../subjects/linear-algebra/linear-algebra-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◈</span>概率论<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/probability/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/probability/probability-statistics.html"><span class="nav-dot"></span>概率论与数理统计总笔记</a><a class="nav-sub nav-map" href="../../subjects/probability/probability-statistics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◇</span>离散数学<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/discrete-math/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/discrete-math/01-propositional-logic.html"><span class="nav-dot"></span>第1讲 命题逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/01-propositional-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/02-equivalence.html"><span class="nav-dot"></span>第2讲 逻辑等值式与完备集</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/02-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/03-normal-forms.html"><span class="nav-dot"></span>第3讲 范式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/03-normal-forms-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-inference.html"><span class="nav-dot"></span>第4讲 推理与有效性</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/05-natural-deduction.html"><span class="nav-dot"></span>第5讲 自然推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/05-natural-deduction-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-05-inference-review.html"><span class="nav-dot"></span>推理与自然推理综合复习</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-05-inference-review-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/06-first-order-logic.html"><span class="nav-dot"></span>一阶逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/06-first-order-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/07-first-order-equivalence.html"><span class="nav-dot"></span>一阶逻辑等值式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/07-first-order-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/08-predicate-inference.html"><span class="nav-dot"></span>谓词逻辑推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/08-predicate-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/09-sets.html"><span class="nav-dot"></span>集合的基本概念</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/09-sets-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/10-set-operations.html"><span class="nav-dot"></span>集合运算与计数</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/10-set-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/11-set-identities.html"><span class="nav-dot"></span>集合恒等式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/11-set-identities-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/12-ordered-pairs-relations.html"><span class="nav-dot"></span>序偶与笛卡尔积、二元关系</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/12-ordered-pairs-relations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/13-relation-properties.html"><span class="nav-dot"></span>二元关系的运算与性质</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/13-relation-properties-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/14-relation-operations.html"><span class="nav-dot"></span>关系的运算（补充讲义）</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/14-relation-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▦</span>数据结构<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/data-structures/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/data-structures/02-linear-lists.html"><span class="nav-dot"></span>第2章 线性表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/02-linear-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/03-stacks-queues.html"><span class="nav-dot"></span>第3章 栈和队列</a><a class="nav-sub nav-map" href="../../subjects/data-structures/03-stacks-queues-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/04-strings.html"><span class="nav-dot"></span>第4章 串</a><a class="nav-sub nav-map" href="../../subjects/data-structures/04-strings-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/05-arrays-generalized-lists.html"><span class="nav-dot"></span>第5章 数组和广义表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/05-arrays-generalized-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/06-trees.html"><span class="nav-dot"></span>第6章 树和二叉树</a><a class="nav-sub nav-map" href="../../subjects/data-structures/06-trees-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/07-graphs.html"><span class="nav-dot"></span>第7章 图</a><a class="nav-sub nav-map" href="../../subjects/data-structures/07-graphs-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/09-search.html"><span class="nav-dot"></span>第9章 查找</a><a class="nav-sub nav-map" href="../../subjects/data-structures/09-search-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/10-sorting.html"><span class="nav-dot"></span>第10章 内部排序与外部排序</a><a class="nav-sub nav-map" href="../../subjects/data-structures/10-sorting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌘</span>面向对象 C++<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/cpp-oop/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/cpp-oop/05-friends-organization.html"><span class="nav-dot"></span>第5讲 友元与程序组织</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/05-friends-organization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/06-overloading-conversion.html"><span class="nav-dot"></span>第6讲 重载与类型转换</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/06-overloading-conversion-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/07-inheritance.html"><span class="nav-dot"></span>第7讲 继承与派生类</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/07-inheritance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/08-polymorphism.html"><span class="nav-dot"></span>第8讲 多态性与虚函数</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/08-polymorphism-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/09-templates.html"><span class="nav-dot"></span>第9讲 模板与类属机制</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/09-templates-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/10-libraries-modules.html"><span class="nav-dot"></span>第10讲 库与模块开发基础</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/10-libraries-modules-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/11-stl.html"><span class="nav-dot"></span>第11讲 泛型算法与标准容器</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/11-stl-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌨</span>计算机命令与快捷键手册<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/computer-handbook/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/computer-handbook/01-Git与GitHub操作手册.html"><span class="nav-dot"></span>01 Git与GitHub操作手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/01-Git与GitHub操作手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册.html"><span class="nav-dot"></span>02 Windows CMD与系统命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册.html"><span class="nav-dot"></span>03 macOS终端与zsh命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册.html"><span class="nav-dot"></span>04 macOS系统与应用快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册.html"><span class="nav-dot"></span>05 iPadOS外接键盘与效率手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册.html"><span class="nav-dot"></span>06 Microsoft365跨平台快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub active" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册.html"><span class="nav-dot"></span>07 编程命名规范与项目命名手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/08-linux-commands.html"><span class="nav-dot"></span>Linux 命令与系统管理手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/08-linux-commands-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◎</span>社会科学 · 认知拓展<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/social-sciences/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/social-sciences/01-world-law.html"><span class="nav-dot"></span>世界法学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/01-world-law-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/02-political-science.html"><span class="nav-dot"></span>政治学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/02-political-science-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/03-economics.html"><span class="nav-dot"></span>经济学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/03-economics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/04-finance.html"><span class="nav-dot"></span>金融学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/04-finance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/05-investing.html"><span class="nav-dot"></span>股票投资与证券交易</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/05-investing-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/06-accounting.html"><span class="nav-dot"></span>会计学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/06-accounting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/07-management.html"><span class="nav-dot"></span>管理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/07-management-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/08-psychology.html"><span class="nav-dot"></span>心理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/08-psychology-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+    </div>
+  </aside>
+  <main class="page-main article-surface" id="mainContent">
+    <div class="reading-head"><div class="eyebrow">计算机命令与快捷键手册 · 完整讲义</div><h1 class="page-title">07 编程命名规范与项目命名手册</h1><p class="page-deck">按照原始 Markdown 完整保留正文层次、公式和语义提示块。</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/computer-handbook/07 编程命名规范与项目命名手册.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="07-编程命名规范与项目命名手册-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="编程命名规范与项目命名手册"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>编程命名规范与项目命名手册</h1>
+<p>命名的目标是让读者无需逐行追踪代码，就知道一个标识符代表什么、执行什么操作、属于什么范围。原稿的驼峰、蛇形、串式、匈牙利命名法全部保留，并补充语言习惯、语义命名和项目文件规范。</p>
+<h2 id="一常用命名形式"><span aria-hidden="true" class="anchor-alias" id="sec-02"></span>一、常用命名形式</h2>
+<table>
+<thead>
+<tr>
+<th>风格</th>
+<th>示例</th>
+<th>常见用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lowerCamelCase（小驼峰）</td>
+<td><code>userName</code>, <code>calculateTotal</code></td>
+<td>Java、JavaScript、TypeScript 的变量和函数；部分 C++ 项目</td>
+</tr>
+<tr>
+<td>PascalCase（大驼峰）</td>
+<td><code>UserAccount</code>, <code>DataParser</code></td>
+<td>类、结构体、组件、类型；C# 公共成员常用</td>
+</tr>
+<tr>
+<td>snake_case（小写蛇形）</td>
+<td><code>user_name</code>, <code>parse_file</code></td>
+<td>Python、C、部分 C++ 项目、数据库字段</td>
+</tr>
+<tr>
+<td>SCREAMING_SNAKE_CASE</td>
+<td><code>MAX_RETRY_COUNT</code></td>
+<td>宏、常量及环境变量（具体依语言）</td>
+</tr>
+<tr>
+<td>kebab-case（串式）</td>
+<td><code>user-profile</code>, <code>main-content</code></td>
+<td>CSS 类、URL 路径、部分配置文件、CLI 参数</td>
+</tr>
+<tr>
+<td>Hungarian Notation（匈牙利）</td>
+<td><code>nCount</code>, <code>pszName</code>, <code>bReady</code></td>
+<td>传统 Windows/C 风格；现代新项目一般不需要机械添加类型前缀</td>
+</tr>
+</tbody>
+</table>
+<h3 id="小驼峰与大驼峰"><span aria-hidden="true" class="anchor-alias" id="sec-03"></span>小驼峰与大驼峰</h3>
+<p>将 <code>user account balance</code> 组合成 <code>userAccountBalance</code> 时首词小写，后续各词首字母大写。类名通常使用 <code>UserAccountBalance</code> 形式。但命名形式不代表语言语义：小驼峰不一定是变量，大驼峰也不一定是类，需按项目约定判断。</p>
+<h3 id="蛇形与常量"><span aria-hidden="true" class="anchor-alias" id="sec-04"></span>蛇形与常量</h3>
+<p>使用 <code>total_price</code> 表达计算结果，<code>MAX_RETRY_COUNT</code> 表达约定的重试次数上限。全大写本身不能阻止修改。Python 的常量是惯例；C++ 的 <code>const</code>、<code>constexpr</code> 等才提供相应语言语义。</p>
+<h3 id="串式命名"><span aria-hidden="true" class="anchor-alias" id="sec-05"></span>串式命名</h3>
+<p><code>user-profile</code> 在 URL 或 CSS 类名里自然可读，但在 C、C++、Python、Java 等语言普通标识符中，<code>-</code> 通常是减法运算符。HTML 自定义元素名称需要符合规范且通常包含连字符，例如 <code>user-profile</code>；<code>data-user-id</code> 是自定义数据属性的典型形式。</p>
+<h3 id="匈牙利命名法"><span aria-hidden="true" class="anchor-alias" id="sec-06"></span>匈牙利命名法</h3>
+<p>原稿中的 <code>iCount</code>、<code>strUserName</code>、<code>bIsValid</code> 是类型前缀形式。历史上还有以语义类别而非底层类型区分的用法。现代 IDE 能显示类型，单纯重复类型容易在重构后失真；新项目更适合 <code>itemCount</code>、<code>userName</code>、<code>isValid</code>。维护旧 Win32 项目时则应遵循项目惯例。</p>
+<h2 id="二根据语言与生态选择风格"><span aria-hidden="true" class="anchor-alias" id="sec-07"></span>二、根据语言与生态选择风格</h2>
+<p>这些是常见风格，不是所有项目的强制语法。</p>
+<table>
+<thead>
+<tr>
+<th>环境</th>
+<th>常见命名</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C</td>
+<td>函数/变量蛇形、宏全大写</td>
+<td><code>read_file</code>, <code>BUFFER_SIZE</code></td>
+</tr>
+<tr>
+<td>C++</td>
+<td>类型 PascalCase，函数/变量由项目决定</td>
+<td><code>Fraction</code>, <code>getNumerator</code>, <code>get_numerator</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td>函数/变量 snake_case；类 PascalCase</td>
+<td><code>load_data</code>, <code>DataLoader</code></td>
+</tr>
+<tr>
+<td>Java / Kotlin</td>
+<td>类 PascalCase，方法/属性 camelCase</td>
+<td><code>AccountService</code>, <code>loadAccount</code></td>
+</tr>
+<tr>
+<td>JavaScript / TypeScript</td>
+<td>函数/变量 camelCase；类和 React 组件 PascalCase</td>
+<td><code>fetchUsers</code>, <code>UserList</code></td>
+</tr>
+<tr>
+<td>C#</td>
+<td>类和公共方法 PascalCase，局部变量 camelCase</td>
+<td><code>GetTotal</code>, <code>orderTotal</code></td>
+</tr>
+<tr>
+<td>Go</td>
+<td>驼峰形式，标识符首字母大小写影响导出性</td>
+<td><code>ReadFile</code>, <code>readFile</code></td>
+</tr>
+<tr>
+<td>Rust</td>
+<td>函数/变量 snake_case、类型 PascalCase、常量大写蛇形</td>
+<td><code>read_file</code>, <code>FileReader</code></td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>表/列常用 snake_case；关键字可统一大写</td>
+<td><code>user_accounts</code>, <code>created_at</code></td>
+</tr>
+<tr>
+<td>CSS / HTML</td>
+<td>类名常用 kebab-case 或 BEM</td>
+<td><code>search-panel</code>, <code>card__title</code></td>
+</tr>
+<tr>
+<td>MATLAB</td>
+<td>变量、函数、类命名随项目约定；字母开头，允许字母数字下划线</td>
+<td><code>circleRadius</code>, <code>circle_radius</code>, <code>Circle</code></td>
+</tr>
+</tbody>
+</table>
+<p>MATLAB 没有一个适合所有项目的唯一强制大小写风格。函数文件名通常应与其主函数名称对应，避免与内置函数同名。使用 <code>isvarname</code>、<code>which -all</code> 检查名称是否合法或被遮蔽。</p>
+<h2 id="三按对象的语义命名"><span aria-hidden="true" class="anchor-alias" id="sec-08"></span>三、按对象的语义命名</h2>
+<h3 id="31-变量名词数量与单位"><span aria-hidden="true" class="anchor-alias" id="sec-09"></span>3.1 变量：名词、数量与单位</h3>
+<table>
+<thead>
+<tr>
+<th>不清楚的写法</th>
+<th>改进示例</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code>, <code>data2</code></td>
+<td><code>accountBalance</code>, <code>rawRecords</code></td>
+<td>说明业务含义</td>
+</tr>
+<tr>
+<td><code>num</code></td>
+<td><code>studentCount</code></td>
+<td>说明计数对象</td>
+</tr>
+<tr>
+<td><code>time</code></td>
+<td><code>timeoutMs</code></td>
+<td>说明单位与用途</td>
+</tr>
+<tr>
+<td><code>rate</code></td>
+<td><code>annualInterestRate</code></td>
+<td>说明周期；必要时约定小数或百分比</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td><code>unitPriceCents</code></td>
+<td>金额单位明确，避免把元和分混用</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td><code>activeUsers</code></td>
+<td>集合元素和筛选含义明确</td>
+</tr>
+</tbody>
+</table>
+<p>数学公式中使用 <code>x</code>、<code>y</code>、<code>i</code>、<code>j</code> 合理，但应保持作用域短，并说明含义。复杂业务代码中的临时变量同样应该表达语义；不是名称越长越好。</p>
+<h3 id="32-布尔值可以直接读成判断句"><span aria-hidden="true" class="anchor-alias" id="sec-10"></span>3.2 布尔值：可以直接读成判断句</h3>
+<p>常用前缀 <code>is</code>、<code>has</code>、<code>can</code>、<code>should</code>。例如 <code>isEmpty</code> 表示是否为空，<code>hasPermission</code> 表示是否具有权限，<code>shouldRetry</code> 表示是否需要重试。避免 <code>isNotDisabled</code> 这样的双重否定；命名应与 <code>true</code> 的实际含义一致。</p>
+<h3 id="33-函数与方法动词加对象"><span aria-hidden="true" class="anchor-alias" id="sec-11"></span>3.3 函数与方法：动词加对象</h3>
+<table>
+<thead>
+<tr>
+<th>动词</th>
+<th>常见语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get</code> / <code>find</code></td>
+<td>获取已有值 / 查找，查找可能无结果</td>
+</tr>
+<tr>
+<td><code>set</code> / <code>update</code></td>
+<td>设置属性 / 修改已有数据</td>
+</tr>
+<tr>
+<td><code>create</code> / <code>delete</code></td>
+<td>创建 / 删除资源</td>
+</tr>
+<tr>
+<td><code>load</code> / <code>save</code></td>
+<td>读取存储 / 持久化</td>
+</tr>
+<tr>
+<td><code>parse</code> / <code>format</code></td>
+<td>解析字符串或结构 / 生成显示格式</td>
+</tr>
+<tr>
+<td><code>validate</code> / <code>normalize</code></td>
+<td>验证规则 / 统一表示</td>
+</tr>
+<tr>
+<td><code>calculate</code></td>
+<td>计算结果</td>
+</tr>
+<tr>
+<td><code>convert</code> / <code>to</code></td>
+<td>转换表示形式</td>
+</tr>
+<tr>
+<td><code>fetch</code></td>
+<td>常用来表达异步或远程读取（项目约定）</td>
+</tr>
+</tbody>
+</table>
+<p>这些含义需要在项目内统一。例如 <code>getUser</code> 是否允许不存在、<code>deleteUser</code> 是否软删除，仍需接口契约说明，不能靠名字替代文档和错误处理。</p>
+<h3 id="34-类枚举集合和异常"><span aria-hidden="true" class="anchor-alias" id="sec-12"></span>3.4 类、枚举、集合和异常</h3>
+<p>类名应表示对象、职责或抽象，例如 <code>Fraction</code>、<code>CourseSchedule</code>、<code>FileStorage</code>；不要给所有类统一加 <code>Manager</code> 而不说明职责。集合名称通常使用复数，如 <code>students</code>；单项用 <code>student</code>。枚举如 <code>OrderStatus</code>，枚举值如 <code>Pending</code>、<code>Paid</code>、<code>Cancelled</code>；具体大小写取决于语言。异常类型如 <code>InvalidFormatError</code>（Python）或 <code>InvalidFormatException</code>（Java）。</p>
+<h2 id="四具体代码示例"><span aria-hidden="true" class="anchor-alias" id="sec-13"></span>四、具体代码示例</h2>
+<h3 id="c命名体现类型与函数职责"><span aria-hidden="true" class="anchor-alias" id="sec-14"></span>C++：命名体现类型与函数职责</h3>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">class</span> Fraction
+{
+<span class="tok-keyword">private</span><span class="tok-operator">:</span>
+    <span class="tok-type">int</span> numerator;      <span class="tok-comment">// 分子</span>
+    <span class="tok-type">int</span> denominator;    <span class="tok-comment">// 分母（不为零）</span>
+
+<span class="tok-keyword">public</span><span class="tok-operator">:</span>
+    <span class="tok-type">int</span> <span class="tok-function">getNumerator</span>() <span class="tok-type">const</span>
+    {
+        <span class="tok-keyword">return</span> numerator;  <span class="tok-comment">// 返回分子，不改变对象状态</span>
+    }
+};
+</code></pre></div>
+<p>这里只展示命名相关片段，完整分数类还需构造时初始化成员、验证分母、约分等。<code>getNumerator</code> 表示查询操作，<code>const</code> 是 C++ 的真实成员函数约束，不仅靠名称表达。</p>
+<h3 id="python同一项目内统一-snake_case"><span aria-hidden="true" class="anchor-alias" id="sec-15"></span>Python：同一项目内统一 snake_case</h3>
+<div class="code-panel" data-language="python"><div class="code-panel-toolbar"><span class="code-panel-language">PYTHON</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-python">def calculate_total(unit_price, quantity):
+    return unit_price * quantity  # 单价乘数量
+
+order_total = calculate_total(12, 3)
+</code></pre></div>
+<p>函数名为动词结构，输入参数表达业务意义。若金额需要精确财务计算，需选用整数最小货币单位或 <code>Decimal</code> 并统一单位；命名不能解决浮点误差。</p>
+<h3 id="web区分代码变量css-与-url"><span aria-hidden="true" class="anchor-alias" id="sec-16"></span>Web：区分代码变量、CSS 与 URL</h3>
+<div class="code-panel" data-language="js"><div class="code-panel-toolbar"><span class="code-panel-language">JS</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-js">const userProfile = { userId: 42 }; // JavaScript 代码变量
+</code></pre></div>
+<div class="code-panel" data-language="css"><div class="code-panel-toolbar"><span class="code-panel-language">CSS</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-css">.user-profile {
+    display: flex; /* CSS 类名用连字符 */
+}
+</code></pre></div>
+<p>API 路径可设计成 <code>/api/users/42</code>；路径和资源名称不应机械与所有内部代码变量同一种形式，跨层转换应明确约定。</p>
+<h2 id="五文件目录与工程命名"><span aria-hidden="true" class="anchor-alias" id="sec-17"></span>五、文件、目录与工程命名</h2>
+<h3 id="51-建议的项目结构"><span aria-hidden="true" class="anchor-alias" id="sec-18"></span>5.1 建议的项目结构</h3>
+<div class="code-panel" data-language="text"><div class="code-panel-toolbar"><span class="code-panel-language">文本</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-text">course-schedule/
+├── README.md
+├── src/
+├── tests/
+├── docs/
+├── assets/
+└── .gitignore
+</code></pre></div>
+<p>文件名与项目语言、构建规则保持一致。Java 公共类通常与文件名一致；Python 模块使用合法可导入名称，通常小写下划线；C++ 的头文件及实现文件可以成对命名，例如 <code>Fraction.h</code> 和 <code>Fraction.cpp</code>。React 组件通常使用 PascalCase；其他前端文件按项目约定。</p>
+<h3 id="52-跨平台文件名"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>5.2 跨平台文件名</h3>
+<ul>
+<li>不使用 Windows 禁止的字符（<code>&lt; &gt; : " / \\ | ? *</code>）及保留设备名（如 <code>CON</code>、<code>NUL</code>、<code>COM1</code>），避免结尾的空格和点。</li>
+<li>不创建仅大小写不同的同名文件：不同文件系统的大小写敏感性不同，可能导致 Git 或部署冲突。</li>
+<li>程序资源文件优先简单 ASCII 命名以减少 URL、Shell 引号和编码问题；普通知识库文档可以使用中文，但应留意工具兼容性。</li>
+<li>版本号使用清楚的语义版本（如 <code>v1.2.0</code>），避免 <code>final_final_2</code>。日志或归档日期可用 <code>YYYY-MM-DD</code>，排序自然且无歧义。</li>
+</ul>
+<p>Git 若需要在大小写不敏感的文件系统中仅改变文件名大小写，可分两步 <code>git mv OldName.cpp temp-name.cpp</code> 再 <code>git mv temp-name.cpp oldname.cpp</code>，查看 <code>git status</code> 后提交。</p>
+<h2 id="六其他开发命名场景"><span aria-hidden="true" class="anchor-alias" id="sec-20"></span>六、其他开发命名场景</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>建议示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Git 分支</td>
+<td><code>feature/export-pdf</code>, <code>fix/login-timeout</code>, <code>docs/setup-guide</code></td>
+</tr>
+<tr>
+<td>Commit 消息</td>
+<td><code>fix: handle empty input</code>；简短表达实际变更</td>
+</tr>
+<tr>
+<td>环境变量</td>
+<td><code>APP_PORT</code>, <code>DATABASE_URL</code>；敏感值不进仓库</td>
+</tr>
+<tr>
+<td>数据库列</td>
+<td><code>id</code>, <code>user_id</code>, <code>created_at</code>, <code>updated_at</code>；外键语义明确</td>
+</tr>
+<tr>
+<td>REST 路径</td>
+<td><code>/users/{id}/orders</code>；常用资源名而非堆叠动词</td>
+</tr>
+<tr>
+<td>CLI 长参数</td>
+<td><code>--output-dir</code>, <code>--dry-run</code></td>
+</tr>
+<tr>
+<td>单元测试</td>
+<td><code>test_empty_input_returns_zero</code>；体现条件和期望</td>
+</tr>
+<tr>
+<td>配置项</td>
+<td><code>maxRetryCount</code> 或 <code>max_retry_count</code>，遵循配置格式</td>
+</tr>
+</tbody>
+</table>
+<p>数据库、JSON 和 API 字段是对外契约。重命名可能破坏旧客户端；需要迁移、兼容期和版本管理。不要直接全局替换数据库列名、序列化字段或文件路径。</p>
+<h2 id="七命名重构与质量检查"><span aria-hidden="true" class="anchor-alias" id="sec-21"></span>七、命名重构与质量检查</h2>
+<p>在 IDE 中优先使用 Rename Symbol 或重构功能，而不是全局文本替换。先检查引用、测试、序列化字段和配置文件；修改后运行测试并审阅 Git diff。</p>
+<aside class="callout callout-summary" data-callout="summary"><div class="callout-title" data-icon="≡">最终自查</div><div class="callout-content">
+
+<ul>
+<li>名字是否准确表达了真实含义，而不是仅满足大小写格式？</li>
+<li>变量的单位、计数对象、布尔值含义是否明确？</li>
+<li>是否使用了该语言及项目已经约定的形式？</li>
+<li>是否存在与关键字、内置函数、其他作用域名称冲突？</li>
+<li>是否会引起跨平台文件名或外部接口兼容问题？</li>
+<li>能否用更短但不丢失信息的名字表达同一件事？</li>
+</ul>
+</div></aside>
+<h2 id="官方参考与版本核验"><span aria-hidden="true" class="anchor-alias" id="sec-22"></span>官方参考与版本核验</h2>
+<ul>
+<li><a href="https://peps.python.org/pep-0008/">https://peps.python.org/pep-0008/</a></li>
+<li><a href="https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html">https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html</a></li>
+<li><a href="https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/identifier-names">https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/identifier-names</a></li>
+<li><a href="https://go.dev/doc/effective_go#names">https://go.dev/doc/effective_go#names</a></li>
+<li><a href="https://rust-lang.github.io/api-guidelines/naming.html">https://rust-lang.github.io/api-guidelines/naming.html</a></li>
+<li><a href="https://www.mathworks.com/help/matlab/ref/isvarname.html">https://www.mathworks.com/help/matlab/ref/isvarname.html</a></li>
+<li><a href="https://learn.microsoft.com/windows/win32/fileio/naming-a-file">https://learn.microsoft.com/windows/win32/fileio/naming-a-file</a></li>
+</ul>
+</article>
+    <footer class="site-footer">知栈 · 个人知识库</footer>
+  </main>
+  <aside class="toc-sidebar" id="tocSidebar"><div class="toc-inner"><div class="toc-heading"><div><div class="toc-title">本页目录 <span>ON THIS PAGE</span></div><div class="toc-current" aria-live="off">正在阅读 <strong id="tocCurrent">—</strong></div></div><button class="side-collapse" id="tocClose" type="button" aria-label="收起本页目录" hidden>收起 ›</button></div><div class="toc-actions" id="tocActions"><button id="tocExpandAll" type="button">全部展开</button><button id="tocCollapseAll" type="button">全部收起</button></div><nav id="pageToc" aria-label="页内目录"></nav><div class="toc-foot">滚动正文，自动追踪所在章节</div></div></aside>
+</div>
+<div id="typePanel" class="type-panel" hidden>
+ <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
+ <label for="fontRange">正文字号 <output id="fontVal">19px</output></label>
+ <input id="fontRange" type="range" min="16" max="26" value="19" step="1">
+ <div class="small-scale"><span>A</span><span style="font-size:23px">A</span></div>
+ <label for="lineRange">行距 <output id="lineVal">1.85</output></label>
+ <input id="lineRange" type="range" min="1.5" max="2.15" value="1.85" step="0.05">
+ <div class="settings-row"><span>宽屏阅读</span><button id="wideToggle" class="switch-btn">开启</button></div>
+ <div class="settings-row"><span>夜间阅读</span><button id="themeSetting" class="switch-btn" type="button" aria-label="夜间阅读" aria-pressed="false">开启</button></div>
+ <button id="restoreDefaults" class="reset-button">恢复默认排版</button>
+</div>
+<div id="searchOverlay" class="search-overlay" hidden>
+ <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+  <div class="dialog-search"><span>⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="输入公式、章节名称、概念..." aria-label="搜索关键词"><kbd>Esc</kbd></div>
+  <div class="search-results" id="searchResults"><div class="search-empty">输入关键词后，可搜索整篇已导入的《气体动理论》正文。</div></div>
+  <div class="dialog-foot">支持中文关键词和章节定位 · 本地离线索引</div>
+ </div>
+</div>
+<div id="mobileShade" class="mobile-shade" hidden></div>
+<script type="application/json" id="tocData">[{"id": "编程命名规范与项目命名手册", "level": 1, "title": "编程命名规范与项目命名手册", "html": "编程命名规范与项目命名手册"}, {"id": "一常用命名形式", "level": 2, "title": "一、常用命名形式", "html": "一、常用命名形式"}, {"id": "小驼峰与大驼峰", "level": 3, "title": "小驼峰与大驼峰", "html": "小驼峰与大驼峰"}, {"id": "蛇形与常量", "level": 3, "title": "蛇形与常量", "html": "蛇形与常量"}, {"id": "串式命名", "level": 3, "title": "串式命名", "html": "串式命名"}, {"id": "匈牙利命名法", "level": 3, "title": "匈牙利命名法", "html": "匈牙利命名法"}, {"id": "二根据语言与生态选择风格", "level": 2, "title": "二、根据语言与生态选择风格", "html": "二、根据语言与生态选择风格"}, {"id": "三按对象的语义命名", "level": 2, "title": "三、按对象的语义命名", "html": "三、按对象的语义命名"}, {"id": "31-变量名词数量与单位", "level": 3, "title": "3.1 变量：名词、数量与单位", "html": "3.1 变量：名词、数量与单位"}, {"id": "32-布尔值可以直接读成判断句", "level": 3, "title": "3.2 布尔值：可以直接读成判断句", "html": "3.2 布尔值：可以直接读成判断句"}, {"id": "33-函数与方法动词加对象", "level": 3, "title": "3.3 函数与方法：动词加对象", "html": "3.3 函数与方法：动词加对象"}, {"id": "34-类枚举集合和异常", "level": 3, "title": "3.4 类、枚举、集合和异常", "html": "3.4 类、枚举、集合和异常"}, {"id": "四具体代码示例", "level": 2, "title": "四、具体代码示例", "html": "四、具体代码示例"}, {"id": "c命名体现类型与函数职责", "level": 3, "title": "C++：命名体现类型与函数职责", "html": "C++：命名体现类型与函数职责"}, {"id": "python同一项目内统一-snake_case", "level": 3, "title": "Python：同一项目内统一 snake_case", "html": "Python：同一项目内统一 snake_case"}, {"id": "web区分代码变量css-与-url", "level": 3, "title": "Web：区分代码变量、CSS 与 URL", "html": "Web：区分代码变量、CSS 与 URL"}, {"id": "五文件目录与工程命名", "level": 2, "title": "五、文件、目录与工程命名", "html": "五、文件、目录与工程命名"}, {"id": "51-建议的项目结构", "level": 3, "title": "5.1 建议的项目结构", "html": "5.1 建议的项目结构"}, {"id": "52-跨平台文件名", "level": 3, "title": "5.2 跨平台文件名", "html": "5.2 跨平台文件名"}, {"id": "六其他开发命名场景", "level": 2, "title": "六、其他开发命名场景", "html": "六、其他开发命名场景"}, {"id": "七命名重构与质量检查", "level": 2, "title": "七、命名重构与质量检查", "html": "七、命名重构与质量检查"}, {"id": "官方参考与版本核验", "level": 2, "title": "官方参考与版本核验", "html": "官方参考与版本核验"}]</script>
+</body></html>

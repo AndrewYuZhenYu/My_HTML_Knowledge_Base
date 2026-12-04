@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>05 iPadOS外接键盘与效率手册 · 知栈</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hkb:theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" type="image/png" href="../../assets/brand-logo.png">
+<link rel="icon" type="image/svg+xml" href="../../assets/brand-favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/brand-logo.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script defer src="../../assets/search-data.js"></script>
+<script defer src="../../assets/app.js"></script>
+
+</head>
+<body data-current="note">
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="返回知识库首页"><span class="brand-mark"><img src="../../assets/brand-logo.png" alt=""></span><span>知栈 <small>Knowledge Library</small></span></a>
+  <button class="top-search" id="openSearch" aria-label="搜索知识库"><span class="search-icon">⌕</span><span>搜索知识、公式与章节...</span><kbd>⌘ K</kbd></button>
+  <div class="toolbar">
+    <button class="icon-tool panel-tool" id="navToggle" title="收起课程导航" aria-label="收起课程导航" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 9h1M5.5 13h1"/></svg></button>
+    <button class="icon-tool panel-tool" id="tocToggle" title="收起本页目录" aria-label="收起本页目录" aria-controls="tocSidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M17.5 9h1M17.5 13h1"/></svg></button>
+    <button class="plain-tool" id="openTypography" title="调整字体与行距" aria-label="阅读设置" aria-controls="typePanel" aria-expanded="false">Aa <span class="tool-arrow">⌄</span></button>
+    <button class="icon-tool focus-tool" id="focusToggle" title="进入全屏阅读" aria-label="进入全屏阅读" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span id="focusLabel">全屏</span></button>
+    <button class="icon-tool theme-toggle" id="themeToggle" type="button" title="切换为夜间阅读" aria-label="切换为夜间阅读"><span class="theme-icon" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.7A8.7 8.7 0 0 1 8.3 3.5a8.8 8.8 0 1 0 12.2 12.2Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span></button>
+  </div>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-heading"><div class="side-caption">知识空间</div><button class="side-collapse" id="sidebarClose" type="button" aria-label="收起课程导航" hidden>收起 ‹</button></div>
+      <a class="nav-link nav-home" href="../../index.html"><span class="nav-icon">⌂</span> 总览</a>
+      <div class="side-caption second">我的课程</div>
+      <div class="nav-actions"><button id="navExpandAll" type="button">全部展开</button><button id="navCollapseAll" type="button">全部收起</button></div>
+      <details class="course-group" open><summary class="course-title"><span class="course-emoji">◉</span>大学物理<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/physics/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/physics/12-gas-theory.html"><span class="nav-dot"></span>第12章 气体动理论</a><a class="nav-sub nav-map" href="../../subjects/physics/12-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/12-lab.html"><span class="nav-dot"></span>交互函数实验室</a><a class="nav-sub" href="../../subjects/physics/13-thermodynamics.html"><span class="nav-dot"></span>第13章 热力学基础</a><a class="nav-sub nav-map" href="../../subjects/physics/13-thermodynamics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/14-oscillations.html"><span class="nav-dot"></span>第14章 振动</a><a class="nav-sub nav-map" href="../../subjects/physics/14-oscillations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/15-waves.html"><span class="nav-dot"></span>第15章 波动</a><a class="nav-sub nav-map" href="../../subjects/physics/15-waves-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/17-wave-optics.html"><span class="nav-dot"></span>第17章 波动光学</a><a class="nav-sub nav-map" href="../../subjects/physics/17-wave-optics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/18-polarization.html"><span class="nav-dot"></span>光的偏振（§17-6）</a><a class="nav-sub nav-map" href="../../subjects/physics/18-polarization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">∫</span>微积分<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/calculus/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/calculus/calculus.html"><span class="nav-dot"></span>高等数学与微积分总笔记</a><a class="nav-sub nav-map" href="../../subjects/calculus/calculus-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▧</span>线性代数<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/linear-algebra/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/linear-algebra/linear-algebra.html"><span class="nav-dot"></span>线性代数与高等代数总笔记</a><a class="nav-sub nav-map" href="../../subjects/linear-algebra/linear-algebra-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◈</span>概率论<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/probability/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/probability/probability-statistics.html"><span class="nav-dot"></span>概率论与数理统计总笔记</a><a class="nav-sub nav-map" href="../../subjects/probability/probability-statistics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◇</span>离散数学<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/discrete-math/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/discrete-math/01-propositional-logic.html"><span class="nav-dot"></span>第1讲 命题逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/01-propositional-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/02-equivalence.html"><span class="nav-dot"></span>第2讲 逻辑等值式与完备集</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/02-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/03-normal-forms.html"><span class="nav-dot"></span>第3讲 范式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/03-normal-forms-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-inference.html"><span class="nav-dot"></span>第4讲 推理与有效性</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/05-natural-deduction.html"><span class="nav-dot"></span>第5讲 自然推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/05-natural-deduction-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-05-inference-review.html"><span class="nav-dot"></span>推理与自然推理综合复习</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-05-inference-review-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/06-first-order-logic.html"><span class="nav-dot"></span>一阶逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/06-first-order-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/07-first-order-equivalence.html"><span class="nav-dot"></span>一阶逻辑等值式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/07-first-order-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/08-predicate-inference.html"><span class="nav-dot"></span>谓词逻辑推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/08-predicate-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/09-sets.html"><span class="nav-dot"></span>集合的基本概念</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/09-sets-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/10-set-operations.html"><span class="nav-dot"></span>集合运算与计数</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/10-set-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/11-set-identities.html"><span class="nav-dot"></span>集合恒等式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/11-set-identities-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/12-ordered-pairs-relations.html"><span class="nav-dot"></span>序偶与笛卡尔积、二元关系</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/12-ordered-pairs-relations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/13-relation-properties.html"><span class="nav-dot"></span>二元关系的运算与性质</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/13-relation-properties-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/14-relation-operations.html"><span class="nav-dot"></span>关系的运算（补充讲义）</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/14-relation-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▦</span>数据结构<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/data-structures/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/data-structures/02-linear-lists.html"><span class="nav-dot"></span>第2章 线性表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/02-linear-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/03-stacks-queues.html"><span class="nav-dot"></span>第3章 栈和队列</a><a class="nav-sub nav-map" href="../../subjects/data-structures/03-stacks-queues-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/04-strings.html"><span class="nav-dot"></span>第4章 串</a><a class="nav-sub nav-map" href="../../subjects/data-structures/04-strings-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/05-arrays-generalized-lists.html"><span class="nav-dot"></span>第5章 数组和广义表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/05-arrays-generalized-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/06-trees.html"><span class="nav-dot"></span>第6章 树和二叉树</a><a class="nav-sub nav-map" href="../../subjects/data-structures/06-trees-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/07-graphs.html"><span class="nav-dot"></span>第7章 图</a><a class="nav-sub nav-map" href="../../subjects/data-structures/07-graphs-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/09-search.html"><span class="nav-dot"></span>第9章 查找</a><a class="nav-sub nav-map" href="../../subjects/data-structures/09-search-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/10-sorting.html"><span class="nav-dot"></span>第10章 内部排序与外部排序</a><a class="nav-sub nav-map" href="../../subjects/data-structures/10-sorting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌘</span>面向对象 C++<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/cpp-oop/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/cpp-oop/05-friends-organization.html"><span class="nav-dot"></span>第5讲 友元与程序组织</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/05-friends-organization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/06-overloading-conversion.html"><span class="nav-dot"></span>第6讲 重载与类型转换</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/06-overloading-conversion-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/07-inheritance.html"><span class="nav-dot"></span>第7讲 继承与派生类</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/07-inheritance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/08-polymorphism.html"><span class="nav-dot"></span>第8讲 多态性与虚函数</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/08-polymorphism-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/09-templates.html"><span class="nav-dot"></span>第9讲 模板与类属机制</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/09-templates-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/10-libraries-modules.html"><span class="nav-dot"></span>第10讲 库与模块开发基础</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/10-libraries-modules-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/11-stl.html"><span class="nav-dot"></span>第11讲 泛型算法与标准容器</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/11-stl-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌨</span>计算机命令与快捷键手册<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/computer-handbook/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/computer-handbook/01-Git与GitHub操作手册.html"><span class="nav-dot"></span>01 Git与GitHub操作手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/01-Git与GitHub操作手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册.html"><span class="nav-dot"></span>02 Windows CMD与系统命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册.html"><span class="nav-dot"></span>03 macOS终端与zsh命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册.html"><span class="nav-dot"></span>04 macOS系统与应用快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub active" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册.html"><span class="nav-dot"></span>05 iPadOS外接键盘与效率手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册.html"><span class="nav-dot"></span>06 Microsoft365跨平台快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册.html"><span class="nav-dot"></span>07 编程命名规范与项目命名手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/08-linux-commands.html"><span class="nav-dot"></span>Linux 命令与系统管理手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/08-linux-commands-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◎</span>社会科学 · 认知拓展<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/social-sciences/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/social-sciences/01-world-law.html"><span class="nav-dot"></span>世界法学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/01-world-law-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/02-political-science.html"><span class="nav-dot"></span>政治学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/02-political-science-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/03-economics.html"><span class="nav-dot"></span>经济学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/03-economics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/04-finance.html"><span class="nav-dot"></span>金融学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/04-finance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/05-investing.html"><span class="nav-dot"></span>股票投资与证券交易</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/05-investing-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/06-accounting.html"><span class="nav-dot"></span>会计学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/06-accounting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/07-management.html"><span class="nav-dot"></span>管理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/07-management-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/08-psychology.html"><span class="nav-dot"></span>心理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/08-psychology-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+    </div>
+  </aside>
+  <main class="page-main article-surface" id="mainContent">
+    <div class="reading-head"><div class="eyebrow">计算机命令与快捷键手册 · 完整讲义</div><h1 class="page-title">05 iPadOS外接键盘与效率手册</h1><p class="page-deck">按照原始 Markdown 完整保留正文层次、公式和语义提示块。</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/computer-handbook/05 iPadOS外接键盘与效率手册.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="05-iPadOS外接键盘与效率手册-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="ipados-外接键盘触摸板与效率操作手册"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>iPadOS 外接键盘、触摸板与效率操作手册</h1>
+<aside class="callout callout-note" data-callout="note"><div class="callout-title" data-icon="i">适用范围</div><div class="callout-content">
+
+<p>以 iPadOS 和外接键盘为主。<code>⌘</code> 是 Command，<code>⌥</code> 是 Option，<code>⌃</code> 是 Control，<code>⇧</code> 是 Shift，<code>🌐</code> 是地球仪键。不同系统版本、键盘型号、多任务模式和 App 的绑定会变化。本手册将稳定常用的操作与依版本或应用而变的功能分开，避免把 Mac 快捷键误认为 iPad 的通用快捷键。</p>
+</div></aside>
+<h2 id="一先学会在当前设备上查快捷键"><span aria-hidden="true" class="anchor-alias" id="sec-02"></span>一、先学会在当前设备上查快捷键</h2>
+<ul>
+<li>支持外接键盘的应用通常在按住 <code>⌘</code> 时显示可用快捷键（具体依系统与应用版本）。按住地球仪键可在支持的系统和键盘中查看系统快捷键分类。</li>
+<li>新版 iPadOS 的应用菜单栏也可查看命令及绑定。在应用中从屏幕顶部中央向下轻扫，或将指针移到顶部，查看菜单；以当前设备显示为准。</li>
+<li>设置 → 通用 → 键盘 → 硬件键盘：连接键盘后可检查布局、修饰键和输入选项。</li>
+<li>设置 → 辅助功能 → 键盘（或“键盘与输入”）→ 全键盘控制：这是无障碍操作模式，并不是普通快捷键的必要前提。它有独立的导航绑定，可能与 App 冲突。</li>
+</ul>
+<h2 id="二系统高频操作"><span aria-hidden="true" class="anchor-alias" id="sec-03"></span>二、系统高频操作</h2>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>快捷键或操作</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>返回主屏幕</td>
+<td><code>⌘ + H</code></td>
+<td>不强制退出应用</td>
+</tr>
+<tr>
+<td>切换 App</td>
+<td><code>⌘ + Tab</code></td>
+<td>按住 Command 继续选择</td>
+</tr>
+<tr>
+<td>Spotlight 搜索</td>
+<td><code>⌘ + Space</code></td>
+<td>启动 App 或搜索内容；依输入设置</td>
+</tr>
+<tr>
+<td>全屏截图</td>
+<td><code>⌘ + ⇧ + 3</code></td>
+<td>外接键盘常用</td>
+</tr>
+<tr>
+<td>截图并打开标记</td>
+<td><code>⌘ + ⇧ + 4</code></td>
+<td>进入截图编辑界面（支持时）</td>
+</tr>
+<tr>
+<td>显示最近应用</td>
+<td><code>🌐 + ↑</code> 或键盘上的 Exposé 键</td>
+<td>依键盘型号；Apple 的窗口化应用指南列出此操作</td>
+</tr>
+<tr>
+<td>打开 Dock</td>
+<td>指针移到底部并继续下移，或触摸上滑</td>
+<td>不同键盘的 Dock 组合键可能变化</td>
+</tr>
+<tr>
+<td>打开控制中心</td>
+<td>从右上角向下轻扫</td>
+<td>部分键盘支持地球仪组合</td>
+</tr>
+<tr>
+<td>打开通知中心</td>
+<td>从屏幕顶部向下轻扫</td>
+<td>部分键盘支持地球仪组合</td>
+</tr>
+<tr>
+<td>锁定屏幕</td>
+<td>顶部按钮或键盘专用锁定键（若有）</td>
+<td>不把 Mac 的 <code>⌃ + ⌘ + Q</code> 当作通用绑定</td>
+</tr>
+<tr>
+<td>打开键盘切换菜单</td>
+<td>地球仪键或 <code>⌃ + Space</code>（依设置）</td>
+<td>检查当前输入源和硬件键盘设置</td>
+</tr>
+</tbody>
+</table>
+<h3 id="地球仪快捷键的使用方式"><span aria-hidden="true" class="anchor-alias" id="sec-04"></span>地球仪快捷键的使用方式</h3>
+<p>旧稿中有 <code>🌐 + C/N/Q/S/E</code> 等分别对应控制中心、通知、快速备忘录、Siri、表情的组合。这些功能和键位随系统版本、设备支持及设置变化。实际使用时在地球仪键快捷键面板或当前菜单中确认，而不是在所有 iPad 上假定可用。</p>
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">关闭窗口与强制退出是两件事</div><div class="callout-content">
+
+<p>iPad 通常通过 App 切换器向上滑动应用预览来强制关闭应用。不要把 macOS 的 <code>⌘ + Q</code> 当作 iPad 通用强退方法。一般不需要频繁强制关闭正常运行的应用。</p>
+</div></aside>
+<h2 id="三窗口管理与多任务"><span aria-hidden="true" class="anchor-alias" id="sec-05"></span>三、窗口管理与多任务</h2>
+<h3 id="31-较早版本的-split-view-与-slide-over"><span aria-hidden="true" class="anchor-alias" id="sec-06"></span>3.1 较早版本的 Split View 与 Slide Over</h3>
+<p>在支持旧多任务模式的设备与系统中，通过 App 顶部多任务按钮或从 Dock 拖动另一个 App 可进入分屏或侧拉。原稿的地球仪加 Control、方向键等属于某些版本的多任务绑定，使用前先核对当前快捷键面板。</p>
+<h3 id="32-ipados-26-及以后窗口化应用"><span aria-hidden="true" class="anchor-alias" id="sec-07"></span>3.2 iPadOS 26 及以后窗口化应用</h3>
+<p>如果系统提供“窗口化应用”，可在设置 → 多任务与手势中启用对应模式。窗口的移动、缩放和关闭由顶部窗口控制及边缘拖动完成。</p>
+<ul>
+<li>双窗口并排：把另一个 App 从 Dock、App 资源库或 Spotlight 拖至屏幕边缘；可拖动中间分隔线调整比例。</li>
+<li>在支持多个窗口的应用（如 Safari、备忘录）中，可长按应用图标，使用“新建窗口”（如果菜单提供）。</li>
+<li>iPadOS 26.2 及以后支持窗口式 Slide Over；通过窗口控制菜单进入/退出，在需要时从边缘恢复浮动窗口。</li>
+<li><code>⌘ + N</code>、<code>⌘ + W</code>、<code>⌘ + M</code> 等在有窗口或文档概念的应用中可能用于新建、关闭或最小化，但应核对该应用菜单，不保证全局生效。</li>
+</ul>
+<aside class="callout callout-tip" data-callout="tip"><div class="callout-title" data-icon="✦">阅读与笔记实战</div><div class="callout-content">
+
+<p>打开 PDF 阅读器和笔记应用，将两个窗口并排。先调整阅读区域宽度，再切换焦点到笔记窗口；键盘输入只发送给当前活动窗口。使用 Spotlight 找到新应用无需先返回主屏幕。</p>
+</div></aside>
+<h2 id="四文本编辑与光标移动"><span aria-hidden="true" class="anchor-alias" id="sec-08"></span>四、文本编辑与光标移动</h2>
+<h3 id="41-通用编辑支持文本编辑的-app"><span aria-hidden="true" class="anchor-alias" id="sec-09"></span>4.1 通用编辑（支持文本编辑的 App）</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>快捷键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>复制 / 剪切 / 粘贴</td>
+<td><code>⌘ + C / X / V</code></td>
+</tr>
+<tr>
+<td>撤销 / 重做</td>
+<td><code>⌘ + Z</code> / <code>⌘ + ⇧ + Z</code></td>
+</tr>
+<tr>
+<td>全选</td>
+<td><code>⌘ + A</code></td>
+</tr>
+<tr>
+<td>查找</td>
+<td><code>⌘ + F</code></td>
+</tr>
+<tr>
+<td>加粗 / 斜体 / 下划线</td>
+<td><code>⌘ + B / I / U</code>（富文本编辑器支持时）</td>
+</tr>
+<tr>
+<td>删除前一个字符</td>
+<td>Delete</td>
+</tr>
+<tr>
+<td>删除后一个字符</td>
+<td><code>Fn + Delete</code>（键盘和应用支持时）</td>
+</tr>
+</tbody>
+</table>
+<p>字号、段落对齐、替换和拼写检查是应用功能，不能统一指定组合。例如 Word、Pages、备忘录的格式命令并不完全一样。</p>
+<h3 id="42-光标导航"><span aria-hidden="true" class="anchor-alias" id="sec-10"></span>4.2 光标导航</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>常见组合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐字符移动</td>
+<td><code>← / →</code></td>
+</tr>
+<tr>
+<td>逐词移动</td>
+<td><code>⌥ + ←/→</code></td>
+</tr>
+<tr>
+<td>行首 / 行尾</td>
+<td><code>⌘ + ←/→</code></td>
+</tr>
+<tr>
+<td>文档首 / 文档尾</td>
+<td><code>⌘ + ↑/↓</code>（依编辑器）</td>
+</tr>
+<tr>
+<td>逐字符选择</td>
+<td><code>⇧ + ←/→</code></td>
+</tr>
+<tr>
+<td>逐词选择</td>
+<td><code>⇧ + ⌥ + ←/→</code></td>
+</tr>
+<tr>
+<td>选择至行首 / 尾</td>
+<td><code>⇧ + ⌘ + ←/→</code></td>
+</tr>
+</tbody>
+</table>
+<p>在中文输入法正在组词时，方向键可能操作候选字而不是编辑光标；先完成候选选择。触摸文本时双击、三击等选词/段行为也依应用。</p>
+<h2 id="五safari-与网页操作"><span aria-hidden="true" class="anchor-alias" id="sec-11"></span>五、Safari 与网页操作</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>常用键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新建标签页</td>
+<td><code>⌘ + T</code></td>
+</tr>
+<tr>
+<td>关闭标签页</td>
+<td><code>⌘ + W</code></td>
+</tr>
+<tr>
+<td>重新打开关闭的标签</td>
+<td><code>⌘ + ⇧ + T</code>（支持时）</td>
+</tr>
+<tr>
+<td>新建私人浏览窗口</td>
+<td>菜单中的私人浏览；支持时 <code>⌘ + ⇧ + N</code></td>
+</tr>
+<tr>
+<td>地址栏</td>
+<td><code>⌘ + L</code></td>
+</tr>
+<tr>
+<td>刷新</td>
+<td><code>⌘ + R</code></td>
+</tr>
+<tr>
+<td>后退 / 前进</td>
+<td><code>⌘ + [ / ]</code>（依应用）</td>
+</tr>
+<tr>
+<td>页内查找</td>
+<td><code>⌘ + F</code></td>
+</tr>
+<tr>
+<td>添加书签</td>
+<td><code>⌘ + D</code>（依 Safari 版本）</td>
+</tr>
+<tr>
+<td>切换标签</td>
+<td><code>⌃ + Tab</code> / <code>⌃ + ⇧ + Tab</code>（支持时）</td>
+</tr>
+</tbody>
+</table>
+<p>同一个组合在不同上下文可能不同。例如 <code>⌘ + ⇧ + T</code> 不应同时记成私人浏览和恢复标签。浏览器的缓存清除、阅读器、下载列表应以 Safari 菜单为准，不假定 Mac 桌面快捷键可原样套用。</p>
+<h2 id="六文件-app-与文档工作流"><span aria-hidden="true" class="anchor-alias" id="sec-12"></span>六、文件 App 与文档工作流</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>推荐操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>浏览目录</td>
+<td>使用侧边栏“位置”区分 iCloud Drive、本机、外接磁盘与网络位置</td>
+</tr>
+<tr>
+<td>新建文件夹</td>
+<td>更多菜单 → 新建文件夹；支持键盘绑定时查看应用菜单</td>
+</tr>
+<tr>
+<td>复制、移动</td>
+<td>选中文件后使用菜单“复制/移动”；支持时 <code>⌘ + C / V</code></td>
+</tr>
+<tr>
+<td>删除</td>
+<td>选中后选择删除；“最近删除”可用性依存储位置而定</td>
+</tr>
+<tr>
+<td>重命名、简介</td>
+<td>长按或次要点按文件，选择重命名/简介</td>
+</tr>
+<tr>
+<td>多选</td>
+<td>“选择”菜单；支持时 Shift 连续选择或 Command 点按不连续项</td>
+</tr>
+<tr>
+<td>压缩文件</td>
+<td>选择文件或文件夹 → 更多/上下文菜单 → 压缩</td>
+</tr>
+<tr>
+<td>解压 ZIP</td>
+<td>点按 ZIP，通常在同目录创建解压文件夹</td>
+</tr>
+<tr>
+<td>列表、图标等视图</td>
+<td>更多菜单或视图按钮；不照搬 Finder 四种视图键位</td>
+</tr>
+<tr>
+<td>快速预览</td>
+<td>点按、上下文菜单或支持时空格键</td>
+</tr>
+</tbody>
+</table>
+<h3 id="本地与-icloud-的差别"><span aria-hidden="true" class="anchor-alias" id="sec-13"></span>本地与 iCloud 的差别</h3>
+<p>iCloud Drive 文件可能只是云端占位；看到文件名不代表已下载完整数据。离线前确认文件可以打开。移动云端文件可能同步到其他设备，删除也可能同步。大批量移动前先复制并确认目标位置，避免把“复制”误作“移动”。</p>
+<h2 id="七邮件笔记及专业应用"><span aria-hidden="true" class="anchor-alias" id="sec-14"></span>七、邮件、笔记及专业应用</h2>
+<h3 id="邮件"><span aria-hidden="true" class="anchor-alias" id="sec-15"></span>邮件</h3>
+<p>Apple Mail 中撰写、回复、转发、发送等快捷键依版本而异，建议从邮件应用菜单核对。常用候选组合包括 <code>⌘ + N</code> 新建、<code>⌘ + R</code> 回复、<code>⌘ + ⇧ + R</code> 回复全部、<code>⌘ + ⇧ + D</code> 发送（以当前菜单为准）。发送操作涉及真实外发，提交前确认收件人、主题和附件。不要将原稿中的单键 E、J、数字键等视为所有版本的固定绑定。</p>
+<h3 id="goodnotesnotability-与-procreate"><span aria-hidden="true" class="anchor-alias" id="sec-16"></span>Goodnotes、Notability 与 Procreate</h3>
+<p>Goodnotes、Notability 的笔、橡皮擦、选择工具等单键快捷键因应用和版本差异较大，应在各应用帮助或键盘面板核对。<code>⌘ + Z</code> 与 <code>⌘ + ⇧ + Z</code> 是常见的撤销、重做候选；若画布正在书写，先结束输入再操作。</p>
+<p>Procreate 常见触摸手势包括双指轻点撤销、三指轻点重做、三指向下滑动打开复制粘贴相关菜单、四指轻点切换界面显示。手势可在应用的 Gesture Controls 中调整；三指下滑不是直接复制某一图层。清除图层属于可能丢失数据的操作，先确认选择并保存需要的内容。</p>
+<h2 id="八触摸板手势与指针"><span aria-hidden="true" class="anchor-alias" id="sec-17"></span>八、触摸板手势与指针</h2>
+<table>
+<thead>
+<tr>
+<th>手势</th>
+<th>常见效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单指点击</td>
+<td>选择或点击</td>
+</tr>
+<tr>
+<td>双指点击</td>
+<td>次要点按（须启用或设备支持）</td>
+</tr>
+<tr>
+<td>双指上下滑动</td>
+<td>滚动</td>
+</tr>
+<tr>
+<td>双指捏合</td>
+<td>缩放支持的内容</td>
+</tr>
+<tr>
+<td>三指向上滑动</td>
+<td>返回主屏幕；上滑停留可进入 App 切换器</td>
+</tr>
+<tr>
+<td>三指左右滑动</td>
+<td>在近期应用间切换</td>
+</tr>
+<tr>
+<td>指针移至底边</td>
+<td>访问 Dock 等（依当前状态）</td>
+</tr>
+</tbody>
+</table>
+<p>设置 → 通用 → 触控板（连接后出现）中可检查跟踪速度、滚动方向、轻点来点按及次要点按。不要把 Mac 触控板的三指捏合、张开全部搬到 iPad。</p>
+<h2 id="九输入法与辅助功能"><span aria-hidden="true" class="anchor-alias" id="sec-18"></span>九、输入法与辅助功能</h2>
+<ul>
+<li>文本替换：设置 → 通用 → 键盘 → 文本替换。例如输入 <code>;addr</code> 自动展开自定义短语；不要保存口令或一次性验证码等敏感内容。</li>
+<li>屏幕键盘的长按字符、双击空格输入句号、浮动键盘等依语言和设置。浮动键盘可尝试双指捏合；单手键盘不应照搬 iPhone 功能。</li>
+<li>外接键盘与屏幕键盘的输入行为不同：Caps Lock 的双击大写锁定是屏幕键盘的常见行为，硬件键盘通常直接按 Caps Lock。</li>
+<li>全键盘控制用于不用触摸也能导航界面，常见的 Tab、Shift+Tab 用于移动焦点；具体指令可在辅助功能设置中查看或自定义。</li>
+</ul>
+<h2 id="十故障排查"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>十、故障排查</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>排查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>组合键没反应</td>
+<td>确认焦点在正确应用；查看应用实际键位及系统冲突</td>
+</tr>
+<tr>
+<td>地球仪键行为异常</td>
+<td>检查修饰键映射及输入源，确认键盘支持</td>
+</tr>
+<tr>
+<td>蓝牙键盘断开</td>
+<td>检查电量与蓝牙连接，必要时取消配对并重新连接</td>
+</tr>
+<tr>
+<td>妙控键盘无反应</td>
+<td>重新安装并检查接触点；不要用尖锐工具清洁</td>
+</tr>
+<tr>
+<td>按键映射错误</td>
+<td>检查硬件键盘语言及布局</td>
+</tr>
+<tr>
+<td>方向键一直选择系统控件</td>
+<td>检查是否启用了全键盘控制</td>
+</tr>
+<tr>
+<td>快捷键与旧教程不同</td>
+<td>确认 iPadOS 版本、多任务模式及 App 版本</td>
+</tr>
+</tbody>
+</table>
+<h2 id="官方参考与版本核验"><span aria-hidden="true" class="anchor-alias" id="sec-20"></span>官方参考与版本核验</h2>
+<ul>
+<li><a href="https://support.apple.com/en-asia/102393">https://support.apple.com/en-asia/102393</a></li>
+<li><a href="https://support.apple.com/en-us/125309">https://support.apple.com/en-us/125309</a></li>
+<li><a href="https://support.apple.com/guide/ipad/ipaddf61a0c2/ipados">https://support.apple.com/guide/ipad/ipaddf61a0c2/ipados</a></li>
+<li><a href="https://support.apple.com/guide/ipad/welcome/ipados">https://support.apple.com/guide/ipad/welcome/ipados</a></li>
+</ul>
+</article>
+    <footer class="site-footer">知栈 · 个人知识库</footer>
+  </main>
+  <aside class="toc-sidebar" id="tocSidebar"><div class="toc-inner"><div class="toc-heading"><div><div class="toc-title">本页目录 <span>ON THIS PAGE</span></div><div class="toc-current" aria-live="off">正在阅读 <strong id="tocCurrent">—</strong></div></div><button class="side-collapse" id="tocClose" type="button" aria-label="收起本页目录" hidden>收起 ›</button></div><div class="toc-actions" id="tocActions"><button id="tocExpandAll" type="button">全部展开</button><button id="tocCollapseAll" type="button">全部收起</button></div><nav id="pageToc" aria-label="页内目录"></nav><div class="toc-foot">滚动正文，自动追踪所在章节</div></div></aside>
+</div>
+<div id="typePanel" class="type-panel" hidden>
+ <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
+ <label for="fontRange">正文字号 <output id="fontVal">19px</output></label>
+ <input id="fontRange" type="range" min="16" max="26" value="19" step="1">
+ <div class="small-scale"><span>A</span><span style="font-size:23px">A</span></div>
+ <label for="lineRange">行距 <output id="lineVal">1.85</output></label>
+ <input id="lineRange" type="range" min="1.5" max="2.15" value="1.85" step="0.05">
+ <div class="settings-row"><span>宽屏阅读</span><button id="wideToggle" class="switch-btn">开启</button></div>
+ <div class="settings-row"><span>夜间阅读</span><button id="themeSetting" class="switch-btn" type="button" aria-label="夜间阅读" aria-pressed="false">开启</button></div>
+ <button id="restoreDefaults" class="reset-button">恢复默认排版</button>
+</div>
+<div id="searchOverlay" class="search-overlay" hidden>
+ <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+  <div class="dialog-search"><span>⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="输入公式、章节名称、概念..." aria-label="搜索关键词"><kbd>Esc</kbd></div>
+  <div class="search-results" id="searchResults"><div class="search-empty">输入关键词后，可搜索整篇已导入的《气体动理论》正文。</div></div>
+  <div class="dialog-foot">支持中文关键词和章节定位 · 本地离线索引</div>
+ </div>
+</div>
+<div id="mobileShade" class="mobile-shade" hidden></div>
+<script type="application/json" id="tocData">[{"id": "ipados-外接键盘触摸板与效率操作手册", "level": 1, "title": "iPadOS 外接键盘、触摸板与效率操作手册", "html": "iPadOS 外接键盘、触摸板与效率操作手册"}, {"id": "一先学会在当前设备上查快捷键", "level": 2, "title": "一、先学会在当前设备上查快捷键", "html": "一、先学会在当前设备上查快捷键"}, {"id": "二系统高频操作", "level": 2, "title": "二、系统高频操作", "html": "二、系统高频操作"}, {"id": "地球仪快捷键的使用方式", "level": 3, "title": "地球仪快捷键的使用方式", "html": "地球仪快捷键的使用方式"}, {"id": "三窗口管理与多任务", "level": 2, "title": "三、窗口管理与多任务", "html": "三、窗口管理与多任务"}, {"id": "31-较早版本的-split-view-与-slide-over", "level": 3, "title": "3.1 较早版本的 Split View 与 Slide Over", "html": "3.1 较早版本的 Split View 与 Slide Over"}, {"id": "32-ipados-26-及以后窗口化应用", "level": 3, "title": "3.2 iPadOS 26 及以后窗口化应用", "html": "3.2 iPadOS 26 及以后窗口化应用"}, {"id": "四文本编辑与光标移动", "level": 2, "title": "四、文本编辑与光标移动", "html": "四、文本编辑与光标移动"}, {"id": "41-通用编辑支持文本编辑的-app", "level": 3, "title": "4.1 通用编辑（支持文本编辑的 App）", "html": "4.1 通用编辑（支持文本编辑的 App）"}, {"id": "42-光标导航", "level": 3, "title": "4.2 光标导航", "html": "4.2 光标导航"}, {"id": "五safari-与网页操作", "level": 2, "title": "五、Safari 与网页操作", "html": "五、Safari 与网页操作"}, {"id": "六文件-app-与文档工作流", "level": 2, "title": "六、文件 App 与文档工作流", "html": "六、文件 App 与文档工作流"}, {"id": "本地与-icloud-的差别", "level": 3, "title": "本地与 iCloud 的差别", "html": "本地与 iCloud 的差别"}, {"id": "七邮件笔记及专业应用", "level": 2, "title": "七、邮件、笔记及专业应用", "html": "七、邮件、笔记及专业应用"}, {"id": "邮件", "level": 3, "title": "邮件", "html": "邮件"}, {"id": "goodnotesnotability-与-procreate", "level": 3, "title": "Goodnotes、Notability 与 Procreate", "html": "Goodnotes、Notability 与 Procreate"}, {"id": "八触摸板手势与指针", "level": 2, "title": "八、触摸板手势与指针", "html": "八、触摸板手势与指针"}, {"id": "九输入法与辅助功能", "level": 2, "title": "九、输入法与辅助功能", "html": "九、输入法与辅助功能"}, {"id": "十故障排查", "level": 2, "title": "十、故障排查", "html": "十、故障排查"}, {"id": "官方参考与版本核验", "level": 2, "title": "官方参考与版本核验", "html": "官方参考与版本核验"}]</script>
+</body></html>

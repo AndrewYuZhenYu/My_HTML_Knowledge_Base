@@ -10,7 +10,9 @@
 - 面向对象 C++：第 5–11 讲。
 - 社会科学与认知拓展：世界法学、政治学、经济学、金融学、股票投资、会计学、管理学、心理学，共 8 篇完整体系笔记。
 - 微积分、线性代数、概率论：各有一篇完整知识体系总笔记，作为独立课程。
-- 计算机命令与快捷键手册：Git、Windows CMD、macOS 终端与快捷键、iPadOS、Microsoft 365 及命名规范，共 7 篇。
+- 计算机命令与快捷键手册：Git、Windows CMD、macOS 终端与快捷键、iPadOS、Microsoft 365、命名规范和 Linux 系统管理，共 8 篇。
+
+2026-12-04 追加 Linux 命令与系统管理手册，原始 Markdown 完整复制到 `sources/computer-handbook/`；生成页将章节索引的 Obsidian 页内链接转换为可点击锚点。
 
 2026-12-04 收录用户指定的九份 ZIP：微积分、线性代数、概率论，数据结构第 10 章，离散数学关系专题三篇，大学物理光的偏振，以及计算机命令与快捷键手册。导入记录见 `docs/requested-import-report.json`。部分概念图在阅读页用原生 HTML/SVG 表达，原图仍留在 `sources/`。
 

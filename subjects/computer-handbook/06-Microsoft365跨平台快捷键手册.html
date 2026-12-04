@@ -1,0 +1,1595 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>06 Microsoft365跨平台快捷键手册 · 知栈</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hkb:theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" type="image/png" href="../../assets/brand-logo.png">
+<link rel="icon" type="image/svg+xml" href="../../assets/brand-favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/brand-logo.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<script defer src="../../assets/search-data.js"></script>
+<script defer src="../../assets/app.js"></script>
+
+</head>
+<body data-current="note">
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="返回知识库首页"><span class="brand-mark"><img src="../../assets/brand-logo.png" alt=""></span><span>知栈 <small>Knowledge Library</small></span></a>
+  <button class="top-search" id="openSearch" aria-label="搜索知识库"><span class="search-icon">⌕</span><span>搜索知识、公式与章节...</span><kbd>⌘ K</kbd></button>
+  <div class="toolbar">
+    <button class="icon-tool panel-tool" id="navToggle" title="收起课程导航" aria-label="收起课程导航" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 9h1M5.5 13h1"/></svg></button>
+    <button class="icon-tool panel-tool" id="tocToggle" title="收起本页目录" aria-label="收起本页目录" aria-controls="tocSidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M17.5 9h1M17.5 13h1"/></svg></button>
+    <button class="plain-tool" id="openTypography" title="调整字体与行距" aria-label="阅读设置" aria-controls="typePanel" aria-expanded="false">Aa <span class="tool-arrow">⌄</span></button>
+    <button class="icon-tool focus-tool" id="focusToggle" title="进入全屏阅读" aria-label="进入全屏阅读" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span id="focusLabel">全屏</span></button>
+    <button class="icon-tool theme-toggle" id="themeToggle" type="button" title="切换为夜间阅读" aria-label="切换为夜间阅读"><span class="theme-icon" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.7A8.7 8.7 0 0 1 8.3 3.5a8.8 8.8 0 1 0 12.2 12.2Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span></button>
+  </div>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-heading"><div class="side-caption">知识空间</div><button class="side-collapse" id="sidebarClose" type="button" aria-label="收起课程导航" hidden>收起 ‹</button></div>
+      <a class="nav-link nav-home" href="../../index.html"><span class="nav-icon">⌂</span> 总览</a>
+      <div class="side-caption second">我的课程</div>
+      <div class="nav-actions"><button id="navExpandAll" type="button">全部展开</button><button id="navCollapseAll" type="button">全部收起</button></div>
+      <details class="course-group" open><summary class="course-title"><span class="course-emoji">◉</span>大学物理<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/physics/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/physics/12-gas-theory.html"><span class="nav-dot"></span>第12章 气体动理论</a><a class="nav-sub nav-map" href="../../subjects/physics/12-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/12-lab.html"><span class="nav-dot"></span>交互函数实验室</a><a class="nav-sub" href="../../subjects/physics/13-thermodynamics.html"><span class="nav-dot"></span>第13章 热力学基础</a><a class="nav-sub nav-map" href="../../subjects/physics/13-thermodynamics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/14-oscillations.html"><span class="nav-dot"></span>第14章 振动</a><a class="nav-sub nav-map" href="../../subjects/physics/14-oscillations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/15-waves.html"><span class="nav-dot"></span>第15章 波动</a><a class="nav-sub nav-map" href="../../subjects/physics/15-waves-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/17-wave-optics.html"><span class="nav-dot"></span>第17章 波动光学</a><a class="nav-sub nav-map" href="../../subjects/physics/17-wave-optics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/18-polarization.html"><span class="nav-dot"></span>光的偏振（§17-6）</a><a class="nav-sub nav-map" href="../../subjects/physics/18-polarization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">∫</span>微积分<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/calculus/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/calculus/calculus.html"><span class="nav-dot"></span>高等数学与微积分总笔记</a><a class="nav-sub nav-map" href="../../subjects/calculus/calculus-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▧</span>线性代数<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/linear-algebra/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/linear-algebra/linear-algebra.html"><span class="nav-dot"></span>线性代数与高等代数总笔记</a><a class="nav-sub nav-map" href="../../subjects/linear-algebra/linear-algebra-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◈</span>概率论<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/probability/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/probability/probability-statistics.html"><span class="nav-dot"></span>概率论与数理统计总笔记</a><a class="nav-sub nav-map" href="../../subjects/probability/probability-statistics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◇</span>离散数学<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/discrete-math/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/discrete-math/01-propositional-logic.html"><span class="nav-dot"></span>第1讲 命题逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/01-propositional-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/02-equivalence.html"><span class="nav-dot"></span>第2讲 逻辑等值式与完备集</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/02-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/03-normal-forms.html"><span class="nav-dot"></span>第3讲 范式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/03-normal-forms-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-inference.html"><span class="nav-dot"></span>第4讲 推理与有效性</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/05-natural-deduction.html"><span class="nav-dot"></span>第5讲 自然推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/05-natural-deduction-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-05-inference-review.html"><span class="nav-dot"></span>推理与自然推理综合复习</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-05-inference-review-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/06-first-order-logic.html"><span class="nav-dot"></span>一阶逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/06-first-order-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/07-first-order-equivalence.html"><span class="nav-dot"></span>一阶逻辑等值式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/07-first-order-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/08-predicate-inference.html"><span class="nav-dot"></span>谓词逻辑推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/08-predicate-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/09-sets.html"><span class="nav-dot"></span>集合的基本概念</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/09-sets-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/10-set-operations.html"><span class="nav-dot"></span>集合运算与计数</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/10-set-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/11-set-identities.html"><span class="nav-dot"></span>集合恒等式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/11-set-identities-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/12-ordered-pairs-relations.html"><span class="nav-dot"></span>序偶与笛卡尔积、二元关系</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/12-ordered-pairs-relations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/13-relation-properties.html"><span class="nav-dot"></span>二元关系的运算与性质</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/13-relation-properties-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/14-relation-operations.html"><span class="nav-dot"></span>关系的运算（补充讲义）</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/14-relation-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▦</span>数据结构<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/data-structures/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/data-structures/02-linear-lists.html"><span class="nav-dot"></span>第2章 线性表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/02-linear-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/03-stacks-queues.html"><span class="nav-dot"></span>第3章 栈和队列</a><a class="nav-sub nav-map" href="../../subjects/data-structures/03-stacks-queues-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/04-strings.html"><span class="nav-dot"></span>第4章 串</a><a class="nav-sub nav-map" href="../../subjects/data-structures/04-strings-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/05-arrays-generalized-lists.html"><span class="nav-dot"></span>第5章 数组和广义表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/05-arrays-generalized-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/06-trees.html"><span class="nav-dot"></span>第6章 树和二叉树</a><a class="nav-sub nav-map" href="../../subjects/data-structures/06-trees-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/07-graphs.html"><span class="nav-dot"></span>第7章 图</a><a class="nav-sub nav-map" href="../../subjects/data-structures/07-graphs-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/09-search.html"><span class="nav-dot"></span>第9章 查找</a><a class="nav-sub nav-map" href="../../subjects/data-structures/09-search-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/10-sorting.html"><span class="nav-dot"></span>第10章 内部排序与外部排序</a><a class="nav-sub nav-map" href="../../subjects/data-structures/10-sorting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌘</span>面向对象 C++<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/cpp-oop/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/cpp-oop/05-friends-organization.html"><span class="nav-dot"></span>第5讲 友元与程序组织</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/05-friends-organization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/06-overloading-conversion.html"><span class="nav-dot"></span>第6讲 重载与类型转换</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/06-overloading-conversion-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/07-inheritance.html"><span class="nav-dot"></span>第7讲 继承与派生类</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/07-inheritance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/08-polymorphism.html"><span class="nav-dot"></span>第8讲 多态性与虚函数</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/08-polymorphism-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/09-templates.html"><span class="nav-dot"></span>第9讲 模板与类属机制</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/09-templates-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/10-libraries-modules.html"><span class="nav-dot"></span>第10讲 库与模块开发基础</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/10-libraries-modules-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/11-stl.html"><span class="nav-dot"></span>第11讲 泛型算法与标准容器</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/11-stl-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌨</span>计算机命令与快捷键手册<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/computer-handbook/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/computer-handbook/01-Git与GitHub操作手册.html"><span class="nav-dot"></span>01 Git与GitHub操作手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/01-Git与GitHub操作手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册.html"><span class="nav-dot"></span>02 Windows CMD与系统命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册.html"><span class="nav-dot"></span>03 macOS终端与zsh命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册.html"><span class="nav-dot"></span>04 macOS系统与应用快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册.html"><span class="nav-dot"></span>05 iPadOS外接键盘与效率手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub active" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册.html"><span class="nav-dot"></span>06 Microsoft365跨平台快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册.html"><span class="nav-dot"></span>07 编程命名规范与项目命名手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/08-linux-commands.html"><span class="nav-dot"></span>Linux 命令与系统管理手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/08-linux-commands-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◎</span>社会科学 · 认知拓展<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/social-sciences/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/social-sciences/01-world-law.html"><span class="nav-dot"></span>世界法学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/01-world-law-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/02-political-science.html"><span class="nav-dot"></span>政治学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/02-political-science-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/03-economics.html"><span class="nav-dot"></span>经济学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/03-economics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/04-finance.html"><span class="nav-dot"></span>金融学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/04-finance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/05-investing.html"><span class="nav-dot"></span>股票投资与证券交易</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/05-investing-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/06-accounting.html"><span class="nav-dot"></span>会计学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/06-accounting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/07-management.html"><span class="nav-dot"></span>管理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/07-management-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/08-psychology.html"><span class="nav-dot"></span>心理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/08-psychology-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+    </div>
+  </aside>
+  <main class="page-main article-surface" id="mainContent">
+    <div class="reading-head"><div class="eyebrow">计算机命令与快捷键手册 · 完整讲义</div><h1 class="page-title">06 Microsoft365跨平台快捷键手册</h1><p class="page-deck">按照原始 Markdown 完整保留正文层次、公式和语义提示块。</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/computer-handbook/06 Microsoft365跨平台快捷键手册.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="06-Microsoft365跨平台快捷键手册-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="microsoft-365-快捷键与办公效率手册word-excel-powerpoint"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>Microsoft 365 快捷键与办公效率手册（Word / Excel / PowerPoint）</h1>
+<aside class="callout callout-note" data-callout="note"><div class="callout-title" data-icon="i">版本与平台</div><div class="callout-content">
+
+<p>原稿主要为 Windows 桌面版，以下主表仍采用 Windows 按键。新增 Mac 专节，不做机械的 Ctrl→Command 替换。Microsoft 365 会更新绑定；网页版和 iPad 版可能被浏览器或系统拦截。逗号表示顺序按键，<code>+</code> 表示同时按键。功能区 Alt KeyTip 序列依界面语言、版本和当前焦点而变化。</p>
+</div></aside>
+<h2 id="0-学习方法与基本概念"><span aria-hidden="true" class="anchor-alias" id="sec-02"></span>0. 学习方法与基本概念</h2>
+<p>Word 是文档排版工具，Excel 以单元格、区域、公式为核心，PowerPoint 管理幻灯片、对象与放映。相同键在不同应用有不同含义，例如 <code>Ctrl + D</code> 在 Excel 是向下填充，在 PowerPoint 常用于复制对象。执行前先确认焦点是在文档正文、表格、对象还是放映界面。</p>
+<h2 id="第一部分核心通用快捷键高频使用"><span aria-hidden="true" class="anchor-alias" id="sec-03"></span>第一部分：核心通用快捷键（高频使用）</h2>
+<h3 id="文件与窗口操作"><span aria-hidden="true" class="anchor-alias" id="sec-04"></span>文件与窗口操作</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>适用程序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + N</strong></td>
+<td>新建文件</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + O</strong></td>
+<td>打开文件</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + S</strong></td>
+<td>保存</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>F12</strong></td>
+<td>另存为（Word/Excel/PowerPoint Windows 桌面版常用）</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + P</strong></td>
+<td>打印</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + F4</strong></td>
+<td>关闭当前文档窗口</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Alt + F4</strong></td>
+<td>关闭应用程序</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + W</strong></td>
+<td>关闭当前文件</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + F6</strong></td>
+<td>在打开的窗口间切换</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+</tbody>
+</table>
+<h3 id="编辑操作"><span aria-hidden="true" class="anchor-alias" id="sec-05"></span>编辑操作</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>适用程序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + Z</strong></td>
+<td>撤销</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Y</strong></td>
+<td>恢复/重做</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + X</strong></td>
+<td>剪切</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + C</strong></td>
+<td>复制</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + V</strong></td>
+<td>粘贴</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + V</strong></td>
+<td>粘贴纯文本（新版 Word）；其他程序及旧版可能不同</td>
+<td>Word（新版）</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Alt + V</strong></td>
+<td>选择性粘贴（如 Excel；Word 新版可能为粘贴文本格式）</td>
+<td>依应用与版本</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>删除</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + A</strong></td>
+<td>全选</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+</tbody>
+</table>
+<h3 id="查找与导航"><span aria-hidden="true" class="anchor-alias" id="sec-06"></span>查找与导航</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>适用程序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + F</strong></td>
+<td>查找</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + H</strong></td>
+<td>替换</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + G</strong></td>
+<td>定位（Go to）</td>
+<td>Word/Excel</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Home</strong></td>
+<td>移动到开头</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + End</strong></td>
+<td>移动到结尾</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+</tbody>
+</table>
+<h3 id="格式设置"><span aria-hidden="true" class="anchor-alias" id="sec-07"></span>格式设置</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>适用程序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + B</strong></td>
+<td>加粗</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + I</strong></td>
+<td>倾斜</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + U</strong></td>
+<td>下划线</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + &gt;</strong></td>
+<td>增大字号</td>
+<td>Word/PowerPoint</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + &lt;</strong></td>
+<td>减小字号</td>
+<td>Word/PowerPoint</td>
+</tr>
+<tr>
+<td><strong>Ctrl + ]</strong></td>
+<td>字号增加 1 磅</td>
+<td>Word</td>
+</tr>
+<tr>
+<td><strong>Ctrl + [</strong></td>
+<td>字号减少 1 磅</td>
+<td>Word</td>
+</tr>
+<tr>
+<td><strong>Ctrl + E</strong></td>
+<td>居中对齐</td>
+<td>Word/PPT</td>
+</tr>
+<tr>
+<td><strong>Ctrl + L</strong></td>
+<td>左对齐</td>
+<td>Word/PPT</td>
+</tr>
+<tr>
+<td><strong>Ctrl + R</strong></td>
+<td>右对齐</td>
+<td>Word/PPT</td>
+</tr>
+<tr>
+<td><strong>Ctrl + J</strong></td>
+<td>两端对齐</td>
+<td>Word</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="第二部分microsoft-word-专属快捷键"><span aria-hidden="true" class="anchor-alias" id="sec-08"></span>第二部分：Microsoft Word 专属快捷键</h2>
+<h3 id="文档结构与视图"><span aria-hidden="true" class="anchor-alias" id="sec-09"></span>文档结构与视图</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alt + Ctrl + S</strong></td>
+<td>拆分窗口</td>
+<td>视图</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + 8</strong></td>
+<td>显示/隐藏非打印格式标记</td>
+<td>视图</td>
+</tr>
+<tr>
+<td><strong>Alt + Ctrl + P</strong></td>
+<td>切换到页面视图</td>
+<td>视图</td>
+</tr>
+<tr>
+<td><strong>Alt + Ctrl + O</strong></td>
+<td>切换到大纲视图</td>
+<td>视图</td>
+</tr>
+<tr>
+<td><strong>Alt + Ctrl + N</strong></td>
+<td>切换到草稿视图</td>
+<td>视图</td>
+</tr>
+</tbody>
+</table>
+<h3 id="文本选择与移动"><span aria-hidden="true" class="anchor-alias" id="sec-10"></span>文本选择与移动</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>双击</strong></td>
+<td>选择单词</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>三击</strong></td>
+<td>选择段落</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 单击</strong></td>
+<td>选择整句</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>Alt + 拖动</strong></td>
+<td>选择垂直文本块</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>F8</strong></td>
+<td>扩展选择模式</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>退出扩展选择模式</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + F8</strong></td>
+<td>选择垂直文本块</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>Shift + F8</strong></td>
+<td>缩小选择范围</td>
+<td>选择</td>
+</tr>
+</tbody>
+</table>
+<h3 id="段落与样式"><span aria-hidden="true" class="anchor-alias" id="sec-11"></span>段落与样式</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + 0</strong></td>
+<td>在段落前添加/删除空行</td>
+<td>段落</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 1</strong></td>
+<td>单倍行距</td>
+<td>段落</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 2</strong></td>
+<td>双倍行距</td>
+<td>段落</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 5</strong></td>
+<td>1.5倍行距</td>
+<td>段落</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + N</strong></td>
+<td>应用正文样式</td>
+<td>样式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Alt + 1</strong></td>
+<td>应用标题1样式</td>
+<td>样式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Alt + 2</strong></td>
+<td>应用标题2样式</td>
+<td>样式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Alt + 3</strong></td>
+<td>应用标题3样式</td>
+<td>样式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + S</strong></td>
+<td>打开“应用样式”任务窗格</td>
+<td>样式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + L</strong></td>
+<td>应用项目符号</td>
+<td>列表</td>
+</tr>
+</tbody>
+</table>
+<h3 id="表格操作"><span aria-hidden="true" class="anchor-alias" id="sec-12"></span>表格操作</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tab</strong></td>
+<td>移动到下一个单元格</td>
+<td>表格</td>
+</tr>
+<tr>
+<td><strong>Shift + Tab</strong></td>
+<td>移动到上一个单元格</td>
+<td>表格</td>
+</tr>
+<tr>
+<td><strong>Alt + Shift + ↑/↓</strong></td>
+<td>上/下移动当前行</td>
+<td>表格</td>
+</tr>
+<tr>
+<td><strong>Alt + 数字键盘5</strong></td>
+<td>选择整个表格</td>
+<td>表格</td>
+</tr>
+</tbody>
+</table>
+<h3 id="引用与审阅"><span aria-hidden="true" class="anchor-alias" id="sec-13"></span>引用与审阅</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alt + Shift + X</strong></td>
+<td>标记索引项</td>
+<td>引用</td>
+</tr>
+<tr>
+<td><strong>Alt + Ctrl + F</strong></td>
+<td>插入脚注</td>
+<td>引用</td>
+</tr>
+<tr>
+<td><strong>Alt + Ctrl + D</strong></td>
+<td>插入尾注</td>
+<td>引用</td>
+</tr>
+<tr>
+<td><strong>Alt + Shift + O</strong></td>
+<td>标记目录项</td>
+<td>引用</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + E</strong></td>
+<td>打开/关闭修订</td>
+<td>审阅</td>
+</tr>
+<tr>
+<td><strong>Alt + Shift + C</strong></td>
+<td>关闭审阅窗格</td>
+<td>审阅</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Alt + M</strong></td>
+<td>插入批注</td>
+<td>审阅</td>
+</tr>
+</tbody>
+</table>
+<h3 id="邮件合并与域"><span aria-hidden="true" class="anchor-alias" id="sec-14"></span>邮件合并与域</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alt + Shift + K</strong></td>
+<td>预览邮件合并</td>
+<td>邮件</td>
+</tr>
+<tr>
+<td><strong>F9</strong></td>
+<td>更新选定的域</td>
+<td>域</td>
+</tr>
+<tr>
+<td><strong>Ctrl + F9</strong></td>
+<td>插入空域</td>
+<td>域</td>
+</tr>
+<tr>
+<td><strong>Shift + F9</strong></td>
+<td>显示/隐藏域代码</td>
+<td>域</td>
+</tr>
+<tr>
+<td><strong>Alt + F9</strong></td>
+<td>显示/隐藏所有域代码</td>
+<td>域</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + F9</strong></td>
+<td>取消域的链接</td>
+<td>域</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="第三部分microsoft-excel-专属快捷键"><span aria-hidden="true" class="anchor-alias" id="sec-15"></span>第三部分：Microsoft Excel 专属快捷键</h2>
+<h3 id="工作表与工作簿"><span aria-hidden="true" class="anchor-alias" id="sec-16"></span>工作表与工作簿</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shift + F11</strong></td>
+<td>插入新工作表</td>
+<td>工作表</td>
+</tr>
+<tr>
+<td><strong>Alt + Shift + F1</strong></td>
+<td>插入新工作表</td>
+<td>工作表</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Page Up</strong></td>
+<td>上一个工作表</td>
+<td>工作表</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Page Down</strong></td>
+<td>下一个工作表</td>
+<td>工作表</td>
+</tr>
+<tr>
+<td><strong>Alt, O, H, R</strong></td>
+<td>旧版菜单序列；新版优先查看工作表右键菜单</td>
+<td>工作表</td>
+</tr>
+<tr>
+<td><strong>Alt, E, L</strong></td>
+<td>旧版菜单序列；删除前检查工作表</td>
+<td>工作表</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + PgUp/PgDn</strong></td>
+<td>选择多个工作表</td>
+<td>工作表</td>
+</tr>
+</tbody>
+</table>
+<h3 id="单元格与区域操作"><span aria-hidden="true" class="anchor-alias" id="sec-17"></span>单元格与区域操作</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F2</strong></td>
+<td>编辑活动单元格</td>
+<td>单元格</td>
+</tr>
+<tr>
+<td><strong>F4</strong></td>
+<td>编辑公式引用时切换绝对/相对引用；其他状态可重复操作</td>
+<td>单元格</td>
+</tr>
+<tr>
+<td><strong>Ctrl + ;</strong></td>
+<td>输入当前日期</td>
+<td>单元格</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + :</strong></td>
+<td>输入当前时间</td>
+<td>单元格</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Enter</strong></td>
+<td>在多单元格中输入相同数据</td>
+<td>单元格</td>
+</tr>
+<tr>
+<td><strong>Ctrl + '</strong></td>
+<td>复制上方单元格的公式</td>
+<td>单元格</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + "</strong></td>
+<td>复制上方单元格的值</td>
+<td>单元格</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + 加号</strong></td>
+<td>插入单元格/行/列</td>
+<td>单元格</td>
+</tr>
+<tr>
+<td><strong>Ctrl + -</strong></td>
+<td>删除单元格/行/列</td>
+<td>单元格</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 1</strong></td>
+<td>打开格式单元格对话框</td>
+<td>单元格</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + ~</strong></td>
+<td>应用常规数字格式</td>
+<td>格式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + $</strong></td>
+<td>应用货币格式</td>
+<td>格式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + %</strong></td>
+<td>应用百分比格式</td>
+<td>格式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + ^</strong></td>
+<td>应用科学计数法格式</td>
+<td>格式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + #</strong></td>
+<td>应用日期格式</td>
+<td>格式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + @</strong></td>
+<td>应用时间格式</td>
+<td>格式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + !</strong></td>
+<td>应用数字格式（两位小数）</td>
+<td>格式</td>
+</tr>
+</tbody>
+</table>
+<h3 id="数据选择"><span aria-hidden="true" class="anchor-alias" id="sec-18"></span>数据选择</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + Space</strong></td>
+<td>选择整列（非编辑模式；可能与输入法冲突）</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>Shift + Space</strong></td>
+<td>选择整行</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + Space</strong></td>
+<td>选择当前区域或工作表，依当前状态</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + * (星号)</strong></td>
+<td>选择当前区域</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + O</strong></td>
+<td>选择所有包含批注的单元格</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>Ctrl + [</strong></td>
+<td>选择公式直接引用的单元格</td>
+<td>选择</td>
+</tr>
+<tr>
+<td><strong>Ctrl + ]</strong></td>
+<td>选择直接引用活动单元格的公式</td>
+<td>选择</td>
+</tr>
+</tbody>
+</table>
+<h3 id="公式与函数"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>公式与函数</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F3</strong></td>
+<td>打开粘贴名称对话框</td>
+<td>公式</td>
+</tr>
+<tr>
+<td><strong>Shift + F3</strong></td>
+<td>插入函数对话框</td>
+<td>公式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + A</strong></td>
+<td>插入函数参数名</td>
+<td>公式</td>
+</tr>
+<tr>
+<td><strong>Alt + =</strong></td>
+<td>自动求和</td>
+<td>公式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 反引号键</strong></td>
+<td>切换显示公式和结果</td>
+<td>公式</td>
+</tr>
+<tr>
+<td><strong>F9</strong></td>
+<td>计算所有打开的工作簿</td>
+<td>公式</td>
+</tr>
+<tr>
+<td><strong>Shift + F9</strong></td>
+<td>计算当前工作表</td>
+<td>公式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Alt + F9</strong></td>
+<td>强制计算所有公式</td>
+<td>公式</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Alt + Shift + F9</strong></td>
+<td>重新检查所有公式</td>
+<td>公式</td>
+</tr>
+</tbody>
+</table>
+<h3 id="数据管理"><span aria-hidden="true" class="anchor-alias" id="sec-20"></span>数据管理</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + T</strong></td>
+<td>创建表格</td>
+<td>数据</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + L</strong></td>
+<td>打开/关闭筛选器</td>
+<td>数据</td>
+</tr>
+<tr>
+<td><strong>Alt + ↓</strong></td>
+<td>打开下拉筛选列表</td>
+<td>数据</td>
+</tr>
+<tr>
+<td><strong>Alt + F1</strong></td>
+<td>创建嵌入图表</td>
+<td>图表</td>
+</tr>
+<tr>
+<td><strong>F11</strong></td>
+<td>在新工作表中创建图表</td>
+<td>图表</td>
+</tr>
+<tr>
+<td><strong>Alt, F, T</strong></td>
+<td>打开选项对话框</td>
+<td>设置</td>
+</tr>
+</tbody>
+</table>
+<h3 id="填充与排序"><span aria-hidden="true" class="anchor-alias" id="sec-21"></span>填充与排序</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + D</strong></td>
+<td>向下填充</td>
+<td>填充</td>
+</tr>
+<tr>
+<td><strong>Ctrl + R</strong></td>
+<td>向右填充</td>
+<td>填充</td>
+</tr>
+<tr>
+<td><strong>Ctrl + E</strong></td>
+<td>快速填充（Excel 2013+）</td>
+<td>填充</td>
+</tr>
+<tr>
+<td><strong>Alt, H, F, I, S</strong></td>
+<td>打开系列填充对话框</td>
+<td>填充</td>
+</tr>
+<tr>
+<td><strong>Alt, H, S, S</strong></td>
+<td>升序排序</td>
+<td>排序</td>
+</tr>
+<tr>
+<td><strong>Alt, H, S, O</strong></td>
+<td>降序排序</td>
+<td>排序</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="第四部分microsoft-powerpoint-专属快捷键"><span aria-hidden="true" class="anchor-alias" id="sec-22"></span>第四部分：Microsoft PowerPoint 专属快捷键</h2>
+<h3 id="幻灯片管理"><span aria-hidden="true" class="anchor-alias" id="sec-23"></span>幻灯片管理</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + M</strong></td>
+<td>插入新幻灯片</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td><strong>Ctrl + D</strong></td>
+<td>复制所选幻灯片</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td>删除所选幻灯片</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 上下箭头</strong></td>
+<td>上/下移动幻灯片</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + 上下箭头</strong></td>
+<td>移动幻灯片到开头/结尾</td>
+<td>幻灯片</td>
+</tr>
+</tbody>
+</table>
+<h3 id="演示控制放映模式"><span aria-hidden="true" class="anchor-alias" id="sec-24"></span>演示控制（放映模式）</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F5</strong></td>
+<td>从头开始放映</td>
+<td>放映</td>
+</tr>
+<tr>
+<td><strong>Shift + F5</strong></td>
+<td>从当前幻灯片开始放映</td>
+<td>放映</td>
+</tr>
+<tr>
+<td><strong>B 或 . (句点)</strong></td>
+<td>切换黑屏</td>
+<td>放映</td>
+</tr>
+<tr>
+<td><strong>W 或 , (逗号)</strong></td>
+<td>切换白屏</td>
+<td>放映</td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td>停止/重新启动自动放映</td>
+<td>放映</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>结束放映</td>
+<td>放映</td>
+</tr>
+<tr>
+<td><strong>Ctrl + P</strong></td>
+<td>切换到笔工具</td>
+<td>放映</td>
+</tr>
+<tr>
+<td><strong>Ctrl + E</strong></td>
+<td>切换到橡皮擦</td>
+<td>放映</td>
+</tr>
+<tr>
+<td><strong>Ctrl + A</strong></td>
+<td>切换到箭头工具</td>
+<td>放映</td>
+</tr>
+<tr>
+<td><strong>E</strong></td>
+<td>擦除所有墨迹</td>
+<td>放映</td>
+</tr>
+<tr>
+<td><strong>数字 + Enter</strong></td>
+<td>跳转到指定幻灯片</td>
+<td>放映</td>
+</tr>
+</tbody>
+</table>
+<h3 id="对象与动画"><span aria-hidden="true" class="anchor-alias" id="sec-25"></span>对象与动画</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + G</strong></td>
+<td>组合对象</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + G</strong></td>
+<td>取消组合</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><strong>Ctrl + D</strong></td>
+<td>复制对象</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 鼠标拖动</strong></td>
+<td>复制并拖动对象</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><strong>Shift + 鼠标拖动</strong></td>
+<td>保持比例调整大小</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + 鼠标拖动</strong></td>
+<td>从中心保持比例调整大小</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><strong>Alt + F10</strong></td>
+<td>显示选择窗格</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><strong>Ctrl + T</strong></td>
+<td>打开字体对话框</td>
+<td>文本</td>
+</tr>
+<tr>
+<td><strong>Alt + Shift + 左/右箭头</strong></td>
+<td>提升/降低段落级别</td>
+<td>大纲</td>
+</tr>
+</tbody>
+</table>
+<h3 id="母版与视图"><span aria-hidden="true" class="anchor-alias" id="sec-26"></span>母版与视图</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shift + 普通视图按钮</strong></td>
+<td>进入幻灯片母版视图</td>
+<td>视图</td>
+</tr>
+<tr>
+<td><strong>Alt + F9</strong></td>
+<td>显示/隐藏参考线</td>
+<td>视图</td>
+</tr>
+<tr>
+<td><strong>Ctrl + 鼠标滚轮</strong></td>
+<td>放大/缩小</td>
+<td>视图</td>
+</tr>
+<tr>
+<td><strong>Alt, W, I</strong></td>
+<td>切换到幻灯片浏览视图</td>
+<td>视图</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="第五部分高级功能与开发快捷键"><span aria-hidden="true" class="anchor-alias" id="sec-27"></span>第五部分：高级功能与开发快捷键</h2>
+<h3 id="通用开发与宏"><span aria-hidden="true" class="anchor-alias" id="sec-28"></span>通用开发与宏</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>适用程序</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alt + F11</strong></td>
+<td>打开VBA编辑器</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Alt + F8</strong></td>
+<td>打开宏对话框</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Break</strong></td>
+<td>中断宏执行</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+<tr>
+<td><strong>Alt + Q</strong></td>
+<td>关闭VBA编辑器并返回应用程序</td>
+<td>常见桌面应用；依上下文</td>
+</tr>
+</tbody>
+</table>
+<h3 id="word-高级功能"><span aria-hidden="true" class="anchor-alias" id="sec-29"></span>Word 高级功能</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + Shift + F9</strong></td>
+<td>取消所选域的链接（变为静态文字）</td>
+<td>高级</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + F11</strong></td>
+<td>解锁选定域</td>
+<td>高级</td>
+</tr>
+<tr>
+<td><strong>Alt + Shift + P</strong></td>
+<td>插入页码</td>
+<td>高级</td>
+</tr>
+</tbody>
+</table>
+<h3 id="excel-高级功能"><span aria-hidden="true" class="anchor-alias" id="sec-30"></span>Excel 高级功能</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ctrl + F3</strong></td>
+<td>定义名称</td>
+<td>高级</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + F3</strong></td>
+<td>从行/列标签创建名称</td>
+<td>高级</td>
+</tr>
+<tr>
+<td><strong>Ctrl + F6</strong></td>
+<td>下一个工作簿窗口</td>
+<td>高级</td>
+</tr>
+<tr>
+<td><strong>Ctrl + Shift + F6</strong></td>
+<td>上一个工作簿窗口</td>
+<td>高级</td>
+</tr>
+</tbody>
+</table>
+<h3 id="powerpoint-高级功能"><span aria-hidden="true" class="anchor-alias" id="sec-31"></span>PowerPoint 高级功能</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+<th>类别</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<hr/>
+<h2 id="第六部分功能区导航快捷键"><span aria-hidden="true" class="anchor-alias" id="sec-32"></span>第六部分：功能区导航快捷键</h2>
+<h3 id="通用功能区访问"><span aria-hidden="true" class="anchor-alias" id="sec-33"></span>通用功能区访问</h3>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alt</strong></td>
+<td>激活功能区快捷键提示</td>
+</tr>
+<tr>
+<td><strong>Alt + 字母</strong></td>
+<td>执行功能区命令（根据提示）</td>
+</tr>
+<tr>
+<td><strong>F10</strong></td>
+<td>激活功能区选择</td>
+</tr>
+<tr>
+<td><strong>Ctrl + F1</strong></td>
+<td>显示/隐藏功能区</td>
+</tr>
+</tbody>
+</table>
+<h3 id="word-功能区导航"><span aria-hidden="true" class="anchor-alias" id="sec-34"></span>Word 功能区导航</h3>
+<table>
+<thead>
+<tr>
+<th>序列</th>
+<th>功能说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alt, H</strong></td>
+<td>主页选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, N</strong></td>
+<td>插入选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, G</strong></td>
+<td>设计选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, P</strong></td>
+<td>布局选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, S</strong></td>
+<td>引用选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, M</strong></td>
+<td>邮件选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, R</strong></td>
+<td>审阅选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, W</strong></td>
+<td>视图选项卡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="excel-功能区导航"><span aria-hidden="true" class="anchor-alias" id="sec-35"></span>Excel 功能区导航</h3>
+<table>
+<thead>
+<tr>
+<th>序列</th>
+<th>功能说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alt, H</strong></td>
+<td>主页选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, N</strong></td>
+<td>插入选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, P</strong></td>
+<td>页面布局选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, M</strong></td>
+<td>公式选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, A</strong></td>
+<td>数据选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, R</strong></td>
+<td>审阅选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, W</strong></td>
+<td>视图选项卡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="powerpoint-功能区导航"><span aria-hidden="true" class="anchor-alias" id="sec-36"></span>PowerPoint 功能区导航</h3>
+<table>
+<thead>
+<tr>
+<th>序列</th>
+<th>功能说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alt, H</strong></td>
+<td>主页选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, N</strong></td>
+<td>插入选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, G</strong></td>
+<td>设计选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, K</strong></td>
+<td>切换选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, A</strong></td>
+<td>动画选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, S</strong></td>
+<td>幻灯片放映选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, R</strong></td>
+<td>审阅选项卡</td>
+</tr>
+<tr>
+<td><strong>Alt, W</strong></td>
+<td>视图选项卡</td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h2 id="第七部分macos-版-office-高频操作"><span aria-hidden="true" class="anchor-alias" id="sec-37"></span>第七部分：macOS 版 Office 高频操作</h2>
+<p>以下按应用列出常用 Mac 绑定，不保证与 Windows 所有操作对应；功能键可能需要 <code>Fn</code>。以 Microsoft 官方对应应用的 Mac 章节及应用菜单为准。</p>
+<h3 id="通用编辑与文件"><span aria-hidden="true" class="anchor-alias" id="sec-38"></span>通用编辑与文件</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>Mac 常用键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保存 / 新建 / 打开</td>
+<td><code>⌘ + S / N / O</code></td>
+</tr>
+<tr>
+<td>剪切 / 复制 / 粘贴</td>
+<td><code>⌘ + X / C / V</code></td>
+</tr>
+<tr>
+<td>撤销</td>
+<td><code>⌘ + Z</code></td>
+</tr>
+<tr>
+<td>重做（Word 等）</td>
+<td><code>⌘ + Y</code>；部分场景也支持其他绑定</td>
+</tr>
+<tr>
+<td>关闭文档</td>
+<td><code>⌘ + W</code></td>
+</tr>
+<tr>
+<td>打印</td>
+<td><code>⌘ + P</code></td>
+</tr>
+<tr>
+<td>查找</td>
+<td><code>⌘ + F</code></td>
+</tr>
+<tr>
+<td>退出应用</td>
+<td><code>⌘ + Q</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="word-for-mac"><span aria-hidden="true" class="anchor-alias" id="sec-39"></span>Word for Mac</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>Mac 快捷键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>另存为</td>
+<td><code>⌘ + ⇧ + S</code></td>
+</tr>
+<tr>
+<td>加粗 / 斜体 / 下划线</td>
+<td><code>⌘ + B / I / U</code></td>
+</tr>
+<tr>
+<td>居中 / 左对齐 / 右对齐 / 两端对齐</td>
+<td><code>⌘ + E / L / R / J</code></td>
+</tr>
+<tr>
+<td>单倍 / 双倍 / 1.5 倍行距</td>
+<td><code>⌘ + 1 / 2 / 5</code></td>
+</tr>
+<tr>
+<td>粘贴纯文本（新版）</td>
+<td><code>⌘ + ⇧ + V</code></td>
+</tr>
+<tr>
+<td>选择性粘贴</td>
+<td><code>⌘ + ⌃ + V</code>（依版本）</td>
+</tr>
+<tr>
+<td>复制文字格式 / 粘贴文字格式</td>
+<td><code>⌘ + ⌥ + C</code> / <code>⌘ + ⌥ + V</code>（新版）</td>
+</tr>
+<tr>
+<td>定位</td>
+<td><code>⌘ + ⌥ + G</code> 或 F5</td>
+</tr>
+<tr>
+<td>文字校对</td>
+<td><code>⌘ + ⌥ + L</code> 或 F7</td>
+</tr>
+</tbody>
+</table>
+<h3 id="excel-for-mac"><span aria-hidden="true" class="anchor-alias" id="sec-40"></span>Excel for Mac</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>Mac 常用键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>格式单元格</td>
+<td><code>⌘ + 1</code></td>
+</tr>
+<tr>
+<td>向下填充 / 向右填充</td>
+<td><code>⌘ + D / R</code></td>
+</tr>
+<tr>
+<td>选择整列 / 整行</td>
+<td><code>⌃ + Space</code> / <code>⇧ + Space</code></td>
+</tr>
+<tr>
+<td>编辑单元格</td>
+<td><code>⌃ + U</code> 或 F2（视版本及键盘）</td>
+</tr>
+<tr>
+<td>切换公式引用方式</td>
+<td>编辑引用时 <code>⌘ + T</code> 或 F4（依版本）</td>
+</tr>
+<tr>
+<td>输入日期</td>
+<td><code>⌃ + ;</code></td>
+</tr>
+<tr>
+<td>插入函数</td>
+<td><code>⇧ + F3</code>（视版本）</td>
+</tr>
+</tbody>
+</table>
+<p><code>⌃ + Space</code> 可能与 macOS 切换输入源冲突。遇到冲突先检查系统设置，不要把 Excel 的其他命令映射到未知按键。</p>
+<h3 id="powerpoint-for-mac"><span aria-hidden="true" class="anchor-alias" id="sec-41"></span>PowerPoint for Mac</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>Mac 常用键</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>插入幻灯片</td>
+<td><code>⌘ + ⇧ + N</code>（版本相关，查插入菜单）</td>
+</tr>
+<tr>
+<td>复制对象/所选幻灯片</td>
+<td><code>⌘ + D</code>（焦点相关）</td>
+</tr>
+<tr>
+<td>组合 / 取消组合对象</td>
+<td><code>⌘ + ⌥ + G</code> / <code>⌘ + ⌥ + ⇧ + G</code></td>
+</tr>
+<tr>
+<td>从头开始放映</td>
+<td><code>⌘ + ⇧ + Return</code>（支持时）</td>
+</tr>
+<tr>
+<td>从当前幻灯片放映</td>
+<td><code>⌘ + Return</code>（支持时）</td>
+</tr>
+<tr>
+<td>放映中黑屏 / 白屏</td>
+<td><code>B</code> / <code>W</code></td>
+</tr>
+<tr>
+<td>结束放映</td>
+<td><code>Esc</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="第八部分实用排版与计算工作流"><span aria-hidden="true" class="anchor-alias" id="sec-42"></span>第八部分：实用排版与计算工作流</h2>
+<h3 id="81-word规范的标题目录页码"><span aria-hidden="true" class="anchor-alias" id="sec-43"></span>8.1 Word：规范的标题、目录、页码</h3>
+<p>Windows 中用 <code>Ctrl + Alt + 1/2/3</code> 应用标题样式，<code>Ctrl + Shift + N</code> 恢复正文样式；Mac 可从样式窗格选择相同样式。不要手动通过加粗、字号模仿标题，否则自动目录和导航可能无法识别。</p>
+<ol>
+<li>设置标题 1、2、3 的样式和多级列表关系。</li>
+<li>在引用选项卡插入自动目录。</li>
+<li>更新目录时选择更新整个目录；Windows 中 F9 可更新选定域。<code>Ctrl + A</code> 后 F9 通常更新正文域，但页眉页脚等可能需要单独处理。</li>
+<li>若正文从第一页重新编号，在前置部分与正文之间插入下一页分节符，取消页眉/页脚“链接到前一节”，为正文节设置起始页码。分页符本身不能建立独立页码规则。</li>
+</ol>
+<p><code>Ctrl + Enter</code>（Windows Word；Mac 以插入菜单为准）插入分页符；<code>Shift + Enter</code> 是软换行，Enter 是新段落。它们对样式、段距及自动目录的影响不同。Windows Word 可用 <code>Alt + =</code> 插入公式（支持的版本）。</p>
+<h3 id="82-excel引用选区粘贴与筛选"><span aria-hidden="true" class="anchor-alias" id="sec-44"></span>8.2 Excel：引用、选区、粘贴与筛选</h3>
+<p>假设 B 列为数量、C 列为单价，D2 写入 <code>=B2*C2</code>，选中 D2:D10 用 Ctrl+D（Windows）或 Command+D（Mac）向下填充。若统一税率在 G1，使用 <code>=B2*C2*(1+$G$1)</code>；<code>$G$1</code> 在横纵复制时固定。</p>
+<table>
+<thead>
+<tr>
+<th>引用</th>
+<th>向下复制时</th>
+<th>向右复制时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A1</code></td>
+<td>行变化</td>
+<td>列变化</td>
+</tr>
+<tr>
+<td><code>$A$1</code></td>
+<td>固定</td>
+<td>固定</td>
+</tr>
+<tr>
+<td><code>$A1</code></td>
+<td>行变化</td>
+<td>固定列</td>
+</tr>
+<tr>
+<td><code>A$1</code></td>
+<td>固定行</td>
+<td>列变化</td>
+</tr>
+</tbody>
+</table>
+<p>Windows 使用 <code>Ctrl + ←/→/↑/↓</code> 跳到数据区域边缘，再加 Shift 扩展选择；遇到空行时边界会改变，先检查结果。复制公式结果到报告时用选择性粘贴 → 值，不要把公式意外复制到其他工作簿。<code>Ctrl + Alt + V</code> 后选择“值”（英文界面常可用 V，再 Enter），不同语言以对话框为准。</p>
+<p><code>Ctrl + T</code> 创建有标题的结构化表，<code>Ctrl + Shift + L</code> 切换筛选。排序时应扩展选择到完整记录，不能只对某一列重新排序而破坏数据对应关系。删行前确认筛选状态及是否仅操作可见单元格。</p>
+<h3 id="83-powerpoint制作和放映"><span aria-hidden="true" class="anchor-alias" id="sec-45"></span>8.3 PowerPoint：制作和放映</h3>
+<p>先使用统一布局和母版，然后插入内容。选择多个形状后 Windows 用 <code>Ctrl + G</code> 组合，<code>Ctrl + Shift + G</code> 取消组合。调整大小时使用选中对象的大小设置或拖动控制点；Shift 保持比例的实际行为与对象种类及版本有关。对齐和分布优先使用“形状格式 → 对齐”菜单。</p>
+<p>Windows 从头放映用 F5、当前页放映用 Shift+F5；Mac 使用放映菜单确认键位。放映时 <code>数字 + Enter</code> 常用于跳页，<code>B</code> 临时黑屏，<code>W</code> 临时白屏。退出放映用 Esc。Windows PowerPoint 放映时 <code>Ctrl+P</code> 切换笔，不是打印；这说明操作模式必须区分。</p>
+<h2 id="第九部分自定义与排障"><span aria-hidden="true" class="anchor-alias" id="sec-46"></span>第九部分：自定义与排障</h2>
+<ul>
+<li>Windows Word 支持通过文件 → 选项 → 自定义功能区中的键盘快捷方式自定义；其他 Office 程序未必有同样界面。</li>
+<li>Mac 应用菜单与系统设置→键盘→键盘快捷键可用于查看或解决冲突；软件本身也可能提供自定义功能。</li>
+<li>VBA 的 Alt+F11、Alt+F8 等是支持宏的 Windows 桌面版操作；网页版、移动版不具备完整 VBA 环境。不要因快捷键失效而启用来源不明的宏。</li>
+<li>查找旧资料时区分 Microsoft 365、永久授权版、Mac、Web 与 iPad。粘贴格式的快捷键在 Word 新版已发生改变：Windows 新版 <code>Ctrl+Alt+C/V</code> 对应复制/粘贴文本格式，而 <code>Ctrl+Shift+V</code> 为纯文本粘贴。旧版本可能保留不同绑定，以本机实际菜单和官方版本说明为准。</li>
+</ul>
+<h2 id="官方参考与版本核验"><span aria-hidden="true" class="anchor-alias" id="sec-47"></span>官方参考与版本核验</h2>
+<ul>
+<li><a href="https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word">https://support.microsoft.com/en-us/accessibility/word/keyboard-shortcuts-in-word</a></li>
+<li><a href="https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel">https://support.microsoft.com/en-us/accessibility/excel/keyboard-shortcuts-in-excel</a></li>
+<li><a href="https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations">https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-create-powerpoint-presentations</a></li>
+<li><a href="https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations">https://support.microsoft.com/en-us/accessibility/powerpoint/use-keyboard-shortcuts-to-deliver-powerpoint-presentations</a></li>
+<li><a href="https://support.microsoft.com/en-us/accessibility/office-accessibility/common-office-for-mac-keyboard-shortcuts">https://support.microsoft.com/en-us/accessibility/office-accessibility/common-office-for-mac-keyboard-shortcuts</a></li>
+</ul>
+</article>
+    <footer class="site-footer">知栈 · 个人知识库</footer>
+  </main>
+  <aside class="toc-sidebar" id="tocSidebar"><div class="toc-inner"><div class="toc-heading"><div><div class="toc-title">本页目录 <span>ON THIS PAGE</span></div><div class="toc-current" aria-live="off">正在阅读 <strong id="tocCurrent">—</strong></div></div><button class="side-collapse" id="tocClose" type="button" aria-label="收起本页目录" hidden>收起 ›</button></div><div class="toc-actions" id="tocActions"><button id="tocExpandAll" type="button">全部展开</button><button id="tocCollapseAll" type="button">全部收起</button></div><nav id="pageToc" aria-label="页内目录"></nav><div class="toc-foot">滚动正文，自动追踪所在章节</div></div></aside>
+</div>
+<div id="typePanel" class="type-panel" hidden>
+ <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
+ <label for="fontRange">正文字号 <output id="fontVal">19px</output></label>
+ <input id="fontRange" type="range" min="16" max="26" value="19" step="1">
+ <div class="small-scale"><span>A</span><span style="font-size:23px">A</span></div>
+ <label for="lineRange">行距 <output id="lineVal">1.85</output></label>
+ <input id="lineRange" type="range" min="1.5" max="2.15" value="1.85" step="0.05">
+ <div class="settings-row"><span>宽屏阅读</span><button id="wideToggle" class="switch-btn">开启</button></div>
+ <div class="settings-row"><span>夜间阅读</span><button id="themeSetting" class="switch-btn" type="button" aria-label="夜间阅读" aria-pressed="false">开启</button></div>
+ <button id="restoreDefaults" class="reset-button">恢复默认排版</button>
+</div>
+<div id="searchOverlay" class="search-overlay" hidden>
+ <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+  <div class="dialog-search"><span>⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="输入公式、章节名称、概念..." aria-label="搜索关键词"><kbd>Esc</kbd></div>
+  <div class="search-results" id="searchResults"><div class="search-empty">输入关键词后，可搜索整篇已导入的《气体动理论》正文。</div></div>
+  <div class="dialog-foot">支持中文关键词和章节定位 · 本地离线索引</div>
+ </div>
+</div>
+<div id="mobileShade" class="mobile-shade" hidden></div>
+<script type="application/json" id="tocData">[{"id": "microsoft-365-快捷键与办公效率手册word-excel-powerpoint", "level": 1, "title": "Microsoft 365 快捷键与办公效率手册（Word / Excel / PowerPoint）", "html": "Microsoft 365 快捷键与办公效率手册（Word / Excel / PowerPoint）"}, {"id": "0-学习方法与基本概念", "level": 2, "title": "0. 学习方法与基本概念", "html": "0. 学习方法与基本概念"}, {"id": "第一部分核心通用快捷键高频使用", "level": 2, "title": "第一部分：核心通用快捷键（高频使用）", "html": "第一部分：核心通用快捷键（高频使用）"}, {"id": "文件与窗口操作", "level": 3, "title": "文件与窗口操作", "html": "文件与窗口操作"}, {"id": "编辑操作", "level": 3, "title": "编辑操作", "html": "编辑操作"}, {"id": "查找与导航", "level": 3, "title": "查找与导航", "html": "查找与导航"}, {"id": "格式设置", "level": 3, "title": "格式设置", "html": "格式设置"}, {"id": "第二部分microsoft-word-专属快捷键", "level": 2, "title": "第二部分：Microsoft Word 专属快捷键", "html": "第二部分：Microsoft Word 专属快捷键"}, {"id": "文档结构与视图", "level": 3, "title": "文档结构与视图", "html": "文档结构与视图"}, {"id": "文本选择与移动", "level": 3, "title": "文本选择与移动", "html": "文本选择与移动"}, {"id": "段落与样式", "level": 3, "title": "段落与样式", "html": "段落与样式"}, {"id": "表格操作", "level": 3, "title": "表格操作", "html": "表格操作"}, {"id": "引用与审阅", "level": 3, "title": "引用与审阅", "html": "引用与审阅"}, {"id": "邮件合并与域", "level": 3, "title": "邮件合并与域", "html": "邮件合并与域"}, {"id": "第三部分microsoft-excel-专属快捷键", "level": 2, "title": "第三部分：Microsoft Excel 专属快捷键", "html": "第三部分：Microsoft Excel 专属快捷键"}, {"id": "工作表与工作簿", "level": 3, "title": "工作表与工作簿", "html": "工作表与工作簿"}, {"id": "单元格与区域操作", "level": 3, "title": "单元格与区域操作", "html": "单元格与区域操作"}, {"id": "数据选择", "level": 3, "title": "数据选择", "html": "数据选择"}, {"id": "公式与函数", "level": 3, "title": "公式与函数", "html": "公式与函数"}, {"id": "数据管理", "level": 3, "title": "数据管理", "html": "数据管理"}, {"id": "填充与排序", "level": 3, "title": "填充与排序", "html": "填充与排序"}, {"id": "第四部分microsoft-powerpoint-专属快捷键", "level": 2, "title": "第四部分：Microsoft PowerPoint 专属快捷键", "html": "第四部分：Microsoft PowerPoint 专属快捷键"}, {"id": "幻灯片管理", "level": 3, "title": "幻灯片管理", "html": "幻灯片管理"}, {"id": "演示控制放映模式", "level": 3, "title": "演示控制（放映模式）", "html": "演示控制（放映模式）"}, {"id": "对象与动画", "level": 3, "title": "对象与动画", "html": "对象与动画"}, {"id": "母版与视图", "level": 3, "title": "母版与视图", "html": "母版与视图"}, {"id": "第五部分高级功能与开发快捷键", "level": 2, "title": "第五部分：高级功能与开发快捷键", "html": "第五部分：高级功能与开发快捷键"}, {"id": "通用开发与宏", "level": 3, "title": "通用开发与宏", "html": "通用开发与宏"}, {"id": "word-高级功能", "level": 3, "title": "Word 高级功能", "html": "Word 高级功能"}, {"id": "excel-高级功能", "level": 3, "title": "Excel 高级功能", "html": "Excel 高级功能"}, {"id": "powerpoint-高级功能", "level": 3, "title": "PowerPoint 高级功能", "html": "PowerPoint 高级功能"}, {"id": "第六部分功能区导航快捷键", "level": 2, "title": "第六部分：功能区导航快捷键", "html": "第六部分：功能区导航快捷键"}, {"id": "通用功能区访问", "level": 3, "title": "通用功能区访问", "html": "通用功能区访问"}, {"id": "word-功能区导航", "level": 3, "title": "Word 功能区导航", "html": "Word 功能区导航"}, {"id": "excel-功能区导航", "level": 3, "title": "Excel 功能区导航", "html": "Excel 功能区导航"}, {"id": "powerpoint-功能区导航", "level": 3, "title": "PowerPoint 功能区导航", "html": "PowerPoint 功能区导航"}, {"id": "第七部分macos-版-office-高频操作", "level": 2, "title": "第七部分：macOS 版 Office 高频操作", "html": "第七部分：macOS 版 Office 高频操作"}, {"id": "通用编辑与文件", "level": 3, "title": "通用编辑与文件", "html": "通用编辑与文件"}, {"id": "word-for-mac", "level": 3, "title": "Word for Mac", "html": "Word for Mac"}, {"id": "excel-for-mac", "level": 3, "title": "Excel for Mac", "html": "Excel for Mac"}, {"id": "powerpoint-for-mac", "level": 3, "title": "PowerPoint for Mac", "html": "PowerPoint for Mac"}, {"id": "第八部分实用排版与计算工作流", "level": 2, "title": "第八部分：实用排版与计算工作流", "html": "第八部分：实用排版与计算工作流"}, {"id": "81-word规范的标题目录页码", "level": 3, "title": "8.1 Word：规范的标题、目录、页码", "html": "8.1 Word：规范的标题、目录、页码"}, {"id": "82-excel引用选区粘贴与筛选", "level": 3, "title": "8.2 Excel：引用、选区、粘贴与筛选", "html": "8.2 Excel：引用、选区、粘贴与筛选"}, {"id": "83-powerpoint制作和放映", "level": 3, "title": "8.3 PowerPoint：制作和放映", "html": "8.3 PowerPoint：制作和放映"}, {"id": "第九部分自定义与排障", "level": 2, "title": "第九部分：自定义与排障", "html": "第九部分：自定义与排障"}, {"id": "官方参考与版本核验", "level": 2, "title": "官方参考与版本核验", "html": "官方参考与版本核验"}]</script>
+</body></html>

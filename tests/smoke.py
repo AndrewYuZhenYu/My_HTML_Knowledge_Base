@@ -37,6 +37,12 @@ for page in (root / 'subjects').rglob('*.html'):
         assert anchor in ids, (map_page, anchor)
 
 assert len(articles) == report['total_documents']
+linux_page = root / 'subjects' / 'computer-handbook' / '08-linux-commands.html'
+assert linux_page in articles
+linux_doc = BeautifulSoup(linux_page.read_text(encoding='utf8'), 'html.parser')
+index_links = linux_doc.select('article.reading-content a[href^="#"]')
+assert len(index_links) >= 21
+assert all(linux_doc.select_one('[id="' + link['href'][1:] + '"]') for link in index_links)
 assert all(item['visual_count'] >= 15 for key, item in report['files'].items()
            if not key.startswith('computer-handbook/'))
 requested = json.loads((root / 'docs/requested-import-report.json').read_text(encoding='utf8'))['selected']
