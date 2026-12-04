@@ -4,37 +4,42 @@
     {
       "id": "physics",
       "name": "大学物理",
+      "english_name": "University Physics",
       "icon": "◉",
       "order": 10
     },
     {
       "id": "discrete-math",
       "name": "离散数学",
+      "english_name": "Discrete Mathematics",
       "icon": "◇",
       "order": 20
     },
     {
       "id": "data-structures",
       "name": "数据结构",
+      "english_name": "Data Structures",
       "icon": "▦",
       "order": 30
     },
     {
       "id": "cpp-oop",
       "name": "面向对象 C++",
+      "english_name": "Object-Oriented C++",
       "icon": "⌘",
       "order": 40
     },
     {
       "id": "social-sciences",
       "name": "社会科学 · 认知拓展",
+      "english_name": "Social Sciences",
       "icon": "◎",
       "order": 50
     },
-    {"id": "calculus", "name": "微积分", "icon": "∫", "order": 11},
-    {"id": "linear-algebra", "name": "线性代数", "icon": "▧", "order": 12},
-    {"id": "probability", "name": "概率论", "icon": "◈", "order": 13},
-    {"id": "computer-handbook", "name": "计算机命令与快捷键手册", "icon": "⌨", "order": 45}
+    {"id": "calculus", "name": "微积分", "english_name": "Calculus", "icon": "∫", "order": 11},
+    {"id": "linear-algebra", "name": "线性代数", "english_name": "Linear Algebra", "icon": "▧", "order": 12},
+    {"id": "probability", "name": "概率论", "english_name": "Probability Theory", "icon": "◈", "order": 13},
+    {"id": "computer-handbook", "name": "计算机命令与快捷键手册", "english_name": "Computer Commands & Shortcuts", "icon": "⌨", "order": 45}
   ],
   "overrides": {
     "physics/12 气体动理论.md": {
