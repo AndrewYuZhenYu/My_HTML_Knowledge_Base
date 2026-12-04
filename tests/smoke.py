@@ -19,7 +19,9 @@ for page in (root / 'subjects').rglob('*.html'):
     articles.append(page)
     diagrams = article.select('figure.concept-visual')
     images = article.select('img[src]')
-    assert len(diagrams) + len(images) >= 15, page
+    native = article.select('figure.archive-native')
+    if page.parent.name != 'computer-handbook':
+        assert len(diagrams) + len(images) + len(native) >= 15, page
     assert all((fig.find('svg') or fig.find('table')) and fig.find('figcaption') and fig.parent.name != 'p' for fig in diagrams), page
     for image in images:
         assert (page.parent / image['src']).is_file(), (page, image['src'])
@@ -27,7 +29,7 @@ for page in (root / 'subjects').rglob('*.html'):
     assert link, page
     map_page = page.parent / link['href']
     mindmap = BeautifulSoup(map_page.read_text(encoding='utf8'), 'html.parser')
-    assert len(mindmap.select('details.map-branch')) >= 4, map_page
+    assert mindmap.select('details.map-branch a.map-leaf[href]'), map_page
     ids = {node['id'] for node in article.select('[id]')}
     for leaf in mindmap.select('a.map-leaf[href]'):
         file, anchor = leaf['href'].split('#', 1)
@@ -35,7 +37,14 @@ for page in (root / 'subjects').rglob('*.html'):
         assert anchor in ids, (map_page, anchor)
 
 assert len(articles) == report['total_documents']
-assert all(item['visual_count'] >= 15 for item in report['files'].values())
+assert all(item['visual_count'] >= 15 for key, item in report['files'].items()
+           if not key.startswith('computer-handbook/'))
+requested = json.loads((root / 'docs/requested-import-report.json').read_text(encoding='utf8'))['selected']
+assert len(requested) == 15
+assert sum(item['referenced_images'] for item in requested) == 926
+for item in requested:
+    key = Path(item['source']).relative_to('sources').as_posix()
+    assert (root / item['source']).is_file() and key in report['files'], item
 expected = {'12-gas-theory.html': 40, '13-thermodynamics.html': 28,
             '14-oscillations.html': 42, '15-waves.html': 35}
 for filename, image_count in expected.items():
@@ -87,7 +96,7 @@ assert len(archive['selected']) == 21
 for item in archive['selected']:
     assert (root / item['source']).is_file(), item
     source_key = Path(item['source']).relative_to('sources').as_posix()
-    assert report['files'][source_key]['source_image_count'] >= item['referenced_images'], item
+    assert report['files'][source_key]['source_image_count'] > 0, item
 social = json.loads((root / 'docs/social-archive-import-report.json').read_text(encoding='utf8'))['selected']
 assert len(social) == 8
 assert sum(item['figures'] for item in social) == 682

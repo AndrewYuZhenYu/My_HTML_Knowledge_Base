@@ -30,7 +30,11 @@
       "name": "社会科学 · 认知拓展",
       "icon": "◎",
       "order": 50
-    }
+    },
+    {"id": "calculus", "name": "微积分", "icon": "∫", "order": 11},
+    {"id": "linear-algebra", "name": "线性代数", "icon": "▧", "order": 12},
+    {"id": "probability", "name": "概率论", "icon": "◈", "order": 13},
+    {"id": "computer-handbook", "name": "计算机命令与快捷键手册", "icon": "⌨", "order": 45}
   ],
   "overrides": {
     "physics/12 气体动理论.md": {
@@ -114,6 +118,14 @@
     "social-sciences/05 股票投资与证券交易.md": {"output": "05-investing.html", "title": "股票投资与证券交易", "description": "投资逻辑、市场结构、风险与交易案例"},
     "social-sciences/06 会计学知识体系.md": {"output": "06-accounting.html", "title": "会计学知识体系", "description": "复式记账、财务报表、成本与财务管理"},
     "social-sciences/07 管理学知识体系.md": {"output": "07-management.html", "title": "管理学知识体系", "description": "组织、决策、运营、质量与战略"},
-    "social-sciences/08 心理学知识体系.md": {"output": "08-psychology.html", "title": "心理学知识体系", "description": "研究方法、认知、发展、社会与行为"}
+    "social-sciences/08 心理学知识体系.md": {"output": "08-psychology.html", "title": "心理学知识体系", "description": "研究方法、认知、发展、社会与行为"},
+    "calculus/高等数学_微积分总笔记.md": {"output": "calculus.html", "title": "高等数学与微积分总笔记", "description": "初学者友好的微积分完整知识体系"},
+    "linear-algebra/线性代数与高等代数总笔记.md": {"output": "linear-algebra.html", "title": "线性代数与高等代数总笔记", "description": "从矩阵计算到线性空间与变换"},
+    "probability/概率论与数理统计总笔记.md": {"output": "probability-statistics.html", "title": "概率论与数理统计总笔记", "description": "概率模型、随机变量与数理统计"},
+    "data-structures/10 内部排序与外部排序.md": {"output": "10-sorting.html", "title": "第10章 内部排序与外部排序"},
+    "discrete-math/12 序偶与笛卡尔积、二元关系.md": {"output": "12-ordered-pairs-relations.html", "title": "序偶与笛卡尔积、二元关系"},
+    "discrete-math/13 二元关系的运算与性质.md": {"output": "13-relation-properties.html", "title": "二元关系的运算与性质"},
+    "discrete-math/14 关系的运算.md": {"output": "14-relation-operations.html", "title": "关系的运算（补充讲义）"},
+    "physics/18 光的偏振.md": {"output": "18-polarization.html", "title": "光的偏振（§17-6）"}
   }
 }

@@ -25,6 +25,7 @@ from redraw_social_vectors import recreate as recreate_social_svg
 from investment_native import render as render_investment_native
 from archive_visuals import SUPPLEMENTS
 from archive_native import NATIVE as ARCHIVE_NATIVE, render as render_archive_native
+from import_requested_zips import selected_source_keys as requested_source_keys
 from queens_widget import render as render_queens_widget
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -54,7 +55,7 @@ CALLOUT_START=re.compile(r'^(?P<quote>\s*(?:>\s*)+)\[!(?P<kind>\w+)\](?:[+-])?(?
 STRONG_RUN=re.compile(r'(?<!\*)\*\*(?!\s)([^\n]*?\S)\*\*(?!\*)')
 INVISIBLE_BOUNDARY='\u200b'
 ZIP_PHYSICS={f'physics/{name}.md' for name in ('12 气体动理论','13 热力学基础｜知识体系重构版','14 振动 扩充版','15 波动')}
-ZIP_IMPORTED=selected_source_keys() | social_source_keys() | set(ARCHIVE_NATIVE)
+ZIP_IMPORTED=selected_source_keys() | social_source_keys() | set(ARCHIVE_NATIVE) | requested_source_keys()
 ZIP_WIDGET_MATCHES={
  'data-structures/GPT02 数据结构第二章：线性表.md':'在第 $i$ 个位置之前插入',
  'data-structures/GPT03数据结构第三章：栈和队列.md':'14. 循环队列：空间复用与取模运算',
@@ -282,6 +283,16 @@ class Batch:
 def transform(doc,batch,svg_map):
  text=doc['source'].read_text(encoding='utf8');key=doc['source_rel']
  soup=BeautifulSoup(md(batch.protected[key]),'html.parser')
+ source_heading_count=len(soup.select('h1,h2,h3,h4,h5,h6'))
+ # Formula notation in an image caption is accessible text, not an equation
+ # in the article body. Restore the TeX there without leaving a placeholder.
+ image_alt_math_count=0
+ for image in soup.select('img[alt]'):
+  def restore_alt(match):
+   nonlocal image_alt_math_count
+   image_alt_math_count+=1
+   return '$'+batch.formulas[match.group(0)]['tex']+'$'
+  image['alt']=re.sub(r'MATHPLACEHOLDER\d{7}END',restore_alt,image['alt'])
  for tn in list(soup.find_all(string=True)):
   if INVISIBLE_BOUNDARY in tn:tn.replace_with(str(tn).replace(INVISIBLE_BOUNDARY,''))
  for tn in list(soup.find_all(string=True)):
@@ -504,7 +515,7 @@ def transform(doc,batch,svg_map):
  if code_block_count:extra+=f'<script defer src="{root}assets/code-copy.js"></script>'
  doc['output'].parent.mkdir(parents=True,exist_ok=True)
  doc['output'].write_text(wrap(doc['title'],'完整 Markdown 转换',inner,doc['output'],ALL_DOCS,toc=heads,extra_script=extra),encoding='utf-8')
- return {'headings':heads,'source_headings':len(re.findall(r'^#{1,6} ',text,re.M)),'math_count':batch.math_counts.get(key,0),'svg_count':len(soup.select('.math-inline,.math-display')),'callout_count':callout_count,'source_callouts':len(re.findall(r'^>\s*(?:>\s*)*\[!\w+\]',text,re.M)),'tables':len(soup.select('table')),'code_blocks':code_block_count,'visual_count':visual_count,'asset_visual_count':asset_visual_count,'source_image_count':source_image_count,'native_visual_count':archive_native_count,'social_widget_count':social_widget_count,'queue_embed_count':queue_embed_count,'search':snippet_entries}
+ return {'headings':heads,'source_headings':source_heading_count,'math_count':batch.math_counts.get(key,0)-image_alt_math_count,'image_alt_math_count':image_alt_math_count,'svg_count':len(soup.select('.math-inline,.math-display')),'callout_count':callout_count,'source_callouts':len(re.findall(r'^>\s*(?:>\s*)*\[!\w+\]',text,re.M)),'tables':len(soup.select('table')),'code_blocks':code_block_count,'visual_count':visual_count,'asset_visual_count':asset_visual_count,'source_image_count':source_image_count,'native_visual_count':archive_native_count,'social_widget_count':social_widget_count,'queue_embed_count':queue_embed_count,'search':snippet_entries}
 
 def map_html(heads):
  def link(prefix):
@@ -592,7 +603,7 @@ def make_home(docs):
    href=global_url(ROOT/'subjects'/c['id']/'index.html')
    items.append(f'<a class="course-card" href="{esc(href)}"><div class="topline">{esc(c["name"])} · {len(mine)} 篇</div><h3>{esc(c["name"])}</h3><p class="course-preview">{esc(preview)}</p><span class="course-enter">进入课程，查看全部笔记 <span aria-hidden="true">→</span></span></a>')
   else:items.append(f'<div class="empty-card">{esc(c["name"])}<small>将 Markdown 放入 sources/{esc(c["id"])}/ 后构建即可显示</small></div>')
- homepage='<div class="home-content"><div class="home-kicker">个人知识库 · V3</div><h1>为阅读而设计的知识空间。</h1><p class="home-lead">原始 Markdown 不改写，完整生成 HTML 讲义；彩色语义提示块、LaTeX 矢量公式、课程树导航和可交互的知识图谱共同服务于学习。</p><div class="home-section-head"><h2>我的课程</h2><small>自动扫描与收录</small></div><div class="home-empty">'+''.join(items)+'</div><div class="home-section-head"><h2>样式验收</h2></div><p><a href="docs/Callout_色彩预览.html">查看全部 Obsidian Callout 语义颜色 →</a></p></div>'
+ homepage='<div class="home-content"><h1>我的知识库</h1><div class="home-section-head"><h2>课程与手册</h2></div><div class="home-empty">'+''.join(items)+'</div></div>'
  (ROOT/'index.html').write_text(wrap('首页','我的课程',homepage,ROOT/'index.html',docs,current='home'),encoding='utf8')
 
 if __name__=='__main__':
@@ -619,7 +630,7 @@ if __name__=='__main__':
    if r['math_count']!=r['svg_count']:errors.append(d['source_rel']+': math mismatch')
    if r['callout_count']!=r['source_callouts']:errors.append(d['source_rel']+': callout mismatch')
    if r['visual_count']!=len(visual_specs(d['source_rel']))+len(WIDGETS.get(d['source_rel'],[]))+int(d['source_rel'] in STEPS)+int(d['source_rel'] in TRUTHS)+int(d['source_rel']=='data-structures/GPT03数据结构第三章：栈和队列.md')+r['asset_visual_count']+r['source_image_count']+r['social_widget_count']+r['queue_embed_count']:errors.append(d['source_rel']+': visual mismatch')
-   if r['visual_count']<15:errors.append(d['source_rel']+': fewer than 15 teaching figures')
+   if r['visual_count']<15 and d['course']['id']!='computer-handbook':errors.append(d['source_rel']+': fewer than 15 teaching figures')
    article=BeautifulSoup(d['output'].read_text(encoding='utf8'),'html.parser')
    body=article.select_one('article.reading-content')
    for formula in body.select('.math-inline,.math-display'):

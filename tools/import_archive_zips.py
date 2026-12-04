@@ -11,6 +11,7 @@ import hashlib
 import json
 import re
 import zipfile
+from xml.etree import ElementTree
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote, unquote
 
@@ -43,6 +44,24 @@ SELECTION = [
 WIKI = re.compile(r'!\[\[([^\]]+)\]\]')
 STANDARD = re.compile(r'(!\[[^\]]*\]\()([^\)]+)(\))')
 IMAGE_SUFFIXES = {'.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'}
+
+
+def safe_svg(data: bytes) -> bool:
+    """Inspect XML nodes, avoiding false matches inside embedded image data."""
+    try:
+        root = ElementTree.fromstring(data)
+    except ElementTree.ParseError:
+        return False
+    for node in root.iter():
+        if node.tag.rsplit('}', 1)[-1].lower() in {'script', 'foreignobject'}:
+            return False
+        for key, value in node.attrib.items():
+            attr = key.rsplit('}', 1)[-1].lower()
+            if attr.startswith('on'):
+                return False
+            if attr in {'href', 'src'} and value.strip().lower().startswith(('http:', 'https:', '//', 'javascript:', 'file:')):
+                return False
+    return True
 
 
 def selected_source_keys() -> set[str]:
@@ -95,7 +114,7 @@ def prepare(archives: Path, selection=None, *, prefer_svg=False, caption_from_co
                 if len(set(payloads)) != 1:
                     raise ValueError(f'{archive.name}: ambiguous image basename {name}')
                 data = payloads[0]
-                if name.lower().endswith('.svg') and re.search(rb'<script\b|\bon\w+\s*=|(?:href|src)\s*=\s*["\'](?:https?:|//|javascript:)', data, re.I):
+                if name.lower().endswith('.svg') and not safe_svg(data):
                     raise ValueError(f'{archive.name}: active or external SVG content in {name}')
                 used[name] = data
                 return f'./_assets/{media_id}/{quote(name, safe="-_.~")}'

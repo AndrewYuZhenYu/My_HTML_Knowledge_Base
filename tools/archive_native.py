@@ -6,6 +6,14 @@ from math import cos, pi, sin
 
 
 NATIVE = {
+    'calculus/高等数学_微积分总笔记.md': ('calculus_abs_segments_',),
+    'linear-algebra/线性代数与高等代数总笔记.md': ('la_detstretch_',),
+    'probability/概率论与数理统计总笔记.md': ('prob_007_',),
+    'data-structures/10 内部排序与外部排序.md': ('sort_stability_',),
+    'discrete-math/12 序偶与笛卡尔积、二元关系.md': ('rel_product_',),
+    'discrete-math/13 二元关系的运算与性质.md': ('rel_union_',),
+    'discrete-math/14 关系的运算.md': ('rel_union_intersection_',),
+    'physics/18 光的偏振.md': ('physics_pol_projection_',),
     'cpp-oop/09 模板与类属机制.md': ('cpp_instantiate_', 'cpp_push_'),
     'cpp-oop/10 库与模块开发基础.md': ('cpp10_compile_', 'cpp10_try_', 'cpp10_raii_'),
     'cpp-oop/11 泛型算法与标准容器.md': ('cpp11_range_', 'cpp11_realloc_', 'cpp11_remove_'),
@@ -41,6 +49,23 @@ def plot(fn, xmin: float, xmax: float, marks: list[tuple[float, str]], label: st
 
 
 def diagram(name: str) -> tuple[str, str]:
+    if name.startswith('calculus_abs_segments_'):
+        return ('绝对值的分段定义', f'<div class="archive-two"><div>{flow(card('x < 0', '取相反数'), card('|x| = −x', '结果非负', 'accent'))}</div><div>{flow(card('x ≥ 0', '保留原值'), card('|x| = x', '结果非负', 'accent'))}</div></div><p class="archive-rule">在 x = 0 处两段都得到 0。</p>')
+    if name.startswith('la_detstretch_'):
+        return ('行列式给出有向面积倍率', '<svg viewBox="0 0 700 245" role="img" aria-label="单位正方形经矩阵变换成为面积为二的平行四边形" class="archive-plot"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 190H645M100 215V20"/><path d="M130 170h100v-100H130z" stroke="#4680c8"/><path d="M350 170L510 170 530 45 370 45Z" stroke="#d18a3e"/></g><g fill="currentColor" font-size="16"><text x="150" y="195">单位面积 1</text><text x="385" y="205">|det A| = 2</text><text x="290" y="110">A →</text></g></svg><p class="archive-rule">变换后的面积等于原面积乘 |det A|；det A 的符号还记录定向是否反转。</p>')
+    if name.startswith('prob_007_'):
+        cells = ''.join(f'<span class="archive-cell {"accent" if i+j==7 else ""}" title="{i}+{j}={i+j}">{i+j}</span>' for i in range(1,7) for j in range(1,7))
+        return ('两枚骰子的有序样本空间', f'<div class="archive-dice-grid" role="img" aria-label="六乘六的样本空间，点数和为七的六格突出显示">{cells}</div><p class="archive-rule">36 个等可能有序结果中，点数和为 7 的结果有 6 个，概率为 6/36 = 1/6。</p>')
+    if name.startswith('sort_stability_'):
+        return ('排序稳定性：相同关键字保持先后顺序', f'<div class="archive-two"><div><strong>排序前</strong>{flow(card('12A', '先出现'), card('8'), card('12B', '后出现'))}</div><div><strong>稳定排序后</strong>{flow(card('8', tone='accent'), card('12A', '仍在前', 'accent'), card('12B', '仍在后', 'accent'))}</div></div>')
+    if name.startswith('rel_product_'):
+        return ('笛卡尔积列出所有有序配对', flow(card('A = {1, 2}', '第一个分量'), card('B = {a, b}', '第二个分量'), card('A × B', '(1,a), (1,b), (2,a), (2,b)', 'accent')))
+    if name.startswith('rel_union_'):
+        return ('关系并集保留属于任一关系的序偶', flow(card('R', '(1,1), (1,2)'), card('S', '(1,2), (2,1)'), card('R ∪ S', '(1,1), (1,2), (2,1)', 'accent')))
+    if name.startswith('physics_pol_projection_'):
+        return ('线偏振光在检偏器方向上的投影', '<svg viewBox="0 0 700 240" role="img" aria-label="振幅 E0 投影到与其夹角 theta 的透振方向，得到 E0 cos theta" class="archive-plot"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M120 185L390 45" stroke="#4680c8"/><path d="M120 185L520 185" stroke="#d18a3e"/><path d="M390 45V185" stroke-dasharray="6 5"/><path d="M190 185A70 70 0 0 0 181 154"/></g><g fill="currentColor" font-size="16"><text x="253" y="90">E₀</text><text x="305" y="212">E₀ cos θ</text><text x="201" y="169">θ</text></g></svg><p class="archive-rule">透射振幅是 E₀ cos θ，因此透射强度 I = I₀ cos²θ（马吕斯定律）。</p>')
+    if name.startswith('rel_union_intersection_'):
+        return ('关系矩阵的并与交逐格计算', '<div class="archive-two"><div><strong>并：任一位置为 1</strong><p class="archive-rule">0∨0=0，0∨1=1，1∨0=1，1∨1=1。</p></div><div><strong>交：两个位置均为 1</strong><p class="archive-rule">0∧0=0，0∧1=0，1∧0=0，1∧1=1。</p></div></div>')
     if name.startswith('cpp_instantiate_'):
         return ('模板规则与实例', flow(card('template<class T>', '函数或类的生成规则'), card('T = int', '编译期指定或推导实参', 'accent'), card('maxZ<int> / Stack<int>', '具体函数或具体类型'), card('对象或调用', '运行时使用')))
     if name.startswith('cpp_push_'):

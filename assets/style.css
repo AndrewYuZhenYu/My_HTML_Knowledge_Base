@@ -494,3 +494,4 @@ body[data-current="map"] .map-help{line-height:1.8}
 @keyframes type-panel-in{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes type-panel-out{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-8px) scale(.98)}}
 @media(prefers-reduced-motion:reduce){:root.theme-ready{transition:none}.theme-toggle .theme-icon svg,.icon-tool,.plain-tool,.switch-btn,.reset-button,.top-search{transition:none!important}.type-panel:not([hidden]):not(.closing),.type-panel.closing{animation:none}}
+.archive-dice-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;max-width:440px;margin:1rem auto}.archive-dice-grid .archive-cell{text-align:center;padding:.55rem .2rem;border:1px solid var(--border);border-radius:.5rem}.archive-dice-grid .archive-cell.accent{background:var(--accent-bg);color:var(--accent);font-weight:700;border-color:var(--accent)}

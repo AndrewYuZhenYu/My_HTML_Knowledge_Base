@@ -1,6 +1,6 @@
-# 知栈 V3｜HTML 阅读优先知识库
+# 知栈｜个人知识库
 
-> 已将大学物理、离散数学、数据结构、面向对象 C++ 和社会科学共 39 篇 Markdown 笔记导入本地网页；源文件保存在 `sources/`，阅读页由构建器生成。
+> 将课程笔记和实用手册导入本地网页；源文件保存在 `sources/`，阅读页由构建器生成。
 
 ## 当前收录
 
@@ -9,6 +9,10 @@
 - 数据结构：第 2–7、9 章。
 - 面向对象 C++：第 5–11 讲。
 - 社会科学与认知拓展：世界法学、政治学、经济学、金融学、股票投资、会计学、管理学、心理学，共 8 篇完整体系笔记。
+- 微积分、线性代数、概率论：各有一篇完整知识体系总笔记，作为独立课程。
+- 计算机命令与快捷键手册：Git、Windows CMD、macOS 终端与快捷键、iPadOS、Microsoft 365 及命名规范，共 7 篇。
+
+2026-12-04 收录用户指定的九份 ZIP：微积分、线性代数、概率论，数据结构第 10 章，离散数学关系专题三篇，大学物理光的偏振，以及计算机命令与快捷键手册。导入记录见 `docs/requested-import-report.json`。部分概念图在阅读页用原生 HTML/SVG 表达，原图仍留在 `sources/`。
 
 2026-11-25 社会科学批次导入 8 份 ZIP、682 个正文图位。原始素材为 680 张 SVG 和 2 张 JPG；网站将矢量图按原始几何和文字重新绘制为统一风格的 SVG，43 个知识点另有直接嵌入的参数交互或步骤交互。原素材仍保留在 `sources/` 供核对，2 张交易软件截图的原件也保留在源目录。详见 [社会科学导入与绘图记录](docs/社会科学_认知拓展_导入与重绘记录.md)。
 
@@ -83,6 +87,8 @@ python tools/build.py --check
 社会科学 8 份 ZIP 使用 `python tools/import_social_zips.py "ZIP 存档根目录"`；随后运行 `python tools/build.py --check`。导入器优先选择 SVG，并把旧 Obsidian HTML 演示链接指向页面内的重绘组件。原始 ZIP 素材保留在 `sources/social-sciences/_assets/`，发布图由构建器输出到 `assets/social-redrawn/`。
 
 2026-12-01 的四份新资料可运行 `python tools/import_new_chapters.py` 重新导入；该脚本读取用户本机存档路径，校验 ZIP，转换图片引用并添加阅读路线。随后运行构建器；`tools/archive_native.py` 定义替换原图的 11 幅网页图示。
+
+2026-12-04 的九份资料可运行 `python tools/import_requested_zips.py "ZIP 存档根目录"` 重新导入，再运行构建器。手册中的七篇 Markdown 会分别生成讲义页面。
 
 需要增加一个课程文件夹时，先在 `config/courses.json` 中添加该课程的 `id`、`name` 和 `order`。
 
