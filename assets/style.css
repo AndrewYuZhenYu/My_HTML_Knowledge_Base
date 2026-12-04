@@ -494,3 +494,20 @@ body[data-current="map"] .map-help{line-height:1.8}
 @keyframes type-panel-out{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-8px) scale(.98)}}
 @media(prefers-reduced-motion:reduce){:root.theme-ready{transition:none}.theme-toggle .theme-icon svg,.icon-tool,.plain-tool,.switch-btn,.reset-button,.top-search{transition:none!important}.type-panel:not([hidden]):not(.closing),.type-panel.closing{animation:none}}
 .archive-dice-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;max-width:440px;margin:1rem auto}.archive-dice-grid .archive-cell{text-align:center;padding:.55rem .2rem;border:1px solid var(--border);border-radius:.5rem}.archive-dice-grid .archive-cell.accent{background:var(--accent-bg);color:var(--accent);font-weight:700;border-color:var(--accent)}
+
+/* Homepage: wide, low cards with Chinese titles and English subtitles. */
+.home-content{max-width:900px}
+.home-content h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(52px,5vw,68px);font-weight:700;line-height:1.18;letter-spacing:.035em;margin:10px 0 0}
+.home-content .home-title-en{font-family:Georgia,"Times New Roman",serif;font-size:15px;font-weight:600;font-variant:small-caps;letter-spacing:.18em;line-height:1.4;color:var(--accent);margin:8px 0 0}
+.home-section-head{margin-top:44px}
+.home-section-head h2{font-size:23px}
+.home-empty{gap:20px}
+.home-empty .course-card{min-height:145px;padding:21px 62px 21px 28px;position:relative;justify-content:center}
+.home-empty .course-card h3{font-family:"Heiti SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:30px;font-weight:750;line-height:1.25;margin:0}
+.home-empty .course-card .course-english{color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.045em;line-height:1.4;margin:7px 0 0}
+.home-empty .course-card .course-enter{display:block;position:absolute;right:27px;bottom:20px;margin:0;color:var(--accent);font-size:26px;line-height:1;transition:transform .2s}
+.home-empty .course-card:hover .course-enter,.home-empty .course-card:focus-visible .course-enter{transform:translateX(4px)}
+.personal-home-link{height:36px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.personal-home-link:hover,.personal-home-link:focus-visible{background:var(--accent-bg);border-color:var(--accent)}
+.personal-home-link svg{width:17px;height:17px;flex:none}
+@media(max-width:760px){.home-content h1{font-size:clamp(44px,8vw,54px)}.home-content .home-title-en{font-size:13px;letter-spacing:.12em}.home-empty{gap:14px}.home-empty .course-card{min-height:138px;padding:20px 55px 20px 24px}.home-empty .course-card h3{font-size:28px}.home-empty .course-card .course-enter{right:22px;bottom:18px}.personal-home-link{width:34px;min-width:34px;padding:0}.personal-home-label{display:none}}
