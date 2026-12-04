@@ -115,9 +115,8 @@ body[data-current="map"] .map-help{line-height:1.8}
 .missing-image{display:block;margin:1.1em 0;padding:1em 1.2em;border:1px dashed var(--border);border-radius:8px;background:var(--sidebar);color:var(--soft);font-size:.86em}
 
 /* Course landing pages and whole-card navigation. */
-.home-empty .course-card{display:flex;flex-direction:column;min-height:220px;margin:0;padding:26px 28px;box-shadow:0 4px 18px rgba(25,42,57,.025)}
+.home-empty .course-card{display:flex;flex-direction:column;min-height:170px;margin:0;padding:26px 28px;box-shadow:0 4px 18px rgba(25,42,57,.025)}
 .home-empty .course-card:hover,.home-empty .course-card:focus-visible{background:color-mix(in srgb,var(--accent-bg) 35%,var(--paper));box-shadow:0 12px 28px rgba(25,42,57,.08)}
-.course-card .course-preview{margin:4px 0 22px;font-size:14px;line-height:1.8;color:var(--soft)}
 .course-enter{margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:var(--accent);font-size:14px;font-weight:700}
 .course-enter span{font-size:21px;line-height:1}
 .course-content{max-width:var(--reader-width);margin:0 auto;padding:35px 0 100px}
@@ -235,7 +234,7 @@ body[data-current="map"] .map-help{line-height:1.8}
  .sidebar-resize-left{left:0;transform:none}
  .nav-drawer-open .sidebar-resize-left{left:min(var(--nav-drawer-width),calc(100vw - 32px));transform:translateX(-50%)}
  .course-content{padding-top:28px}.course-note{padding:14px;gap:12px}.course-note-copy strong{font-size:15px}
- .home-empty{grid-template-columns:1fr}.home-empty .course-card{min-height:190px}
+ .home-empty{grid-template-columns:1fr}.home-empty .course-card{min-height:160px}
  .focus-tool #focusLabel{display:none}.toolbar{gap:0}.toolbar .icon-tool{min-width:32px;padding:0 5px}
 }
 @media(max-width:400px){.top-search{display:none}.topbar{gap:2px}}

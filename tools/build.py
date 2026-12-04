@@ -622,9 +622,8 @@ def make_home(docs):
  for c in COURSES:
   mine=[d for d in docs if d['course']['id']==c['id']]
   if mine:
-   preview=' · '.join(d['title'] for d in mine[:3])+(' · …' if len(mine)>3 else '')
    href=global_url(ROOT/'subjects'/c['id']/'index.html')
-   items.append(f'<a class="course-card" href="{esc(href)}"><div class="topline">{esc(c["name"])} · {len(mine)} 篇</div><h3>{esc(c["name"])}</h3><p class="course-preview">{esc(preview)}</p><span class="course-enter">进入课程，查看全部笔记 <span aria-hidden="true">→</span></span></a>')
+   items.append(f'<a class="course-card" href="{esc(href)}"><div class="topline">{esc(c["name"])} · {len(mine)} 篇</div><h3>{esc(c["name"])}</h3><span class="course-enter">进入课程，查看全部笔记 <span aria-hidden="true">→</span></span></a>')
   else:items.append(f'<div class="empty-card">{esc(c["name"])}<small>将 Markdown 放入 sources/{esc(c["id"])}/ 后构建即可显示</small></div>')
  homepage='<div class="home-content"><h1>我的知识库</h1><div class="home-section-head"><h2>课程与手册</h2></div><div class="home-empty">'+''.join(items)+'</div></div>'
  (ROOT/'index.html').write_text(wrap('首页','我的课程',homepage,ROOT/'index.html',docs,current='home'),encoding='utf8')
