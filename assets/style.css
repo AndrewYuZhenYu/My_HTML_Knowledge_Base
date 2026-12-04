@@ -117,8 +117,6 @@ body[data-current="map"] .map-help{line-height:1.8}
 /* Course landing pages and whole-card navigation. */
 .home-empty .course-card{display:flex;flex-direction:column;min-height:170px;margin:0;padding:26px 28px;box-shadow:0 4px 18px rgba(25,42,57,.025)}
 .home-empty .course-card:hover,.home-empty .course-card:focus-visible{background:color-mix(in srgb,var(--accent-bg) 35%,var(--paper));box-shadow:0 12px 28px rgba(25,42,57,.08)}
-.course-enter{margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:var(--accent);font-size:14px;font-weight:700}
-.course-enter span{font-size:21px;line-height:1}
 .course-content{max-width:var(--reader-width);margin:0 auto;padding:35px 0 100px}
 .course-content .reading-head{padding-top:18px}
 .course-back{display:inline-block;font-size:13px;text-decoration:none;margin:0 0 22px}
@@ -502,12 +500,10 @@ body[data-current="map"] .map-help{line-height:1.8}
 .home-section-head{margin-top:44px}
 .home-section-head h2{font-size:23px}
 .home-empty{gap:20px}
-.home-empty .course-card{min-height:145px;padding:21px 62px 21px 28px;position:relative;justify-content:center}
-.home-empty .course-card h3{font-family:"Heiti SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:30px;font-weight:750;line-height:1.25;margin:0}
-.home-empty .course-card .course-english{color:var(--muted);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.045em;line-height:1.4;margin:7px 0 0}
-.home-empty .course-card .course-enter{display:block;position:absolute;right:27px;bottom:20px;margin:0;color:var(--accent);font-size:26px;line-height:1;transition:transform .2s}
-.home-empty .course-card:hover .course-enter,.home-empty .course-card:focus-visible .course-enter{transform:translateX(4px)}
-.personal-home-link{height:36px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;border:1px solid var(--border);border-radius:8px;background:var(--paper);color:var(--accent);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
-.personal-home-link:hover,.personal-home-link:focus-visible{background:var(--accent-bg);border-color:var(--accent)}
-.personal-home-link svg{width:17px;height:17px;flex:none}
-@media(max-width:760px){.home-content h1{font-size:clamp(44px,8vw,54px)}.home-content .home-title-en{font-size:13px;letter-spacing:.12em}.home-empty{gap:14px}.home-empty .course-card{min-height:138px;padding:20px 55px 20px 24px}.home-empty .course-card h3{font-size:28px}.home-empty .course-card .course-enter{right:22px;bottom:18px}.personal-home-link{width:34px;min-width:34px;padding:0}.personal-home-label{display:none}}
+.home-empty .course-card{min-height:145px;padding:16px 28px;justify-content:center}
+.home-empty .course-card h3{font-family:"Heiti SC","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:38px;font-weight:750;line-height:1.1;margin:0}
+.home-empty .course-card .course-english{color:var(--soft);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:18px;font-weight:500;letter-spacing:.015em;line-height:1.25;margin:7px 0 0}
+.personal-home-link{color:var(--accent);text-decoration:none;flex:none}
+.personal-home-link:hover,.personal-home-link:focus-visible{background:var(--accent-bg);color:var(--accent)}
+.personal-home-link svg{width:19px;height:19px;flex:none}
+@media(max-width:760px){.home-content h1{font-size:clamp(44px,8vw,54px)}.home-content .home-title-en{font-size:13px;letter-spacing:.12em}.home-empty{gap:14px}.home-empty .course-card{min-height:138px;padding:16px 24px}.home-empty .course-card h3{font-size:32px}.home-empty .course-card .course-english{font-size:16px}}

@@ -32,6 +32,7 @@ ROOT=Path(__file__).resolve().parents[1]
 COURSE_CONFIG=json.loads((ROOT/'config/courses.json').read_text(encoding='utf-8'))
 SOURCES=ROOT/'sources'
 SHELL=Template((ROOT/'tools/shell.html').read_text(encoding='utf-8'))
+STYLE_VERSION=hashlib.sha256((ROOT/'assets/style.css').read_bytes()).hexdigest()[:12]
 CALL_LABELS={'abstract':'摘要','tldr':'摘要','note':'注释','info':'信息','todo':'待办','important':'重点','warning':'警告','tip':'技巧','hint':'提示','success':'完成','check':'检查','done':'完成','question':'思考','help':'帮助','faq':'问答','example':'例题','summary':'总结','failure':'失败','fail':'失败','missing':'缺失','danger':'危险','error':'错误','bug':'问题','quote':'引用','cite':'引用','caution':'注意','attention':'注意'}
 CALL_ICON={'abstract':'≡','tldr':'≡','note':'i','info':'i','todo':'□','important':'!','warning':'!','tip':'✦','hint':'✦','success':'✓','check':'✓','done':'✓','question':'?','help':'?','faq':'?','example':'◇','summary':'≡','failure':'×','fail':'×','missing':'×','danger':'!','error':'×','bug':'⚑','quote':'“','cite':'“','caution':'!','attention':'!'}
 COURSES=sorted(COURSE_CONFIG['courses'],key=lambda c:c.get('order',100))
@@ -152,6 +153,7 @@ def wrap(title,subtitle,inner,output,docs, *, current='note',toc=None,extra_scri
  root=depth_root(output)
  nav=course_nav(docs,root,output)
  return SHELL.substitute(title=esc(title),subtitle=esc(subtitle),body=inner,root=root,
+   style_version=STYLE_VERSION,
    course_navigation=nav,current=current,toc_json=json.dumps(toc or [],ensure_ascii=False).replace('<','\\u003c'),
    preamble=extra_script,article_class=article_class,right_panel='')
 
@@ -623,7 +625,7 @@ def make_home(docs):
   mine=[d for d in docs if d['course']['id']==c['id']]
   if mine:
    href=global_url(ROOT/'subjects'/c['id']/'index.html')
-   items.append(f'<a class="course-card" href="{esc(href)}" aria-label="打开{esc(c["name"])}"><div class="course-card-copy"><h3>{esc(c["name"])}</h3><p class="course-english" lang="en">{esc(c["english_name"])}</p></div><span class="course-enter" aria-hidden="true">→</span></a>')
+   items.append(f'<a class="course-card" href="{esc(href)}" aria-label="打开{esc(c["name"])}"><div class="course-card-copy"><h3>{esc(c["name"])}</h3><p class="course-english" lang="en">{esc(c["english_name"])}</p></div></a>')
   else:items.append(f'<div class="empty-card">{esc(c["name"])}<small>将 Markdown 放入 sources/{esc(c["id"])}/ 后构建即可显示</small></div>')
  homepage='<div class="home-content"><h1>我的知识库</h1><p class="home-title-en" lang="en">My Knowledge Library</p><div class="home-section-head"><h2>课程与手册</h2></div><div class="home-empty">'+''.join(items)+'</div></div>'
  (ROOT/'index.html').write_text(wrap('首页','我的课程',homepage,ROOT/'index.html',docs,current='home'),encoding='utf8')
