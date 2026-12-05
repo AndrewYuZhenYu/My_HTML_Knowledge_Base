@@ -43,6 +43,20 @@ linux_doc = BeautifulSoup(linux_page.read_text(encoding='utf8'), 'html.parser')
 index_links = linux_doc.select('article.reading-content a[href^="#"]')
 assert len(index_links) >= 21
 assert all(linux_doc.select_one('[id="' + link['href'][1:] + '"]') for link in index_links)
+programming_page = root / 'subjects' / 'programming' / 'cpp-stl-quick-reference.html'
+programming_doc = BeautifulSoup(programming_page.read_text(encoding='utf8'), 'html.parser')
+outline = programming_doc.select_one('article #全书目录').find_next_sibling('ul')
+outline_links = outline.select('a[href^="#"]')
+assert len(outline.find_all('li', recursive=False)) == 15
+assert len(outline_links) >= 490
+outline_targets = {link['href'][1:] for link in outline_links}
+chapter_targets = {heading.select_one('.anchor-alias')['id'] for heading in
+                   programming_doc.select('article.reading-content h2, article.reading-content h3')
+                   if heading.get('id') != '全书目录'}
+assert outline_targets == chapter_targets
+assert all(programming_doc.find(id=target) for target in outline_targets)
+assert programming_doc.select_one('#tocExpandAll').get_text(strip=True) == '一键展开'
+assert programming_doc.select_one('#tocCollapseAll').get_text(strip=True) == '一键折叠'
 assert all(item['visual_count'] >= 15 for key, item in report['files'].items()
            if not key.startswith(('computer-handbook/', 'programming/')))
 requested = json.loads((root / 'docs/requested-import-report.json').read_text(encoding='utf8'))['selected']

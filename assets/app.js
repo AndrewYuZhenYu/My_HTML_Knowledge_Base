@@ -86,7 +86,7 @@ function setOpen(side,open,persist=true){
  if(open)setWidth(side,widths[side]);
  syncPanels();
 }
-for(const id of ['navToggle','tocToggle','sidebarClose','tocClose'])$(id).hidden=false;
+for(const id of ['navToggle','tocToggle','sidebarClose'])$(id).hidden=false;
 function syncPanels(){
  html.classList.toggle('left-collapsed',!mobileNav.matches&&!panels.left);
  html.classList.toggle('right-collapsed',!compactToc.matches&&!panels.right);
@@ -115,7 +115,7 @@ function toggleRight(){
  if(isOpen('right'))requestAnimationFrame(()=>window.dispatchEvent(new Event('toc-reveal')));
 }
 $('navToggle').onclick=toggleLeft;$('sidebarClose').onclick=toggleLeft;
-$('tocToggle').onclick=toggleRight;$('tocClose').onclick=toggleRight;
+$('tocToggle').onclick=toggleRight;
 $('mobileShade').onclick=closeMobile;
 function resetDrawersAtBreakpoint(){navDrawerOpen=false;tocDrawerOpen=false;syncPanels()}
 for(const breakpoint of [mobileNav,compactToc]){
@@ -210,9 +210,11 @@ searchInput.addEventListener('input',()=>renderResults(searchInput.value));
 const toc=$('pageToc');let headings=[];
 try{headings=JSON.parse($('tocData').textContent)}catch(e){}
 if(headings.length){
- const tracked=headings.filter(h=>h.level<=3&&document.getElementById(h.id));
+ const tracked=headings.filter(h=>document.getElementById(h.id));
+ if(tracked[0]?.level===1&&tracked[0].title===document.querySelector('.page-title')?.textContent?.trim())tracked.shift();
  const linkById=new Map();
- let section=null,children=null;
+ const groups=[];
+ const stack=[{level:0,children:toc}];
  function makeLink(h){
   const a=document.createElement('a');a.className=`toc-link level-${h.level}`;
   a.href=`#${h.id}`;a.dataset.headingId=h.id;a.innerHTML=h.html||esc(h.title);
@@ -220,34 +222,33 @@ if(headings.length){
   return a;
  }
  for(const h of tracked){
-  if(h.level===2){
-   section=document.createElement('div');section.className='toc-section';section.dataset.headingId=h.id;
-   const row=document.createElement('div');row.className='toc-section-row';row.append(makeLink(h));
-   children=document.createElement('div');children.className='toc-children';
-   const toggle=document.createElement('button');toggle.type='button';toggle.className='toc-section-toggle';
-   toggle.setAttribute('aria-label',`展开 ${h.title} 的子目录`);toggle.setAttribute('aria-expanded','false');
-   toggle.textContent='⌄';
-   toggle.onclick=()=>setExpanded(sectionFor(toggle),childrenFor(toggle).hidden);
-   row.append(toggle);section.append(row,children);toc.append(section);
-  }else if(h.level===3&&children){children.append(makeLink(h))}
-  else toc.append(makeLink(h));
+  while(stack.length>1&&stack[stack.length-1].level>=h.level)stack.pop();
+  const section=document.createElement('div');section.className='toc-section';section.dataset.headingId=h.id;
+  const row=document.createElement('div');row.className='toc-section-row';row.append(makeLink(h));
+  const children=document.createElement('div');children.className='toc-children';children.hidden=true;
+  const toggle=document.createElement('button');toggle.type='button';toggle.className='toc-section-toggle';
+  toggle.setAttribute('aria-label',`展开 ${h.title} 的子目录`);toggle.setAttribute('aria-expanded','false');
+  toggle.textContent='⌄';toggle.hidden=true;
+  toggle.onclick=()=>setExpanded(section,children.hidden);
+  row.append(toggle);section.append(row,children);
+  const parent=stack[stack.length-1];parent.children.append(section);
+  if(parent.section)parent.section.querySelector(':scope > .toc-section-row > .toc-section-toggle').hidden=false;
+  stack.push({level:h.level,children,section});groups.push(section);
  }
- function sectionFor(node){return node.closest('.toc-section')}
- function childrenFor(node){return sectionFor(node).querySelector('.toc-children')}
  function setExpanded(group,open){
   if(!group)return;
-  const content=group.querySelector('.toc-children');if(!content.children.length){group.querySelector('.toc-section-toggle').hidden=true;return}
+  const content=group.querySelector(':scope > .toc-children');
+  if(!content.children.length)return;
   content.hidden=!open;group.classList.toggle('expanded',open);
-  const button=group.querySelector('.toc-section-toggle');button.setAttribute('aria-expanded',String(open));
-  button.setAttribute('aria-label',`${open?'收起':'展开'} ${group.querySelector('.level-2').textContent} 的子目录`);
+  const button=group.querySelector(':scope > .toc-section-row > .toc-section-toggle');button.setAttribute('aria-expanded',String(open));
+  button.setAttribute('aria-label',`${open?'收起':'展开'} ${group.querySelector(':scope > .toc-section-row > .toc-link').textContent} 的子目录`);
  }
- for(const group of toc.querySelectorAll('.toc-section'))setExpanded(group,true);
- $('tocExpandAll').onclick=()=>{for(const group of toc.querySelectorAll('.toc-section'))setExpanded(group,true)};
- $('tocCollapseAll').onclick=()=>{for(const group of toc.querySelectorAll('.toc-section'))setExpanded(group,false)};
+ $('tocExpandAll').onclick=()=>{for(const group of groups)setExpanded(group,true)};
+ $('tocCollapseAll').onclick=()=>{for(const group of groups)setExpanded(group,false);sidebar.scrollTop=0};
  let currentId=null,currentSection=null,scheduled=false;
  const sidebar=$('tocSidebar');
  function reveal(link){
-  if(!link||!sidebar.getClientRects().length||html.classList.contains('focused'))return;
+  if(!link||!link.getClientRects().length||!sidebar.getClientRects().length||html.classList.contains('focused'))return;
   const box=link.getBoundingClientRect(),side=sidebar.getBoundingClientRect();
   const top=side.top+Math.min(145,side.height*.24),bottom=side.bottom-Math.min(85,side.height*.18);
   if(box.top<top||box.bottom>bottom)sidebar.scrollTop+=box.top-side.top-side.height*.34;
@@ -281,7 +282,7 @@ if(headings.length){
  window.addEventListener('load',schedule);
  window.addEventListener('toc-reveal',()=>updateToc(true));
  updateToc(true);
-}else{toc.innerHTML='<div class="toc-foot">此页面无需页内目录。</div>';html.classList.add('no-toc');$('tocToggle').hidden=true;$('tocClose').hidden=true;$('tocActions').hidden=true}
+}else{toc.innerHTML='<div class="toc-foot">此页面无需页内目录。</div>';html.classList.add('no-toc');$('tocToggle').hidden=true;$('tocActions').hidden=true}
 
 if(document.body.dataset.current==='home')$('sidebar').querySelector('.nav-home')?.classList.add('active');
 function revealActiveNav(){

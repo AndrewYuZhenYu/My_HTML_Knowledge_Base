@@ -16,6 +16,44 @@ OUTPUT = ROOT / 'sources/programming/C++ STL 上机考试速查大全.md'
 REPORT = ROOT / 'docs/programming-import-report.json'
 
 
+def rebuild_outline(markdown: str) -> str:
+    """Replace the source's incomplete plain-text preface with linked chapters."""
+    lines = markdown.splitlines()
+    first_chapter = next(i for i, line in enumerate(lines)
+                         if re.match(r'^# 第一章\b', line))
+    body = lines[first_chapter:]
+    chapters: list[tuple[str, int, list[tuple[str, int]]]] = []
+    heading_number = 2  # Page title and the new outline heading.
+    for index, line in enumerate(body):
+        match = re.match(r'^(#{1,6}) (.+)$', line)
+        if not match:
+            continue
+        hashes, title = match.groups()
+        is_chapter = bool(re.match(r'第[一二三四五六七八九十百]+章\b|附录[：:]', title)) and len(hashes) == 1
+        if len(hashes) == 1:
+            body[index] = ('##' if is_chapter else '###') + ' ' + title
+        else:
+            body[index] = '#' * min(len(hashes) + 2, 6) + ' ' + title
+        heading_number += 1
+        if is_chapter:
+            chapters.append((title, heading_number, []))
+        elif len(hashes) == 1 and chapters:
+            chapters[-1][2].append((title, heading_number))
+    if len(chapters) < 14:
+        raise ValueError(f'Incomplete C++ chapter outline: {len(chapters)} chapters')
+
+    def link(title: str, number: int) -> str:
+        label = title.replace('\\', '').replace('[', r'\[').replace(']', r'\]')
+        return f'[{label}](#sec-{number:02d})'
+
+    outline = ['# C++ STL 上机考试速查大全', '', '## 全书目录', '']
+    for title, number, sections in chapters:
+        outline.append(f'- **{link(title, number)}**')
+        outline.extend(f'  - {link(name, target)}' for name, target in sections)
+        outline.append('')
+    return '\n'.join(outline + body).rstrip() + '\n'
+
+
 def convert(tex_path: Path) -> tuple[str, dict[str, int]]:
     source = tex_path.read_text(encoding='utf-8')
     command = ['pandoc', '-f', 'latex', '-t', 'commonmark+tex_math_dollars+pipe_tables',
@@ -52,6 +90,7 @@ def convert(tex_path: Path) -> tuple[str, dict[str, int]]:
     markdown = '\n'.join(line if line.strip() else '' for line in markdown.splitlines()) + '\n'
     if '\\begin{lstlisting}' in markdown or '\\section{' in markdown:
         raise ValueError('Unconverted LaTeX structures remain')
+    markdown = rebuild_outline(markdown)
     return markdown, counts
 
 

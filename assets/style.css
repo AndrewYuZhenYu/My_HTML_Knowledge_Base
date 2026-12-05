@@ -507,3 +507,25 @@ body[data-current="map"] .map-help{line-height:1.8}
 .personal-home-link:hover,.personal-home-link:focus-visible{background:var(--accent-bg);color:var(--accent)}
 .personal-home-link svg{width:19px;height:19px;flex:none}
 @media(max-width:760px){.home-content h1{font-size:clamp(44px,8vw,54px)}.home-content .home-title-en{font-size:13px;letter-spacing:.12em}.home-empty{gap:14px}.home-empty .course-card{min-height:138px;padding:16px 24px}.home-empty .course-card h3{font-size:32px}.home-empty .course-card .course-english{font-size:16px}}
+
+/* The page outline remains visible while its complete heading tree folds. */
+.toc-heading .toc-actions{margin:12px 0 0;display:flex;gap:8px}
+.toc-heading .toc-actions button{min-width:0;padding:7px 8px;font-size:12px}
+#pageToc .toc-section{margin:2px 0;border:0;background:transparent}
+#pageToc .toc-section.current{border:0;background:transparent}
+#pageToc .toc-section-row>.toc-link{flex:1;min-width:0;margin:0;padding:7px 5px 7px 10px;border:0;border-left:2px solid transparent;border-radius:6px;background:transparent;color:var(--text);font-size:13px;line-height:1.45;font-weight:560}
+#pageToc>.toc-section>.toc-section-row>.toc-link{font-size:14px;font-weight:720}
+#pageToc .toc-section-row>.toc-link.active{border-left-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+#pageToc .toc-section-row>.toc-link.level-4,#pageToc .toc-section-row>.toc-link.level-5,#pageToc .toc-section-row>.toc-link.level-6{font-size:12px;color:var(--soft)}
+#pageToc .toc-section-row>.toc-link::before{display:none}
+#pageToc .toc-children{margin:0 0 0 12px;padding-left:7px;border-left:1px solid var(--border)}
+#pageToc .toc-children[hidden]{display:none}
+#pageToc .toc-section-toggle[hidden]{display:none}
+#pageToc .toc-section:not(.expanded)>.toc-section-row>.toc-section-toggle{transform:none}
+#pageToc .toc-section.expanded>.toc-section-row>.toc-section-toggle{transform:rotate(180deg)}
+#全书目录+ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;padding:0;list-style:none}
+#全书目录+ul>li{break-inside:avoid;border:1px solid var(--border);border-radius:10px;padding:15px 18px;margin:0;background:var(--sidebar)}
+#全书目录+ul>li>strong>a{text-decoration:none;font-size:1.06em;color:var(--accent)}
+#全书目录+ul>li>ul{margin:10px 0 0;padding-left:1.3em;font-size:.83em;line-height:1.55}
+#全书目录+ul>li>ul li{margin:.18em 0}
+@media(max-width:780px){#全书目录+ul{grid-template-columns:1fr}}
