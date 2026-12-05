@@ -1,0 +1,1630 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>11 x86-64 Intel 汇编语言手册 · 知栈</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hkb:theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" type="image/png" href="../../assets/brand-logo.png">
+<link rel="icon" type="image/svg+xml" href="../../assets/brand-favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/brand-logo.png">
+<link rel="stylesheet" href="../../assets/style.css?v=b3870d015c38">
+<script defer src="../../assets/search-data.js"></script>
+<script defer src="../../assets/app.js"></script>
+<script defer src="../../assets/code-copy.js"></script>
+</head>
+<body data-current="note">
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="返回知识库首页"><span class="brand-mark"><img src="../../assets/brand-logo.png" alt=""></span><span>知栈 <small>Knowledge Library</small></span></a>
+  <button class="top-search" id="openSearch" aria-label="搜索知识库"><span class="search-icon">⌕</span><span>搜索知识、公式与章节...</span><kbd>⌘ K</kbd></button>
+  <div class="toolbar">
+    <a class="icon-tool personal-home-link" href="https://andrewyuzhenyu.github.io/" aria-label="个人首页" title="个人首页"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-8h6v8"/></svg></a>
+    <button class="icon-tool panel-tool" id="navToggle" title="收起课程导航" aria-label="收起课程导航" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 9h1M5.5 13h1"/></svg></button>
+    <button class="icon-tool panel-tool" id="tocToggle" title="收起本页目录" aria-label="收起本页目录" aria-controls="tocSidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M17.5 9h1M17.5 13h1"/></svg></button>
+    <button class="plain-tool" id="openTypography" title="调整字体与行距" aria-label="阅读设置" aria-controls="typePanel" aria-expanded="false">Aa <span class="tool-arrow">⌄</span></button>
+    <button class="icon-tool focus-tool" id="focusToggle" title="进入全屏阅读" aria-label="进入全屏阅读" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span id="focusLabel">全屏</span></button>
+    <button class="icon-tool theme-toggle" id="themeToggle" type="button" title="切换为夜间阅读" aria-label="切换为夜间阅读"><span class="theme-icon" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.7A8.7 8.7 0 0 1 8.3 3.5a8.8 8.8 0 1 0 12.2 12.2Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span></button>
+  </div>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-heading"><div class="side-caption">知识空间</div><button class="side-collapse" id="sidebarClose" type="button" aria-label="收起课程导航" hidden>收起 ‹</button></div>
+      <a class="nav-link nav-home" href="../../index.html"><span class="nav-icon">⌂</span> 总览</a>
+      <div class="side-caption second">我的课程</div>
+      <div class="nav-actions"><button id="navExpandAll" type="button">全部展开</button><button id="navCollapseAll" type="button">全部收起</button></div>
+      <details class="course-group" open><summary class="course-title"><span class="course-emoji">◉</span>大学物理<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/physics/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/physics/12-gas-theory.html"><span class="nav-dot"></span>第12章 气体动理论</a><a class="nav-sub nav-map" href="../../subjects/physics/12-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/12-lab.html"><span class="nav-dot"></span>交互函数实验室</a><a class="nav-sub" href="../../subjects/physics/13-thermodynamics.html"><span class="nav-dot"></span>第13章 热力学基础</a><a class="nav-sub nav-map" href="../../subjects/physics/13-thermodynamics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/14-oscillations.html"><span class="nav-dot"></span>第14章 振动</a><a class="nav-sub nav-map" href="../../subjects/physics/14-oscillations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/15-waves.html"><span class="nav-dot"></span>第15章 波动</a><a class="nav-sub nav-map" href="../../subjects/physics/15-waves-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/17-wave-optics.html"><span class="nav-dot"></span>第17章 波动光学</a><a class="nav-sub nav-map" href="../../subjects/physics/17-wave-optics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/18-polarization.html"><span class="nav-dot"></span>光的偏振（§17-6）</a><a class="nav-sub nav-map" href="../../subjects/physics/18-polarization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">∫</span>微积分<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/calculus/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/calculus/calculus.html"><span class="nav-dot"></span>高等数学与微积分总笔记</a><a class="nav-sub nav-map" href="../../subjects/calculus/calculus-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▧</span>线性代数<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/linear-algebra/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/linear-algebra/linear-algebra.html"><span class="nav-dot"></span>线性代数与高等代数总笔记</a><a class="nav-sub nav-map" href="../../subjects/linear-algebra/linear-algebra-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◈</span>概率论<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/probability/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/probability/probability-statistics.html"><span class="nav-dot"></span>概率论与数理统计总笔记</a><a class="nav-sub nav-map" href="../../subjects/probability/probability-statistics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◇</span>离散数学<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/discrete-math/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/discrete-math/01-propositional-logic.html"><span class="nav-dot"></span>第1讲 命题逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/01-propositional-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/02-equivalence.html"><span class="nav-dot"></span>第2讲 逻辑等值式与完备集</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/02-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/03-normal-forms.html"><span class="nav-dot"></span>第3讲 范式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/03-normal-forms-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-inference.html"><span class="nav-dot"></span>第4讲 推理与有效性</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/05-natural-deduction.html"><span class="nav-dot"></span>第5讲 自然推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/05-natural-deduction-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-05-inference-review.html"><span class="nav-dot"></span>推理与自然推理综合复习</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-05-inference-review-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/06-first-order-logic.html"><span class="nav-dot"></span>一阶逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/06-first-order-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/07-first-order-equivalence.html"><span class="nav-dot"></span>一阶逻辑等值式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/07-first-order-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/08-predicate-inference.html"><span class="nav-dot"></span>谓词逻辑推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/08-predicate-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/09-sets.html"><span class="nav-dot"></span>集合的基本概念</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/09-sets-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/10-set-operations.html"><span class="nav-dot"></span>集合运算与计数</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/10-set-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/11-set-identities.html"><span class="nav-dot"></span>集合恒等式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/11-set-identities-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/12-ordered-pairs-relations.html"><span class="nav-dot"></span>序偶与笛卡尔积、二元关系</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/12-ordered-pairs-relations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/13-relation-properties.html"><span class="nav-dot"></span>二元关系的运算与性质</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/13-relation-properties-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/14-relation-operations.html"><span class="nav-dot"></span>关系的运算（补充讲义）</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/14-relation-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▦</span>数据结构<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/data-structures/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/data-structures/02-linear-lists.html"><span class="nav-dot"></span>第2章 线性表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/02-linear-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/03-stacks-queues.html"><span class="nav-dot"></span>第3章 栈和队列</a><a class="nav-sub nav-map" href="../../subjects/data-structures/03-stacks-queues-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/04-strings.html"><span class="nav-dot"></span>第4章 串</a><a class="nav-sub nav-map" href="../../subjects/data-structures/04-strings-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/05-arrays-generalized-lists.html"><span class="nav-dot"></span>第5章 数组和广义表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/05-arrays-generalized-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/06-trees.html"><span class="nav-dot"></span>第6章 树和二叉树</a><a class="nav-sub nav-map" href="../../subjects/data-structures/06-trees-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/07-graphs.html"><span class="nav-dot"></span>第7章 图</a><a class="nav-sub nav-map" href="../../subjects/data-structures/07-graphs-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/09-search.html"><span class="nav-dot"></span>第9章 查找</a><a class="nav-sub nav-map" href="../../subjects/data-structures/09-search-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/10-sorting.html"><span class="nav-dot"></span>第10章 内部排序与外部排序</a><a class="nav-sub nav-map" href="../../subjects/data-structures/10-sorting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌨</span>编程知识<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/programming/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/programming/cpp-stl-quick-reference.html"><span class="nav-dot"></span>C++ STL 上机考试速查大全</a><a class="nav-sub nav-map" href="../../subjects/programming/cpp-stl-quick-reference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/programming/ia32-att-assembly.html"><span class="nav-dot"></span>IA-32 AT&amp;T 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/programming/ia32-att-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/programming/x86-64-att-assembly.html"><span class="nav-dot"></span>x86-64 AT&amp;T 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/programming/x86-64-att-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/programming/x86-64-intel-assembly.html"><span class="nav-dot"></span>x86-64 Intel 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/programming/x86-64-intel-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌘</span>面向对象 C++<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/cpp-oop/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/cpp-oop/05-friends-organization.html"><span class="nav-dot"></span>第5讲 友元与程序组织</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/05-friends-organization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/06-overloading-conversion.html"><span class="nav-dot"></span>第6讲 重载与类型转换</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/06-overloading-conversion-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/07-inheritance.html"><span class="nav-dot"></span>第7讲 继承与派生类</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/07-inheritance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/08-polymorphism.html"><span class="nav-dot"></span>第8讲 多态性与虚函数</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/08-polymorphism-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/09-templates.html"><span class="nav-dot"></span>第9讲 模板与类属机制</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/09-templates-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/10-libraries-modules.html"><span class="nav-dot"></span>第10讲 库与模块开发基础</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/10-libraries-modules-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/11-stl.html"><span class="nav-dot"></span>第11讲 泛型算法与标准容器</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/11-stl-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌨</span>计算机命令与快捷键手册<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/computer-handbook/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/computer-handbook/01-Git与GitHub操作手册.html"><span class="nav-dot"></span>01 Git与GitHub操作手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/01-Git与GitHub操作手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册.html"><span class="nav-dot"></span>02 Windows CMD与系统命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册.html"><span class="nav-dot"></span>03 macOS终端与zsh命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册.html"><span class="nav-dot"></span>04 macOS系统与应用快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册.html"><span class="nav-dot"></span>05 iPadOS外接键盘与效率手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册.html"><span class="nav-dot"></span>06 Microsoft365跨平台快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册.html"><span class="nav-dot"></span>07 编程命名规范与项目命名手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/08-linux-commands.html"><span class="nav-dot"></span>Linux 命令与系统管理手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/08-linux-commands-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/09-ia32-att-assembly.html"><span class="nav-dot"></span>09 IA-32 AT&amp;T 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/09-ia32-att-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/10-x86-64-att-assembly.html"><span class="nav-dot"></span>10 x86-64 AT&amp;T 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/10-x86-64-att-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub active" href="../../subjects/computer-handbook/11-x86-64-intel-assembly.html"><span class="nav-dot"></span>11 x86-64 Intel 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/11-x86-64-intel-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◎</span>社会科学 · 认知拓展<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/social-sciences/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/social-sciences/01-world-law.html"><span class="nav-dot"></span>世界法学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/01-world-law-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/02-political-science.html"><span class="nav-dot"></span>政治学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/02-political-science-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/03-economics.html"><span class="nav-dot"></span>经济学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/03-economics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/04-finance.html"><span class="nav-dot"></span>金融学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/04-finance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/05-investing.html"><span class="nav-dot"></span>股票投资与证券交易</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/05-investing-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/06-accounting.html"><span class="nav-dot"></span>会计学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/06-accounting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/07-management.html"><span class="nav-dot"></span>管理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/07-management-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/08-psychology.html"><span class="nav-dot"></span>心理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/08-psychology-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+    </div>
+  </aside>
+  <main class="page-main article-surface" id="mainContent">
+    <div class="reading-head"><div class="eyebrow">计算机命令与快捷键手册 · 完整讲义</div><h1 class="page-title">11 x86-64 Intel 汇编语言手册</h1><p class="page-deck">Intel 语法、Windows x64 ABI、MASM 与 NASM</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/computer-handbook/11 x86-64 Intel汇编语言手册.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="11-x86-64-intel-assembly-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="11-x86-64amd64intel-汇编语言手册"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>11 x86-64（AMD64）Intel 汇编语言手册</h1>
+<aside class="callout callout-abstract" data-callout="abstract"><div class="callout-title" data-icon="≡">使用范围</div><div class="callout-content">
+
+<p>面向 Windows x64 开发、计算机组成原理与机器级代码阅读，也兼顾 Linux 下的 Intel 风格汇编。以 Microsoft x64 ABI、MASM（ml64.exe）为 Windows 主线，以 NASM 和 GNU Assembler 的 Intel 模式为跨平台补充。</p>
+<p>Intel 与 AT&amp;T 是同一 x86 指令集的不同语法，而 Windows 和 Linux 的函数调用约定是另一层差异。第 09、10 册的寄存器、条件码及底层指令含义仍然适用；本册从具体 Intel 写法重新建立阅读能力，重点解决汇编器方言、Windows 参数传递和平台切换问题。课件中的 Intel/AT&amp;T 对照是语法参考，Windows ABI 及 MASM 实践为额外补充，不声称属于课件的考试要求。</p>
+</div></aside>
+<h2 id="章节索引"><span aria-hidden="true" class="anchor-alias" id="sec-02"></span>章节索引</h2>
+<ul>
+<li><a href="#0-先理解三个容易混淆的概念">0. 先理解三个容易混淆的概念</a></li>
+<li><a href="#1-intel-语法从零开始">1. Intel 语法从零开始</a></li>
+<li><a href="#2-寄存器数据和寻址">2. 寄存器、数据和寻址</a></li>
+<li><a href="#3-常见整数指令阅读与书写">3. 常见整数指令：阅读与书写</a></li>
+<li><a href="#4-条件码分支与循环">4. 条件码、分支与循环</a></li>
+<li><a href="#5-microsoft-x64-abiwindows-核心">5. Microsoft x64 ABI（Windows 核心）</a></li>
+<li><a href="#6-masm-语法完整工程与调试">6. MASM 语法、完整工程与调试</a></li>
+<li><a href="#7-nasm跨平台-intel-风格的实践">7. NASM：跨平台 Intel 风格的实践</a></li>
+<li><a href="#8-gnu-assembler-的-intel-模式">8. GNU Assembler 的 Intel 模式</a></li>
+<li><a href="#9-浮点向量与-windows-abi">9. 浮点、向量与 Windows ABI</a></li>
+<li><a href="#10-机器码栈与常见优化形态">10. 机器码、栈与常见优化形态</a></li>
+<li><a href="#11-windows-和-linux-的调试方法">11. Windows 和 Linux 的调试方法</a></li>
+<li><a href="#12-跨平台-abi-对照与完整移植算例">12. 跨平台 ABI 对照与完整移植算例</a></li>
+<li><a href="#13-进阶专题系统与底层编程的边界">13. 进阶专题：系统与底层编程的边界</a></li>
+<li><a href="#14-自测题与完整答案">14. 自测题与完整答案</a></li>
+<li><a href="#15-官方文档与继续学习">15. 官方文档与继续学习</a></li>
+</ul>
+<hr/>
+<h2 id="0-先理解三个容易混淆的概念"><span aria-hidden="true" class="anchor-alias" id="sec-03"></span>0. 先理解三个容易混淆的概念</h2>
+<h3 id="01-x86-64intel-语法和-windows-x64-abi"><span aria-hidden="true" class="anchor-alias" id="sec-04"></span>0.1 x86-64、Intel 语法和 Windows x64 ABI</h3>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>回答的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x86-64 ISA</td>
+<td>CPU 能执行什么指令？有哪些寄存器和寻址方式？</td>
+</tr>
+<tr>
+<td>Intel 语法</td>
+<td>同一条机器指令如何书写？</td>
+</tr>
+<tr>
+<td>MASM/NASM/GAS</td>
+<td>哪个程序将汇编文本转换为目标文件？伪指令是什么？</td>
+</tr>
+<tr>
+<td>Microsoft x64 ABI</td>
+<td>Windows 上函数如何传参数、返回、保存寄存器和展开栈？</td>
+</tr>
+<tr>
+<td>System V AMD64 ABI</td>
+<td>Linux 等系统中的另一套 64 位二进制接口规则</td>
+</tr>
+</tbody>
+</table>
+<p>例如 <code>mov rax, rcx</code> 是 Intel 风格，执行 RAX=RCX。它并不能说明当前运行于 Windows。Linux 也可以编译这条指令，只是 RCX 在普通函数调用时未必代表第一个参数。</p>
+<h3 id="02-三种汇编器的基本选择"><span aria-hidden="true" class="anchor-alias" id="sec-05"></span>0.2 三种汇编器的基本选择</h3>
+<table>
+<thead>
+<tr>
+<th>汇编器</th>
+<th>常见文件</th>
+<th>常见平台与目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft MASM <code>ml64</code></td>
+<td><code>.asm</code></td>
+<td>Windows COFF <code>.obj</code>，与 MSVC 链接器配合</td>
+</tr>
+<tr>
+<td>NASM <code>nasm</code></td>
+<td><code>.asm</code></td>
+<td>ELF64、Win64 COFF 等，通过 <code>-f</code> 选择</td>
+</tr>
+<tr>
+<td>GNU <code>as</code></td>
+<td><code>.s</code> / <code>.S</code></td>
+<td>Linux ELF 为主，支持 <code>.intel_syntax noprefix</code></td>
+</tr>
+</tbody>
+</table>
+<p>这些方言都采用 Intel 风格的核心操作数顺序，但节声明、符号导出、数据声明、宏、表达式及重定位语法不同。不要在 MASM 源文件中随意插入 NASM 的 <code>section .text</code>，也不要把 <code>PROC</code> 当成可直接执行的 CPU 指令。</p>
+<h3 id="03-windows-环境搭建"><span aria-hidden="true" class="anchor-alias" id="sec-06"></span>0.3 Windows 环境搭建</h3>
+<p>安装 Visual Studio 或 Visual Studio Build Tools，选择包含 MSVC x64/x86 编译工具及 Windows SDK 的 C++ 工作负载。在开始菜单打开 <strong>x64 Native Tools Command Prompt for VS</strong>（名称可能随版本变化）。</p>
+<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language">BAT</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">where cl
+where ml64
+where link
+where dumpbin
+</code></pre></div>
+<p>若普通 PowerShell 找不到这些程序，不一定是安装失败，可能只是尚未初始化工具链环境。使用开发者命令提示符或按 Microsoft 文档运行对应的环境设置脚本。本文不假定 Visual Studio 安装在固定路径。</p>
+<p>Windows x64 原生编程使用 <code>ml64.exe</code>；<code>ml.exe</code> 常用于 32 位 MASM。MSVC x64 不支持传统的 <code>__asm { ... }</code> 内联汇编，应使用独立 ASM 文件或编译器 intrinsics。</p>
+<h3 id="04-linux-中学习-intel-语法"><span aria-hidden="true" class="anchor-alias" id="sec-07"></span>0.4 Linux 中学习 Intel 语法</h3>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">sudo apt update
+sudo apt install build-essential binutils gdb nasm
+nasm -v
+</code></pre></div>
+<p>编译 C 时直接得到 Intel 风格汇编：</p>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">gcc -m64 -O0 -S -masm<span class="tok-operator">=</span>intel example.c -o example.s
+objdump -d -M intel example
+</code></pre></div>
+<p>前者是 GNU assembler 可处理的 Intel 方言，不保证可以直接交给 NASM 或 MASM。后者只改变反汇编显示，不修改文件中的机器代码。</p>
+<h2 id="1-intel-语法从零开始"><span aria-hidden="true" class="anchor-alias" id="sec-08"></span>1. Intel 语法从零开始</h2>
+<h3 id="11-最基本的数据传送"><span aria-hidden="true" class="anchor-alias" id="sec-09"></span>1.1 最基本的数据传送</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">mov eax, 10       ; EAX = 10（同时清零 RAX 高 32 位）
+mov ecx, 20       ; ECX = 20
+add eax, ecx      ; EAX = EAX + ECX = 30
+</code></pre></div>
+<p>在 MASM/NASM 中分号 <code>;</code> 引出注释。GAS 的 Intel 模式仍常使用 <code>#</code> 作为注释；分号在 GAS x86 语法中可分隔语句，因此不要机械复制 MASM 注释。</p>
+<p>一般双操作数 Intel 指令的格式是 <code>指令 目的, 源</code>。AT&amp;T 的常见顺序相反。<code>sub eax,ecx</code> 表示 EAX-ECX。</p>
+<h3 id="12-立即数寄存器内存"><span aria-hidden="true" class="anchor-alias" id="sec-10"></span>1.2 立即数、寄存器、内存</h3>
+<table>
+<thead>
+<tr>
+<th>Intel 写法（以 MASM/GAS Intel 常见形式为例）</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10</code></td>
+<td>十进制常数</td>
+</tr>
+<tr>
+<td><code>0FFh</code></td>
+<td>MASM 的十六进制常数 255，开头补 0 避免识别为名称</td>
+</tr>
+<tr>
+<td><code>0xff</code></td>
+<td>NASM/GAS 常见十六进制形式，不作为本册 MASM 常用写法</td>
+</tr>
+<tr>
+<td><code>eax</code></td>
+<td>EAX 寄存器中的值</td>
+</tr>
+<tr>
+<td><code>[rax]</code></td>
+<td>RAX 指向的内存</td>
+</tr>
+<tr>
+<td><code>[rbp-8]</code></td>
+<td>RBP 减 8 后的内存位置</td>
+</tr>
+<tr>
+<td><code>[rbx+rcx*4+16]</code></td>
+<td>基址+比例索引+位移</td>
+</tr>
+</tbody>
+</table>
+<p>例如 RAX=1000，地址 1000 的 4 字节值为 42。<code>mov ecx,eax</code> 得到 1000；<code>mov ecx,[rax]</code> 得到 42；<code>lea rcx,[rax+4]</code> 得到 1004。LEA 不读内存。</p>
+<h3 id="13-内存操作数宽度必须明确"><span aria-hidden="true" class="anchor-alias" id="sec-11"></span>1.3 内存操作数宽度必须明确</h3>
+<p>当一个寄存器操作数已确定宽度时，通常无需再写内存大小。否则常需显式说明。</p>
+<table>
+<thead>
+<tr>
+<th>大小</th>
+<th>MASM/GAS Intel</th>
+<th>NASM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 位</td>
+<td><code>BYTE PTR [rax]</code></td>
+<td><code>byte [rax]</code></td>
+</tr>
+<tr>
+<td>16 位</td>
+<td><code>WORD PTR [rax]</code></td>
+<td><code>word [rax]</code></td>
+</tr>
+<tr>
+<td>32 位</td>
+<td><code>DWORD PTR [rax]</code></td>
+<td><code>dword [rax]</code></td>
+</tr>
+<tr>
+<td>64 位</td>
+<td><code>QWORD PTR [rax]</code></td>
+<td><code>qword [rax]</code></td>
+</tr>
+</tbody>
+</table>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">mov BYTE PTR [rax], 1      ; 写 1 字节（MASM）
+mov DWORD PTR [rax], 1     ; 写 4 字节
+mov QWORD PTR [rax], 1     ; 写 8 字节（立即数编码有范围限制）
+</code></pre></div>
+<p>这些片段假定 RAX 指向合法且大小足够的可写内存。<code>mov [rax],1</code> 的宽度未必可推断；汇编器通常会要求明确大小。普通 MOV 也不能同时有两个显式内存操作数。</p>
+<h3 id="14-常用-intel-与-att-转换表"><span aria-hidden="true" class="anchor-alias" id="sec-12"></span>1.4 常用 Intel 与 AT&amp;T 转换表</h3>
+<table>
+<thead>
+<tr>
+<th>指令作用</th>
+<th>Intel</th>
+<th>AT&amp;T</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>将 5 装入 EAX</td>
+<td><code>mov eax,5</code></td>
+<td><code>movl $5,%eax</code></td>
+</tr>
+<tr>
+<td>RAX=RBX</td>
+<td><code>mov rax,rbx</code></td>
+<td><code>movq %rbx,%rax</code></td>
+</tr>
+<tr>
+<td>读取 32 位内存</td>
+<td><code>mov eax,[rbp-4]</code></td>
+<td><code>movl -4(%rbp),%eax</code></td>
+</tr>
+<tr>
+<td>写入 32 位内存</td>
+<td><code>mov [rbp-4],eax</code></td>
+<td><code>movl %eax,-4(%rbp)</code></td>
+</tr>
+<tr>
+<td>写入 8 位立即数</td>
+<td><code>mov BYTE PTR [rax],7</code></td>
+<td><code>movb $7,(%rax)</code></td>
+</tr>
+<tr>
+<td>有效地址</td>
+<td><code>lea rax,[rdi+rsi*4+8]</code></td>
+<td><code>leaq 8(%rdi,%rsi,4),%rax</code></td>
+</tr>
+<tr>
+<td>加</td>
+<td><code>add rax,rbx</code></td>
+<td><code>addq %rbx,%rax</code></td>
+</tr>
+<tr>
+<td>减</td>
+<td><code>sub rax,rbx</code></td>
+<td><code>subq %rbx,%rax</code></td>
+</tr>
+<tr>
+<td>比较</td>
+<td><code>cmp eax,ecx</code></td>
+<td><code>cmpl %ecx,%eax</code></td>
+</tr>
+<tr>
+<td>测试</td>
+<td><code>test eax,eax</code></td>
+<td><code>testl %eax,%eax</code></td>
+</tr>
+<tr>
+<td>符号扩展</td>
+<td><code>movsx eax,al</code></td>
+<td><code>movsbl %al,%eax</code></td>
+</tr>
+<tr>
+<td>零扩展</td>
+<td><code>movzx eax,al</code></td>
+<td><code>movzbl %al,%eax</code></td>
+</tr>
+<tr>
+<td>32→64 有符号扩展</td>
+<td><code>movsxd rax,edi</code></td>
+<td><code>movslq %edi,%rax</code></td>
+</tr>
+<tr>
+<td>三操作数乘法</td>
+<td><code>imul rax,rcx,5</code></td>
+<td><code>imulq $5,%rcx,%rax</code></td>
+</tr>
+<tr>
+<td>有符号扩展被除数</td>
+<td><code>cqo</code></td>
+<td><code>cqto</code></td>
+</tr>
+<tr>
+<td>压栈</td>
+<td><code>push rax</code></td>
+<td><code>pushq %rax</code></td>
+</tr>
+<tr>
+<td>间接调用</td>
+<td><code>call rax</code></td>
+<td><code>call *%rax</code></td>
+</tr>
+<tr>
+<td>间接跳转（内存）</td>
+<td><code>jmp QWORD PTR [rax]</code></td>
+<td><code>jmp *(%rax)</code></td>
+</tr>
+<tr>
+<td>条件设置</td>
+<td><code>setl al</code></td>
+<td><code>setl %al</code></td>
+</tr>
+<tr>
+<td>条件传送</td>
+<td><code>cmovl rax,rdx</code></td>
+<td><code>cmovlq %rdx,%rax</code></td>
+</tr>
+<tr>
+<td>标量 double 加法</td>
+<td><code>addsd xmm0,xmm1</code></td>
+<td><code>addsd %xmm1,%xmm0</code></td>
+</tr>
+<tr>
+<td>AVX 三操作数加</td>
+<td><code>vaddps ymm2,ymm0,ymm1</code></td>
+<td><code>vaddps %ymm1,%ymm0,%ymm2</code></td>
+</tr>
+</tbody>
+</table>
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">转换不只是交换两个操作数</div><div class="callout-content">
+
+<p>隐含操作数指令、特殊多操作数指令以及 x87 某些助记符存在额外规则。符号地址、伪指令和重定位也需根据汇编器翻译。不能通过正则表达式统一反转所有逗号分隔字段。</p>
+</div></aside>
+<h3 id="15-符号与地址masmnasmgas-的差别"><span aria-hidden="true" class="anchor-alias" id="sec-13"></span>1.5 符号与地址：MASM、NASM、GAS 的差别</h3>
+<p>MASM 中命名数据对象经常可直接作为内存操作数；取地址常见 <code>lea</code>、<code>OFFSET</code>（具体重定位及位置无关性需依使用场景）。NASM 中 <code>mov rax,label</code> 通常表示立即地址，<code>mov rax,[label]</code> 表示取内存。NASM 可用 <code>[rel label]</code> 明确 RIP 相对寻址。</p>
+<p>GAS Intel 模式常用 <code>[rip+label]</code> 或 <code>label[rip]</code> 表示 RIP 相对内存，取地址用 <code>lea</code>。对于裸符号与 <code>OFFSET FLAT:</code> 的细节，需要依 GAS 语法判断。实践中用清晰的 LEA 取地址，可减少把地址误作内容的错误。</p>
+<h2 id="2-寄存器数据和寻址"><span aria-hidden="true" class="anchor-alias" id="sec-14"></span>2. 寄存器、数据和寻址</h2>
+<h3 id="21-64-位寄存器体系"><span aria-hidden="true" class="anchor-alias" id="sec-15"></span>2.1 64 位寄存器体系</h3>
+<table>
+<thead>
+<tr>
+<th>64 位</th>
+<th>32 位</th>
+<th>16 位</th>
+<th>低 8 位</th>
+<th>Windows x64 常见角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAX</td>
+<td>EAX</td>
+<td>AX</td>
+<td>AL</td>
+<td>返回值、算术临时值</td>
+</tr>
+<tr>
+<td>RBX</td>
+<td>EBX</td>
+<td>BX</td>
+<td>BL</td>
+<td>非易失通用寄存器</td>
+</tr>
+<tr>
+<td>RCX</td>
+<td>ECX</td>
+<td>CX</td>
+<td>CL</td>
+<td>第 1 个整数参数、移位量 CL</td>
+</tr>
+<tr>
+<td>RDX</td>
+<td>EDX</td>
+<td>DX</td>
+<td>DL</td>
+<td>第 2 个整数参数、乘除寄存器</td>
+</tr>
+<tr>
+<td>RSI</td>
+<td>ESI</td>
+<td>SI</td>
+<td>SIL</td>
+<td>非易失；串操作源地址</td>
+</tr>
+<tr>
+<td>RDI</td>
+<td>EDI</td>
+<td>DI</td>
+<td>DIL</td>
+<td>非易失；串操作目标地址</td>
+</tr>
+<tr>
+<td>RBP</td>
+<td>EBP</td>
+<td>BP</td>
+<td>BPL</td>
+<td>非易失，可能用作帧指针</td>
+</tr>
+<tr>
+<td>RSP</td>
+<td>ESP</td>
+<td>SP</td>
+<td>SPL</td>
+<td>栈顶指针</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>R8D</td>
+<td>R8W</td>
+<td>R8B</td>
+<td>第 3 个整数参数</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>R9D</td>
+<td>R9W</td>
+<td>R9B</td>
+<td>第 4 个整数参数</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>R10D</td>
+<td>R10W</td>
+<td>R10B</td>
+<td>易失临时寄存器</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>R11D</td>
+<td>R11W</td>
+<td>R11B</td>
+<td>易失临时寄存器</td>
+</tr>
+<tr>
+<td>R12—R15</td>
+<td>R12D—R15D</td>
+<td>R12W—R15W</td>
+<td>R12B—R15B</td>
+<td>非易失通用寄存器</td>
+</tr>
+</tbody>
+</table>
+<p>CPU 不会自动理解 RCX 是参数寄存器，这是 ABI 给程序规定的用途。RIP 为指令指针，RFLAGS 为标志寄存器；RIP 不能直接作为普通 MOV 的目的寄存器。</p>
+<h3 id="22-子寄存器的值变化"><span aria-hidden="true" class="anchor-alias" id="sec-16"></span>2.2 子寄存器的值变化</h3>
+<p>以下是 MASM 风格数值写法：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">mov rax, 1122334455667788h
+mov al, 0AAh               ; RAX = 11223344556677AAh
+mov ax, 0BBBBh             ; RAX = 112233445566BBBBh
+mov eax, 0CCCCDDDDh        ; RAX = 00000000CCCCDDDDh
+</code></pre></div>
+<p>写 EAX 清零高 32 位，写 AL/AX 保留其余位。旧高 8 位 AH、BH、CH、DH 在有 REX 前缀的编码中不可用，不能与 R8B 等新增寄存器任意搭配。</p>
+<h3 id="23-数据大小与-windows-llp64"><span aria-hidden="true" class="anchor-alias" id="sec-17"></span>2.3 数据大小与 Windows LLP64</h3>
+<p>Windows x64 中 <code>int</code> 和 <code>long</code> 通常都为 4 字节，<code>long long</code> 和指针为 8 字节。这与 Linux AMD64 的 long=8 不同。</p>
+<table>
+<thead>
+<tr>
+<th>C 类型</th>
+<th style="text-align:right">大小</th>
+<th>读取到寄存器示意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unsigned char</td>
+<td style="text-align:right">1</td>
+<td><code>movzx eax,BYTE PTR [rcx]</code></td>
+</tr>
+<tr>
+<td>signed char</td>
+<td style="text-align:right">1</td>
+<td><code>movsx eax,BYTE PTR [rcx]</code></td>
+</tr>
+<tr>
+<td>short</td>
+<td style="text-align:right">2</td>
+<td><code>movsx eax,WORD PTR [rcx]</code></td>
+</tr>
+<tr>
+<td>int / long</td>
+<td style="text-align:right">4</td>
+<td><code>mov eax,DWORD PTR [rcx]</code></td>
+</tr>
+<tr>
+<td>long long</td>
+<td style="text-align:right">8</td>
+<td><code>mov rax,QWORD PTR [rcx]</code></td>
+</tr>
+<tr>
+<td>指针</td>
+<td style="text-align:right">8</td>
+<td><code>mov rax,QWORD PTR [rcx]</code></td>
+</tr>
+</tbody>
+</table>
+<p>若要求将有符号 int 转成 64 位 long long，需 <code>movsxd rax,DWORD PTR [rcx]</code>。MOV 到 EAX 只是得到相同的低 32 位并清高位。</p>
+<h3 id="24-有效地址公式与数组算例"><span aria-hidden="true" class="anchor-alias" id="sec-18"></span>2.4 有效地址公式与数组算例</h3>
+<p>一般形式为 <code>[base+index*scale+disp]</code>，scale 只允许 1、2、4、8。设 RCX=数组起点、RDX=下标，int 元素宽 4 字节：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">mov eax, DWORD PTR [rcx+rdx*4]  ; 获取 a[i]
+lea rax, [rcx+rdx*4]            ; 获取 &amp;a[i]
+</code></pre></div>
+<p>若下标为有符号 int 并需要用于 64 位地址计算，<code>movsxd rdx,edx</code> 可保留符号。RSP 不能作为常规 SIB 变址寄存器；R12 可以作为扩展编码中的变址寄存器。RIP 相对寻址不能与一般 SIB 索引同时编码，先 LEA 到通用寄存器后再索引。</p>
+<h3 id="25-小端与数据声明"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>2.5 小端与数据声明</h3>
+<p>MASM 的 <code>DWORD 12345678h</code> 在内存中通常以 <code>78 56 34 12</code> 排列。声明 <code>QWORD</code> 分配 8 字节；<code>BYTE</code> 分配 1 字节。不要根据十六进制文本长度直接推断内存中字节数，分配宽度由声明/指令决定。</p>
+<h2 id="3-常见整数指令阅读与书写"><span aria-hidden="true" class="anchor-alias" id="sec-20"></span>3. 常见整数指令：阅读与书写</h2>
+<h3 id="31-数据传送符号扩展"><span aria-hidden="true" class="anchor-alias" id="sec-21"></span>3.1 数据传送、符号扩展</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">mov rax, rcx          ; 64 位复制
+mov eax, ecx          ; 32 位复制，RAX 高位清零
+movsx eax, cl         ; 有符号 8→32 位扩展
+movzx eax, cl         ; 无符号 8→32 位扩展
+movsxd rax, ecx       ; 有符号 32→64 位扩展
+lea rax, [rcx+rdx*4]  ; 计算数值，不解引用
+xchg rax, rdx         ; 交换值
+</code></pre></div>
+<p>Intel 的 MOVSX 和 MOVZX 名字本身不带 b/w/l/q 大小后缀，由操作数决定。32→64 零扩展只需写 32 位目标寄存器。</p>
+<h3 id="32-加减和一元算术"><span aria-hidden="true" class="anchor-alias" id="sec-22"></span>3.2 加减和一元算术</h3>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>运算结果</th>
+<th>重要特性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add rax,rbx</code></td>
+<td>RAX=RAX+RBX</td>
+<td>修改算术条件码</td>
+</tr>
+<tr>
+<td><code>sub rax,rbx</code></td>
+<td>RAX=RAX-RBX</td>
+<td>CF 对应无符号借位</td>
+</tr>
+<tr>
+<td><code>adc rax,rbx</code></td>
+<td>RAX=RAX+RBX+CF</td>
+<td>多字加法</td>
+</tr>
+<tr>
+<td><code>sbb rax,rbx</code></td>
+<td>RAX=RAX-RBX-CF</td>
+<td>多字减法</td>
+</tr>
+<tr>
+<td><code>inc rax</code></td>
+<td>RAX+1</td>
+<td>保留 CF</td>
+</tr>
+<tr>
+<td><code>dec rax</code></td>
+<td>RAX-1</td>
+<td>保留 CF</td>
+</tr>
+<tr>
+<td><code>neg rax</code></td>
+<td>-RAX</td>
+<td>操作数非零时 CF=1</td>
+</tr>
+<tr>
+<td><code>lea rax,[rax+rax*4]</code></td>
+<td>RAX=5×RAX</td>
+<td>不修改算术条件码</td>
+</tr>
+</tbody>
+</table>
+<p>例如 RAX=7，RBX=5，<code>sub rax,rbx</code> 得到 2。交换两寄存器位置就会计算 5-7，因此从 AT&amp;T 切换时，SUB、CMP 特别容易读反。</p>
+<h3 id="33-mul-与-imul"><span aria-hidden="true" class="anchor-alias" id="sec-23"></span>3.3 MUL 与 IMUL</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">mov rax, 9
+mov rcx, 7
+mul rcx                 ; 无符号完整乘积 RDX:RAX = 63
+</code></pre></div>
+<p>此时 RAX=63、RDX=0。若是 <code>imul rcx</code>，则按有符号数执行全宽乘法。双、三操作数 IMUL 只保留低 64 位：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">imul rax, rcx           ; RAX = RAX*RCX
+imul rax, rdx, 12       ; RAX = RDX*12
+</code></pre></div>
+<p>单操作数的 MUL/IMUL 可能覆盖 RDX，调用函数时如果 RDX 中存有还需要的参数，应先保存到合适寄存器。例如 Windows 的第二整数参数位于 RDX，执行 MUL 后原参数不一定存在。</p>
+<h3 id="34-dividivcdq-与-cqo"><span aria-hidden="true" class="anchor-alias" id="sec-24"></span>3.4 DIV、IDIV、CDQ 与 CQO</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">mov rax, -29
+cqo                     ; 符号扩展 RAX 到 RDX:RAX
+mov rcx, 6
+idiv rcx                ; RAX=-4，RDX=-5
+</code></pre></div>
+<p>对于无符号 64 位被除数，只需先清零 EDX（同时清零 RDX），再 <code>div rcx</code>。32 位有符号除法的准备指令是 <code>cdq</code>，不是 <code>cqo</code>。</p>
+<table>
+<thead>
+<tr>
+<th>Intel 助记符</th>
+<th>AT&amp;T 助记符</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CBW</td>
+<td>cbtw</td>
+<td>AL 符号扩展至 AX</td>
+</tr>
+<tr>
+<td>CWDE</td>
+<td>cwtl</td>
+<td>AX 符号扩展至 EAX</td>
+</tr>
+<tr>
+<td>CDQE</td>
+<td>cltq</td>
+<td>EAX 符号扩展至 RAX</td>
+</tr>
+<tr>
+<td>CWD</td>
+<td>cwtd</td>
+<td>AX 符号扩展至 DX:AX</td>
+</tr>
+<tr>
+<td>CDQ</td>
+<td>cltd</td>
+<td>EAX 符号扩展至 EDX:EAX</td>
+</tr>
+<tr>
+<td>CQO</td>
+<td>cqto</td>
+<td>RAX 符号扩展至 RDX:RAX</td>
+</tr>
+</tbody>
+</table>
+<p>DIV/IDIV 的商必须放得下结果寄存器，且除数不能为 0。32 位的商、余数分别在 EAX、EDX；64 位在 RAX、RDX。不要使用未定义的算术标志作为成功判断。</p>
+<h3 id="35-掩码位测试与移位"><span aria-hidden="true" class="anchor-alias" id="sec-25"></span>3.5 掩码、位测试与移位</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">and eax, 0FFh          ; 保留低 8 位
+or eax, 8              ; 设置第 3 位
+xor eax, 8             ; 翻转第 3 位
+not eax                ; 32 位逐位取反
+shl rax, 2             ; 64 位左移
+shr rax, 1             ; 64 位逻辑右移
+sar rax, 1             ; 64 位算术右移
+rol eax, 8             ; 32 位循环左移 8 位
+</code></pre></div>
+<p><code>test eax,8</code> 检查 EAX 的第 3 位，EAX 自身不变。<code>bt rax,3</code> 将第 3 位送 CF。<code>bts/btr/btc</code> 还会修改目标位。可变移位通常使用 CL，<code>shl rax,cl</code>；BMI2 等扩展提供不同寄存器用法，不能把它们混同于基本 SHL。</p>
+<h3 id="36-常量编码与大立即数"><span aria-hidden="true" class="anchor-alias" id="sec-26"></span>3.6 常量编码与大立即数</h3>
+<p>x86-64 不是所有指令都支持任意 64 位立即数。例如 <code>add rax,100000000h</code> 无法用普通 ADD 的立即数编码表达该常量；可先将它装入 R10 再执行 <code>add rax,r10</code>。</p>
+<p>64 位内存立即数 MOV 常见编码也只允许有符号 32 位立即数扩展，所以要存储任意 64 位常量时应先加载寄存器，再写 QWORD 内存。</p>
+<h2 id="4-条件码分支与循环"><span aria-hidden="true" class="anchor-alias" id="sec-27"></span>4. 条件码、分支与循环</h2>
+<h3 id="41-cmp-的顺序"><span aria-hidden="true" class="anchor-alias" id="sec-28"></span>4.1 CMP 的顺序</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">cmp eax, ecx           ; 内部按 EAX-ECX 设置标志
+jg greater             ; 有符号 EAX &gt; ECX
+</code></pre></div>
+<p>CMP 只设置标志，不修改 EAX、ECX。相同的机器位模式有不同的比较含义：若 EAX=FFFFFFFFh，ECX=1，则按有符号 EAX=-1，按无符号 EAX=4294967295。</p>
+<table>
+<thead>
+<tr>
+<th>关系</th>
+<th>有符号跳转</th>
+<th>无符号跳转</th>
+<th>主要标志条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>等于</td>
+<td>JE/JZ</td>
+<td>JE/JZ</td>
+<td>ZF=1</td>
+</tr>
+<tr>
+<td>不等于</td>
+<td>JNE/JNZ</td>
+<td>JNE/JNZ</td>
+<td>ZF=0</td>
+</tr>
+<tr>
+<td>小于</td>
+<td>JL</td>
+<td>JB</td>
+<td>SF≠OF / CF=1</td>
+</tr>
+<tr>
+<td>小于等于</td>
+<td>JLE</td>
+<td>JBE</td>
+<td>ZF=1 或 SF≠OF / CF=1 或 ZF=1</td>
+</tr>
+<tr>
+<td>大于</td>
+<td>JG</td>
+<td>JA</td>
+<td>ZF=0 且 SF=OF / ZF=0 且 CF=0</td>
+</tr>
+<tr>
+<td>大于等于</td>
+<td>JGE</td>
+<td>JAE</td>
+<td>SF=OF / CF=0</td>
+</tr>
+</tbody>
+</table>
+<p>CF 表示无符号进位或借位，OF 表示有符号溢出，ZF 说明结果是否为零，SF 是结果符号位。逻辑 TEST 的 CF/OF 为 0，不能借此恢复上一条 CMP 的比较信息。</p>
+<h3 id="42-windows-x64-叶子函数max2"><span aria-hidden="true" class="anchor-alias" id="sec-29"></span>4.2 Windows x64 叶子函数：max2</h3>
+<p>假设 C 声明为 <code>long long max2(long long a,long long b);</code>。Windows x64 的两个整数参数分别位于 RCX、RDX。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.code
+PUBLIC max2
+max2 PROC
+    mov rax, rcx       ; 暂定第一个参数较大
+    cmp rax, rdx       ; 比较 a 和 b
+    jge max2_done
+    mov rax, rdx       ; b 更大则更新
+max2_done:
+    ret
+max2 ENDP
+END
+</code></pre></div>
+<p>这是 MASM 源文件的完整形态。也可把分支改为 <code>cmovl rax,rdx</code>，前提是读取源操作数安全。这里没有使用需要恢复的非易失寄存器，也没有调整 RSP 或调用其他函数。</p>
+<h3 id="43-setcc-与布尔结果"><span aria-hidden="true" class="anchor-alias" id="sec-30"></span>4.3 SETcc 与布尔结果</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">cmp ecx, edx
+setl al                 ; 有符号 int a&lt;b 时 AL=1
+movzx eax, al           ; 得到完整的 int 返回值 0 或 1
+ret
+</code></pre></div>
+<p>仅执行 SETL 不会清理 EAX 的其他位。此例中 int 参数的比较使用 ECX、EDX；若为 64 位整数才应改用 RCX、RDX。</p>
+<h3 id="44-计数循环与数组累加"><span aria-hidden="true" class="anchor-alias" id="sec-31"></span>4.4 计数循环与数组累加</h3>
+<p>函数签名 <code>long long sum_ints(const int *p, unsigned long long n);</code>。在 Microsoft x64 ABI 下，p 在 RCX，n 在 RDX。每个 int 读取 4 字节并符号扩展为 64 位再累加。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.code
+PUBLIC sum_ints
+sum_ints PROC
+    xor eax, eax                     ; sum = 0
+    test rdx, rdx                    ; n == 0?
+    jz sum_done
+sum_loop:
+    movsxd r8, DWORD PTR [rcx]       ; 读取并扩展当前 int
+    add rax, r8
+    add rcx, 4                      ; 移动到下一元素
+    dec rdx
+    jnz sum_loop
+sum_done:
+    ret
+sum_ints ENDP
+END
+</code></pre></div>
+<p>对于 {3,-5,10}，返回 8。无符号下标或长度也不代表元素无符号；元素类型决定 MOVSX/MOVZX 选择。本例假定全部访问有效且累加不发生有符号 64 位溢出。零长度直接返回，不读取 p。</p>
+<h3 id="45-条件跳转的读题方法"><span aria-hidden="true" class="anchor-alias" id="sec-32"></span>4.5 条件跳转的读题方法</h3>
+<p>先找到设置标志的指令，确定比较宽度，再写出“目的减源”的表达式，最后把跳转条件翻译为 C 关系。不要先看跳转标签名称猜逻辑：标签名可能是优化器自动生成的，也可能被重命名。</p>
+<p>常见 <code>test eax,eax; je label</code> 表示检查零；<code>cmp eax,5; ja label</code> 按无符号判断大于 5。后者可同时排除许多负的 int（解释成很大的无符号数），常见于数组下标范围检查和 switch 索引检查。</p>
+<h2 id="5-microsoft-x64-abiwindows-核心"><span aria-hidden="true" class="anchor-alias" id="sec-33"></span>5. Microsoft x64 ABI（Windows 核心）</h2>
+<h3 id="51-四个参数位置"><span aria-hidden="true" class="anchor-alias" id="sec-34"></span>5.1 四个参数位置</h3>
+<p>Windows x64 默认调用约定使用前四个参数位置。每个位置根据参数类型使用相应整数或浮点寄存器。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">参数位置</th>
+<th>整数/指针</th>
+<th>float/double</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>RCX</td>
+<td>XMM0</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>RDX</td>
+<td>XMM1</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>R8</td>
+<td>XMM2</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>R9</td>
+<td>XMM3</td>
+</tr>
+<tr>
+<td style="text-align:right">5 及以后</td>
+<td>按 ABI 放入栈参数区</td>
+<td>按 ABI 放入栈参数区</td>
+</tr>
+</tbody>
+</table>
+<p>例如 <code>double f(int a,double b,int c,double d)</code>：a 在 ECX，b 在 XMM1，c 在 R8D，d 在 XMM3。不是分别从整数和浮点寄存器的头部连续分配。第 10 册的 System V 规则恰好不同：它一般独立分配整数和向量寄存器。</p>
+<p>普通整数/指针返回在 RAX（窄整数按相应低位），float/double 在 XMM0。聚合类型、<code>__vectorcall</code>、特殊返回类型另有规则；不要把这里的表当成所有函数签名的完整分类算法。</p>
+<h3 id="52-易失与非易失寄存器"><span aria-hidden="true" class="anchor-alias" id="sec-35"></span>5.2 易失与非易失寄存器</h3>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>Microsoft x64 默认 ABI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>易失整数寄存器</td>
+<td>RAX、RCX、RDX、R8、R9、R10、R11</td>
+</tr>
+<tr>
+<td>非易失整数寄存器</td>
+<td>RBX、RBP、RDI、RSI、RSP、R12—R15</td>
+</tr>
+<tr>
+<td>易失 XMM</td>
+<td>XMM0—XMM5</td>
+</tr>
+<tr>
+<td>非易失 XMM</td>
+<td>XMM6—XMM15 的低 128 位</td>
+</tr>
+</tbody>
+</table>
+<p>YMM/ZMM 的上部有额外的易失性规则，不能因为 XMM6 非易失，就假定整个 YMM6/ZMM6 都要原样保留或自动保留。MS x64 对 MXCSR 及浮点状态也有 ABI 要求。普通函数边界应保持 DF 清零。</p>
+<p>这张表的用途：如果一个函数需要临时使用 RBX，必须保存并恢复；若用 R10 临时运算，一般不要求恢复，但调用其他函数后 R10 的旧值可能已丢失。</p>
+<h3 id="53-shadow-spacehome-space-影子空间"><span aria-hidden="true" class="anchor-alias" id="sec-36"></span>5.3 Shadow space（home space / 影子空间）</h3>
+<p>Windows x64 调用者必须为被调用函数预留 32 字节的参数 home space，即使实际参数不到四个。被调用者可以在这四个槽位保存寄存器参数或作符合 ABI 的临时使用；调用者不能假定其中原值在 call 后仍保留。</p>
+<p>在普通函数入口（尚未改变 RSP）时：</p>
+<div class="code-panel" data-language="text"><div class="code-panel-toolbar"><span class="code-panel-language">文本</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-text">较高地址
+[RSP+48]   第 6 参数槽（若有）
+[RSP+40]   第 5 参数槽（若有）
+[RSP+32]   第 4 home 槽
+[RSP+24]   第 3 home 槽
+[RSP+16]   第 2 home 槽
+[RSP+8]    第 1 home 槽
+[RSP]      返回地址
+较低地址
+</code></pre></div>
+<p>home 槽中不保证已保存寄存器参数。只有显式存入后才能将其视为参数值。第五个普通整数参数位于 <code>[rsp+40]</code>；不要套用 Linux SysV 的第七参数 <code>[rsp+8]</code>。</p>
+<h3 id="54-16-字节对齐和-sub-rsp40"><span aria-hidden="true" class="anchor-alias" id="sec-37"></span>5.4 16 字节对齐和 <code>sub rsp,40</code></h3>
+<p>普通调用入口 RSP 模 16 等于 8（CALL 已压入返回地址）。一个没有额外保存寄存器、只需要调用另一函数且无栈上传递参数的函数，可以 <code>sub rsp,40</code>：32 字节用于 home space，再加 8 字节用于对齐。</p>
+<div class="code-panel" data-language="text"><div class="code-panel-toolbar"><span class="code-panel-language">文本</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-text">函数入口：RSP % 16 = 8
+sub rsp,40 后：RSP % 16 = 0
+call target：target 入口 RSP % 16 = 8
+返回后 add rsp,40：恢复入口栈指针
+ret：弹出返回地址
+</code></pre></div>
+<p>40 是十进制，即 28h。它不是所有函数固定的栈分配大小。若已经 push 非易失寄存器，或还需为第五个参数和局部变量预留空间，应重新计算布局。普通非叶子函数需要符合 Windows 的序言、尾声及 unwind 规则。</p>
+<h3 id="55-windows-没有-sysv-红区"><span aria-hidden="true" class="anchor-alias" id="sec-38"></span>5.5 Windows 没有 SysV 红区</h3>
+<p>Windows 用户态 ABI 不提供 SysV 的 RSP 以下 128 字节 red zone。RSP 以下未显式分配的区域不能当成本函数稳定的局部空间。尤其不能在不调整 RSP 的情况下，直接照搬 Linux 编译器使用负 RSP 偏移的红区代码。</p>
+<h3 id="56-五参数函数的完整示例"><span aria-hidden="true" class="anchor-alias" id="sec-39"></span>5.6 五参数函数的完整示例</h3>
+<p>C 签名：<code>long long sum5(long long a,long long b,long long c,long long d,long long e);</code>。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.code
+PUBLIC sum5
+sum5 PROC
+    mov rax, rcx                   ; a
+    add rax, rdx                   ; +b
+    add rax, r8                    ; +c
+    add rax, r9                    ; +d
+    add rax, QWORD PTR [rsp+40]    ; +e（第五参数）
+    ret
+sum5 ENDP
+END
+</code></pre></div>
+<p><code>sum5(1,2,3,4,5)</code> 返回 15。此函数是简单叶子函数，无非易失寄存器修改、无额外栈分配；不需要为自己再分配一份 home space。它的调用者已经负责分配该区域。</p>
+<h3 id="57-混合浮点参数实际分配"><span aria-hidden="true" class="anchor-alias" id="sec-40"></span>5.7 混合浮点参数实际分配</h3>
+<p>函数 <code>double scale_mix(int a,double x,int b)</code> 返回 <code>x*(a+b)</code>。Windows 上 a 在 ECX，x 在 XMM1，b 在 R8D；需将整型转成浮点数。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.code
+PUBLIC scale_mix
+scale_mix PROC
+    cvtsi2sd xmm0, ecx      ; a 转 double
+    cvtsi2sd xmm2, r8d      ; b 转 double
+    addsd xmm0, xmm2
+    mulsd xmm0, xmm1        ; 乘 x
+    ret
+scale_mix ENDP
+END
+</code></pre></div>
+<p>例：a=2，x=1.5，b=4，返回 9。这里先分别将 int 转 double，再相加，避免 int 加法在大输入时溢出。若目标源码要求先进行 int 运算，语义应另行保证。</p>
+<h3 id="58-可变参数函数的不同规则"><span aria-hidden="true" class="anchor-alias" id="sec-41"></span>5.8 可变参数函数的不同规则</h3>
+<p>Windows x64 的 varargs/unprototyped 调用中，对前四个位置的浮点参数，ABI 要求值同时位于对应的整数寄存器与 XMM 寄存器。普通具备明确原型的非可变参数函数不需要这种复制。不要使用 SysV 的 AL 计数规则替代 Windows 的参数复制规则。</p>
+<p>直接调用 printf 等可变参数函数时，还要考虑 C 默认参数提升、格式字符串和栈空间。初学者宜先通过 C 驱动程序调用汇编函数，使 printf 的复杂调用由编译器负责。</p>
+<h2 id="6-masm-语法完整工程与调试"><span aria-hidden="true" class="anchor-alias" id="sec-42"></span>6. MASM 语法、完整工程与调试</h2>
+<h3 id="61-masm-的文件组织"><span aria-hidden="true" class="anchor-alias" id="sec-43"></span>6.1 MASM 的文件组织</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.data
+counter DWORD 7                 ; 已初始化 32 位数据
+.const
+message BYTE "Hello", 0         ; 只读 NUL 结尾字符串
+.data?
+buffer BYTE 32 DUP (?)          ; 保留 32 字节未初始化存储
+.code
+PUBLIC read_counter
+read_counter PROC
+    mov eax, counter            ; 读取 DWORD 变量
+    ret
+read_counter ENDP
+END
+</code></pre></div>
+<p><code>.data</code>、<code>.const</code>、<code>.data?</code>、<code>.code</code> 描述节，<code>PUBLIC</code> 导出符号，<code>PROC</code>/<code>ENDP</code> 标识过程范围，<code>END</code> 结束汇编模块。标签和数据声明并不会在运行时像 C 语句那样执行。</p>
+<p>数据声明支持 BYTE、WORD、DWORD、QWORD 等；<code>DUP</code> 可重复初始化或保留元素。与 <code>.bss</code> 类似，未初始化存储通常不在文件中保存等量初始化内容，具体由对象格式和链接器决定。</p>
+<h3 id="62-从命令行构建-c-masm-工程"><span aria-hidden="true" class="anchor-alias" id="sec-44"></span>6.2 从命令行构建 C + MASM 工程</h3>
+<p>保存为 <code>add_win.asm</code>：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.code
+PUBLIC add_win
+add_win PROC
+    lea rax, [rcx+rdx]        ; long long a+b
+    ret
+add_win ENDP
+END
+</code></pre></div>
+<p>保存为 <code>main.c</code>：</p>
+<div class="code-panel" data-language="c"><div class="code-panel-toolbar"><span class="code-panel-language">C</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+long long add_win(long long a, long long b); // 声明汇编函数
+
+int main(void)
+{
+    printf("%lld\n", add_win(12, 30)); // 42
+    return 0;
+}
+</code></pre></div>
+<p>在 x64 Native Tools Command Prompt 中执行：</p>
+<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language">BAT</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">ml64 /nologo /c /Zi /Foadd_win.obj add_win.asm
+cl /nologo /Zi /Od main.c add_win.obj /Fedemo.exe
+demo.exe
+dumpbin /headers demo.exe
+dumpbin /disasm add_win.obj
+</code></pre></div>
+<p><code>/c</code> 仅汇编生成目标文件；<code>/Zi</code> 生成调试信息；<code>/Fo</code> 指定对象文件；<code>/Fe</code> 指定可执行文件。CL 负责编译 C 并调用链接器，因此 C 运行时由正常构建流程处理。</p>
+<p>如果使用 C++，声明需保持 C 链接名：<code>extern "C" long long add_win(long long a,long long b);</code>。不是在汇编函数中写 <code>extern "C"</code>。</p>
+<h3 id="63-在-visual-studio-工程中使用-masm"><span aria-hidden="true" class="anchor-alias" id="sec-45"></span>6.3 在 Visual Studio 工程中使用 MASM</h3>
+<ol>
+<li>创建 C/C++ 控制台项目，选择 x64 目标平台。</li>
+<li>在项目的 Build Dependencies / Build Customizations 中启用 MASM（界面名称随版本和语言变化）。</li>
+<li>添加 <code>add_win.asm</code>，确保该文件的 Item Type 为 Microsoft Macro Assembler，未被排除构建。</li>
+<li>添加 C/C++ 调用文件，确认外部函数声明与汇编符号一致。</li>
+<li>生成、运行，在函数入口设置断点，查看 Registers、Disassembly 和 Memory 窗口。</li>
+</ol>
+<p>如果只将 <code>.asm</code> 添加为普通文本文件而未启用构建规则，链接器会报未解析外部符号。若平台选成 Win32 而对象是 x64，会出现机器类型冲突。</p>
+<h3 id="64-非叶子函数和-windows-unwind重要"><span aria-hidden="true" class="anchor-alias" id="sec-46"></span>6.4 非叶子函数和 Windows unwind（重要）</h3>
+<p>当函数分配栈、调用其他函数或修改非易失寄存器时，需要描述符合 ABI 的序言和尾声，以便 Windows 异常处理及栈回溯正确工作。</p>
+<p>以下例子调用一个 C 函数 <code>long long twice_win(long long x)</code>，实现 <code>twice_win(a)+b</code>。用 RBX 保存第二参数，必须恢复旧 RBX。使用传统 MASM FRAME/unwind 指示（不依赖实验性新版扩展）。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">EXTERN twice_win:PROC
+.code
+PUBLIC twice_plus_win
+twice_plus_win PROC FRAME
+    push rbx                   ; 保存非易失 RBX；此时 RSP 已对齐
+    .pushreg rbx               ; 描述实际 push 的展开信息
+    sub rsp, 32                ; 给被调用函数分配 home space
+    .allocstack 32             ; 描述实际栈分配
+    .endprolog                 ; 序言结束
+    mov rbx, rdx               ; 保存 b
+    call twice_win             ; a 在 RCX，返回 RAX
+    add rax, rbx               ; +b
+    add rsp, 32                ; 回收 home space
+    pop rbx                    ; 恢复旧 RBX
+    ret
+twice_plus_win ENDP
+END
+</code></pre></div>
+<p>入口 RSP%16=8；push RBX 后变为 0；减去 32 仍为 0。因此 call 前满足对齐，且 home space 已分配。<code>.pushreg</code>、<code>.allocstack</code> 等是描述性指示，不会替你生成对应的 PUSH/SUB 指令；实际指令与展开信息必须匹配。</p>
+<p>C 测试文件可定义 <code>long long twice_win(long long x) { return x*2; }</code>，声明 <code>long long twice_plus_win(long long a,long long b);</code>，用小数值测试。<code>twice_plus_win(8,5)</code> 应返回 21。这里同样要求算术结果可表示。</p>
+<h3 id="65-调用另一个五参数函数栈参数的放置"><span aria-hidden="true" class="anchor-alias" id="sec-47"></span>6.5 调用另一个五参数函数：栈参数的放置</h3>
+<p>调用者执行 CALL 前，home space 起于当前 RSP，下一普通栈参数从 <code>[rsp+32]</code> 开始；CALL 压入返回地址后，被调用者看到同一个第五参数位于入口 <code>[rsp+40]</code>。</p>
+<p>在一个未额外 push 的普通函数中，分配 40 字节可同时满足 32 字节 home space、8 字节第五参数及 16 字节对齐。若再有第六参数或局部变量，应扩大分配，并重新计算对齐。</p>
+<aside class="callout callout-important" data-callout="important"><div class="callout-title" data-icon="!">牢记两个视角</div><div class="callout-content">
+
+<p>调用者在 call 前写 <code>[rsp+32]</code>，被调用者在入口读 <code>[rsp+40]</code>。两者指向同一个槽位，但它们的 RSP 差了 CALL 压入的 8 字节返回地址。</p>
+</div></aside>
+<h3 id="66-windows-apic-库和链接"><span aria-hidden="true" class="anchor-alias" id="sec-48"></span>6.6 Windows API、C 库和链接</h3>
+<p>Windows 用户程序通常通过公开 Win32 API 或 C 运行时执行文件、控制台、进程等操作，不直接套用 Linux <code>syscall</code> 编号。调用 API 需要使用正确的函数原型、ABI 和导入库，并为普通调用分配 home space。Windows 内部系统服务编号不是稳定的应用程序接口。</p>
+<p>初学实践优先用 C 做输入输出、内存分配等工作，用独立 MASM 函数实现算法。这样可以清楚区分 CPU 指令、调用约定和操作系统服务，而不是为了打印字符串写出庞杂的汇编框架。</p>
+<h3 id="67-pecoff符号与反汇编"><span aria-hidden="true" class="anchor-alias" id="sec-49"></span>6.7 PE/COFF、符号与反汇编</h3>
+<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language">BAT</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">dumpbin /headers add_win.obj
+dumpbin /symbols add_win.obj
+dumpbin /disasm add_win.obj
+dumpbin /imports demo.exe
+dumpbin /headers demo.exe
+</code></pre></div>
+<p>COFF <code>.obj</code> 是可重定位对象，链接器将符号解析并生成 PE <code>.exe</code> 或 <code>.dll</code>。常见 PE 节包括 <code>.text</code>、<code>.rdata</code>、<code>.data</code>；<code>.pdata</code> 与 <code>.xdata</code> 与 x64 函数表、展开信息有关。导入表用于描述外部 DLL 符号，动态加载与重定位规则不同于 ELF 的 GOT/PLT。</p>
+<p>运行时模块可能因 ASLR 载入不同基址，因此反汇编的文件地址与调试器中的运行地址不一定相同。调试时要结合实际模块加载信息和符号。</p>
+<h2 id="7-nasm跨平台-intel-风格的实践"><span aria-hidden="true" class="anchor-alias" id="sec-50"></span>7. NASM：跨平台 Intel 风格的实践</h2>
+<h3 id="71-基本语法"><span aria-hidden="true" class="anchor-alias" id="sec-51"></span>7.1 基本语法</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">section .data
+counter: dd 7                 ; 4 字节初始化数据
+section .bss
+buffer: resb 32               ; 保留 32 字节
+section .text
+global read_counter
+read_counter:
+    mov eax, [rel counter]    ; 64 位模式下 RIP 相对访问
+    ret
+</code></pre></div>
+<p>NASM 的 <code>db/dw/dd/dq</code> 分别定义 1/2/4/8 字节数据，<code>resb/resw/resd/resq</code> 保留对应单位存储。<code>global</code> 导出符号，<code>extern</code> 声明外部符号。NASM 不使用 MASM 的 PROC/ENDP 作为普通过程定义，也通常不写 <code>PTR</code>。</p>
+<h3 id="72-linux-纯汇编输出字符串"><span aria-hidden="true" class="anchor-alias" id="sec-52"></span>7.2 Linux 纯汇编：输出字符串</h3>
+<p>保存为 <code>hello_nasm.asm</code>：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">bits 64
+section .rodata
+message: db "Hello, NASM!", 10
+message_len equ $-message
+
+section .text
+global _start
+_start:
+    mov eax, 1                  ; Linux x86-64 write
+    mov edi, 1                  ; 标准输出
+    lea rsi, [rel message]      ; 消息地址
+    mov edx, message_len        ; 消息长度
+    syscall
+    mov eax, 60                 ; exit
+    xor edi, edi                ; 状态 0
+    syscall
+section .note.GNU-stack noalloc noexec nowrite progbits
+</code></pre></div>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">nasm -f elf64 -g -F dwarf hello_nasm.asm -o hello_nasm.o
+ld -m elf_x86_64 hello_nasm.o -o hello_nasm
+./hello_nasm
+</code></pre></div>
+<p><code>-f elf64</code> 选择对象格式；<code>bits 64</code> 选择代码模式，不能单凭 bits 指示得到正确的操作系统文件。该例不处理 write 短写或失败，适用于学习。NASM 的 <code>equ</code> 定义汇编时常量，<code>$</code> 表示当前位置；不同于 AT&amp;T 立即数前缀。</p>
+<h3 id="73-linux-sysv-abi-下的-nasm-函数"><span aria-hidden="true" class="anchor-alias" id="sec-53"></span>7.3 Linux SysV ABI 下的 NASM 函数</h3>
+<p>保存为 <code>add_linux.asm</code>，C 签名为 <code>long add_linux(long a,long b);</code>。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">bits 64
+section .text
+global add_linux
+add_linux:
+    lea rax, [rdi+rsi]         ; Linux：前两整数参数 RDI、RSI
+    ret
+section .note.GNU-stack noalloc noexec nowrite progbits
+</code></pre></div>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">nasm -f elf64 add_linux.asm -o add_linux.o
+gcc main_linux.c add_linux.o -o demo_linux
+</code></pre></div>
+<p>main_linux.c 应声明上述函数并提供 main。它与 Windows 的 <code>lea rax,[rcx+rdx]</code> 只差参数寄存器，但这是 ABI 差异，不是 Intel 和 AT&amp;T 差异。</p>
+<h3 id="74-windows-下使用-nasm-win64-对象"><span aria-hidden="true" class="anchor-alias" id="sec-54"></span>7.4 Windows 下使用 NASM Win64 对象</h3>
+<p>对于简单叶子函数，NASM 也能生成 Microsoft x64 COFF 对象：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">bits 64
+section .text
+global add_win
+add_win:
+    lea rax, [rcx+rdx]         ; Windows 参数寄存器
+    ret
+</code></pre></div>
+<p>在安装 NASM 和 MSVC 工具链的环境中：</p>
+<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language">BAT</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">nasm -f win64 add_win_nasm.asm -o add_win.obj
+cl /nologo main.c add_win.obj /Fedemo.exe
+</code></pre></div>
+<p>这里的 main.c 使用第 6 节的声明。对于复杂非叶子函数，应按 Windows x64 的要求生成正确的 <code>.pdata/.xdata</code> 展开信息，不能假定 NASM 自动补全与 MASM PROC FRAME 相同的信息；初学者可在 Windows 优先选 MASM。</p>
+<h3 id="75-常见方言对照"><span aria-hidden="true" class="anchor-alias" id="sec-55"></span>7.5 常见方言对照</h3>
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>MASM</th>
+<th>NASM</th>
+<th>GAS Intel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码节</td>
+<td><code>.code</code></td>
+<td><code>section .text</code></td>
+<td><code>.text</code></td>
+</tr>
+<tr>
+<td>导出符号</td>
+<td><code>PUBLIC f</code></td>
+<td><code>global f</code></td>
+<td><code>.globl f</code></td>
+</tr>
+<tr>
+<td>声明外部符号</td>
+<td><code>EXTERN f:PROC</code></td>
+<td><code>extern f</code></td>
+<td><code>.extern f</code>（未定义符号引用常可直接使用）</td>
+</tr>
+<tr>
+<td>32 位数据</td>
+<td><code>DWORD 7</code></td>
+<td><code>dd 7</code></td>
+<td><code>.long 7</code></td>
+</tr>
+<tr>
+<td>64 位数据</td>
+<td><code>QWORD 7</code></td>
+<td><code>dq 7</code></td>
+<td><code>.quad 7</code></td>
+</tr>
+<tr>
+<td>NUL 结尾字符串</td>
+<td><code>BYTE "hi",0</code></td>
+<td><code>db "hi",0</code></td>
+<td><code>.asciz "hi"</code></td>
+</tr>
+<tr>
+<td>注释</td>
+<td><code>;</code></td>
+<td><code>;</code></td>
+<td><code>#</code>（常用）</td>
+</tr>
+<tr>
+<td>宽度指定</td>
+<td><code>DWORD PTR [rax]</code></td>
+<td><code>dword [rax]</code></td>
+<td><code>DWORD PTR [rax]</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-gnu-assembler-的-intel-模式"><span aria-hidden="true" class="anchor-alias" id="sec-56"></span>8. GNU Assembler 的 Intel 模式</h2>
+<h3 id="81-将-intel-风格写入-gas-文件"><span aria-hidden="true" class="anchor-alias" id="sec-57"></span>8.1 将 Intel 风格写入 GAS 文件</h3>
+<p>保存为 <code>mul_add_gas.s</code>，Linux SysV ABI，C 声明为 <code>long mul_add_gas(long a,long b,long c);</code>。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.intel_syntax noprefix
+.text
+.globl mul_add_gas
+.type mul_add_gas, @function
+mul_add_gas:
+    mov rax, rdi          # a
+    imul rax, rsi         # a*b
+    add rax, rdx          # +c
+    ret
+.size mul_add_gas, .-mul_add_gas
+.section .note.GNU-stack,"",@progbits
+</code></pre></div>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">gcc -c mul_add_gas.s -o mul_add_gas.o
+objdump -d -M intel mul_add_gas.o
+objdump -d -M att mul_add_gas.o
+</code></pre></div>
+<p>两个反汇编命令处理同一 <code>.o</code>，机器字节保持相同。<code>.intel_syntax noprefix</code> 仅选择 GAS 的语法，不改变目标平台和 ABI。可用 <code>.att_syntax prefix</code> 返回 AT&amp;T 模式。</p>
+<h3 id="82-c-生成-intel-风格的汇编"><span aria-hidden="true" class="anchor-alias" id="sec-58"></span>8.2 C 生成 Intel 风格的汇编</h3>
+<div class="code-panel" data-language="c"><div class="code-panel-toolbar"><span class="code-panel-language">C</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-c">int max_int(int a, int b)
+{
+    return a &gt; b ? a : b; // 返回较大的整数
+}
+</code></pre></div>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">gcc -O0 -masm<span class="tok-operator">=</span>intel -S max.c -o max_O0.s
+gcc -O2 -masm<span class="tok-operator">=</span>intel -S max.c -o max_O2.s
+</code></pre></div>
+<p>在 Linux x86-64 下可能出现 <code>cmp edi,esi</code> 与 <code>cmovl eax,esi</code>（具体序列由编译器决定），Windows x64 MSVC 则通常从 ECX、EDX 读取参数。不能仅凭 Intel 语法就把 Linux 编译输出认成 Windows 的程序调用约定。</p>
+<h3 id="83-从-32-位课程语法迁移到-64-位-intel"><span aria-hidden="true" class="anchor-alias" id="sec-59"></span>8.3 从 32 位课程语法迁移到 64 位 Intel</h3>
+<p>课件常见 <code>movl 8(%ebp),%eax</code> 对应 Intel <code>mov eax,DWORD PTR [ebp+8]</code>。这是 32 位有帧指针函数的读取参数写法。在 Windows x64 中，第一个普通 int 参数通常已经在 ECX；如果编译器将它保存到栈上，栈偏移也由实际生成代码决定。</p>
+<p>将课件的 IA-32 汇编迁移为 Windows x64，必须分别处理以下问题：指令位宽、寄存器传参、栈对齐与 home space、指针大小、类型布局、对象文件格式，以及汇编器伪指令。不是把百分号删掉、寄存器首字母 E 换成 R 就完成了移植。</p>
+<h2 id="9-浮点向量与-windows-abi"><span aria-hidden="true" class="anchor-alias" id="sec-60"></span>9. 浮点、向量与 Windows ABI</h2>
+<h3 id="91-标量浮点函数"><span aria-hidden="true" class="anchor-alias" id="sec-61"></span>9.1 标量浮点函数</h3>
+<p>在 Windows x64 ABI 中，<code>double add_double(double a,double b)</code> 的 a、b 分别在 XMM0、XMM1，返回值在 XMM0。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.code
+PUBLIC add_double
+add_double PROC
+    addsd xmm0, xmm1         ; 低 64 位 double 相加
+    ret
+add_double ENDP
+END
+</code></pre></div>
+<p><code>addss</code> 对 float 运算，<code>addsd</code> 对 double 运算。XMM 寄存器宽度为 128 位，不等于每次标量运算都使用全部 128 位。浮点数位模式不是整数值，不能直接用整数 ADD 替代浮点 ADDSD。</p>
+<h3 id="92-常见标量浮点指令"><span aria-hidden="true" class="anchor-alias" id="sec-62"></span>9.2 常见标量浮点指令</h3>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MOVSS / MOVSD</td>
+<td>单精度/双精度标量传送</td>
+</tr>
+<tr>
+<td>ADDSS / ADDSD</td>
+<td>标量加法</td>
+</tr>
+<tr>
+<td>SUBSS / SUBSD</td>
+<td>标量减法</td>
+</tr>
+<tr>
+<td>MULSS / MULSD</td>
+<td>标量乘法</td>
+</tr>
+<tr>
+<td>DIVSS / DIVSD</td>
+<td>标量除法</td>
+</tr>
+<tr>
+<td>SQRTSS / SQRTSD</td>
+<td>标量平方根</td>
+</tr>
+<tr>
+<td>CVTSI2SS / CVTSI2SD</td>
+<td>有符号整数转浮点</td>
+</tr>
+<tr>
+<td>CVTTSS2SI / CVTTSD2SI</td>
+<td>浮点向零截断转有符号整数</td>
+</tr>
+<tr>
+<td>CVTSS2SD / CVTSD2SS</td>
+<td>单精度与双精度转换</td>
+</tr>
+<tr>
+<td>UCOMISS / UCOMISD</td>
+<td>标量无序浮点比较</td>
+</tr>
+</tbody>
+</table>
+<p>浮点比较 unordered（NaN 等）时常见 ZF=PF=CF=1；因此不能简单用 JE 判断浮点相等。浮点转整数超出表示范围、NaN 和浮点异常的行为需依指令及控制状态，C 语义还可能是未定义行为。</p>
+<h3 id="93-向量加法四个-float"><span aria-hidden="true" class="anchor-alias" id="sec-63"></span>9.3 向量加法：四个 float</h3>
+<p>C 函数 <code>void add4_win(const float *a,const float *b,float *out);</code>。指针在 RCX、RDX、R8，且每个范围至少含 4 个 float。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.code
+PUBLIC add4_win
+add4_win PROC
+    movups xmm0, XMMWORD PTR [rcx]  ; 读四个 float
+    movups xmm1, XMMWORD PTR [rdx]
+    addps xmm0, xmm1                ; 四路同时相加
+    movups XMMWORD PTR [r8], xmm0    ; 写入四个结果
+    ret
+add4_win ENDP
+END
+</code></pre></div>
+<p>XMM0、XMM1 均为 Windows ABI 易失寄存器，因此无需恢复旧值。MOVUPS 允许普通未对齐内存操作数，但仍要求所有读取和写入的字节有效。若换成 MOVAPS，则需要满足相应对齐条件。</p>
+<h3 id="94-avxavx2avx-512拓展"><span aria-hidden="true" class="anchor-alias" id="sec-64"></span>9.4 AVX/AVX2/AVX-512（拓展）</h3>
+<p><code>vaddps ymm2,ymm0,ymm1</code> 采用三操作数形式，目标 YMM2 与两个源分离。YMM 可容纳 8 个 float 或 4 个 double；ZMM 可容纳更多，但使用这些扩展必须检查目标 CPU 和 OS 的向量状态支持。</p>
+<p>Windows ABI 规定部分 XMM 寄存器的低 128 位非易失；更宽的上部不能简单套用相同规则。对于实际向量性能优化，优先使用编译器 intrinsics 或可靠库，再结合反汇编和基准测试。</p>
+<h2 id="10-机器码栈与常见优化形态"><span aria-hidden="true" class="anchor-alias" id="sec-65"></span>10. 机器码、栈与常见优化形态</h2>
+<h3 id="101-机器码实例"><span aria-hidden="true" class="anchor-alias" id="sec-66"></span>10.1 机器码实例</h3>
+<table>
+<thead>
+<tr>
+<th>机器字节（示例）</th>
+<th>Intel 反汇编</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>89 c8</code></td>
+<td><code>mov eax,ecx</code></td>
+<td>32 位寄存器传送</td>
+</tr>
+<tr>
+<td><code>48 89 c8</code></td>
+<td><code>mov rax,rcx</code></td>
+<td>REX.W 指定 64 位</td>
+</tr>
+<tr>
+<td><code>48 01 d0</code></td>
+<td><code>add rax,rdx</code></td>
+<td>64 位相加</td>
+</tr>
+<tr>
+<td><code>31 c0</code></td>
+<td><code>xor eax,eax</code></td>
+<td>清零 EAX，同时清高半 RAX</td>
+</tr>
+<tr>
+<td><code>c3</code></td>
+<td><code>ret</code></td>
+<td>近返回</td>
+</tr>
+<tr>
+<td><code>48 83 ec 28</code></td>
+<td><code>sub rsp,28h</code></td>
+<td>减 40 字节（十进制）</td>
+</tr>
+<tr>
+<td><code>48 83 c4 28</code></td>
+<td><code>add rsp,28h</code></td>
+<td>恢复 40 字节</td>
+</tr>
+</tbody>
+</table>
+<p>一条指令可能有多个合法编码，具体字节不由文字唯一确定。例如寄存器 MOV 的不同操作码方向可得到相同语义。学习时应根据实际反汇编验证，而非认为每个助记符固定只有一种编码。</p>
+<h3 id="102-常量乘法和地址运算"><span aria-hidden="true" class="anchor-alias" id="sec-67"></span>10.2 常量乘法和地址运算</h3>
+<p><code>lea rax,[rcx+rcx*4]</code> 计算 5×RCX，不读取内存；常用于乘小常量和地址算术。<code>lea eax,[rcx+rcx*4]</code> 则产生低 32 位结果，并清零 RAX 高位。LEA 不修改算术标志，编译器可能在需要保留条件码的地方选择它。</p>
+<h3 id="103-栈帧和局部变量的偏移"><span aria-hidden="true" class="anchor-alias" id="sec-68"></span>10.3 栈帧和局部变量的偏移</h3>
+<p>假设 Windows 函数入口 RSP=0x1008。执行 <code>sub rsp,40</code> 后 RSP=0xFE0。原返回地址仍在 0x1008，即新 RSP+40。原第五参数在 0x1030，即新 RSP+80。此时 RSP%16=0，下一调用所需 home space 可位于 0xFE0 到 0xFFF。</p>
+<p>牢记“偏移相对于当前寄存器”，当 RSP 改变时，原对象地址不变，但表示该对象的相对偏移会变化。编译器可能省略帧指针；不能看到 <code>[rsp+...]</code> 就默认是某个固定参数。</p>
+<h3 id="104-优化器为什么没有保存每个变量"><span aria-hidden="true" class="anchor-alias" id="sec-69"></span>10.4 优化器为什么没有保存每个变量？</h3>
+<p>优化器可将不逃逸的局部变量一直保留在寄存器中，也可合并表达式、删除不必要的写入，甚至消除整个函数调用。反汇编是程序实际机器级实现，不是 C 源程序的逐行记录。通过汇编可以推断行为，但往往不能唯一确定原始变量名、原始控制结构或类型定义。</p>
+<h3 id="105-函数指针和间接调用"><span aria-hidden="true" class="anchor-alias" id="sec-70"></span>10.5 函数指针和间接调用</h3>
+<p>Intel <code>call rax</code> 调用寄存器内的地址，<code>call QWORD PTR [rax]</code> 则先从内存读取函数地址再调用。C/C++ 函数指针、虚函数表及动态链接都可能产生间接调用。需要保证目标地址有效，且真实函数签名与调用约定匹配。</p>
+<h2 id="11-windows-和-linux-的调试方法"><span aria-hidden="true" class="anchor-alias" id="sec-71"></span>11. Windows 和 Linux 的调试方法</h2>
+<h3 id="111-visual-studio-调试窗口"><span aria-hidden="true" class="anchor-alias" id="sec-72"></span>11.1 Visual Studio 调试窗口</h3>
+<p>在带 <code>/Zi</code> 调试信息的程序中，设置 C 调用点或汇编函数断点，进入调试模式。使用 Debug → Windows（调试→窗口）中的 Disassembly、Registers、Memory、Call Stack 等视图（菜单命名随版本/语言变化）。</p>
+<p>逐条调试时，应确认是指令级步进而不是源代码行级步进。观察每次 MOV 的源和目的、每次 PUSH/SUB 后的 RSP 以及 CMP 后的标志。寄存器窗口的表示格式可以是十六进制；解释有符号数时按实际位宽重新计算。</p>
+<h3 id="112-windbg-常用命令拓展"><span aria-hidden="true" class="anchor-alias" id="sec-73"></span>11.2 WinDbg 常用命令（拓展）</h3>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code></td>
+<td>显示当前寄存器</td>
+</tr>
+<tr>
+<td><code>r rax</code></td>
+<td>查看 RAX</td>
+</tr>
+<tr>
+<td><code>u @rip L10</code></td>
+<td>从 RIP 开始反汇编指定数量的指令</td>
+</tr>
+<tr>
+<td><code>db @rsp L20</code></td>
+<td>逐字节查看栈附近内存（调试器数值基数需注意）</td>
+</tr>
+<tr>
+<td><code>dq @rsp L5</code></td>
+<td>按 8 字节显示内存</td>
+</tr>
+<tr>
+<td><code>k</code> / <code>kb</code></td>
+<td>查看调用栈</td>
+</tr>
+<tr>
+<td><code>lm</code></td>
+<td>已加载模块</td>
+</tr>
+<tr>
+<td><code>bp 模块名!符号名</code></td>
+<td>在已解析符号处设断点（替换实际名称）</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>单步进入</td>
+</tr>
+<tr>
+<td><code>p</code></td>
+<td>单步越过</td>
+</tr>
+<tr>
+<td><code>g</code></td>
+<td>继续运行</td>
+</tr>
+</tbody>
+</table>
+<p>调试器命令中的 <code>@rip</code> 与汇编指令本身的 RIP 语法不是同一体系。Windbg 的数字基数、符号解析、线程上下文和异常状态均可能影响输出。只在自己的学习程序中练习，避免对未知系统进程随意执行修改操作。</p>
+<h3 id="113-linux-gdb-以-intel-格式显示"><span aria-hidden="true" class="anchor-alias" id="sec-74"></span>11.3 Linux GDB 以 Intel 格式显示</h3>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">gdb ./demo_linux
+</code></pre></div>
+<div class="code-panel" data-language="gdb"><div class="code-panel-toolbar"><span class="code-panel-language">GDB</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-gdb">set disassembly-flavor intel
+break add_linux
+run
+disassemble /r add_linux
+info registers rdi rsi rax rsp
+x/4gx $rsp
+si
+p/x $rax
+finish
+</code></pre></div>
+<p>GDB 切换显示语法后，调试器表达式仍然用 <code>$rax</code>。例如 <code>x/gx $rsp+8</code> 与 Intel 汇编 <code>[rsp+8]</code> 不是可以在两个环境中直接互换的文本。</p>
+<h3 id="114-常见错误排查"><span aria-hidden="true" class="anchor-alias" id="sec-75"></span>11.4 常见错误排查</h3>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>优先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ml64 不是内部或外部命令</td>
+<td>工具链安装和 x64 开发者命令提示符</td>
+</tr>
+<tr>
+<td>汇编器报告 operand size mismatch</td>
+<td>指令支持的操作数组合、是否缺少大小说明</td>
+</tr>
+<tr>
+<td>LNK2019 等未解析外部符号</td>
+<td>PUBLIC、C/C++ 链接名、ASM 是否参与构建</td>
+</tr>
+<tr>
+<td>x86 与 x64 对象机器类型不一致</td>
+<td>项目平台、汇编器、目标格式和链接器选项</td>
+</tr>
+<tr>
+<td>调用后寄存器值意外变化</td>
+<td>是否依赖了易失寄存器旧值</td>
+</tr>
+<tr>
+<td>调用库函数时崩溃</td>
+<td>栈对齐、home space、参数类型及指针有效性</td>
+</tr>
+<tr>
+<td>调用栈异常或异常展开失败</td>
+<td>非易失保存、栈平衡、unwind 数据</td>
+</tr>
+<tr>
+<td>C 返回值错了但汇编中计算看似正确</td>
+<td>EAX/RAX 返回位宽、浮点返回 XMM0、ABI</td>
+</tr>
+<tr>
+<td>Linux 代码迁移 Windows 后参数混乱</td>
+<td>RDI/RSI 和 RCX/RDX 规则、LP64/LLP64</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-跨平台-abi-对照与完整移植算例"><span aria-hidden="true" class="anchor-alias" id="sec-76"></span>12. 跨平台 ABI 对照与完整移植算例</h2>
+<h3 id="121-windows-x64-与-linux-sysv-amd64"><span aria-hidden="true" class="anchor-alias" id="sec-77"></span>12.1 Windows x64 与 Linux SysV AMD64</h3>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>Windows x64</th>
+<th>Linux SysV AMD64</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通整数/指针参数</td>
+<td>RCX、RDX、R8、R9</td>
+<td>RDI、RSI、RDX、RCX、R8、R9</td>
+</tr>
+<tr>
+<td>普通浮点寄存器</td>
+<td>按前 4 个参数位置 XMM0—XMM3</td>
+<td>常规 SSE 类参数独立分配 XMM0—XMM7</td>
+</tr>
+<tr>
+<td>调用者预留空间</td>
+<td>32 字节 home space</td>
+<td>无固定 home space</td>
+</tr>
+<tr>
+<td>普通 call 前栈对齐</td>
+<td>16 字节</td>
+<td>16 字节（特殊情况可能更高）</td>
+</tr>
+<tr>
+<td>用户态 red zone</td>
+<td>无</td>
+<td>RSP 以下 128 字节</td>
+</tr>
+<tr>
+<td>RDI、RSI</td>
+<td>非易失</td>
+<td>易失</td>
+</tr>
+<tr>
+<td>XMM6—XMM15 低 128 位</td>
+<td>非易失</td>
+<td>易失</td>
+</tr>
+<tr>
+<td>C long</td>
+<td>32 位</td>
+<td>64 位</td>
+</tr>
+<tr>
+<td>普通整数返回</td>
+<td>RAX</td>
+<td>RAX</td>
+</tr>
+<tr>
+<td>float/double 返回</td>
+<td>XMM0</td>
+<td>XMM0</td>
+</tr>
+<tr>
+<td>目标格式</td>
+<td>PE/COFF</td>
+<td>ELF64</td>
+</tr>
+<tr>
+<td>可变参数</td>
+<td>浮点位置需按规则复制到对应整数寄存器</td>
+<td>AL 表示向量参数寄存器使用数的上界</td>
+</tr>
+</tbody>
+</table>
+<h3 id="122-同一函数的三种形式"><span aria-hidden="true" class="anchor-alias" id="sec-78"></span>12.2 同一函数的三种形式</h3>
+<p>函数 <code>long long f(long long a,long long b,long long c)</code>，计算 <code>a*5+b-c</code>，假定数学结果及 C 中间值可表示。</p>
+<p>Windows MASM（Intel）：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.code
+PUBLIC f
+f PROC
+    lea rax, [rcx+rcx*4]   ; a*5
+    add rax, rdx           ; +b
+    sub rax, r8            ; -c
+    ret
+f ENDP
+END
+</code></pre></div>
+<p>Linux GAS（Intel）：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.intel_syntax noprefix
+.text
+.globl f
+.type f,@function
+f:
+    lea rax, [rdi+rdi*4]   # a*5
+    add rax, rsi           # +b
+    sub rax, rdx           # -c
+    ret
+.size f, .-f
+.section .note.GNU-stack,"",@progbits
+</code></pre></div>
+<p>Linux GAS（AT&amp;T）：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.text
+.globl f
+.type f,@function
+f:
+    leaq (%rdi,%rdi,4), %rax  # a*5
+    addq %rsi, %rax           # +b
+    subq %rdx, %rax           # -c
+    ret
+.size f, .-f
+.section .note.GNU-stack,"",@progbits
+</code></pre></div>
+<p>三者均应使 <code>f(3,8,2)</code> 返回 21。两份 Linux 代码只是语法不同，Windows 代码则使用不同 ABI 和汇编器指示。每个项目只选择一个 f 实现，否则链接时会出现重复符号。</p>
+<h3 id="123-不同系统的-c-结构体布局"><span aria-hidden="true" class="anchor-alias" id="sec-79"></span>12.3 不同系统的 C 结构体布局</h3>
+<p>考虑：</p>
+<div class="code-panel" data-language="c"><div class="code-panel-toolbar"><span class="code-panel-language">C</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-c">struct Record
+{
+    long count;
+    int flag;
+    void *next;
+};
+</code></pre></div>
+<p>常见默认布局：Windows LLP64 的 count、flag、next 偏移分别为 0、4、8，总大小 16；Linux LP64 的偏移分别为 0、8、16，总大小 24。原因是 long 宽度不同，以及指针对齐填充。</p>
+<p>因此移植结构体访问代码时，不能只换参数寄存器，还要按目标编译器用 <code>offsetof</code>、<code>sizeof</code> 等检查字段偏移。跨平台文件或网络协议更不应直接写入 C 结构体的内存副本而假设所有系统布局一致。</p>
+<h2 id="13-进阶专题系统与底层编程的边界"><span aria-hidden="true" class="anchor-alias" id="sec-80"></span>13. 进阶专题：系统与底层编程的边界</h2>
+<h3 id="131-原子操作与多线程"><span aria-hidden="true" class="anchor-alias" id="sec-81"></span>13.1 原子操作与多线程</h3>
+<p>Intel 的 LOCK XADD、LOCK CMPXCHG 等可实现原子读改写，普通内存读写不保证组成的多步骤操作不可分割。C/C++ 线程之间的共享访问必须遵循语言内存模型；不能仅依靠 x86 的硬件内存排序特性为普通数据竞争辩护。</p>
+<p>在 Windows 开发中可使用 C++ <code>std::atomic</code>、C 原子接口（取决于编译器支持）或 Microsoft 提供的 Interlocked 接口与 intrinsics。让编译器处理寄存器、屏障与可移植的语义，再观察其生成代码。</p>
+<h3 id="132-特权指令cpu-特征与平台相关性"><span aria-hidden="true" class="anchor-alias" id="sec-82"></span>13.2 特权指令、CPU 特征与平台相关性</h3>
+<p>CPUID 可用于获取部分 CPU 功能信息；访问控制寄存器、管理中断等属于特权场景，普通 Windows 用户程序不能任意执行。AVX 等扩展还要求操作系统能够保存相应状态。开发中应按处理器手册及操作系统公开接口使用，不要将特权指令当成普通算法指令。</p>
+<h3 id="133-调用约定与安全检查"><span aria-hidden="true" class="anchor-alias" id="sec-83"></span>13.3 调用约定与安全检查</h3>
+<p>现代编译器可能生成栈保护检查、控制流保护、异常展开、栈探测等代码。Windows 大栈分配可能需要按规定执行栈探测；手写大型栈帧、异常处理或跨 ABI 调用属于高级主题。初学时优先写简单叶子函数，逐步学习正规序言和展开元数据，不应通过关闭安全特性让错误的代码勉强运行。</p>
+<h2 id="14-自测题与完整答案"><span aria-hidden="true" class="anchor-alias" id="sec-84"></span>14. 自测题与完整答案</h2>
+<h3 id="141-语法转换题"><span aria-hidden="true" class="anchor-alias" id="sec-85"></span>14.1 语法转换题</h3>
+<p>将 <code>movl 12(%ebp,%ecx,4),%eax</code> 转为 Intel：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">mov eax, DWORD PTR [ebp+ecx*4+12]
+</code></pre></div>
+<p>这是使用 32 位地址寄存器的表达式，常出现在 IA-32 语境。64 位模式下若地址寄存器改成 RBP/RCX，地址大小和含义随之改变，不能忽略这种差异。</p>
+<h3 id="142-比较宽度题"><span aria-hidden="true" class="anchor-alias" id="sec-86"></span>14.2 比较宽度题</h3>
+<p>RAX=0x00000000FFFFFFFF。执行 <code>cmp eax,1; jl label</code> 会跳转，因为按 32 位有符号解释 EAX=-1；执行 <code>cmp rax,1; jl label</code> 不跳转，因为按 64 位有符号解释 RAX=4294967295。即使在 64 位系统里，也要先看指令操作数宽度。</p>
+<h3 id="143-第五参数偏移题"><span aria-hidden="true" class="anchor-alias" id="sec-87"></span>14.3 第五参数偏移题</h3>
+<p>Windows 普通函数入口执行 <code>push rbx</code> 后，第五个整数参数位于 <code>[rsp+48]</code>。入口原偏移为 +40，push 使 RSP 减 8，故新偏移为 +48。继续 <code>sub rsp,32</code> 后偏移为 +80。</p>
+<h3 id="144-参数类型分配题"><span aria-hidden="true" class="anchor-alias" id="sec-88"></span>14.4 参数类型分配题</h3>
+<p>函数 <code>int g(double a,int b,double c,int d)</code>：Windows x64 中 a=XMM0，b=EDX，c=XMM2，d=R9D。Linux SysV 中 a=XMM0，b=EDI，c=XMM1，d=ESI。虽然函数源代码相同，参数分配并不相同。</p>
+<h3 id="145-读取-64-位除法题"><span aria-hidden="true" class="anchor-alias" id="sec-89"></span>14.5 读取 64 位除法题</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">mov rax, rcx
+cqo
+idiv r8
+mov rax, rdx
+ret
+</code></pre></div>
+<p>Windows x64 上 RCX 为第一整数参数，R8 为第三整数参数；代码以第一个数除以第三个数，返回余数。第二参数原位于 RDX，但被 CQO 覆盖。这并非两参数的 <code>%</code> 函数（除数如果在 RDX，还需提前保存到其他易失寄存器）。</p>
+<h3 id="146-实践函数返回两个-int-的余数"><span aria-hidden="true" class="anchor-alias" id="sec-90"></span>14.6 实践函数：返回两个 int 的余数</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.code
+PUBLIC rem_win
+rem_win PROC
+    mov r8d, edx       ; 先保存 b，CDQ 会覆盖 EDX
+    mov eax, ecx       ; a
+    cdq                ; EDX:EAX = 符号扩展后的 a
+    idiv r8d           ; EAX=商，EDX=余数
+    mov eax, edx       ; 返回余数
+    ret
+rem_win ENDP
+END
+</code></pre></div>
+<p>C 签名 <code>int rem_win(int a,int b);</code>。例如 rem_win(-17,5)=-2，rem_win(17,5)=2。前提是 b 非零且商可表示。该例说明 ABI 参数寄存器与 CPU 隐含寄存器可能冲突，不能直接照搬数学式。</p>
+<h3 id="147-函数调用检查题"><span aria-hidden="true" class="anchor-alias" id="sec-91"></span>14.7 函数调用检查题</h3>
+<p>某 Windows 函数入口直接 <code>call target</code>，既没分配 home space，也未处理对齐。即使 target 某次运行没有崩溃，这段代码仍不符合普通调用规则。若无其他栈调整和额外参数，一个常见修复是用符合 unwind 规则的序言分配 40 字节、call、恢复 40 字节再 ret。不能只加 <code>sub rsp,8</code> 后就认定满足 Windows ABI。</p>
+<h2 id="15-官方文档与继续学习"><span aria-hidden="true" class="anchor-alias" id="sec-92"></span>15. 官方文档与继续学习</h2>
+<ul>
+<li>Microsoft x64 调用约定：<a href="https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention">https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention</a></li>
+<li>Microsoft x64 栈使用：<a href="https://learn.microsoft.com/en-us/cpp/build/stack-usage">https://learn.microsoft.com/en-us/cpp/build/stack-usage</a></li>
+<li>MASM for x64：<a href="https://learn.microsoft.com/en-us/cpp/assembler/masm/masm-for-x64-ml64-exe">https://learn.microsoft.com/en-us/cpp/assembler/masm/masm-for-x64-ml64-exe</a></li>
+<li>Microsoft x64 异常处理与 unwind：<a href="https://learn.microsoft.com/en-us/cpp/build/exception-handling-x64">https://learn.microsoft.com/en-us/cpp/build/exception-handling-x64</a></li>
+<li>MASM 参考：<a href="https://learn.microsoft.com/en-us/cpp/assembler/masm/microsoft-macro-assembler-reference">https://learn.microsoft.com/en-us/cpp/assembler/masm/microsoft-macro-assembler-reference</a></li>
+<li>PE/COFF 规范：<a href="https://learn.microsoft.com/en-us/windows/win32/debug/pe-format">https://learn.microsoft.com/en-us/windows/win32/debug/pe-format</a></li>
+<li>NASM 官方文档：<a href="https://www.nasm.us/docs.html">https://www.nasm.us/docs.html</a></li>
+<li>GNU Assembler：<a href="https://sourceware.org/binutils/docs/as/">https://sourceware.org/binutils/docs/as/</a></li>
+<li>Intel SDM：<a href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html">https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html</a></li>
+<li>Linux AMD64 psABI：<a href="https://gitlab.com/x86-psABIs/x86-64-ABI">https://gitlab.com/x86-psABIs/x86-64-ABI</a></li>
+</ul>
+<p>本册为常用 Intel 语法及 Windows/Linux 用户态开发教程，不是 Intel SDM 的全指令逐条转录。三册掌握后，可按需学习更深入的向量指令、编译原理、操作系统、硬件数据通路等内容，而不必把相同 ISA 的两种文本语法当成完全不同的语言学习。</p>
+<aside class="callout callout-note" data-callout="note"><div class="callout-title" data-icon="i">编写与验证范围</div><div class="callout-content">
+
+<p>本次校验：GNU Intel 模式的 <code>mul_add_gas</code> 与跨平台算例的 Linux <code>f</code> 已汇编并运行，后者的 AT&amp;T 与 Intel 两种实现生成完全相同的 <code>.text</code> 字节。<code>max2</code>、<code>sum_ints</code>、<code>sum5</code>、<code>scale_mix</code>、<code>add_win</code>、<code>twice_plus_win</code>、<code>add_double</code>、<code>add4_win</code>、<code>rem_win</code> 及 Windows 版 <code>f</code> 的实际指令主体转换为 GAS Intel 格式后，经 Linux GCC <code>ms_abi</code> 调用验证，计算结果均符合预期。这不等同于原生 Windows MASM 汇编、PE 链接、异常展开与调试测试；当前环境没有 <code>ml64</code>、NASM 或 Windows 运行时，未执行这些原生工具链实验。</p>
+</div></aside>
+</article>
+    <footer class="site-footer">知栈 · 个人知识库</footer>
+  </main>
+  <aside class="toc-sidebar" id="tocSidebar"><div class="toc-inner"><div class="toc-heading"><div class="toc-title">本页目录 <span>ON THIS PAGE</span></div><div class="toc-actions" id="tocActions"><button id="tocExpandAll" type="button">一键展开</button><button id="tocCollapseAll" type="button">一键折叠</button></div><div class="toc-current" aria-live="off">正在阅读 <strong id="tocCurrent">—</strong></div></div><nav id="pageToc" aria-label="页内目录"></nav><div class="toc-foot">滚动正文，自动追踪所在章节</div></div></aside>
+</div>
+<div id="typePanel" class="type-panel" hidden>
+ <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
+ <label for="fontRange">正文字号 <output id="fontVal">19px</output></label>
+ <input id="fontRange" type="range" min="16" max="26" value="19" step="1">
+ <div class="small-scale"><span>A</span><span style="font-size:23px">A</span></div>
+ <label for="lineRange">行距 <output id="lineVal">1.85</output></label>
+ <input id="lineRange" type="range" min="1.5" max="2.15" value="1.85" step="0.05">
+ <div class="settings-row"><span>宽屏阅读</span><button id="wideToggle" class="switch-btn">开启</button></div>
+ <div class="settings-row"><span>夜间阅读</span><button id="themeSetting" class="switch-btn" type="button" aria-label="夜间阅读" aria-pressed="false">开启</button></div>
+ <button id="restoreDefaults" class="reset-button">恢复默认排版</button>
+</div>
+<div id="searchOverlay" class="search-overlay" hidden>
+ <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+  <div class="dialog-search"><span>⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="输入公式、章节名称、概念..." aria-label="搜索关键词"><kbd>Esc</kbd></div>
+  <div class="search-results" id="searchResults"><div class="search-empty">输入关键词后，可搜索整篇已导入的《气体动理论》正文。</div></div>
+  <div class="dialog-foot">支持中文关键词和章节定位 · 本地离线索引</div>
+ </div>
+</div>
+<div id="mobileShade" class="mobile-shade" hidden></div>
+<script type="application/json" id="tocData">[{"id": "11-x86-64amd64intel-汇编语言手册", "level": 1, "title": "11 x86-64（AMD64）Intel 汇编语言手册", "html": "11 x86-64（AMD64）Intel 汇编语言手册"}, {"id": "章节索引", "level": 2, "title": "章节索引", "html": "章节索引"}, {"id": "0-先理解三个容易混淆的概念", "level": 2, "title": "0. 先理解三个容易混淆的概念", "html": "0. 先理解三个容易混淆的概念"}, {"id": "01-x86-64intel-语法和-windows-x64-abi", "level": 3, "title": "0.1 x86-64、Intel 语法和 Windows x64 ABI", "html": "0.1 x86-64、Intel 语法和 Windows x64 ABI"}, {"id": "02-三种汇编器的基本选择", "level": 3, "title": "0.2 三种汇编器的基本选择", "html": "0.2 三种汇编器的基本选择"}, {"id": "03-windows-环境搭建", "level": 3, "title": "0.3 Windows 环境搭建", "html": "0.3 Windows 环境搭建"}, {"id": "04-linux-中学习-intel-语法", "level": 3, "title": "0.4 Linux 中学习 Intel 语法", "html": "0.4 Linux 中学习 Intel 语法"}, {"id": "1-intel-语法从零开始", "level": 2, "title": "1. Intel 语法从零开始", "html": "1. Intel 语法从零开始"}, {"id": "11-最基本的数据传送", "level": 3, "title": "1.1 最基本的数据传送", "html": "1.1 最基本的数据传送"}, {"id": "12-立即数寄存器内存", "level": 3, "title": "1.2 立即数、寄存器、内存", "html": "1.2 立即数、寄存器、内存"}, {"id": "13-内存操作数宽度必须明确", "level": 3, "title": "1.3 内存操作数宽度必须明确", "html": "1.3 内存操作数宽度必须明确"}, {"id": "14-常用-intel-与-att-转换表", "level": 3, "title": "1.4 常用 Intel 与 AT&T 转换表", "html": "1.4 常用 Intel 与 AT&amp;T 转换表"}, {"id": "15-符号与地址masmnasmgas-的差别", "level": 3, "title": "1.5 符号与地址：MASM、NASM、GAS 的差别", "html": "1.5 符号与地址：MASM、NASM、GAS 的差别"}, {"id": "2-寄存器数据和寻址", "level": 2, "title": "2. 寄存器、数据和寻址", "html": "2. 寄存器、数据和寻址"}, {"id": "21-64-位寄存器体系", "level": 3, "title": "2.1 64 位寄存器体系", "html": "2.1 64 位寄存器体系"}, {"id": "22-子寄存器的值变化", "level": 3, "title": "2.2 子寄存器的值变化", "html": "2.2 子寄存器的值变化"}, {"id": "23-数据大小与-windows-llp64", "level": 3, "title": "2.3 数据大小与 Windows LLP64", "html": "2.3 数据大小与 Windows LLP64"}, {"id": "24-有效地址公式与数组算例", "level": 3, "title": "2.4 有效地址公式与数组算例", "html": "2.4 有效地址公式与数组算例"}, {"id": "25-小端与数据声明", "level": 3, "title": "2.5 小端与数据声明", "html": "2.5 小端与数据声明"}, {"id": "3-常见整数指令阅读与书写", "level": 2, "title": "3. 常见整数指令：阅读与书写", "html": "3. 常见整数指令：阅读与书写"}, {"id": "31-数据传送符号扩展", "level": 3, "title": "3.1 数据传送、符号扩展", "html": "3.1 数据传送、符号扩展"}, {"id": "32-加减和一元算术", "level": 3, "title": "3.2 加减和一元算术", "html": "3.2 加减和一元算术"}, {"id": "33-mul-与-imul", "level": 3, "title": "3.3 MUL 与 IMUL", "html": "3.3 MUL 与 IMUL"}, {"id": "34-dividivcdq-与-cqo", "level": 3, "title": "3.4 DIV、IDIV、CDQ 与 CQO", "html": "3.4 DIV、IDIV、CDQ 与 CQO"}, {"id": "35-掩码位测试与移位", "level": 3, "title": "3.5 掩码、位测试与移位", "html": "3.5 掩码、位测试与移位"}, {"id": "36-常量编码与大立即数", "level": 3, "title": "3.6 常量编码与大立即数", "html": "3.6 常量编码与大立即数"}, {"id": "4-条件码分支与循环", "level": 2, "title": "4. 条件码、分支与循环", "html": "4. 条件码、分支与循环"}, {"id": "41-cmp-的顺序", "level": 3, "title": "4.1 CMP 的顺序", "html": "4.1 CMP 的顺序"}, {"id": "42-windows-x64-叶子函数max2", "level": 3, "title": "4.2 Windows x64 叶子函数：max2", "html": "4.2 Windows x64 叶子函数：max2"}, {"id": "43-setcc-与布尔结果", "level": 3, "title": "4.3 SETcc 与布尔结果", "html": "4.3 SETcc 与布尔结果"}, {"id": "44-计数循环与数组累加", "level": 3, "title": "4.4 计数循环与数组累加", "html": "4.4 计数循环与数组累加"}, {"id": "45-条件跳转的读题方法", "level": 3, "title": "4.5 条件跳转的读题方法", "html": "4.5 条件跳转的读题方法"}, {"id": "5-microsoft-x64-abiwindows-核心", "level": 2, "title": "5. Microsoft x64 ABI（Windows 核心）", "html": "5. Microsoft x64 ABI（Windows 核心）"}, {"id": "51-四个参数位置", "level": 3, "title": "5.1 四个参数位置", "html": "5.1 四个参数位置"}, {"id": "52-易失与非易失寄存器", "level": 3, "title": "5.2 易失与非易失寄存器", "html": "5.2 易失与非易失寄存器"}, {"id": "53-shadow-spacehome-space-影子空间", "level": 3, "title": "5.3 Shadow space（home space / 影子空间）", "html": "5.3 Shadow space（home space / 影子空间）"}, {"id": "54-16-字节对齐和-sub-rsp40", "level": 3, "title": "5.4 16 字节对齐和 sub rsp,40", "html": "5.4 16 字节对齐和 \u003ccode>sub rsp,40\u003c/code>"}, {"id": "55-windows-没有-sysv-红区", "level": 3, "title": "5.5 Windows 没有 SysV 红区", "html": "5.5 Windows 没有 SysV 红区"}, {"id": "56-五参数函数的完整示例", "level": 3, "title": "5.6 五参数函数的完整示例", "html": "5.6 五参数函数的完整示例"}, {"id": "57-混合浮点参数实际分配", "level": 3, "title": "5.7 混合浮点参数实际分配", "html": "5.7 混合浮点参数实际分配"}, {"id": "58-可变参数函数的不同规则", "level": 3, "title": "5.8 可变参数函数的不同规则", "html": "5.8 可变参数函数的不同规则"}, {"id": "6-masm-语法完整工程与调试", "level": 2, "title": "6. MASM 语法、完整工程与调试", "html": "6. MASM 语法、完整工程与调试"}, {"id": "61-masm-的文件组织", "level": 3, "title": "6.1 MASM 的文件组织", "html": "6.1 MASM 的文件组织"}, {"id": "62-从命令行构建-c-masm-工程", "level": 3, "title": "6.2 从命令行构建 C + MASM 工程", "html": "6.2 从命令行构建 C + MASM 工程"}, {"id": "63-在-visual-studio-工程中使用-masm", "level": 3, "title": "6.3 在 Visual Studio 工程中使用 MASM", "html": "6.3 在 Visual Studio 工程中使用 MASM"}, {"id": "64-非叶子函数和-windows-unwind重要", "level": 3, "title": "6.4 非叶子函数和 Windows unwind（重要）", "html": "6.4 非叶子函数和 Windows unwind（重要）"}, {"id": "65-调用另一个五参数函数栈参数的放置", "level": 3, "title": "6.5 调用另一个五参数函数：栈参数的放置", "html": "6.5 调用另一个五参数函数：栈参数的放置"}, {"id": "66-windows-apic-库和链接", "level": 3, "title": "6.6 Windows API、C 库和链接", "html": "6.6 Windows API、C 库和链接"}, {"id": "67-pecoff符号与反汇编", "level": 3, "title": "6.7 PE/COFF、符号与反汇编", "html": "6.7 PE/COFF、符号与反汇编"}, {"id": "7-nasm跨平台-intel-风格的实践", "level": 2, "title": "7. NASM：跨平台 Intel 风格的实践", "html": "7. NASM：跨平台 Intel 风格的实践"}, {"id": "71-基本语法", "level": 3, "title": "7.1 基本语法", "html": "7.1 基本语法"}, {"id": "72-linux-纯汇编输出字符串", "level": 3, "title": "7.2 Linux 纯汇编：输出字符串", "html": "7.2 Linux 纯汇编：输出字符串"}, {"id": "73-linux-sysv-abi-下的-nasm-函数", "level": 3, "title": "7.3 Linux SysV ABI 下的 NASM 函数", "html": "7.3 Linux SysV ABI 下的 NASM 函数"}, {"id": "74-windows-下使用-nasm-win64-对象", "level": 3, "title": "7.4 Windows 下使用 NASM Win64 对象", "html": "7.4 Windows 下使用 NASM Win64 对象"}, {"id": "75-常见方言对照", "level": 3, "title": "7.5 常见方言对照", "html": "7.5 常见方言对照"}, {"id": "8-gnu-assembler-的-intel-模式", "level": 2, "title": "8. GNU Assembler 的 Intel 模式", "html": "8. GNU Assembler 的 Intel 模式"}, {"id": "81-将-intel-风格写入-gas-文件", "level": 3, "title": "8.1 将 Intel 风格写入 GAS 文件", "html": "8.1 将 Intel 风格写入 GAS 文件"}, {"id": "82-c-生成-intel-风格的汇编", "level": 3, "title": "8.2 C 生成 Intel 风格的汇编", "html": "8.2 C 生成 Intel 风格的汇编"}, {"id": "83-从-32-位课程语法迁移到-64-位-intel", "level": 3, "title": "8.3 从 32 位课程语法迁移到 64 位 Intel", "html": "8.3 从 32 位课程语法迁移到 64 位 Intel"}, {"id": "9-浮点向量与-windows-abi", "level": 2, "title": "9. 浮点、向量与 Windows ABI", "html": "9. 浮点、向量与 Windows ABI"}, {"id": "91-标量浮点函数", "level": 3, "title": "9.1 标量浮点函数", "html": "9.1 标量浮点函数"}, {"id": "92-常见标量浮点指令", "level": 3, "title": "9.2 常见标量浮点指令", "html": "9.2 常见标量浮点指令"}, {"id": "93-向量加法四个-float", "level": 3, "title": "9.3 向量加法：四个 float", "html": "9.3 向量加法：四个 float"}, {"id": "94-avxavx2avx-512拓展", "level": 3, "title": "9.4 AVX/AVX2/AVX-512（拓展）", "html": "9.4 AVX/AVX2/AVX-512（拓展）"}, {"id": "10-机器码栈与常见优化形态", "level": 2, "title": "10. 机器码、栈与常见优化形态", "html": "10. 机器码、栈与常见优化形态"}, {"id": "101-机器码实例", "level": 3, "title": "10.1 机器码实例", "html": "10.1 机器码实例"}, {"id": "102-常量乘法和地址运算", "level": 3, "title": "10.2 常量乘法和地址运算", "html": "10.2 常量乘法和地址运算"}, {"id": "103-栈帧和局部变量的偏移", "level": 3, "title": "10.3 栈帧和局部变量的偏移", "html": "10.3 栈帧和局部变量的偏移"}, {"id": "104-优化器为什么没有保存每个变量", "level": 3, "title": "10.4 优化器为什么没有保存每个变量？", "html": "10.4 优化器为什么没有保存每个变量？"}, {"id": "105-函数指针和间接调用", "level": 3, "title": "10.5 函数指针和间接调用", "html": "10.5 函数指针和间接调用"}, {"id": "11-windows-和-linux-的调试方法", "level": 2, "title": "11. Windows 和 Linux 的调试方法", "html": "11. Windows 和 Linux 的调试方法"}, {"id": "111-visual-studio-调试窗口", "level": 3, "title": "11.1 Visual Studio 调试窗口", "html": "11.1 Visual Studio 调试窗口"}, {"id": "112-windbg-常用命令拓展", "level": 3, "title": "11.2 WinDbg 常用命令（拓展）", "html": "11.2 WinDbg 常用命令（拓展）"}, {"id": "113-linux-gdb-以-intel-格式显示", "level": 3, "title": "11.3 Linux GDB 以 Intel 格式显示", "html": "11.3 Linux GDB 以 Intel 格式显示"}, {"id": "114-常见错误排查", "level": 3, "title": "11.4 常见错误排查", "html": "11.4 常见错误排查"}, {"id": "12-跨平台-abi-对照与完整移植算例", "level": 2, "title": "12. 跨平台 ABI 对照与完整移植算例", "html": "12. 跨平台 ABI 对照与完整移植算例"}, {"id": "121-windows-x64-与-linux-sysv-amd64", "level": 3, "title": "12.1 Windows x64 与 Linux SysV AMD64", "html": "12.1 Windows x64 与 Linux SysV AMD64"}, {"id": "122-同一函数的三种形式", "level": 3, "title": "12.2 同一函数的三种形式", "html": "12.2 同一函数的三种形式"}, {"id": "123-不同系统的-c-结构体布局", "level": 3, "title": "12.3 不同系统的 C 结构体布局", "html": "12.3 不同系统的 C 结构体布局"}, {"id": "13-进阶专题系统与底层编程的边界", "level": 2, "title": "13. 进阶专题：系统与底层编程的边界", "html": "13. 进阶专题：系统与底层编程的边界"}, {"id": "131-原子操作与多线程", "level": 3, "title": "13.1 原子操作与多线程", "html": "13.1 原子操作与多线程"}, {"id": "132-特权指令cpu-特征与平台相关性", "level": 3, "title": "13.2 特权指令、CPU 特征与平台相关性", "html": "13.2 特权指令、CPU 特征与平台相关性"}, {"id": "133-调用约定与安全检查", "level": 3, "title": "13.3 调用约定与安全检查", "html": "13.3 调用约定与安全检查"}, {"id": "14-自测题与完整答案", "level": 2, "title": "14. 自测题与完整答案", "html": "14. 自测题与完整答案"}, {"id": "141-语法转换题", "level": 3, "title": "14.1 语法转换题", "html": "14.1 语法转换题"}, {"id": "142-比较宽度题", "level": 3, "title": "14.2 比较宽度题", "html": "14.2 比较宽度题"}, {"id": "143-第五参数偏移题", "level": 3, "title": "14.3 第五参数偏移题", "html": "14.3 第五参数偏移题"}, {"id": "144-参数类型分配题", "level": 3, "title": "14.4 参数类型分配题", "html": "14.4 参数类型分配题"}, {"id": "145-读取-64-位除法题", "level": 3, "title": "14.5 读取 64 位除法题", "html": "14.5 读取 64 位除法题"}, {"id": "146-实践函数返回两个-int-的余数", "level": 3, "title": "14.6 实践函数：返回两个 int 的余数", "html": "14.6 实践函数：返回两个 int 的余数"}, {"id": "147-函数调用检查题", "level": 3, "title": "14.7 函数调用检查题", "html": "14.7 函数调用检查题"}, {"id": "15-官方文档与继续学习", "level": 2, "title": "15. 官方文档与继续学习", "html": "15. 官方文档与继续学习"}]</script>
+</body></html>

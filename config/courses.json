@@ -134,6 +134,12 @@
     "discrete-math/14 关系的运算.md": {"output": "14-relation-operations.html", "title": "关系的运算（补充讲义）"},
     "physics/18 光的偏振.md": {"output": "18-polarization.html", "title": "光的偏振（§17-6）"},
     "computer-handbook/08 Linux命令与系统管理手册.md": {"output": "08-linux-commands.html", "title": "Linux 命令与系统管理手册", "description": "Bash、软件包、权限、服务、网络与故障诊断"},
-    "programming/C++ STL 上机考试速查大全.md": {"output": "cpp-stl-quick-reference.html", "title": "C++ STL 上机考试速查大全", "description": "容器、算法、迭代器和 C++ 常用语法速查"}
+    "programming/C++ STL 上机考试速查大全.md": {"output": "cpp-stl-quick-reference.html", "title": "C++ STL 上机考试速查大全", "description": "容器、算法、迭代器和 C++ 常用语法速查", "order": 10},
+    "computer-handbook/09 IA-32 AT&T汇编语言手册.md": {"output": "09-ia32-att-assembly.html", "title": "09 IA-32 AT&T 汇编语言手册", "description": "32 位 x86、AT&T 语法、System V ABI 与 GDB"},
+    "computer-handbook/10 x86-64 AT&T汇编语言手册.md": {"output": "10-x86-64-att-assembly.html", "title": "10 x86-64 AT&T 汇编语言手册", "description": "64 位寄存器、Linux System V ABI 与 ELF64"},
+    "computer-handbook/11 x86-64 Intel汇编语言手册.md": {"output": "11-x86-64-intel-assembly.html", "title": "11 x86-64 Intel 汇编语言手册", "description": "Intel 语法、Windows x64 ABI、MASM 与 NASM"},
+    "programming/IA-32 AT&T汇编语言手册.md": {"output": "ia32-att-assembly.html", "title": "IA-32 AT&T 汇编语言手册", "description": "32 位 x86、AT&T 语法、System V ABI 与 GDB", "order": 20},
+    "programming/x86-64 AT&T汇编语言手册.md": {"output": "x86-64-att-assembly.html", "title": "x86-64 AT&T 汇编语言手册", "description": "64 位寄存器、Linux System V ABI 与 ELF64", "order": 30},
+    "programming/x86-64 Intel汇编语言手册.md": {"output": "x86-64-intel-assembly.html", "title": "x86-64 Intel 汇编语言手册", "description": "Intel 语法、Windows x64 ABI、MASM 与 NASM", "order": 40}
   }
 }

@@ -43,6 +43,26 @@ linux_doc = BeautifulSoup(linux_page.read_text(encoding='utf8'), 'html.parser')
 index_links = linux_doc.select('article.reading-content a[href^="#"]')
 assert len(index_links) >= 21
 assert all(linux_doc.select_one('[id="' + link['href'][1:] + '"]') for link in index_links)
+for number, stem, output in (
+    ('09', 'IA-32 AT&T汇编语言手册', 'ia32-att-assembly'),
+    ('10', 'x86-64 AT&T汇编语言手册', 'x86-64-att-assembly'),
+    ('11', 'x86-64 Intel汇编语言手册', 'x86-64-intel-assembly'),
+):
+    handbook_source = (root / 'sources' / 'computer-handbook' / f'{number} {stem}.md').read_text(encoding='utf8')
+    programming_source = (root / 'sources' / 'programming' / f'{stem}.md').read_text(encoding='utf8')
+    assert programming_source == handbook_source.replace(f'# {number} ', '# ', 1)
+    for course, filename in (('computer-handbook', f'{number}-{output}.html'),
+                             ('programming', f'{output}.html')):
+        page = root / 'subjects' / course / filename
+        assert page in articles
+        document = BeautifulSoup(page.read_text(encoding='utf8'), 'html.parser')
+        title = document.select_one('h1.page-title').get_text(strip=True)
+        assert title.startswith(f'{number} ') == (course == 'computer-handbook')
+        links = document.select('article.reading-content a[href^="#"]')
+        assert len(links) >= 15
+        assert all(document.find(id=link['href'][1:]) for link in links)
+        overview = BeautifulSoup((page.parent / 'index.html').read_text(encoding='utf8'), 'html.parser')
+        assert overview.select_one(f'a[href="{filename}"]')
 programming_page = root / 'subjects' / 'programming' / 'cpp-stl-quick-reference.html'
 programming_doc = BeautifulSoup(programming_page.read_text(encoding='utf8'), 'html.parser')
 outline = programming_doc.select_one('article #全书目录').find_next_sibling('ul')

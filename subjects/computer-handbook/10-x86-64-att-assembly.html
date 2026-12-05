@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>10 x86-64 AT&amp;T 汇编语言手册 · 知栈</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('hkb:theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" type="image/png" href="../../assets/brand-logo.png">
+<link rel="icon" type="image/svg+xml" href="../../assets/brand-favicon.svg">
+<link rel="apple-touch-icon" href="../../assets/brand-logo.png">
+<link rel="stylesheet" href="../../assets/style.css?v=b3870d015c38">
+<script defer src="../../assets/search-data.js"></script>
+<script defer src="../../assets/app.js"></script>
+<script defer src="../../assets/code-copy.js"></script>
+</head>
+<body data-current="note">
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="返回知识库首页"><span class="brand-mark"><img src="../../assets/brand-logo.png" alt=""></span><span>知栈 <small>Knowledge Library</small></span></a>
+  <button class="top-search" id="openSearch" aria-label="搜索知识库"><span class="search-icon">⌕</span><span>搜索知识、公式与章节...</span><kbd>⌘ K</kbd></button>
+  <div class="toolbar">
+    <a class="icon-tool personal-home-link" href="https://andrewyuzhenyu.github.io/" aria-label="个人首页" title="个人首页"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-8h6v8"/></svg></a>
+    <button class="icon-tool panel-tool" id="navToggle" title="收起课程导航" aria-label="收起课程导航" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 9h1M5.5 13h1"/></svg></button>
+    <button class="icon-tool panel-tool" id="tocToggle" title="收起本页目录" aria-label="收起本页目录" aria-controls="tocSidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M17.5 9h1M17.5 13h1"/></svg></button>
+    <button class="plain-tool" id="openTypography" title="调整字体与行距" aria-label="阅读设置" aria-controls="typePanel" aria-expanded="false">Aa <span class="tool-arrow">⌄</span></button>
+    <button class="icon-tool focus-tool" id="focusToggle" title="进入全屏阅读" aria-label="进入全屏阅读" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span id="focusLabel">全屏</span></button>
+    <button class="icon-tool theme-toggle" id="themeToggle" type="button" title="切换为夜间阅读" aria-label="切换为夜间阅读"><span class="theme-icon" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.7A8.7 8.7 0 0 1 8.3 3.5a8.8 8.8 0 1 0 12.2 12.2Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span></button>
+  </div>
+</header>
+<div class="page-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-heading"><div class="side-caption">知识空间</div><button class="side-collapse" id="sidebarClose" type="button" aria-label="收起课程导航" hidden>收起 ‹</button></div>
+      <a class="nav-link nav-home" href="../../index.html"><span class="nav-icon">⌂</span> 总览</a>
+      <div class="side-caption second">我的课程</div>
+      <div class="nav-actions"><button id="navExpandAll" type="button">全部展开</button><button id="navCollapseAll" type="button">全部收起</button></div>
+      <details class="course-group" open><summary class="course-title"><span class="course-emoji">◉</span>大学物理<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/physics/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/physics/12-gas-theory.html"><span class="nav-dot"></span>第12章 气体动理论</a><a class="nav-sub nav-map" href="../../subjects/physics/12-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/12-lab.html"><span class="nav-dot"></span>交互函数实验室</a><a class="nav-sub" href="../../subjects/physics/13-thermodynamics.html"><span class="nav-dot"></span>第13章 热力学基础</a><a class="nav-sub nav-map" href="../../subjects/physics/13-thermodynamics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/14-oscillations.html"><span class="nav-dot"></span>第14章 振动</a><a class="nav-sub nav-map" href="../../subjects/physics/14-oscillations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/15-waves.html"><span class="nav-dot"></span>第15章 波动</a><a class="nav-sub nav-map" href="../../subjects/physics/15-waves-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/17-wave-optics.html"><span class="nav-dot"></span>第17章 波动光学</a><a class="nav-sub nav-map" href="../../subjects/physics/17-wave-optics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/physics/18-polarization.html"><span class="nav-dot"></span>光的偏振（§17-6）</a><a class="nav-sub nav-map" href="../../subjects/physics/18-polarization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">∫</span>微积分<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/calculus/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/calculus/calculus.html"><span class="nav-dot"></span>高等数学与微积分总笔记</a><a class="nav-sub nav-map" href="../../subjects/calculus/calculus-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▧</span>线性代数<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/linear-algebra/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/linear-algebra/linear-algebra.html"><span class="nav-dot"></span>线性代数与高等代数总笔记</a><a class="nav-sub nav-map" href="../../subjects/linear-algebra/linear-algebra-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◈</span>概率论<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/probability/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/probability/probability-statistics.html"><span class="nav-dot"></span>概率论与数理统计总笔记</a><a class="nav-sub nav-map" href="../../subjects/probability/probability-statistics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◇</span>离散数学<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/discrete-math/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/discrete-math/01-propositional-logic.html"><span class="nav-dot"></span>第1讲 命题逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/01-propositional-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/02-equivalence.html"><span class="nav-dot"></span>第2讲 逻辑等值式与完备集</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/02-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/03-normal-forms.html"><span class="nav-dot"></span>第3讲 范式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/03-normal-forms-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-inference.html"><span class="nav-dot"></span>第4讲 推理与有效性</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/05-natural-deduction.html"><span class="nav-dot"></span>第5讲 自然推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/05-natural-deduction-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/04-05-inference-review.html"><span class="nav-dot"></span>推理与自然推理综合复习</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/04-05-inference-review-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/06-first-order-logic.html"><span class="nav-dot"></span>一阶逻辑基础</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/06-first-order-logic-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/07-first-order-equivalence.html"><span class="nav-dot"></span>一阶逻辑等值式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/07-first-order-equivalence-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/08-predicate-inference.html"><span class="nav-dot"></span>谓词逻辑推理</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/08-predicate-inference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/09-sets.html"><span class="nav-dot"></span>集合的基本概念</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/09-sets-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/10-set-operations.html"><span class="nav-dot"></span>集合运算与计数</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/10-set-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/11-set-identities.html"><span class="nav-dot"></span>集合恒等式</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/11-set-identities-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/12-ordered-pairs-relations.html"><span class="nav-dot"></span>序偶与笛卡尔积、二元关系</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/12-ordered-pairs-relations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/13-relation-properties.html"><span class="nav-dot"></span>二元关系的运算与性质</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/13-relation-properties-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/discrete-math/14-relation-operations.html"><span class="nav-dot"></span>关系的运算（补充讲义）</a><a class="nav-sub nav-map" href="../../subjects/discrete-math/14-relation-operations-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">▦</span>数据结构<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/data-structures/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/data-structures/02-linear-lists.html"><span class="nav-dot"></span>第2章 线性表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/02-linear-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/03-stacks-queues.html"><span class="nav-dot"></span>第3章 栈和队列</a><a class="nav-sub nav-map" href="../../subjects/data-structures/03-stacks-queues-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/04-strings.html"><span class="nav-dot"></span>第4章 串</a><a class="nav-sub nav-map" href="../../subjects/data-structures/04-strings-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/05-arrays-generalized-lists.html"><span class="nav-dot"></span>第5章 数组和广义表</a><a class="nav-sub nav-map" href="../../subjects/data-structures/05-arrays-generalized-lists-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/06-trees.html"><span class="nav-dot"></span>第6章 树和二叉树</a><a class="nav-sub nav-map" href="../../subjects/data-structures/06-trees-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/07-graphs.html"><span class="nav-dot"></span>第7章 图</a><a class="nav-sub nav-map" href="../../subjects/data-structures/07-graphs-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/09-search.html"><span class="nav-dot"></span>第9章 查找</a><a class="nav-sub nav-map" href="../../subjects/data-structures/09-search-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/data-structures/10-sorting.html"><span class="nav-dot"></span>第10章 内部排序与外部排序</a><a class="nav-sub nav-map" href="../../subjects/data-structures/10-sorting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌨</span>编程知识<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/programming/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/programming/cpp-stl-quick-reference.html"><span class="nav-dot"></span>C++ STL 上机考试速查大全</a><a class="nav-sub nav-map" href="../../subjects/programming/cpp-stl-quick-reference-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/programming/ia32-att-assembly.html"><span class="nav-dot"></span>IA-32 AT&amp;T 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/programming/ia32-att-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/programming/x86-64-att-assembly.html"><span class="nav-dot"></span>x86-64 AT&amp;T 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/programming/x86-64-att-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/programming/x86-64-intel-assembly.html"><span class="nav-dot"></span>x86-64 Intel 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/programming/x86-64-intel-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌘</span>面向对象 C++<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/cpp-oop/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/cpp-oop/05-friends-organization.html"><span class="nav-dot"></span>第5讲 友元与程序组织</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/05-friends-organization-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/06-overloading-conversion.html"><span class="nav-dot"></span>第6讲 重载与类型转换</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/06-overloading-conversion-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/07-inheritance.html"><span class="nav-dot"></span>第7讲 继承与派生类</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/07-inheritance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/08-polymorphism.html"><span class="nav-dot"></span>第8讲 多态性与虚函数</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/08-polymorphism-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/09-templates.html"><span class="nav-dot"></span>第9讲 模板与类属机制</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/09-templates-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/10-libraries-modules.html"><span class="nav-dot"></span>第10讲 库与模块开发基础</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/10-libraries-modules-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/cpp-oop/11-stl.html"><span class="nav-dot"></span>第11讲 泛型算法与标准容器</a><a class="nav-sub nav-map" href="../../subjects/cpp-oop/11-stl-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">⌨</span>计算机命令与快捷键手册<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/computer-handbook/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/computer-handbook/01-Git与GitHub操作手册.html"><span class="nav-dot"></span>01 Git与GitHub操作手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/01-Git与GitHub操作手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册.html"><span class="nav-dot"></span>02 Windows CMD与系统命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/02-Windows-CMD与系统命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册.html"><span class="nav-dot"></span>03 macOS终端与zsh命令手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/03-macOS终端与zsh命令手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册.html"><span class="nav-dot"></span>04 macOS系统与应用快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/04-macOS系统与应用快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册.html"><span class="nav-dot"></span>05 iPadOS外接键盘与效率手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/05-iPadOS外接键盘与效率手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册.html"><span class="nav-dot"></span>06 Microsoft365跨平台快捷键手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/06-Microsoft365跨平台快捷键手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册.html"><span class="nav-dot"></span>07 编程命名规范与项目命名手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/07-编程命名规范与项目命名手册-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/08-linux-commands.html"><span class="nav-dot"></span>Linux 命令与系统管理手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/08-linux-commands-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/09-ia32-att-assembly.html"><span class="nav-dot"></span>09 IA-32 AT&amp;T 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/09-ia32-att-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub active" href="../../subjects/computer-handbook/10-x86-64-att-assembly.html"><span class="nav-dot"></span>10 x86-64 AT&amp;T 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/10-x86-64-att-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/computer-handbook/11-x86-64-intel-assembly.html"><span class="nav-dot"></span>11 x86-64 Intel 汇编语言手册</a><a class="nav-sub nav-map" href="../../subjects/computer-handbook/11-x86-64-intel-assembly-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+<details class="course-group" open><summary class="course-title"><span class="course-emoji">◎</span>社会科学 · 认知拓展<span class="course-expand">⌄</span></summary><div class="course-children"><a class="nav-sub nav-overview" href="../../subjects/social-sciences/index.html"><span class="nav-dot"></span>课程总览</a><a class="nav-sub" href="../../subjects/social-sciences/01-world-law.html"><span class="nav-dot"></span>世界法学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/01-world-law-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/02-political-science.html"><span class="nav-dot"></span>政治学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/02-political-science-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/03-economics.html"><span class="nav-dot"></span>经济学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/03-economics-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/04-finance.html"><span class="nav-dot"></span>金融学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/04-finance-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/05-investing.html"><span class="nav-dot"></span>股票投资与证券交易</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/05-investing-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/06-accounting.html"><span class="nav-dot"></span>会计学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/06-accounting-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/07-management.html"><span class="nav-dot"></span>管理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/07-management-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a><a class="nav-sub" href="../../subjects/social-sciences/08-psychology.html"><span class="nav-dot"></span>心理学知识体系</a><a class="nav-sub nav-map" href="../../subjects/social-sciences/08-psychology-mindmap.html"><span class="nav-dot"></span>↳ 思维导图</a></div></details>
+    </div>
+  </aside>
+  <main class="page-main article-surface" id="mainContent">
+    <div class="reading-head"><div class="eyebrow">计算机命令与快捷键手册 · 完整讲义</div><h1 class="page-title">10 x86-64 AT&amp;T 汇编语言手册</h1><p class="page-deck">64 位寄存器、Linux System V ABI 与 ELF64</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/computer-handbook/10 x86-64 AT&amp;T汇编语言手册.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="10-x86-64-att-assembly-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="10-x86-64amd64att-汇编语言手册"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>10 x86-64（AMD64）AT&amp;T 汇编语言手册</h1>
+<aside class="callout callout-abstract" data-callout="abstract"><div class="callout-title" data-icon="≡">使用范围</div><div class="callout-content">
+
+<p>面向 64 位 Linux、GCC/GAS/GDB、System V AMD64 ABI 下的程序设计与机器级分析。本文独立介绍常用指令与实际程序，但不会机械复述第 09 册的全部 32 位知识。重点是 64 位寄存器规则、寄存器传参、指针与数据布局、RIP 相对寻址、浮点与 SIMD、现代编译输出和 ELF64。</p>
+<p>课程《程序的转换与机器级表示》将 x86-64 作为 IA-32 的扩展。这里以该课程的平台为出发点，补充现代 64 位 Linux 实践。Windows x64 ABI 另见第 11 册，不能直接混用。</p>
+</div></aside>
+<h2 id="章节索引"><span aria-hidden="true" class="anchor-alias" id="sec-02"></span>章节索引</h2>
+<ul>
+<li><a href="#0-实验环境与第一个程序">0. 实验环境与第一个程序</a></li>
+<li><a href="#1-x86-64-架构和寄存器组织">1. x86-64 架构和寄存器组织</a></li>
+<li><a href="#2-att-语法与寻址的-64-位变化">2. AT&amp;T 语法与寻址的 64 位变化</a></li>
+<li><a href="#3-数据传送与整数转换">3. 数据传送与整数转换</a></li>
+<li><a href="#4-整数运算标志与位操作">4. 整数运算、标志与位操作</a></li>
+<li><a href="#5-控制转移与机器级表达式">5. 控制转移与机器级表达式</a></li>
+<li><a href="#6-system-v-amd64-abi函数调用核心">6. System V AMD64 ABI：函数调用核心</a></li>
+<li><a href="#7-c-对象布局数组与结构体">7. C 对象布局、数组与结构体</a></li>
+<li><a href="#8-浮点数sse-与向量计算">8. 浮点数、SSE 与向量计算</a></li>
+<li><a href="#9-linux-x86-64-系统调用与-c-库">9. Linux x86-64 系统调用与 C 库</a></li>
+<li><a href="#10-elf64位置无关代码栈展开与编译器输出">10. ELF64、位置无关代码、栈展开与编译器输出</a></li>
+<li><a href="#11-gdb-与反汇编实操">11. GDB 与反汇编实操</a></li>
+<li><a href="#12-进阶专题现代-x86-64-编程原理">12. 进阶专题：现代 x86-64 编程原理</a></li>
+<li><a href="#13-实践题从汇编理解程序">13. 实践题：从汇编理解程序</a></li>
+<li><a href="#14-官方资料">14. 官方资料</a></li>
+</ul>
+<hr/>
+<h2 id="0-实验环境与第一个程序"><span aria-hidden="true" class="anchor-alias" id="sec-03"></span>0. 实验环境与第一个程序</h2>
+<h3 id="01-确认机器架构"><span aria-hidden="true" class="anchor-alias" id="sec-04"></span>0.1 确认机器架构</h3>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">uname -m                         <span class="tok-comment"># x86_64 表示 x86-64 内核架构</span>
+getconf LONG_BIT                 <span class="tok-comment"># 常见 64 位用户空间显示 64</span>
+sudo apt update                  <span class="tok-comment"># 更新索引</span>
+sudo apt install build-essential binutils gdb
+</code></pre></div>
+<p>在 Linux x86-64 上，GCC 通常默认生成 ELF64 文件。对于 ARM64 主机，需要真正的 x86-64 交叉编译器以及模拟或远程 x86-64 环境。macOS 的 Mach-O 和 Linux 的 ELF 使用不同二进制格式，即使 CPU 同为 x86-64 也不能直接链接。</p>
+<h3 id="02-使用系统调用的完整例子"><span aria-hidden="true" class="anchor-alias" id="sec-05"></span>0.2 使用系统调用的完整例子</h3>
+<p>保存为 <code>hello64.s</code>，在 x86-64 Linux 上运行。消息用 ASCII 避免初学阶段将字符数误当成字节数。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.section .rodata
+message:
+    .ascii "Hello, x86-64!\n"      # 不自动追加 NUL
+.set message_len, .-message       # 汇编时计算实际字节长度
+
+.section .text
+.globl _start
+_start:
+    movl $1, %eax                # Linux x86-64 write 系统调用号
+    movl $1, %edi                # 标准输出文件描述符
+    leaq message(%rip), %rsi     # 消息地址
+    movl $message_len, %edx      # 消息字节长度
+    syscall                      # 请求内核写出数据
+    movl $60, %eax               # exit 系统调用号
+    xorl %edi, %edi              # 状态 0
+    syscall
+.section .note.GNU-stack,"",@progbits
+</code></pre></div>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">as --<span class="tok-number">64</span> -g hello64.s -o hello64.o
+ld -m elf_x86_64 hello64.o -o hello64
+./hello64
+file hello64
+</code></pre></div>
+<p>输出 <code>Hello, x86-64!</code>。这个教学程序不处理短写或出错，生产代码应检查 write 的返回值。Linux x86-64 的系统调用与 Linux i386 的 <code>int $0x80</code> 参数规则不同，也不是 Microsoft x64 ABI。</p>
+<h3 id="03-c-到汇编"><span aria-hidden="true" class="anchor-alias" id="sec-06"></span>0.3 C 到汇编</h3>
+<div class="code-panel" data-language="c"><div class="code-panel-toolbar"><span class="code-panel-language">C</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-c">long twice(long x)
+{
+    return x * 2; // 假设有符号结果可表示
+}
+</code></pre></div>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">gcc -m64 -O0 -S -masm<span class="tok-operator">=</span>att twice.c -o twice_O0.s
+gcc -m64 -O2 -S -masm<span class="tok-operator">=</span>att twice.c -o twice_O2.s
+</code></pre></div>
+<p>-O2 下可能看到 <code>leaq (%rdi,%rdi), %rax; ret</code>。在 Linux AMD64 LP64 模型中 long 为 64 位，首个整数类参数在 RDI，返回值在 RAX。编译器具体选择 ADD 或 LEA 不固定。</p>
+<h2 id="1-x86-64-架构和寄存器组织"><span aria-hidden="true" class="anchor-alias" id="sec-07"></span>1. x86-64 架构和寄存器组织</h2>
+<h3 id="11-通用寄存器扩展"><span aria-hidden="true" class="anchor-alias" id="sec-08"></span>1.1 通用寄存器扩展</h3>
+<p>64 位模式拥有 16 个通用整数寄存器。前 8 个是历史寄存器的扩展，后 8 个是新增寄存器。</p>
+<table>
+<thead>
+<tr>
+<th>64 位</th>
+<th>32 位</th>
+<th>16 位</th>
+<th>8 位低部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAX</td>
+<td>EAX</td>
+<td>AX</td>
+<td>AL</td>
+</tr>
+<tr>
+<td>RBX</td>
+<td>EBX</td>
+<td>BX</td>
+<td>BL</td>
+</tr>
+<tr>
+<td>RCX</td>
+<td>ECX</td>
+<td>CX</td>
+<td>CL</td>
+</tr>
+<tr>
+<td>RDX</td>
+<td>EDX</td>
+<td>DX</td>
+<td>DL</td>
+</tr>
+<tr>
+<td>RSI</td>
+<td>ESI</td>
+<td>SI</td>
+<td>SIL</td>
+</tr>
+<tr>
+<td>RDI</td>
+<td>EDI</td>
+<td>DI</td>
+<td>DIL</td>
+</tr>
+<tr>
+<td>RBP</td>
+<td>EBP</td>
+<td>BP</td>
+<td>BPL</td>
+</tr>
+<tr>
+<td>RSP</td>
+<td>ESP</td>
+<td>SP</td>
+<td>SPL</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>R8D</td>
+<td>R8W</td>
+<td>R8B</td>
+</tr>
+<tr>
+<td>R9</td>
+<td>R9D</td>
+<td>R9W</td>
+<td>R9B</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>R10D</td>
+<td>R10W</td>
+<td>R10B</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>R11D</td>
+<td>R11W</td>
+<td>R11B</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>R12D</td>
+<td>R12W</td>
+<td>R12B</td>
+</tr>
+<tr>
+<td>R13</td>
+<td>R13D</td>
+<td>R13W</td>
+<td>R13B</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>R14D</td>
+<td>R14W</td>
+<td>R14B</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>R15D</td>
+<td>R15W</td>
+<td>R15B</td>
+</tr>
+</tbody>
+</table>
+<p>RIP 是指令指针，RFLAGS 为标志寄存器。旧的 AH/BH/CH/DH 仍存在，但不能与要求 REX 前缀的寄存器/指令编码混用。例如 <code>movb %ah,%r8b</code> 不能编码。普通编程建议避免高 8 位寄存器与新增寄存器混杂。</p>
+<h3 id="12-写-32-位寄存器的清零规则"><span aria-hidden="true" class="anchor-alias" id="sec-09"></span>1.2 写 32 位寄存器的清零规则</h3>
+<p>这是从 IA-32 转入 x86-64 最重要的细节之一：写入通用寄存器的 32 位子寄存器，会自动将对应 64 位寄存器的高 32 位清零；写 8 位或 16 位子寄存器则保留未覆盖位。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movabsq $0x1122334455667788, %rax  # 完整的 64 位立即数
+movw $0xAAAA, %ax                 # RAX = 112233445566AAAAh
+movb $0xBB, %al                   # RAX = 112233445566AABBh
+movl $0xCCCCDDDD, %eax            # RAX = 00000000CCCCDDDDh
+</code></pre></div>
+<p><code>xorl %eax,%eax</code> 因此能清零整个 RAX。注意清零是寄存器写入语义，不是说写入内存 4 字节也会清空后面 4 字节。</p>
+<h3 id="13-64-位地址并不代表任意-64-位数都可用作地址"><span aria-hidden="true" class="anchor-alias" id="sec-10"></span>1.3 64 位地址并不代表任意 64 位数都可用作地址</h3>
+<p>指针大小为 8 字节，但是实际虚拟地址通常受处理器支持的线性地址宽度（如 48/57 位规范地址）及操作系统地址空间布局限制。非规范地址不能正常解引用。物理地址宽度与虚拟地址宽度也不相等。</p>
+<h3 id="14-linux-lp64-与-windows-llp64-的区别"><span aria-hidden="true" class="anchor-alias" id="sec-11"></span>1.4 Linux LP64 与 Windows LLP64 的区别</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th style="text-align:right">Linux AMD64 LP64</th>
+<th style="text-align:right">Windows x64 LLP64</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>char</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>short</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>int</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>long</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>long long</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>指针、size_t</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>float</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>double</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+</tr>
+</tbody>
+</table>
+<p>表中大小以字节计，针对常见 ABI。GCC Linux AMD64 的 long double 通常占 16 字节（其中有效 x87 扩展格式一般为 80 位）；MSVC Windows 的 long double 通常等同 double。跨平台二进制记录应采用明确的宽度，如 <code>int32_t</code>、<code>int64_t</code>，而非假定 long 永远 64 位。</p>
+<h2 id="2-att-语法与寻址的-64-位变化"><span aria-hidden="true" class="anchor-alias" id="sec-12"></span>2. AT&amp;T 语法与寻址的 64 位变化</h2>
+<h3 id="21-操作数长度"><span aria-hidden="true" class="anchor-alias" id="sec-13"></span>2.1 操作数长度</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movb $1, %al        # 8 位
+movw $2, %ax        # 16 位
+movl $3, %eax       # 32 位，RAX 高半清零
+movq $4, %rax       # 64 位
+</code></pre></div>
+<p>双操作数仍一般为源、目的。寄存器以 <code>%</code> 开头，立即数以 <code>$</code> 开头。64 位整数操作使用 <code>q</code> 后缀；<code>l</code> 仍然是 32 位，不会因为进入 64 位模式就变成 64 位。</p>
+<h3 id="22-64-位立即数的编码限制"><span aria-hidden="true" class="anchor-alias" id="sec-14"></span>2.2 64 位立即数的编码限制</h3>
+<p>许多 64 位整数指令只接受能够由有符号 32 位立即数扩展得到的常量。<code>movabsq</code> 可把完整的 64 位立即数装入 64 位寄存器，但不能把任意 64 位立即数直接用于所有算术指令或写入内存。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movabsq $0x123456789abcdef0, %rax
+movq %rax, (%rdi)                 # 将完整 64 位值写入有效内存
+movabsq $0x100000000, %rcx
+addq %rcx, %rax                   # 先装寄存器，再加大常量
+</code></pre></div>
+<p>如果写 <code>addq $0x100000000,%rax</code>，汇编器可能报立即数范围错误。原因是不存在这种任意 64 位立即数 ADD 编码，而非 GCC 的数据类型问题。</p>
+<h3 id="23-64-位基址变址与位移"><span aria-hidden="true" class="anchor-alias" id="sec-15"></span>2.3 64 位基址、变址与位移</h3>
+<p>一般格式仍是 <code>disp(base,index,scale)</code>，其中普通 64 位地址计算使用 RAX/RBX 等 64 位地址寄存器。比例因子为 1、2、4、8。</p>
+<p>设 RDI 指向 long 数组（Linux LP64，元素 8 字节），RSI 为合法非负下标：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movq (%rdi,%rsi,8), %rax    # a[i]
+leaq (%rdi,%rsi,8), %rax    # &amp;a[i]，不访问内存
+</code></pre></div>
+<p>若函数形参是 32 位 int i，并允许负下标（合法的基址内相对位置），先 <code>movslq %esi,%rsi</code> 才能保留有符号值。把 32 位负数当成自动零扩展的 64 位地址偏移会得到完全不同的地址。</p>
+<h3 id="24-rip-相对寻址"><span aria-hidden="true" class="anchor-alias" id="sec-16"></span>2.4 RIP 相对寻址</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">leaq message(%rip), %rdi      # 取得全局/静态符号的地址
+movl counter(%rip), %eax      # 读取 counter 的 4 字节值
+</code></pre></div>
+<p>RIP 相对地址以当前指令结束后的下一条指令地址为基准，加上有符号 32 位位移得到有效地址。链接器根据符号位置填充位移。这使局部符号访问在整体加载地址移动后仍可有效。</p>
+<aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">RIP 相对不等于万能寻址</div><div class="callout-content">
+
+<p>普通 RIP 相对内存编码不能再同时附加通用索引寄存器。例如要访问静态数组的第 i 项，先 <code>leaq array(%rip),%rdx</code>，再 <code>movl (%rdx,%rsi,4),%eax</code>。外部动态链接符号可能还需 GOT 间接寻址。</p>
+</div></aside>
+<h3 id="25-rexmodrmsib拓展"><span aria-hidden="true" class="anchor-alias" id="sec-17"></span>2.5 REX、ModR/M、SIB（拓展）</h3>
+<p>REX 前缀的 W 位可选择 64 位操作数，R/X/B 扩展寄存器编码。以机器字节 <code>48 89 f8</code> 为例：48h 的 REX.W=1，89h 为寄存器到 r/m 的 MOV，F8h 表明寄存器直寻址；反汇编为 <code>movq %rdi,%rax</code>（Intel 为 <code>mov rax,rdi</code>）。</p>
+<p><code>89 f8</code> 则为 <code>movl %edi,%eax</code>。两者在某些数值下结果相同，但在输入高 32 位非零时不同。指令编码取决于操作数，不是给每条汇编行机械增加 <code>48</code>。</p>
+<h2 id="3-数据传送与整数转换"><span aria-hidden="true" class="anchor-alias" id="sec-18"></span>3. 数据传送与整数转换</h2>
+<h3 id="31-mov-与-lea"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>3.1 MOV 与 LEA</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movq %rdi, %rax       # 复制寄存器中的 64 位值
+movq (%rdi), %rax     # 读取指针指向的 8 字节内存
+leaq 16(%rdi), %rax   # 仅计算地址 RDI+16
+</code></pre></div>
+<p>MOV 与 LEA 均不修改普通算术标志。内存地址必须合法，LEA 本身不解引用，不会因计算出的地址未映射而执行内存读取。</p>
+<h3 id="32-有符号扩展与零扩展"><span aria-hidden="true" class="anchor-alias" id="sec-20"></span>3.2 有符号扩展与零扩展</h3>
+<table>
+<thead>
+<tr>
+<th>目标</th>
+<th>有符号扩展</th>
+<th>零扩展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8→16</td>
+<td><code>movsbw %al,%dx</code></td>
+<td><code>movzbw %al,%dx</code></td>
+</tr>
+<tr>
+<td>8→32</td>
+<td><code>movsbl %al,%edx</code></td>
+<td><code>movzbl %al,%edx</code></td>
+</tr>
+<tr>
+<td>8→64</td>
+<td><code>movsbq %al,%rdx</code></td>
+<td><code>movzbq %al,%rdx</code></td>
+</tr>
+<tr>
+<td>16→32</td>
+<td><code>movswl %ax,%edx</code></td>
+<td><code>movzwl %ax,%edx</code></td>
+</tr>
+<tr>
+<td>16→64</td>
+<td><code>movswq %ax,%rdx</code></td>
+<td><code>movzwq %ax,%rdx</code></td>
+</tr>
+<tr>
+<td>32→64</td>
+<td><code>movslq %eax,%rdx</code></td>
+<td><code>movl %eax,%edx</code>（自动清高位）</td>
+</tr>
+</tbody>
+</table>
+<p><code>movslq</code> 在 Intel 语法称 MOVSXD。不存在必须使用的 <code>movzlq</code> 普通扩展指令，因为写 EDX 已经完成 32→64 位零扩展。</p>
+<p>例：ESI=0xFFFFFFFE。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movslq %esi, %rdx     # RDX = FFFFFFFFFFFFFFFEh，即 -2
+movl %esi, %ecx       # RCX = 00000000FFFFFFFEh，即 4294967294
+</code></pre></div>
+<h3 id="33-隐含符号扩展指令"><span aria-hidden="true" class="anchor-alias" id="sec-21"></span>3.3 隐含符号扩展指令</h3>
+<p><code>cltq</code> 将 EAX 的符号扩展到 RAX（Intel CDQE）；<code>cqto</code> 将 RAX 的符号扩展到 RDX:RAX（Intel CQO）。<code>cltd</code> 仍是 32 位 EAX→EDX:EAX（Intel CDQ）。这些指令的操作数是隐含的，不可写成任意寄存器版本。</p>
+<h2 id="4-整数运算标志与位操作"><span aria-hidden="true" class="anchor-alias" id="sec-22"></span>4. 整数运算、标志与位操作</h2>
+<h3 id="41-addsubadcsbb"><span aria-hidden="true" class="anchor-alias" id="sec-23"></span>4.1 ADD/SUB/ADC/SBB</h3>
+<p>64 位基本运算的语义与 IA-32 相同，但操作数宽度影响结果和条件标志。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movq $20, %rax
+addq $22, %rax        # RAX = 42
+subq $2, %rax         # RAX = 40
+</code></pre></div>
+<p>多字加法可用 RDX:RAX 表示 128 位值，低 64 位 ADDQ、高 64 位 ADCQ；用于大整数或编译器生成的 <code>__int128</code> 实现。若只是想求 32 位 C int 的加法，通常用 ADDL 而不是 ADDQ。64 位模式下，32 位加法的 CF/OF 是基于 32 位结果计算的。</p>
+<h3 id="42-乘法的三种形式"><span aria-hidden="true" class="anchor-alias" id="sec-24"></span>4.2 乘法的三种形式</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">imulq %rsi, %rax       # RAX = RAX*RSI 的低 64 位
+imulq $12, %rdi, %rax  # RAX = 12*RDI 的低 64 位
+mulq %rcx             # 无符号：RDX:RAX = RAX*RCX 的完整 128 位乘积
+</code></pre></div>
+<p><code>imulq %rcx</code> 的单操作数形式产生完整有符号 128 位结果。双、三操作数 IMUL 的低位位模式对同宽度有符号/无符号乘法相同，但溢出标志的语义是有符号的，不能直接当作无符号溢出判据。</p>
+<h3 id="43-64-位除法与余数"><span aria-hidden="true" class="anchor-alias" id="sec-25"></span>4.3 64 位除法与余数</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movq $-29, %rax
+cqto                 # RDX:RAX = 符号扩展后的 -29
+movq $6, %rcx
+idivq %rcx           # 商 RAX=-4，余数 RDX=-5
+</code></pre></div>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movq $29, %rax
+xorl %edx, %edx       # 清零整个 RDX
+movq $6, %rcx
+divq %rcx            # 商 4，余数 5
+</code></pre></div>
+<p>除法的被除数由两部分组合，不是只读 RAX。除零、商溢出都会产生异常。除法指令后不要根据未定义的算术标志判断结果。</p>
+<h3 id="44-位运算与移位"><span aria-hidden="true" class="anchor-alias" id="sec-26"></span>4.4 位运算与移位</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">andq $15, %rax       # 保留最低 4 位
+orq $16, %rax        # 设置第 4 位
+xorq $16, %rax       # 翻转第 4 位
+notq %rax            # 逐位取反
+shlq $3, %rax        # 左移 3 位
+shrq $1, %rax        # 逻辑右移
+sarq $1, %rax        # 算术右移
+</code></pre></div>
+<p>普通 64 位移位的计数按低 6 位掩码处理；32 位操作数的计数仍按低 5 位。C 的移位语义不能照搬这种硬件屏蔽规则。符号右移与有符号整数除法的舍入差异仍存在。</p>
+<p><code>shldq</code>/<code>shrdq</code> 可从另一个寄存器补入移位所需的位，例如多字整数跨寄存器的移动。它们不是逻辑移位的同义助记符。AVX/BMI 等扩展提供更多操作，需检查功能支持。</p>
+<h3 id="45-条件码速查"><span aria-hidden="true" class="anchor-alias" id="sec-27"></span>4.5 条件码速查</h3>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>作用与条件码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmpq %rsi,%rdi</code></td>
+<td>计算 RDI-RSI 的标志，不保存差</td>
+</tr>
+<tr>
+<td><code>testq %rax,%rax</code></td>
+<td>检查 RAX 是否零及其符号，不保存与结果</td>
+</tr>
+<tr>
+<td><code>addq</code>/<code>subq</code></td>
+<td>按 64 位结果更新 CF、OF、SF、ZF 等</td>
+</tr>
+<tr>
+<td><code>incq</code>/<code>decq</code></td>
+<td>不改变 CF</td>
+</tr>
+<tr>
+<td><code>andq</code>/<code>orq</code>/<code>xorq</code></td>
+<td>清 CF、OF，更新 SF/ZF/PF 等</td>
+</tr>
+<tr>
+<td><code>movq</code>/<code>leaq</code></td>
+<td>不修改算术条件码</td>
+</tr>
+<tr>
+<td><code>imulq</code></td>
+<td>CF、OF 有意义；其他算术标志不可随意依赖</td>
+</tr>
+<tr>
+<td><code>divq</code>/<code>idivq</code></td>
+<td>常用算术标志未定义</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-控制转移与机器级表达式"><span aria-hidden="true" class="anchor-alias" id="sec-28"></span>5. 控制转移与机器级表达式</h2>
+<h3 id="51-比较与跳转"><span aria-hidden="true" class="anchor-alias" id="sec-29"></span>5.1 比较与跳转</h3>
+<p>对于 <code>cmpq %rsi,%rdi</code>：</p>
+<table>
+<thead>
+<tr>
+<th>关系</th>
+<th>有符号</th>
+<th>无符号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>==</td>
+<td>je</td>
+<td>je</td>
+</tr>
+<tr>
+<td>!=</td>
+<td>jne</td>
+<td>jne</td>
+</tr>
+<tr>
+<td>&gt;</td>
+<td>jg</td>
+<td>ja</td>
+</tr>
+<tr>
+<td>&gt;=</td>
+<td>jge</td>
+<td>jae</td>
+</tr>
+<tr>
+<td>&lt;</td>
+<td>jl</td>
+<td>jb</td>
+</tr>
+<tr>
+<td>&lt;=</td>
+<td>jle</td>
+<td>jbe</td>
+</tr>
+</tbody>
+</table>
+<p><code>jg</code> 条件为 ZF=0 且 SF=OF；<code>ja</code> 条件为 CF=0 且 ZF=0。这里比较的是 64 位值。若 C 参数为 int，就应使用 <code>cmpl %esi,%edi</code>，避免假定寄存器高位包含合法符号扩展。</p>
+<h3 id="52-例无分支最大值与-setcc"><span aria-hidden="true" class="anchor-alias" id="sec-30"></span>5.2 例：无分支最大值与 SETcc</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm"># long max64(long a,long b)，a 在 RDI，b 在 RSI
+movq %rdi, %rax
+cmpq %rsi, %rax
+cmovl %rsi, %rax        # a&lt;b 时改成 b
+ret
+</code></pre></div>
+<p>这里的 CMOVL 中 <code>l</code> 是 less 条件后缀，不代表 32 位操作数；操作数 RAX、RSI 表明是 64 位。若显式写大小，GAS 可使用 <code>cmovlq</code>。与 <code>movl</code> 的 <code>l</code> 为 long（32 位）后缀是不同语法角色。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm"># int less64(long a,long b)
+cmpq %rsi, %rdi
+setl %al
+movzbl %al, %eax
+ret
+</code></pre></div>
+<p>条件码决定 AL 的布尔值，MOVZBL 使 EAX 成为规范的 0 或 1。SETcc 不改变其他字节。</p>
+<h3 id="53-循环求数组和"><span aria-hidden="true" class="anchor-alias" id="sec-31"></span>5.3 循环：求数组和</h3>
+<p>保存为 <code>sum64.s</code>，函数签名为 <code>long sum64(const long *a, unsigned long n);</code>，假定求和过程无有符号溢出。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.text
+.globl sum64
+.type sum64, @function
+sum64:
+    xorl %eax, %eax          # sum=0
+    testq %rsi, %rsi         # n=0 时直接返回
+    jz .Lend
+.Lloop:
+    addq (%rdi), %rax        # 累加当前 long
+    addq $8, %rdi            # 指针前进 8 字节
+    decq %rsi                # 剩余元素减少 1
+    jnz .Lloop
+.Lend:
+    ret
+.size sum64, .-sum64
+.section .note.GNU-stack,"",@progbits
+</code></pre></div>
+<p>该函数只修改调用者保存寄存器 RAX、RDI、RSI，且不建立栈帧。n=0 时可不读取 a。使用 <code>{2,-3,10,8}</code> 得 17。下标、元素宽度与指针类型必须保持一致。</p>
+<h3 id="54-c-优化形态辨析"><span aria-hidden="true" class="anchor-alias" id="sec-32"></span>5.4 C 优化形态辨析</h3>
+<p>对于 <code>if (x&gt;0) return x; return 0;</code>，编译器可能使用 CMP/TEST、CMOV 或分支。常量乘法可能用 LEA/ADD/SHL；固定整数除法可能用乘法、高位提取和修正实现。不能凭出现某条乘法就直接认定源程序有乘号。</p>
+<p>遇到 <code>switch</code> 跳转表时，64 位 PIE 常存放相对偏移而不是完整绝对地址：先读出有符号 32 位表项，扩展为 64 位，再加上表基址并跳转。这个布局取决于编译器和代码模型，不应假定所有 switch 都有跳转表。</p>
+<h2 id="6-system-v-amd64-abi函数调用核心"><span aria-hidden="true" class="anchor-alias" id="sec-33"></span>6. System V AMD64 ABI：函数调用核心</h2>
+<h3 id="61-普通整数与指针参数"><span aria-hidden="true" class="anchor-alias" id="sec-34"></span>6.1 普通整数与指针参数</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">参数序号（整数类）</th>
+<th>寄存器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>RDI</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>RSI</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td>RDX</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>RCX</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>R8</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>R9</td>
+</tr>
+<tr>
+<td style="text-align:right">后续</td>
+<td>按 ABI 的栈参数布局</td>
+</tr>
+</tbody>
+</table>
+<p>小于 64 位的整型应按实际宽度读取，如 int 形参通常读 EDI/ESI。浮点、聚合类型有各自分类规则，不能把所有参数简单编号后都塞进这六个寄存器。</p>
+<p>常见整数返回在 RAX，两个 INTEGER 类八字节的某些返回值可使用 RAX/RDX；float/double 通常在 XMM0，复杂聚合返回需按 ABI 分类或由调用者提供隐藏返回地址。</p>
+<h3 id="62-寄存器保存规则"><span aria-hidden="true" class="anchor-alias" id="sec-35"></span>6.2 寄存器保存规则</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>通用寄存器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调用者保存（volatile）</td>
+<td>RAX、RCX、RDX、RSI、RDI、R8—R11</td>
+</tr>
+<tr>
+<td>被调用者保存（nonvolatile）</td>
+<td>RBX、RBP、R12—R15、RSP</td>
+</tr>
+</tbody>
+</table>
+<p>常规 XMM 寄存器在 SysV AMD64 下由调用者保存；RFLAGS 中的 DF 需在函数入口/返回时为清零状态。处理浮点控制状态、扩展向量/特殊 ABI 时，应另查规定。不要用 Windows 的 RSI/RDI 保存规则套到这里。</p>
+<h3 id="63-函数入口的栈对齐"><span aria-hidden="true" class="anchor-alias" id="sec-36"></span>6.3 函数入口的栈对齐</h3>
+<p>对于普通调用，调用者在执行 <code>call</code> 前使 RSP 16 字节对齐。CALL 压入 8 字节返回地址，所以被调用者入口处 <code>RSP % 16 = 8</code>，即 <code>RSP+8</code> 16 字节对齐。</p>
+<div class="code-panel" data-language="text"><div class="code-panel-toolbar"><span class="code-panel-language">文本</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-text">调用前：RSP = ...F0，16 字节对齐
+call 后：RSP = ...E8，指向返回地址
+pushq %rbp 后：RSP = ...E0，再次 16 字节对齐
+</code></pre></div>
+<p>若普通函数入口不 push 任何寄存器，但还要 call 另一个函数，通常先 <code>subq $8,%rsp</code> 使其对齐，返回后 <code>addq $8,%rsp</code>。若同时要为局部数据留空间，应一起计算。某些栈上传递宽向量的调用要求更高对齐，必须依具体 ABI。</p>
+<h3 id="64-栈帧布局与第七参数"><span aria-hidden="true" class="anchor-alias" id="sec-37"></span>6.4 栈帧布局与第七参数</h3>
+<p>普通七个 64 位整数形参的函数入口如下（假设无额外特殊参数）：</p>
+<div class="code-panel" data-language="text"><div class="code-panel-toolbar"><span class="code-panel-language">文本</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-text">较高地址
+8(%rsp)    第 7 个参数
+0(%rsp)    返回地址
+较低地址
+</code></pre></div>
+<p>如果建立传统帧：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">pushq %rbp
+movq %rsp, %rbp
+</code></pre></div>
+<p>第七参数变为 <code>16(%rbp)</code>。局部变量一般在负偏移处，但前六个参数可以一直保留在寄存器内，不必具有固定栈位置。</p>
+<h3 id="65-red-zone红区"><span aria-hidden="true" class="anchor-alias" id="sec-38"></span>6.5 Red zone（红区）</h3>
+<p>SysV AMD64 用户态普通函数可使用 RSP 以下 128 字节的红区存储不需要跨函数调用保留的临时数据。常见用途是叶子函数无需调整 RSP 就能保存少量局部值。</p>
+<div class="code-panel" data-language="text"><div class="code-panel-toolbar"><span class="code-panel-language">文本</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-text">RSP             返回地址
+RSP-1           红区最高地址
+ ...            共 128 字节
+RSP-128         红区最低地址
+</code></pre></div>
+<p>红区不是 Windows 的 32 字节 shadow space；它在当前栈顶下方，而 shadow space 由 Windows 调用者分配。内核和特殊运行环境可能禁用红区（如 <code>-mno-red-zone</code>），不能在这类环境照搬用户态假设。</p>
+<h3 id="66-完整函数七参数求和"><span aria-hidden="true" class="anchor-alias" id="sec-39"></span>6.6 完整函数：七参数求和</h3>
+<p>保存为 <code>sum7.s</code>，C 签名 <code>long sum7(long a,long b,long c,long d,long e,long f,long g);</code>。假设中间和可表示。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.text
+.globl sum7
+.type sum7, @function
+sum7:
+    movq %rdi, %rax     # a
+    addq %rsi, %rax     # +b
+    addq %rdx, %rax     # +c
+    addq %rcx, %rax     # +d
+    addq %r8, %rax      # +e
+    addq %r9, %rax      # +f
+    addq 8(%rsp), %rax  # +g，从栈读取
+    ret
+.size sum7, .-sum7
+.section .note.GNU-stack,"",@progbits
+</code></pre></div>
+<p><code>sum7(1,2,3,4,5,6,7)</code> 返回 28。如果在开头 push RBP，则 <code>8(%rsp)</code> 已不再是第七参数，必须改用正确偏移。</p>
+<h3 id="67-调用其他函数时的完整保存示例"><span aria-hidden="true" class="anchor-alias" id="sec-40"></span>6.7 调用其他函数时的完整保存示例</h3>
+<p>C 函数 <code>long twice_plus(long x, long y)</code> 要计算 <code>twice(x)+y</code>，另有 <code>long twice(long x)</code>。y 原本在 RSI，调用 twice 后不能依赖 RSI 未变，因此用被调用者保存寄存器 RBX 存储。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.text
+.globl twice_plus
+.type twice_plus,@function
+twice_plus:
+    pushq %rbx          # 保存旧 RBX；同时使 RSP 对齐
+    movq %rsi, %rbx     # 保存 y
+    call twice@PLT      # x 已在 RDI，结果在 RAX
+    addq %rbx, %rax     # 加回 y
+    popq %rbx           # 恢复调用者原值
+    ret
+.size twice_plus, .-twice_plus
+.section .note.GNU-stack,"",@progbits
+</code></pre></div>
+<p>可将它与 <code>twice.c</code> 及 C 测试 main 一起链接。更完整的可展开栈帧的实现还应包含适当 <code>.cfi_*</code> 指示，见第 10 节。</p>
+<h3 id="68-可变参数printf-的特殊要求"><span aria-hidden="true" class="anchor-alias" id="sec-41"></span>6.8 可变参数：printf 的特殊要求</h3>
+<p>SysV AMD64 调用可变参数函数时，AL 用于报告使用的向量参数寄存器数量的上界（0—8）。调用只有格式字符串和整数的 <code>printf</code>，常用 <code>xorl %eax,%eax</code> 设置 AL=0。</p>
+<p>保存为 <code>show64.s</code>，由 GCC 链接 C 运行时：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.section .rodata
+fmt:
+    .asciz "value = %ld\n"
+.text
+.globl main
+.type main,@function
+main:
+    subq $8, %rsp          # main 入口通常 RSP%16=8
+    leaq fmt(%rip), %rdi   # 第一个参数：格式字符串
+    movq $42, %rsi         # 第二个参数：long
+    xorl %eax, %eax        # 没有向量寄存器参数
+    call printf@PLT
+    addq $8, %rsp          # 恢复栈
+    xorl %eax, %eax        # main 返回 0
+    ret
+.size main, .-main
+.section .note.GNU-stack,"",@progbits
+</code></pre></div>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">gcc -g show64.s -o show64
+./show64
+</code></pre></div>
+<p>应输出 <code>value = 42</code>。若传 double，则使用对应 XMM 寄存器且 AL 应正确设置；printf 的浮点格式和 C 的默认参数提升也必须匹配。</p>
+<h3 id="69-abi-不是语言类型系统深入理解"><span aria-hidden="true" class="anchor-alias" id="sec-42"></span>6.9 ABI 不是语言类型系统（深入理解）</h3>
+<p>SysV AMD64 将参数/返回按一个或多个 eightbyte 分类，如 INTEGER、SSE、SSEUP、MEMORY 等；普通整数寄存器与向量寄存器分别分配。</p>
+<p>例如函数 <code>double mix(int a, double b, int c)</code>，a 在 EDI，b 在 XMM0，c 在 ESI。不是因为 b 是第二个参数就一定用 XMM1，也不是让 c 跳到 EDX。含未对齐成员、较大聚合、特殊向量的情况规则更复杂，应直接查 psABI，不用简单结构体大小阈值代替分类算法。</p>
+<h2 id="7-c-对象布局数组与结构体"><span aria-hidden="true" class="anchor-alias" id="sec-43"></span>7. C 对象布局、数组与结构体</h2>
+<h3 id="71-指针宽度与数组元素大小"><span aria-hidden="true" class="anchor-alias" id="sec-44"></span>7.1 指针宽度与数组元素大小</h3>
+<p>Linux 上 <code>int*</code> 指针为 8 字节，指向的 int 仍为 4 字节。若 RDI 为 <code>int*</code>，RSI 为 long 下标，正确读取 <code>movl (%rdi,%rsi,4),%eax</code>。若 RDI 为 <code>long*</code>，读取 <code>movq (%rdi,%rsi,8),%rax</code>。指针大小与元素大小没有必然关系。</p>
+<h3 id="72-结构体具体布局"><span aria-hidden="true" class="anchor-alias" id="sec-45"></span>7.2 结构体具体布局</h3>
+<div class="code-panel" data-language="c"><div class="code-panel-toolbar"><span class="code-panel-language">C</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-c">struct Node
+{
+    int value;
+    struct Node *next;
+};
+</code></pre></div>
+<p>常见 Linux AMD64 默认布局：value 偏移 0，填充 4 字节，next 偏移 8，总大小 16。若 <code>RDI</code> 指向合法 Node：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movl (%rdi), %eax      # 读取 value
+movq 8(%rdi), %rdx     # 读取 next 指针
+</code></pre></div>
+<p>结构体数组 <code>Node a[10]</code> 的步长为 16，x86 SIB 无比例因子 16，可以先移位 4 位或计算两倍索引再用比例 8。要以 <code>sizeof(struct Node)</code> 验证，不能只按成员总大小 12 计算。</p>
+<h3 id="73-多维数组与可变长度数组"><span aria-hidden="true" class="anchor-alias" id="sec-46"></span>7.3 多维数组与可变长度数组</h3>
+<p><code>int a[3][5]</code> 的第 i 行起点偏移 20i；第 j 项再加 4j。运行时确定列数 m 的二维数组需要先计算 <code>i*m+j</code>，再乘元素大小。编译器可能使用 IMUL；不能对变量 m 直接写成 SIB 的 scale，因为硬件 scale 只支持四个常量。</p>
+<h3 id="74-例链表求和不改动链表"><span aria-hidden="true" class="anchor-alias" id="sec-47"></span>7.4 例：链表求和（不改动链表）</h3>
+<p>函数 <code>long list_sum(const struct Node *head)</code>，假设无环且每个结点有效，求和可表示。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.text
+.globl list_sum
+.type list_sum,@function
+list_sum:
+    xorl %eax, %eax          # sum=0
+.Lnode:
+    testq %rdi, %rdi         # head==NULL?
+    jz .Lnode_end
+    movslq (%rdi), %rdx      # 有符号 int value 扩展为 long
+    addq %rdx, %rax
+    movq 8(%rdi), %rdi       # head=head-&gt;next
+    jmp .Lnode
+.Lnode_end:
+    ret
+.size list_sum, .-list_sum
+.section .note.GNU-stack,"",@progbits
+</code></pre></div>
+<p>若 value 分别为 3、-2、7，返回 8。使用 MOVSLQ 是为了将负 int 保留为负 long。若用 <code>movl (%rdi),%edx</code> 再 ADDQ，-2 会被当作 4294967294。</p>
+<h3 id="75-数据对齐与缓存边界"><span aria-hidden="true" class="anchor-alias" id="sec-48"></span>7.5 数据对齐与缓存边界</h3>
+<p>x86 普通整数访问通常允许非对齐地址，但访问跨缓存行/页可能增加成本或触发访问异常（例如第二页不可访问）。某些向量指令（如 MOVAPS/MOVAPD 的内存操作数）要求对齐，不能用普通 MOV 的宽容性推断所有指令都允许未对齐。C 对象对齐规则也独立于硬件是否能够完成非对齐读写。</p>
+<h2 id="8-浮点数sse-与向量计算"><span aria-hidden="true" class="anchor-alias" id="sec-49"></span>8. 浮点数、SSE 与向量计算</h2>
+<h3 id="81-xmm-与浮点数据类型"><span aria-hidden="true" class="anchor-alias" id="sec-50"></span>8.1 XMM 与浮点数据类型</h3>
+<p>XMM 寄存器宽 128 位，YMM 为 256 位（AVX），ZMM 为 512 位（AVX-512）。标量指令通常操作 XMM 的低 32 或低 64 位；打包指令同时操作多组数据。这里先学习 x86-64 基线常见 SSE2，不默认所有设备支持 AVX 或 AVX-512。</p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>movss</code> / <code>addss</code> / <code>mulss</code></td>
+<td>标量 float（低 32 位）</td>
+</tr>
+<tr>
+<td><code>movsd</code> / <code>addsd</code> / <code>mulsd</code></td>
+<td>标量 double（低 64 位）</td>
+</tr>
+<tr>
+<td><code>movups</code> / <code>addps</code> / <code>mulps</code></td>
+<td>打包单精度，XMM 中 4 个 float</td>
+</tr>
+<tr>
+<td><code>movupd</code> / <code>addpd</code> / <code>mulpd</code></td>
+<td>打包双精度，XMM 中 2 个 double</td>
+</tr>
+<tr>
+<td><code>movaps</code> / <code>movapd</code></td>
+<td>对齐内存形式的向量传送</td>
+</tr>
+</tbody>
+</table>
+<p>标量运算中目标 XMM 高位的保留或清零与具体指令、源是寄存器还是内存、legacy/VEX/EVEX 编码有关。不要笼统认为所有标量指令都会清空其余位。</p>
+<h3 id="82-标量函数计算-abc"><span aria-hidden="true" class="anchor-alias" id="sec-51"></span>8.2 标量函数：计算 a*b+c</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm"># double multiply_add(double a,double b,double c)
+# SysV AMD64: XMM0=a，XMM1=b，XMM2=c
+mulsd %xmm1, %xmm0     # a*b
+addsd %xmm2, %xmm0     # +c
+ret                    # XMM0 返回
+</code></pre></div>
+<p>这里执行两次舍入的普通乘加，并非 FMA 融合乘加。FMA 指令可能仅做一次舍入，结果不总与两步运算逐位相同。</p>
+<h3 id="83-浮点转整数与整数转浮点"><span aria-hidden="true" class="anchor-alias" id="sec-52"></span>8.3 浮点转整数与整数转浮点</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">cvtsi2sdl %edi, %xmm0    # 有符号 int 转 double
+cvtsi2sdq %rdi, %xmm0    # 有符号 64 位整数转 double
+cvttsd2sil %xmm0, %eax   # double 向零截断为有符号 32 位整数
+cvttsd2siq %xmm0, %rax   # double 向零截断为有符号 64 位整数
+</code></pre></div>
+<p>C 的浮点到整数转换要求结果可表示；硬件对 NaN 或超范围的行为涉及浮点异常设置，不能用某个固定整数返回值保证 C 层正确。整数到 double 也并非总精确，double 的有效精度约 53 个二进制位。</p>
+<h3 id="84-浮点比较nan-必须单独处理"><span aria-hidden="true" class="anchor-alias" id="sec-53"></span>8.4 浮点比较：NaN 必须单独处理</h3>
+<p><code>ucomisd %xmm1,%xmm0</code> 比较 XMM0 的低 double 与 XMM1 的低 double。</p>
+<table>
+<thead>
+<tr>
+<th>比较结果</th>
+<th style="text-align:right">ZF</th>
+<th style="text-align:right">PF</th>
+<th style="text-align:right">CF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大于</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>小于</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>等于</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>unordered（如 NaN，异常未阻止时）</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<p>若直接 <code>je</code> 判断相等，会把 unordered 情形也当成相等。浮点 <code>==</code> 的实现需排除 NaN。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm"># int equal_double(double a,double b)
+ucomisd %xmm1, %xmm0
+jp .Lnot_equal          # NaN 或 unordered
+jne .Lnot_equal
+movl $1, %eax
+ret
+.Lnot_equal:
+xorl %eax, %eax
+ret
+</code></pre></div>
+<h3 id="85-simd四个-float-同时相加"><span aria-hidden="true" class="anchor-alias" id="sec-54"></span>8.5 SIMD：四个 float 同时相加</h3>
+<p>函数 <code>void add4(const float *a,const float *b,float *out)</code>，三处各至少有 4 个有效 float。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.text
+.globl add4
+.type add4,@function
+add4:
+    movups (%rdi), %xmm0     # 读 a[0..3]，无需 16 字节对齐
+    movups (%rsi), %xmm1     # 读 b[0..3]
+    addps %xmm1, %xmm0       # 四路分别相加
+    movups %xmm0, (%rdx)     # 存到 out[0..3]
+    ret
+.size add4, .-add4
+.section .note.GNU-stack,"",@progbits
+</code></pre></div>
+<p>对于 a={1,2,3,4}、b={10,20,30,40}，输出 {11,22,33,44}。实际数组长度不是四的倍数时需处理尾部元素，不能越过已分配范围直接执行满宽向量加载。</p>
+<h3 id="86-avxavx2fma-与-avx-512拓展"><span aria-hidden="true" class="anchor-alias" id="sec-55"></span>8.6 AVX、AVX2、FMA 与 AVX-512（拓展）</h3>
+<p>AVX 使用 VEX 编码并支持三操作数等形式。例如 <code>vaddps %ymm1,%ymm0,%ymm2</code> 将两个源向量相加到第三个寄存器，而不破坏原源。AVX2 扩展了更多 256 位整数运算；AVX-512 包含更宽向量与掩码机制，功能子集不同。</p>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">lscpu <span class="tok-operator">|</span> grep -i flags     <span class="tok-comment"># 检查系统公布的指令集功能</span>
+</code></pre></div>
+<p>应用程序需要确认 CPU 及操作系统都支持使用相应向量状态（包括 OSXSAVE/XGETBV 等条件）；可使用编译器的 CPU 功能检测或多版本函数机制。不要只因为编译器接受了 <code>-mavx2</code> 就认为目标机器一定能运行。性能优化还要考虑 VEX/legacy SSE 交界与 <code>vzeroupper</code> 等实际架构影响。</p>
+<h2 id="9-linux-x86-64-系统调用与-c-库"><span aria-hidden="true" class="anchor-alias" id="sec-56"></span>9. Linux x86-64 系统调用与 C 库</h2>
+<h3 id="91-syscall-的参数寄存器"><span aria-hidden="true" class="anchor-alias" id="sec-57"></span>9.1 syscall 的参数寄存器</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>Linux x86-64 系统调用</th>
+<th>普通 SysV C 函数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调用号</td>
+<td>RAX</td>
+<td>无此要求</td>
+</tr>
+<tr>
+<td>参数 1—3</td>
+<td>RDI、RSI、RDX</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>参数 4</td>
+<td>R10</td>
+<td>RCX</td>
+</tr>
+<tr>
+<td>参数 5—6</td>
+<td>R8、R9</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>返回</td>
+<td>RAX</td>
+<td>依返回类型分类</td>
+</tr>
+<tr>
+<td>特别影响</td>
+<td>RCX、R11 被 syscall 改写</td>
+<td>按函数 ABI</td>
+</tr>
+</tbody>
+</table>
+<p>常见例子：write=1、read=0、exit=60，仅限 Linux x86-64 这一系统调用编号体系。内核通常通过 RAX 中的负错误码表示错误（-1 至 -4095 区间）；glibc 包装函数往往转换成 -1 并设置 errno。不能把原始系统调用结果直接当作 C 库返回约定。</p>
+<h3 id="92-libc-的意义"><span aria-hidden="true" class="anchor-alias" id="sec-58"></span>9.2 libc 的意义</h3>
+<p>C 程序经由 GCC 正常链接时，运行时初始化后调用 main；main 的返回值会由运行时处理。自己定义 <code>_start</code> 并直接用 LD 则没有普通 C 运行时初始化，也不能简单调用 libc 函数并期待一切自动正常。实际项目中优先调用已有库接口，而不是硬编码不同系统调用号。</p>
+<h3 id="93-字符串rep-与内存复制"><span aria-hidden="true" class="anchor-alias" id="sec-59"></span>9.3 字符串、REP 与内存复制</h3>
+<p>在 DF=0 时，<code>rep movsb</code> 依据 RCX 计数，从 RSI 指向的源复制到 RDI 指向的目标，两个指针递增。对于 SysV C <code>void copy_bytes(void *dst,const void *src,size_t n)</code>，函数入口参数正好是 RDI、RSI、RDX，故可将 RDX 移到 RCX，执行 CLD 与 REP MOVSB。该示例只适用于有效、非重叠范围。对重叠区间使用经过验证的 memmove；不能仅靠 REP 自动处理重叠。</p>
+<h2 id="10-elf64位置无关代码栈展开与编译器输出"><span aria-hidden="true" class="anchor-alias" id="sec-60"></span>10. ELF64、位置无关代码、栈展开与编译器输出</h2>
+<h3 id="101-编译汇编链接的常用命令"><span aria-hidden="true" class="anchor-alias" id="sec-61"></span>10.1 编译、汇编、链接的常用命令</h3>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">gcc -m64 -E example.c -o example.i
+gcc -m64 -g -O0 -S -masm<span class="tok-operator">=</span>att example.c -o example.s
+gcc -m64 -g -c example.s -o example.o
+gcc example.o -o example           <span class="tok-comment"># 假定包含 main，或同时提供其他所需对象</span>
+objdump -d -M att example
+objdump -dr example.o
+readelf -h -S example.o
+readelf -r example.o
+readelf -l example
+</code></pre></div>
+<p><code>gcc -c</code> 只生成目标文件，<code>gcc -S</code> 不生成可执行文件。<code>readelf -r</code> 显示重定位，可用于理解尚未解析的符号引用。反汇编中显示的地址可能是文件虚拟地址，不是运行时 ASLR 后的最终地址。</p>
+<h3 id="102-gotplt-与外部符号"><span aria-hidden="true" class="anchor-alias" id="sec-62"></span>10.2 GOT、PLT 与外部符号</h3>
+<p>对于在本模块中可直接定位的本地数据，常可用 <code>symbol(%rip)</code>。对于共享库中可能在运行时解析的外部变量，常见形式：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movq external_value@GOTPCREL(%rip), %rax  # 先取其地址（由 GOT 提供）
+movl (%rax), %eax                         # 再读取 int 值
+</code></pre></div>
+<p><code>call printf@PLT</code> 是常见的外部调用形式。链接器可能进行放松优化，编译器也可能使用 <code>-fno-plt</code> 生成其他形式。GOT 是地址表，PLT 通常提供外部函数调用跳板。不要把它们当成 CPU 寄存器。</p>
+<h3 id="103-可执行文件动态库和位置无关代码"><span aria-hidden="true" class="anchor-alias" id="sec-63"></span>10.3 可执行文件、动态库和位置无关代码</h3>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">gcc -fPIC -c library.c -o library.o
+gcc -shared library.o -o libdemo.so
+readelf -d libdemo.so
+</code></pre></div>
+<p>PIC 面向可装载到不同地址的代码；PIE 面向可随机化主程序。并非所有位置无关程序都没有重定位记录；重定位的种类、时机和对只读代码的修改需求才是关键。避免为了获得固定地址而在正式程序中关闭安全机制。</p>
+<h3 id="104-cfi_为什么堆栈可以回溯"><span aria-hidden="true" class="anchor-alias" id="sec-64"></span>10.4 <code>.cfi_*</code>：为什么堆栈可以回溯</h3>
+<p>调试器、异常处理器需要了解当前函数如何保存上一层寄存器。DWARF 调用帧信息（CFI）描述规则，而不是指示 CPU 执行操作。以下是保存 RBP 的典型示例。</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">.text
+.globl add_with_frame
+.type add_with_frame,@function
+add_with_frame:
+    .cfi_startproc
+    pushq %rbp
+    .cfi_def_cfa_offset 16
+    .cfi_offset %rbp, -16
+    movq %rsp, %rbp
+    .cfi_def_cfa_register %rbp
+    leaq (%rdi,%rsi), %rax
+    popq %rbp
+    .cfi_def_cfa %rsp, 8
+    .cfi_restore %rbp
+    ret
+    .cfi_endproc
+.size add_with_frame, .-add_with_frame
+.section .note.GNU-stack,"",@progbits
+</code></pre></div>
+<p>CFI 里的 CFA 是规范帧地址，通常指调用者在调用时的栈位置。实际指令若变化，CFI 也必须随之更新。Windows 使用另一套 unwind 信息，不能把 ELF 的 <code>.cfi</code> 示例直接复制为 MASM 的 FRAME 定义。</p>
+<h3 id="105-gcc-扩展内联汇编拓展"><span aria-hidden="true" class="anchor-alias" id="sec-65"></span>10.5 GCC 扩展内联汇编（拓展）</h3>
+<p>简单算术优先写 C，让编译器选择最佳指令。如果确实要使用特定指令，可用 GCC 扩展内联汇编，必须正确声明输入输出与 clobber。</p>
+<div class="code-panel" data-language="c"><div class="code-panel-toolbar"><span class="code-panel-language">C</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-c">unsigned long add_inline(unsigned long a, unsigned long b)
+{
+    __asm__("addq %1, %0" : "+r"(a) : "r"(b) : "cc"); // 读写 a，读取 b，改变条件码
+    return a;
+}
+</code></pre></div>
+<p><code>+r</code> 表示读写寄存器操作数，<code>r</code> 表示输入寄存器，<code>cc</code> 表示修改条件码。在这种模板里 <code>%0</code>、<code>%1</code> 是编译器替换的占位符，显式书写 AT&amp;T 寄存器通常需 <code>%%rax</code> 等双百分号。<code>memory</code> clobber 是编译器层面的内存影响声明，不自动产生 CPU 内存屏障。</p>
+<p>不能遗漏被修改的寄存器或内存，也不能随意改变 RSP 而不遵守 GCC 的约束。MSVC x64 不支持同样的内联汇编语法。</p>
+<h2 id="11-gdb-与反汇编实操"><span aria-hidden="true" class="anchor-alias" id="sec-66"></span>11. GDB 与反汇编实操</h2>
+<h3 id="111-完整测试c-调用-sum64-和-sum7"><span aria-hidden="true" class="anchor-alias" id="sec-67"></span>11.1 完整测试：C 调用 sum64 和 sum7</h3>
+<p>将第 5 节 <code>sum64.s</code>、第 6 节 <code>sum7.s</code> 保存到同一目录，建立 <code>main64.c</code>：</p>
+<div class="code-panel" data-language="c"><div class="code-panel-toolbar"><span class="code-panel-language">C</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-c">#include &lt;stdio.h&gt;
+
+long sum64(const long *a, unsigned long n); // 声明汇编数组求和函数
+long sum7(long a, long b, long c, long d, long e, long f, long g);
+
+int main(void)
+{
+    long values[] = {2, -3, 10, 8}; // 四个 long 元素
+    printf("sum64=%ld\n", sum64(values, 4)); // 17
+    printf("sum7=%ld\n", sum7(1, 2, 3, 4, 5, 6, 7)); // 28
+    return 0;
+}
+</code></pre></div>
+<div class="code-panel" data-language="bash"><div class="code-panel-toolbar"><span class="code-panel-language">Shell</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bash">gcc -g -O0 main64.c sum64.s sum7.s -o demo64
+./demo64
+gdb ./demo64
+</code></pre></div>
+<div class="code-panel" data-language="gdb"><div class="code-panel-toolbar"><span class="code-panel-language">GDB</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-gdb">set disassembly-flavor att
+break sum7
+run
+info registers rdi rsi rdx rcx r8 r9 rsp rax
+x/3gx $rsp
+disassemble /r sum7
+si
+p/d $rax
+finish
+</code></pre></div>
+<p><code>x/3gx</code> 表示以 8 字节 giant word 为单位查看三个值（十六进制）。在 sum7 入口，<code>x/gx $rsp+8</code> 可查看第七参数。GDB 的 <code>p/d (long)$rax</code> 适合查看本 Linux ABI 的有符号 64 位 long。</p>
+<h3 id="112-常用工具与格式"><span aria-hidden="true" class="anchor-alias" id="sec-68"></span>11.2 常用工具与格式</h3>
+<table>
+<thead>
+<tr>
+<th>工具命令</th>
+<th>实际用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objdump -d -M att demo64</code></td>
+<td>AT&amp;T 反汇编</td>
+</tr>
+<tr>
+<td><code>objdump -d -M intel demo64</code></td>
+<td>查看同一机器码的 Intel 形式</td>
+</tr>
+<tr>
+<td><code>objdump -S demo64</code></td>
+<td>混合源代码与反汇编（需要源码及调试信息）</td>
+</tr>
+<tr>
+<td><code>readelf -Ws demo64</code></td>
+<td>符号表，含函数及其大小</td>
+</tr>
+<tr>
+<td><code>nm -n demo64</code></td>
+<td>地址排序的符号</td>
+</tr>
+<tr>
+<td><code>gdb -q demo64</code></td>
+<td>安静启动 GDB</td>
+</tr>
+<tr>
+<td><code>info registers</code></td>
+<td>主要寄存器</td>
+</tr>
+<tr>
+<td><code>info all-registers</code></td>
+<td>更多寄存器，包括向量等（输出与目标有关）</td>
+</tr>
+<tr>
+<td><code>x/10i $rip</code></td>
+<td>查看 RIP 附近的十条指令</td>
+</tr>
+<tr>
+<td><code>x/16bx $rsp</code></td>
+<td>逐字节检查栈顶</td>
+</tr>
+<tr>
+<td><code>x/4gx $rsp</code></td>
+<td>8 字节分组检查栈</td>
+</tr>
+<tr>
+<td><code>p/x $rflags</code> 或 <code>info registers eflags</code></td>
+<td>按 GDB 实际寄存器名称检查标志</td>
+</tr>
+<tr>
+<td><code>tui enable</code>、<code>layout asm</code></td>
+<td>终端图形化源码/汇编窗口（支持 TUI 时）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="113-调试常见异常"><span aria-hidden="true" class="anchor-alias" id="sec-69"></span>11.3 调试常见异常</h3>
+<ul>
+<li>Segmentation fault：先查看 RIP 所在指令，若为内存操作，计算其有效地址，检查指针、长度、映射权限和对象生命周期。</li>
+<li>Illegal instruction：检查程序架构、目标 CPU 功能及编译选项；也可能是控制流错误后执行了无效字节。</li>
+<li>Floating point exception：名字可能来自整数除零或除法商溢出，不一定是浮点运算。</li>
+<li>栈回溯不正常：检查栈是否失衡、非易失寄存器恢复及 CFI 信息是否正确。</li>
+</ul>
+<p><code>-g</code> 不等于关闭优化，优化程序中的变量可能显示 <code>&lt;optimized out&gt;</code>，这是正常现象。用较低优化等级建立基础理解，再研究优化版本。</p>
+<h2 id="12-进阶专题现代-x86-64-编程原理"><span aria-hidden="true" class="anchor-alias" id="sec-70"></span>12. 进阶专题：现代 x86-64 编程原理</h2>
+<h3 id="121-128-位整数的加法与乘法"><span aria-hidden="true" class="anchor-alias" id="sec-71"></span>12.1 128 位整数的加法与乘法</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm"># 假设第一个数高/低位 RDX:RAX，第二个数高/低位 RCX:RSI
+addq %rsi, %rax
+adcq %rcx, %rdx
+</code></pre></div>
+<p>例如高位均为 1，低位分别为 0xFFFFFFFFFFFFFFFF 和 1；相加后低位为 0，高位为 3。若要获得两个 64 位数的完整 128 位无符号乘积，可使用单操作数 MULQ。这些规则为 GCC <code>unsigned __int128</code> 等类型的实现提供基础。</p>
+<h3 id="122-原子读改写与并发"><span aria-hidden="true" class="anchor-alias" id="sec-72"></span>12.2 原子读改写与并发</h3>
+<p>原子性描述一个操作不可被其他处理器观察为多个可分离的中间步骤。LOCK 前缀用于规定的内存读改写指令，如 LOCK XADD/CMPXCHG。普通 <code>mov</code> 并不能自动形成高级语言中的原子同步。</p>
+<div class="code-panel" data-language="c"><div class="code-panel-toolbar"><span class="code-panel-language">C</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-c">#include &lt;stdatomic.h&gt;
+
+unsigned increment(atomic_uint *p)
+{
+    return atomic_fetch_add_explicit(p, 1u, memory_order_relaxed); // 返回旧值，原子加 1
+}
+</code></pre></div>
+<p>编译器可能在 x86-64 上生成 LOCK XADD 等指令。relaxed 仍提供单个原子对象的原子性，但不自动建立对其他非原子数据的同步关系。内存屏障、缓存一致性与 C/C++ happens-before 是不同层次的概念。</p>
+<h3 id="123-常见位扫描与计数指令"><span aria-hidden="true" class="anchor-alias" id="sec-73"></span>12.3 常见位扫描与计数指令</h3>
+<table>
+<thead>
+<tr>
+<th>指令族</th>
+<th>用途及限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BSF/BSR</td>
+<td>寻找最低/最高置位位置；零输入时结果不可依赖</td>
+</tr>
+<tr>
+<td>POPCNT</td>
+<td>统计置位数量，需要对应 CPU 功能</td>
+</tr>
+<tr>
+<td>TZCNT/LZCNT</td>
+<td>统计尾部/前导零，零输入行为与 BSF/BSR 不同</td>
+</tr>
+<tr>
+<td>BSWAP</td>
+<td>反转 32/64 位寄存器的字节顺序</td>
+</tr>
+<tr>
+<td>BMI1/BMI2</td>
+<td>位提取、无标志移位等扩展，需要检测</td>
+</tr>
+</tbody>
+</table>
+<p>例如 <code>bswapq %rax</code> 可将 0x0102030405060708 变为 0x0807060504030201。这里是字节序反转，不是二进制位反转。</p>
+<h3 id="124-cpu-性能不能只数汇编行数"><span aria-hidden="true" class="anchor-alias" id="sec-74"></span>12.4 CPU 性能不能只数汇编行数</h3>
+<p>现代处理器可将机器指令分解为微操作、乱序执行及并行发射。性能受数据依赖、缓存命中、分支预测、执行端口、内存带宽等影响。少一条指令未必更快；CMOV 也未必总比条件分支更快。用正确基准测试和目标硬件上的测量来判断。</p>
+<h2 id="13-实践题从汇编理解程序"><span aria-hidden="true" class="anchor-alias" id="sec-75"></span>13. 实践题：从汇编理解程序</h2>
+<h3 id="131-int-与-long-区别"><span aria-hidden="true" class="anchor-alias" id="sec-76"></span>13.1 int 与 long 区别</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movl %edi, %eax
+ret
+</code></pre></div>
+<p>如果函数的真实签名是 <code>int identity(int x)</code>，这是合理实现；如果它是 <code>long identity(long x)</code>，则会丢失高 32 位，不能返回所有可能的 long。后者应 <code>movq %rdi,%rax</code>。</p>
+<h3 id="132-下标扩展的判断"><span aria-hidden="true" class="anchor-alias" id="sec-77"></span>13.2 下标扩展的判断</h3>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">movslq %esi, %rsi
+movl (%rdi,%rsi,4), %eax
+ret
+</code></pre></div>
+<p>可能对应 <code>int get(const int *p,int i)</code>：下标 i 从 32 位有符号整数扩展为 64 位，然后乘 4 形成地址，读取 int。注意这只是可能的等价源码，不代表唯一的高级语言还原。</p>
+<h3 id="133-第七参数与栈变化"><span aria-hidden="true" class="anchor-alias" id="sec-78"></span>13.3 第七参数与栈变化</h3>
+<p>某函数入口 RSP=0x1008。执行 <code>pushq %rbp; movq %rsp,%rbp; subq $32,%rsp</code> 后，RBP=0x1000，RSP=0xFE0。普通七个 long 参数的第七参数地址为 0x1010，即 RBP+16。此时若继续调用普通函数，RSP 已 16 字节对齐。</p>
+<h3 id="134-浮点参数顺序"><span aria-hidden="true" class="anchor-alias" id="sec-79"></span>13.4 浮点参数顺序</h3>
+<p>函数 <code>double f(double x,int n,double y)</code>，x 位于 XMM0，n 位于 EDI，y 位于 XMM1。若要实现 <code>x+y*n</code>：先把 EDI 转 double 到其他 XMM，乘以 y，再加 x。不能直接把 n 的整数位模式当成浮点数。</p>
+<h3 id="135-进阶练习带无符号进位判断"><span aria-hidden="true" class="anchor-alias" id="sec-80"></span>13.5 进阶练习：带无符号进位判断</h3>
+<p>给定 RDI=a、RSI=b，要求返回二者无符号 64 位和是否溢出（0/1）：</p>
+<div class="code-panel" data-language="asm"><div class="code-panel-toolbar"><span class="code-panel-language">ASM</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-asm">addq %rsi, %rdi     # CF 记录 64 位无符号进位
+setc %al            # CF=1 则 AL=1
+movzbl %al, %eax    # 将布尔值转成 int
+ret
+</code></pre></div>
+<p>当 a=2^64-1、b=1，返回 1；当 a=10、b=20，返回 0。若要判断有符号溢出，需改用 SETO 并明确有符号参数宽度。</p>
+<h2 id="14-官方资料"><span aria-hidden="true" class="anchor-alias" id="sec-81"></span>14. 官方资料</h2>
+<ul>
+<li>x86-64 System V psABI：<a href="https://gitlab.com/x86-psABIs/x86-64-ABI">https://gitlab.com/x86-psABIs/x86-64-ABI</a></li>
+<li>Intel SDM：<a href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html">https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html</a></li>
+<li>GNU Assembler：<a href="https://sourceware.org/binutils/docs/as/">https://sourceware.org/binutils/docs/as/</a></li>
+<li>GCC x86 选项：<a href="https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html">https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html</a></li>
+<li>GCC 扩展汇编：<a href="https://gcc.gnu.org/onlinedocs/gcc/Extended-Asm.html">https://gcc.gnu.org/onlinedocs/gcc/Extended-Asm.html</a></li>
+<li>GDB：<a href="https://sourceware.org/gdb/current/onlinedocs/gdb/">https://sourceware.org/gdb/current/onlinedocs/gdb/</a></li>
+<li>Linux man-pages：<a href="https://man7.org/linux/man-pages/">https://man7.org/linux/man-pages/</a> （syscall(2)、read(2)、write(2)、elf(5) 等）</li>
+</ul>
+<p>本册以常用 Linux 用户态整数、浮点与 SIMD 编程为主，不包含处理器全部特权指令及完整向量扩展编码。与第 09 册的共享知识在实际用法不同处才重新解释；第 11 册以 Intel 语法和 Microsoft x64 ABI 为核心，并提供 Linux Intel 语法衔接。</p>
+<aside class="callout callout-note" data-callout="note"><div class="callout-title" data-icon="i">编写与验证范围</div><div class="callout-content">
+
+<p>本次校验：本文 32 个 <code>asm</code> 代码块均通过 GNU <code>as --64</code> 汇编；<code>hello64</code>、<code>show64</code> 实际运行且输出符合预期；<code>sum64</code>、<code>sum7</code>、<code>twice_plus</code>、<code>list_sum</code>、<code>add4</code>、<code>add_with_frame</code> 六个函数经 C 调用测试通过。未逐项运行所有可选 SIMD 扩展及 GDB 交互命令。</p>
+</div></aside>
+</article>
+    <footer class="site-footer">知栈 · 个人知识库</footer>
+  </main>
+  <aside class="toc-sidebar" id="tocSidebar"><div class="toc-inner"><div class="toc-heading"><div class="toc-title">本页目录 <span>ON THIS PAGE</span></div><div class="toc-actions" id="tocActions"><button id="tocExpandAll" type="button">一键展开</button><button id="tocCollapseAll" type="button">一键折叠</button></div><div class="toc-current" aria-live="off">正在阅读 <strong id="tocCurrent">—</strong></div></div><nav id="pageToc" aria-label="页内目录"></nav><div class="toc-foot">滚动正文，自动追踪所在章节</div></div></aside>
+</div>
+<div id="typePanel" class="type-panel" hidden>
+ <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
+ <label for="fontRange">正文字号 <output id="fontVal">19px</output></label>
+ <input id="fontRange" type="range" min="16" max="26" value="19" step="1">
+ <div class="small-scale"><span>A</span><span style="font-size:23px">A</span></div>
+ <label for="lineRange">行距 <output id="lineVal">1.85</output></label>
+ <input id="lineRange" type="range" min="1.5" max="2.15" value="1.85" step="0.05">
+ <div class="settings-row"><span>宽屏阅读</span><button id="wideToggle" class="switch-btn">开启</button></div>
+ <div class="settings-row"><span>夜间阅读</span><button id="themeSetting" class="switch-btn" type="button" aria-label="夜间阅读" aria-pressed="false">开启</button></div>
+ <button id="restoreDefaults" class="reset-button">恢复默认排版</button>
+</div>
+<div id="searchOverlay" class="search-overlay" hidden>
+ <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
+  <div class="dialog-search"><span>⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="输入公式、章节名称、概念..." aria-label="搜索关键词"><kbd>Esc</kbd></div>
+  <div class="search-results" id="searchResults"><div class="search-empty">输入关键词后，可搜索整篇已导入的《气体动理论》正文。</div></div>
+  <div class="dialog-foot">支持中文关键词和章节定位 · 本地离线索引</div>
+ </div>
+</div>
+<div id="mobileShade" class="mobile-shade" hidden></div>
+<script type="application/json" id="tocData">[{"id": "10-x86-64amd64att-汇编语言手册", "level": 1, "title": "10 x86-64（AMD64）AT&T 汇编语言手册", "html": "10 x86-64（AMD64）AT&amp;T 汇编语言手册"}, {"id": "章节索引", "level": 2, "title": "章节索引", "html": "章节索引"}, {"id": "0-实验环境与第一个程序", "level": 2, "title": "0. 实验环境与第一个程序", "html": "0. 实验环境与第一个程序"}, {"id": "01-确认机器架构", "level": 3, "title": "0.1 确认机器架构", "html": "0.1 确认机器架构"}, {"id": "02-使用系统调用的完整例子", "level": 3, "title": "0.2 使用系统调用的完整例子", "html": "0.2 使用系统调用的完整例子"}, {"id": "03-c-到汇编", "level": 3, "title": "0.3 C 到汇编", "html": "0.3 C 到汇编"}, {"id": "1-x86-64-架构和寄存器组织", "level": 2, "title": "1. x86-64 架构和寄存器组织", "html": "1. x86-64 架构和寄存器组织"}, {"id": "11-通用寄存器扩展", "level": 3, "title": "1.1 通用寄存器扩展", "html": "1.1 通用寄存器扩展"}, {"id": "12-写-32-位寄存器的清零规则", "level": 3, "title": "1.2 写 32 位寄存器的清零规则", "html": "1.2 写 32 位寄存器的清零规则"}, {"id": "13-64-位地址并不代表任意-64-位数都可用作地址", "level": 3, "title": "1.3 64 位地址并不代表任意 64 位数都可用作地址", "html": "1.3 64 位地址并不代表任意 64 位数都可用作地址"}, {"id": "14-linux-lp64-与-windows-llp64-的区别", "level": 3, "title": "1.4 Linux LP64 与 Windows LLP64 的区别", "html": "1.4 Linux LP64 与 Windows LLP64 的区别"}, {"id": "2-att-语法与寻址的-64-位变化", "level": 2, "title": "2. AT&T 语法与寻址的 64 位变化", "html": "2. AT&amp;T 语法与寻址的 64 位变化"}, {"id": "21-操作数长度", "level": 3, "title": "2.1 操作数长度", "html": "2.1 操作数长度"}, {"id": "22-64-位立即数的编码限制", "level": 3, "title": "2.2 64 位立即数的编码限制", "html": "2.2 64 位立即数的编码限制"}, {"id": "23-64-位基址变址与位移", "level": 3, "title": "2.3 64 位基址、变址与位移", "html": "2.3 64 位基址、变址与位移"}, {"id": "24-rip-相对寻址", "level": 3, "title": "2.4 RIP 相对寻址", "html": "2.4 RIP 相对寻址"}, {"id": "25-rexmodrmsib拓展", "level": 3, "title": "2.5 REX、ModR/M、SIB（拓展）", "html": "2.5 REX、ModR/M、SIB（拓展）"}, {"id": "3-数据传送与整数转换", "level": 2, "title": "3. 数据传送与整数转换", "html": "3. 数据传送与整数转换"}, {"id": "31-mov-与-lea", "level": 3, "title": "3.1 MOV 与 LEA", "html": "3.1 MOV 与 LEA"}, {"id": "32-有符号扩展与零扩展", "level": 3, "title": "3.2 有符号扩展与零扩展", "html": "3.2 有符号扩展与零扩展"}, {"id": "33-隐含符号扩展指令", "level": 3, "title": "3.3 隐含符号扩展指令", "html": "3.3 隐含符号扩展指令"}, {"id": "4-整数运算标志与位操作", "level": 2, "title": "4. 整数运算、标志与位操作", "html": "4. 整数运算、标志与位操作"}, {"id": "41-addsubadcsbb", "level": 3, "title": "4.1 ADD/SUB/ADC/SBB", "html": "4.1 ADD/SUB/ADC/SBB"}, {"id": "42-乘法的三种形式", "level": 3, "title": "4.2 乘法的三种形式", "html": "4.2 乘法的三种形式"}, {"id": "43-64-位除法与余数", "level": 3, "title": "4.3 64 位除法与余数", "html": "4.3 64 位除法与余数"}, {"id": "44-位运算与移位", "level": 3, "title": "4.4 位运算与移位", "html": "4.4 位运算与移位"}, {"id": "45-条件码速查", "level": 3, "title": "4.5 条件码速查", "html": "4.5 条件码速查"}, {"id": "5-控制转移与机器级表达式", "level": 2, "title": "5. 控制转移与机器级表达式", "html": "5. 控制转移与机器级表达式"}, {"id": "51-比较与跳转", "level": 3, "title": "5.1 比较与跳转", "html": "5.1 比较与跳转"}, {"id": "52-例无分支最大值与-setcc", "level": 3, "title": "5.2 例：无分支最大值与 SETcc", "html": "5.2 例：无分支最大值与 SETcc"}, {"id": "53-循环求数组和", "level": 3, "title": "5.3 循环：求数组和", "html": "5.3 循环：求数组和"}, {"id": "54-c-优化形态辨析", "level": 3, "title": "5.4 C 优化形态辨析", "html": "5.4 C 优化形态辨析"}, {"id": "6-system-v-amd64-abi函数调用核心", "level": 2, "title": "6. System V AMD64 ABI：函数调用核心", "html": "6. System V AMD64 ABI：函数调用核心"}, {"id": "61-普通整数与指针参数", "level": 3, "title": "6.1 普通整数与指针参数", "html": "6.1 普通整数与指针参数"}, {"id": "62-寄存器保存规则", "level": 3, "title": "6.2 寄存器保存规则", "html": "6.2 寄存器保存规则"}, {"id": "63-函数入口的栈对齐", "level": 3, "title": "6.3 函数入口的栈对齐", "html": "6.3 函数入口的栈对齐"}, {"id": "64-栈帧布局与第七参数", "level": 3, "title": "6.4 栈帧布局与第七参数", "html": "6.4 栈帧布局与第七参数"}, {"id": "65-red-zone红区", "level": 3, "title": "6.5 Red zone（红区）", "html": "6.5 Red zone（红区）"}, {"id": "66-完整函数七参数求和", "level": 3, "title": "6.6 完整函数：七参数求和", "html": "6.6 完整函数：七参数求和"}, {"id": "67-调用其他函数时的完整保存示例", "level": 3, "title": "6.7 调用其他函数时的完整保存示例", "html": "6.7 调用其他函数时的完整保存示例"}, {"id": "68-可变参数printf-的特殊要求", "level": 3, "title": "6.8 可变参数：printf 的特殊要求", "html": "6.8 可变参数：printf 的特殊要求"}, {"id": "69-abi-不是语言类型系统深入理解", "level": 3, "title": "6.9 ABI 不是语言类型系统（深入理解）", "html": "6.9 ABI 不是语言类型系统（深入理解）"}, {"id": "7-c-对象布局数组与结构体", "level": 2, "title": "7. C 对象布局、数组与结构体", "html": "7. C 对象布局、数组与结构体"}, {"id": "71-指针宽度与数组元素大小", "level": 3, "title": "7.1 指针宽度与数组元素大小", "html": "7.1 指针宽度与数组元素大小"}, {"id": "72-结构体具体布局", "level": 3, "title": "7.2 结构体具体布局", "html": "7.2 结构体具体布局"}, {"id": "73-多维数组与可变长度数组", "level": 3, "title": "7.3 多维数组与可变长度数组", "html": "7.3 多维数组与可变长度数组"}, {"id": "74-例链表求和不改动链表", "level": 3, "title": "7.4 例：链表求和（不改动链表）", "html": "7.4 例：链表求和（不改动链表）"}, {"id": "75-数据对齐与缓存边界", "level": 3, "title": "7.5 数据对齐与缓存边界", "html": "7.5 数据对齐与缓存边界"}, {"id": "8-浮点数sse-与向量计算", "level": 2, "title": "8. 浮点数、SSE 与向量计算", "html": "8. 浮点数、SSE 与向量计算"}, {"id": "81-xmm-与浮点数据类型", "level": 3, "title": "8.1 XMM 与浮点数据类型", "html": "8.1 XMM 与浮点数据类型"}, {"id": "82-标量函数计算-abc", "level": 3, "title": "8.2 标量函数：计算 a*b+c", "html": "8.2 标量函数：计算 a*b+c"}, {"id": "83-浮点转整数与整数转浮点", "level": 3, "title": "8.3 浮点转整数与整数转浮点", "html": "8.3 浮点转整数与整数转浮点"}, {"id": "84-浮点比较nan-必须单独处理", "level": 3, "title": "8.4 浮点比较：NaN 必须单独处理", "html": "8.4 浮点比较：NaN 必须单独处理"}, {"id": "85-simd四个-float-同时相加", "level": 3, "title": "8.5 SIMD：四个 float 同时相加", "html": "8.5 SIMD：四个 float 同时相加"}, {"id": "86-avxavx2fma-与-avx-512拓展", "level": 3, "title": "8.6 AVX、AVX2、FMA 与 AVX-512（拓展）", "html": "8.6 AVX、AVX2、FMA 与 AVX-512（拓展）"}, {"id": "9-linux-x86-64-系统调用与-c-库", "level": 2, "title": "9. Linux x86-64 系统调用与 C 库", "html": "9. Linux x86-64 系统调用与 C 库"}, {"id": "91-syscall-的参数寄存器", "level": 3, "title": "9.1 syscall 的参数寄存器", "html": "9.1 syscall 的参数寄存器"}, {"id": "92-libc-的意义", "level": 3, "title": "9.2 libc 的意义", "html": "9.2 libc 的意义"}, {"id": "93-字符串rep-与内存复制", "level": 3, "title": "9.3 字符串、REP 与内存复制", "html": "9.3 字符串、REP 与内存复制"}, {"id": "10-elf64位置无关代码栈展开与编译器输出", "level": 2, "title": "10. ELF64、位置无关代码、栈展开与编译器输出", "html": "10. ELF64、位置无关代码、栈展开与编译器输出"}, {"id": "101-编译汇编链接的常用命令", "level": 3, "title": "10.1 编译、汇编、链接的常用命令", "html": "10.1 编译、汇编、链接的常用命令"}, {"id": "102-gotplt-与外部符号", "level": 3, "title": "10.2 GOT、PLT 与外部符号", "html": "10.2 GOT、PLT 与外部符号"}, {"id": "103-可执行文件动态库和位置无关代码", "level": 3, "title": "10.3 可执行文件、动态库和位置无关代码", "html": "10.3 可执行文件、动态库和位置无关代码"}, {"id": "104-cfi_为什么堆栈可以回溯", "level": 3, "title": "10.4 .cfi_*：为什么堆栈可以回溯", "html": "10.4 \u003ccode>.cfi_*\u003c/code>：为什么堆栈可以回溯"}, {"id": "105-gcc-扩展内联汇编拓展", "level": 3, "title": "10.5 GCC 扩展内联汇编（拓展）", "html": "10.5 GCC 扩展内联汇编（拓展）"}, {"id": "11-gdb-与反汇编实操", "level": 2, "title": "11. GDB 与反汇编实操", "html": "11. GDB 与反汇编实操"}, {"id": "111-完整测试c-调用-sum64-和-sum7", "level": 3, "title": "11.1 完整测试：C 调用 sum64 和 sum7", "html": "11.1 完整测试：C 调用 sum64 和 sum7"}, {"id": "112-常用工具与格式", "level": 3, "title": "11.2 常用工具与格式", "html": "11.2 常用工具与格式"}, {"id": "113-调试常见异常", "level": 3, "title": "11.3 调试常见异常", "html": "11.3 调试常见异常"}, {"id": "12-进阶专题现代-x86-64-编程原理", "level": 2, "title": "12. 进阶专题：现代 x86-64 编程原理", "html": "12. 进阶专题：现代 x86-64 编程原理"}, {"id": "121-128-位整数的加法与乘法", "level": 3, "title": "12.1 128 位整数的加法与乘法", "html": "12.1 128 位整数的加法与乘法"}, {"id": "122-原子读改写与并发", "level": 3, "title": "12.2 原子读改写与并发", "html": "12.2 原子读改写与并发"}, {"id": "123-常见位扫描与计数指令", "level": 3, "title": "12.3 常见位扫描与计数指令", "html": "12.3 常见位扫描与计数指令"}, {"id": "124-cpu-性能不能只数汇编行数", "level": 3, "title": "12.4 CPU 性能不能只数汇编行数", "html": "12.4 CPU 性能不能只数汇编行数"}, {"id": "13-实践题从汇编理解程序", "level": 2, "title": "13. 实践题：从汇编理解程序", "html": "13. 实践题：从汇编理解程序"}, {"id": "131-int-与-long-区别", "level": 3, "title": "13.1 int 与 long 区别", "html": "13.1 int 与 long 区别"}, {"id": "132-下标扩展的判断", "level": 3, "title": "13.2 下标扩展的判断", "html": "13.2 下标扩展的判断"}, {"id": "133-第七参数与栈变化", "level": 3, "title": "13.3 第七参数与栈变化", "html": "13.3 第七参数与栈变化"}, {"id": "134-浮点参数顺序", "level": 3, "title": "13.4 浮点参数顺序", "html": "13.4 浮点参数顺序"}, {"id": "135-进阶练习带无符号进位判断", "level": 3, "title": "13.5 进阶练习：带无符号进位判断", "html": "13.5 进阶练习：带无符号进位判断"}, {"id": "14-官方资料", "level": 2, "title": "14. 官方资料", "html": "14. 官方资料"}]</script>
+</body></html>
