@@ -87,7 +87,8 @@ def _interactive_html(kind,html):
 
 
 def _line(x1,y1,x2,y2,color='var(--border)',width=1.5,dash=''):
- return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="{width}"{f" stroke-dasharray=\"{dash}\"" if dash else ""}/>'
+ dash_attr=f' stroke-dasharray="{dash}"' if dash else ''
+ return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="{width}"{dash_attr}/>'
 
 
 def _circle(x,y,r,fill='var(--viz-blue-bg)',stroke='var(--viz-blue)'):

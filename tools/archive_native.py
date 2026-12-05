@@ -50,14 +50,14 @@ def plot(fn, xmin: float, xmax: float, marks: list[tuple[float, str]], label: st
 
 def diagram(name: str) -> tuple[str, str]:
     if name.startswith('calculus_abs_segments_'):
-        return ('绝对值的分段定义', f'<div class="archive-two"><div>{flow(card('x < 0', '取相反数'), card('|x| = −x', '结果非负', 'accent'))}</div><div>{flow(card('x ≥ 0', '保留原值'), card('|x| = x', '结果非负', 'accent'))}</div></div><p class="archive-rule">在 x = 0 处两段都得到 0。</p>')
+        return ('绝对值的分段定义', f"""<div class="archive-two"><div>{flow(card('x < 0', '取相反数'), card('|x| = −x', '结果非负', 'accent'))}</div><div>{flow(card('x ≥ 0', '保留原值'), card('|x| = x', '结果非负', 'accent'))}</div></div><p class="archive-rule">在 x = 0 处两段都得到 0。</p>""")
     if name.startswith('la_detstretch_'):
         return ('行列式给出有向面积倍率', '<svg viewBox="0 0 700 245" role="img" aria-label="单位正方形经矩阵变换成为面积为二的平行四边形" class="archive-plot"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M60 190H645M100 215V20"/><path d="M130 170h100v-100H130z" stroke="#4680c8"/><path d="M350 170L510 170 530 45 370 45Z" stroke="#d18a3e"/></g><g fill="currentColor" font-size="16"><text x="150" y="195">单位面积 1</text><text x="385" y="205">|det A| = 2</text><text x="290" y="110">A →</text></g></svg><p class="archive-rule">变换后的面积等于原面积乘 |det A|；det A 的符号还记录定向是否反转。</p>')
     if name.startswith('prob_007_'):
         cells = ''.join(f'<span class="archive-cell {"accent" if i+j==7 else ""}" title="{i}+{j}={i+j}">{i+j}</span>' for i in range(1,7) for j in range(1,7))
         return ('两枚骰子的有序样本空间', f'<div class="archive-dice-grid" role="img" aria-label="六乘六的样本空间，点数和为七的六格突出显示">{cells}</div><p class="archive-rule">36 个等可能有序结果中，点数和为 7 的结果有 6 个，概率为 6/36 = 1/6。</p>')
     if name.startswith('sort_stability_'):
-        return ('排序稳定性：相同关键字保持先后顺序', f'<div class="archive-two"><div><strong>排序前</strong>{flow(card('12A', '先出现'), card('8'), card('12B', '后出现'))}</div><div><strong>稳定排序后</strong>{flow(card('8', tone='accent'), card('12A', '仍在前', 'accent'), card('12B', '仍在后', 'accent'))}</div></div>')
+        return ('排序稳定性：相同关键字保持先后顺序', f"""<div class="archive-two"><div><strong>排序前</strong>{flow(card('12A', '先出现'), card('8'), card('12B', '后出现'))}</div><div><strong>稳定排序后</strong>{flow(card('8', tone='accent'), card('12A', '仍在前', 'accent'), card('12B', '仍在后', 'accent'))}</div></div>""")
     if name.startswith('rel_product_'):
         return ('笛卡尔积列出所有有序配对', flow(card('A = {1, 2}', '第一个分量'), card('B = {a, b}', '第二个分量'), card('A × B', '(1,a), (1,b), (2,a), (2,b)', 'accent')))
     if name.startswith('rel_union_'):
@@ -73,18 +73,18 @@ def diagram(name: str) -> tuple[str, str]:
         after = flow(card('pTop', '改指向新结点', 'accent'), card('新结点', 'next 指向旧栈顶', 'accent'), card('旧结点', '原链保持连接'))
         return ('链栈入栈的指针顺序', f'<div class="archive-two"><div><strong>操作前</strong>{before}</div><div><strong>操作后</strong>{after}</div></div><p class="archive-rule"><code>newNode-&gt;next = pTop;</code> 然后 <code>pTop = newNode;</code></p>')
     if name.startswith('cpp10_compile_'):
-        return ('多翻译单元的编译与链接', f'<div class="archive-two"><div>{flow(card('main.cpp + 头文件', '翻译单元 A'), card('main.o', '独立编译', 'accent'))}</div><div>{flow(card('math.cpp + 头文件', '翻译单元 B'), card('math.o', '独立编译', 'accent'))}</div></div>{flow(card('main.o + math.o', '目标文件'), card('链接器', '解析外部符号', 'accent'), card('程序 / 库', '最终产物'))}')
+        return ('多翻译单元的编译与链接', f"""<div class="archive-two"><div>{flow(card('main.cpp + 头文件', '翻译单元 A'), card('main.o', '独立编译', 'accent'))}</div><div>{flow(card('math.cpp + 头文件', '翻译单元 B'), card('math.o', '独立编译', 'accent'))}</div></div>{flow(card('main.o + math.o', '目标文件'), card('链接器', '解析外部符号', 'accent'), card('程序 / 库', '最终产物'))}""")
     if name.startswith('cpp10_try_'):
-        return ('异常处理的两条控制路径', f'<div class="archive-two"><div><strong>正常返回</strong>{flow(card('try', '执行受保护代码'), card('后续语句', '跳过 catch', 'accent'))}</div><div><strong>抛出异常</strong>{flow(card('throw', '创建异常对象'), card('栈展开', '销毁局部对象'), card('匹配 catch', '处理异常', 'accent'))}</div></div>')
+        return ('异常处理的两条控制路径', f"""<div class="archive-two"><div><strong>正常返回</strong>{flow(card('try', '执行受保护代码'), card('后续语句', '跳过 catch', 'accent'))}</div><div><strong>抛出异常</strong>{flow(card('throw', '创建异常对象'), card('栈展开', '销毁局部对象'), card('匹配 catch', '处理异常', 'accent'))}</div></div>""")
     if name.startswith('cpp10_raii_'):
         return ('RAII 在异常路径上释放资源', flow(card('构造对象', '取得资源'), card('执行操作', '可能抛出异常'), card('栈展开', '对象离开作用域'), card('析构函数', '自动释放资源', 'accent')))
     if name.startswith('cpp11_range_'):
         cells = ''.join(f'<span class="archive-cell">{i}</span>' for i in (2, 4, 6, 8))
         return ('半开区间与尾后迭代器', f'<div class="archive-array">{cells}<span class="archive-cell ghost">end</span></div><div class="archive-labels"><span>begin → 首元素</span><span>[begin, end) 包含 4 项</span><span>end → 尾后，不可解引用</span></div>')
     if name.startswith('cpp11_realloc_'):
-        return ('vector 扩容与迭代器失效', f'<div class="archive-two"><div><strong>旧缓冲区 · capacity = 3</strong><div class="archive-array">{card('A')}{card('B')}{card('C')}</div></div><div><strong>新缓冲区 · capacity ≥ 4</strong><div class="archive-array">{card('A', tone='accent')}{card('B', tone='accent')}{card('C', tone='accent')}{card('D', tone='accent')}</div></div></div><p class="archive-rule">重新分配后，指向旧缓冲区的指针、引用和迭代器全部失效。</p>')
+        return ('vector 扩容与迭代器失效', f"""<div class="archive-two"><div><strong>旧缓冲区 · capacity = 3</strong><div class="archive-array">{card('A')}{card('B')}{card('C')}</div></div><div><strong>新缓冲区 · capacity ≥ 4</strong><div class="archive-array">{card('A', tone='accent')}{card('B', tone='accent')}{card('C', tone='accent')}{card('D', tone='accent')}</div></div></div><p class="archive-rule">重新分配后，指向旧缓冲区的指针、引用和迭代器全部失效。</p>""")
     if name.startswith('cpp11_remove_'):
-        return ('remove–erase 的两个阶段', f'<div class="archive-two"><div><strong>remove 后 · size 仍为 5</strong><div class="archive-array">{card('1')}{card('3')}{card('4')}{card('尾部')}{card('尾部')}</div><small>返回新的逻辑末尾；尾部对象仍存在，值不指定。</small></div><div><strong>erase 后 · size 为 3</strong><div class="archive-array">{card('1', tone='accent')}{card('3', tone='accent')}{card('4', tone='accent')}</div><small>erase(newEnd, end) 实际缩短容器。</small></div></div>')
+        return ('remove–erase 的两个阶段', f"""<div class="archive-two"><div><strong>remove 后 · size 仍为 5</strong><div class="archive-array">{card('1')}{card('3')}{card('4')}{card('尾部')}{card('尾部')}</div><small>返回新的逻辑末尾；尾部对象仍存在，值不指定。</small></div><div><strong>erase 后 · size 为 3</strong><div class="archive-array">{card('1', tone='accent')}{card('3', tone='accent')}{card('4', tone='accent')}</div><small>erase(newEnd, end) 实际缩短容器。</small></div></div>""")
     if name.startswith('optics_young_fringe_'):
         return ('双缝干涉光强与条纹位置', plot(lambda x: cos(pi*x)**2, -3, 3, [(i, str(i)) for i in range(-3, 4)], 'x / Δx', 'I/Imax') + '<p class="archive-rule">整数刻度为明纹中心；半整数处为暗纹。Δx ≈ Dλ/(nd)。</p>')
     if name.startswith('optics_single_d4e'):
