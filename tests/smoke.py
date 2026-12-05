@@ -20,7 +20,7 @@ for page in (root / 'subjects').rglob('*.html'):
     diagrams = article.select('figure.concept-visual')
     images = article.select('img[src]')
     native = article.select('figure.archive-native')
-    if page.parent.name != 'computer-handbook':
+    if page.parent.name not in ('computer-handbook', 'programming'):
         assert len(diagrams) + len(images) + len(native) >= 15, page
     assert all((fig.find('svg') or fig.find('table')) and fig.find('figcaption') and fig.parent.name != 'p' for fig in diagrams), page
     for image in images:
@@ -44,7 +44,7 @@ index_links = linux_doc.select('article.reading-content a[href^="#"]')
 assert len(index_links) >= 21
 assert all(linux_doc.select_one('[id="' + link['href'][1:] + '"]') for link in index_links)
 assert all(item['visual_count'] >= 15 for key, item in report['files'].items()
-           if not key.startswith('computer-handbook/'))
+           if not key.startswith(('computer-handbook/', 'programming/')))
 requested = json.loads((root / 'docs/requested-import-report.json').read_text(encoding='utf8'))['selected']
 assert len(requested) == 15
 assert sum(item['referenced_images'] for item in requested) == 926

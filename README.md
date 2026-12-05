@@ -11,6 +11,9 @@
 - 社会科学与认知拓展：世界法学、政治学、经济学、金融学、股票投资、会计学、管理学、心理学，共 8 篇完整体系笔记。
 - 微积分、线性代数、概率论：各有一篇完整知识体系总笔记，作为独立课程。
 - 计算机命令与快捷键手册：Git、Windows CMD、macOS 终端与快捷键、iPadOS、Microsoft 365、命名规范和 Linux 系统管理，共 8 篇。
+- 编程知识：C++ STL 上机考试速查大全，从 TeX 转换为 Markdown，保留公式的 LaTeX 表达及代码块。
+
+编程知识栏目可通过 `python tools/import_programming_tex.py` 从 `sources/programming/_original/cpp-stl-reference.tex` 重新生成 Markdown；转换清单见 `docs/programming-import-report.json`。
 
 2026-12-04 追加 Linux 命令与系统管理手册，原始 Markdown 完整复制到 `sources/computer-handbook/`；生成页将章节索引的 Obsidian 页内链接转换为可点击锚点。
 

@@ -654,7 +654,7 @@ if __name__=='__main__':
    if r['math_count']!=r['svg_count']:errors.append(d['source_rel']+': math mismatch')
    if r['callout_count']!=r['source_callouts']:errors.append(d['source_rel']+': callout mismatch')
    if r['visual_count']!=len(visual_specs(d['source_rel']))+len(WIDGETS.get(d['source_rel'],[]))+int(d['source_rel'] in STEPS)+int(d['source_rel'] in TRUTHS)+int(d['source_rel']=='data-structures/GPT03数据结构第三章：栈和队列.md')+r['asset_visual_count']+r['source_image_count']+r['social_widget_count']+r['queue_embed_count']:errors.append(d['source_rel']+': visual mismatch')
-   if r['visual_count']<15 and d['course']['id']!='computer-handbook':errors.append(d['source_rel']+': fewer than 15 teaching figures')
+   if r['visual_count']<15 and d['course']['id'] not in ('computer-handbook','programming'):errors.append(d['source_rel']+': fewer than 15 teaching figures')
    article=BeautifulSoup(d['output'].read_text(encoding='utf8'),'html.parser')
    body=article.select_one('article.reading-content')
    for formula in body.select('.math-inline,.math-display'):
