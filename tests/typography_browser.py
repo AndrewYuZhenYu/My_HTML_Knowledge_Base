@@ -57,11 +57,31 @@ def actual(page, selector):
     doc = session.send('DOM.getDocument', {'depth': -1})
     node = session.send('DOM.querySelector', {'nodeId': doc['root']['nodeId'], 'selector': selector})
     fonts = session.send('CSS.getPlatformFontsForNode', {'nodeId': node['nodeId']})['fonts']; session.detach()
-    return [{'family': f['familyName'], 'custom': f['isCustomFont'], 'glyphs': f['glyphCount']} for f in fonts if f['glyphCount']]
+    return [{'family': f['familyName'], 'postscript': f.get('postScriptName'), 'custom': f['isCustomFont'], 'glyphs': f['glyphCount']} for f in fonts if f['glyphCount']]
 
 
 def has(fonts, family):
     return any(f['family'] == family for f in fonts)
+
+
+def assert_english(page, selector, stack='"Times New Roman", Times, Georgia, serif'):
+    observed = actual(page, selector)
+    assert observed and not any(font['custom'] for font in observed), (selector, observed)
+    declared = page.locator(selector).first.evaluate('(e)=>getComputedStyle(e).fontFamily')
+    assert declared == stack, (selector, declared, stack)
+    # Compare actual faces with a system-only reference, also on Linux without TNR.
+    page.locator(selector).first.evaluate('''(element, stack) => {
+      const ref=document.createElement('span'),style=getComputedStyle(element);
+      ref.id='englishReference';ref.textContent=element.textContent;
+      ref.style.cssText='position:absolute;left:0;top:0';ref.style.fontFamily=stack;
+      for(const key of ['fontWeight','fontStyle','fontSize','fontStretch','fontVariantCaps'])ref.style[key]=style[key];
+      document.body.append(ref);ref.getBoundingClientRect();
+    }''', stack)
+    page.evaluate('document.fonts.ready')
+    reference = actual(page, '#englishReference'); page.locator('#englishReference').evaluate('(e)=>e.remove()')
+    faces = lambda fonts: sorted((font['family'], font['postscript'] or '', font['custom']) for font in fonts)
+    assert faces(observed) == faces(reference), (selector, observed, reference)
+    return observed
 
 
 def code_family(page):
@@ -79,7 +99,7 @@ with sync_playwright() as playwright:
     try:
         for scenario, blocked, mode, js in [
             ('A-normal', '', 'web', True), ('B-all-404', '.woff2', 'web', True),
-            ('C-chinese-404', 'noto-sans-sc/', 'web', True), ('D-english-404', 'tinos/', 'web', True),
+            ('C-chinese-404', 'noto-sans-sc/', 'web', True), ('D-system-serif-fallback', '', 'web', True),
             ('E-code-404', 'maple-mono-cn/', 'web', True), ('F-stylesheet-404', '/fonts/fonts.css', 'web', True),
             ('G-no-JavaScript', '', 'web', False), ('H-system', '', 'system', True), ('I-legacy', '', 'legacy', True),
             ('corrupt-fonts', '.woff2', 'web', True), ('storage-denied', '', 'web', True),
@@ -94,6 +114,9 @@ with sync_playwright() as playwright:
             if blocked:
                 context.route('**/*', lambda route: route.fulfill(status=200 if scenario == 'corrupt-fonts' else 404, body=b'corrupt font' if scenario == 'corrupt-fonts' else b'') if blocked in route.request.url else route.continue_())
             page = context.new_page(); page.goto(base + SAMPLES[0]); probe(page)
+            if scenario == 'D-system-serif-fallback':
+                page.evaluate('document.documentElement.style.setProperty("--font-english", \'"HKB Missing Serif", serif\')')
+                page.evaluate('document.fonts.ready')
             assert page.locator('html').get_attribute('data-font-mode') == mode
             observed = {name: actual(page, '#' + selector) for name, selector in [('cn', 'cnProbe'), ('en', 'enProbe'), ('code', 'monoProbe')]}
             if mode != 'legacy':
@@ -101,16 +124,17 @@ with sync_playwright() as playwright:
                 assert 'serif' in page.locator('#enProbe').evaluate('(e)=>getComputedStyle(e).fontFamily')
             else:
                 family = page.locator('#monoProbe').evaluate('(e)=>getComputedStyle(e).fontFamily')
-            for key, name, failure in [('cn', 'HKB Sans', 'C-chinese-404'), ('en', 'HKB Serif', 'D-english-404'), ('code', 'HKB Mono', 'E-code-404')]:
+            for key, name, failure in [('cn', 'HKB Sans', 'C-chinese-404'), ('code', 'HKB Mono', 'E-code-404')]:
                 expected = mode == 'web' and scenario not in {'B-all-404', 'F-stylesheet-404', 'corrupt-fonts', failure}
                 assert has(observed[key], name) == expected, (scenario, key, observed)
+            if mode != 'legacy':
+                assert_english(page, '#enProbe', '"HKB Missing Serif", serif' if scenario == 'D-system-serif-fallback' else '"Times New Roman", Times, Georgia, serif')
+            assert not any('/tinos/' in url or '/times-new-roman/' in url for url in requests), requests
             if mode in {'system', 'legacy'}:
                 assert not requests, (scenario, requests)
             if scenario == 'A-normal':
                 for selector in ['italicProbe', 'boldProbe', 'boldItalicProbe']:
-                    assert has(actual(page, '#' + selector), 'HKB Serif')
-                assert any('700-italic' in url for url in requests)
-                assert any('400-italic' in url for url in requests)
+                    assert_english(page, '#' + selector)
                 # Character missing from the complete official cmap uses fallback.
                 page.evaluate("document.querySelector('#cnProbe').textContent='𠀀'")
                 page.evaluate('document.fonts.ready')
@@ -136,7 +160,7 @@ with sync_playwright() as playwright:
                     assert 'HKB Mono' in code.first.evaluate('(e)=>getComputedStyle(e).fontFamily'), path
                 latin = page.locator('.reading-content .font-latin')
                 if latin.count():
-                    assert has(actual(page, '.reading-content .font-latin'), 'HKB Serif'), path
+                    assert_english(page, '.reading-content .font-latin')
             print('PASS: sample', path, flush=True)
         # Reader controls, persistence across pages and reset.
         page.goto(base + SAMPLES[0]); context.grant_permissions(['clipboard-read', 'clipboard-write'])

@@ -5,6 +5,9 @@ pip install -r requirements-fonts.txt
 python tools/fetch_font_sources.py       # explicit network step, pinned source lock
 python tools/build_fonts.py              # offline; full official Unicode coverage
 python tools/build_fonts.py --check      # verify output checksums, cmap and metadata
+
+Only Noto Sans SC and Maple Mono NL CN are self-hosted. English prose uses
+the reader's Times New Roman -> Times -> Georgia -> serif system stack.
 """
 from pathlib import Path
 import argparse
@@ -37,8 +40,6 @@ def verify():
             font = TTFont(path)
             assert font.flavor == 'woff2' and font.getBestCmap(), path
             assert font['OS/2'].usWeightClass == entry['weight'] or 'fvar' in font, path
-            if entry['family'] == 'HKB Serif':
-                assert bool(font['post'].italicAngle) == (entry['style'] == 'italic'), path
             if entry['family'] == 'HKB Sans':
                 axis = next(a for a in font['fvar'].axes if a.axisTag == 'wght')
                 assert (axis.minValue, axis.maxValue) == (100, 900), path
@@ -64,6 +65,7 @@ def generate():
     from fontTools import subset, __version__
     from fontTools.ttLib import TTFont
     lock = json.loads(LOCK.read_text(encoding='utf-8'))
+    previous_files = json.loads((FONTS / 'manifest.json').read_text(encoding='utf-8'))['files'] if (FONTS / 'manifest.json').is_file() else []
     for item in lock['sources']:
         path = CACHE / item['file']
         if not path.is_file() or digest(path.read_bytes()) != item['sha256']:
@@ -72,19 +74,14 @@ def generate():
     files = []; css = ['/* Generated offline by tools/build_fonts.py; do not edit. */']
     for family, filename, weight, style in [
         ('HKB Sans', 'noto.ttf', '100 900', 'normal'),
-        ('HKB Serif', 'Tinos-Regular.ttf', '400', 'normal'),
-        ('HKB Serif', 'Tinos-Bold.ttf', '700', 'normal'),
-        ('HKB Serif', 'Tinos-Italic.ttf', '400', 'italic'),
-        ('HKB Serif', 'Tinos-BoldItalic.ttf', '700', 'italic'),
         ('HKB Mono', 'maple.ttf', '500', 'normal'),
     ]:
         original = TTFont(CACHE / filename, recalcTimestamp=False)
         points = sorted(original.getBestCmap())
         # Full Unicode coverage in fixed buckets, not a fragile current-document subset.
-        groups = {0: points} if family == 'HKB Serif' else {}
-        if not groups:
-            for point in points:
-                groups.setdefault(point // 512, []).append(point)
+        groups = {}
+        for point in points:
+            groups.setdefault(point // 512, []).append(point)
         for bucket, chars in groups.items():
             font = TTFont(CACHE / filename, recalcTimestamp=False)
             opts = subset.Options(); opts.recalc_timestamp = False; opts.canonical_order = True
@@ -95,7 +92,7 @@ def generate():
             font.flavor = 'woff2'
             from io import BytesIO
             output = BytesIO(); font.save(output); data = output.getvalue(); sha = digest(data)
-            folder = {'HKB Sans': 'noto-sans-sc', 'HKB Serif': 'tinos', 'HKB Mono': 'maple-mono-cn'}[family]
+            folder = {'HKB Sans': 'noto-sans-sc', 'HKB Mono': 'maple-mono-cn'}[family]
             path = f'{folder}/{weight.replace(" ", "-")}-{style}-{bucket:03x}-{sha[:12]}.woff2'
             dest = FONTS / path; dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(data)
             cmap = sorted(font.getBestCmap())
@@ -114,9 +111,8 @@ def generate():
     css.extend([':root:not([data-font-mode="system"]):not([data-font-mode="legacy"]) {',
                 '  --font-body: "HKB Sans", var(--font-system-ui);',
                 '  --font-ui: "HKB Sans", var(--font-system-ui);',
-                '  --font-english: "HKB Serif", "Times New Roman", Times, Georgia, serif;',
                 '  --font-code: "HKB Mono", var(--font-system-code);', '}'])
-    (FONTS / 'fonts.css').write_text('\n'.join(css) + '\n', encoding='utf-8')
+    (FONTS / 'fonts.css').write_text('\n'.join(css) + '\n', encoding='utf-8', newline='\n')
     for item in lock['sources']:
         if item.get('license'):
             path = 'licenses/' + item['file']; dest = FONTS / path; dest.parent.mkdir(exist_ok=True)
@@ -125,15 +121,22 @@ def generate():
     data = (FONTS / 'fonts.css').read_bytes()
     files.append({'path': 'fonts.css', 'bytes': len(data), 'sha256': digest(data)})
     manifest = {'schema': 1, 'fonttools': __version__, 'strategy': 'Full source cmap; fixed 512-codepoint buckets, content-addressed WOFF2, reserved names replaced with HKB aliases',
+                'english': {'family': 'Times New Roman', 'source': 'system', 'fallbacks': ['Times', 'Georgia', 'serif'], 'self_hosted': False},
                 'sources': lock['sources'], 'files': files,
                 'woff2_bytes': sum(f['bytes'] for f in files if f['path'].endswith('.woff2'))}
-    (FONTS / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (FONTS / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     # Remove only obsolete generated WOFF2 inside the verified font directory.
     keep = {f['path'] for f in files}
     for old in FONTS.rglob('*.woff2'):
         assert old.resolve().is_relative_to(FONTS.resolve())
         if old.relative_to(FONTS).as_posix() not in keep:
             old.unlink()
+    # Retire licenses for removed generated families as well as their WOFF2.
+    for previous in previous_files:
+        old = FONTS / previous['path']
+        assert old.resolve().is_relative_to(FONTS.resolve())
+        if previous['path'] not in keep and old.suffix == '.txt':
+            old.unlink(missing_ok=True)
     verify()
 
 

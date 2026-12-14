@@ -22,6 +22,7 @@
   --font-system-code: Consolas, "Cascadia Mono", Menlo, "SFMono-Regular", Monaco, "Courier New", "Liberation Mono", "HKB System CJK", monospace;
   --font-body: var(--font-system-ui);
   --font-ui: var(--font-system-ui);
+  /* Same English family in web and system modes; no unlicensed font download. */
   --font-english: "Times New Roman", Times, Georgia, serif;
   --font-code: var(--font-system-code);
 }

@@ -2,6 +2,16 @@
   "schema": 1,
   "fonttools": "4.61.1",
   "strategy": "Full source cmap; fixed 512-codepoint buckets, content-addressed WOFF2, reserved names replaced with HKB aliases",
+  "english": {
+    "family": "Times New Roman",
+    "source": "system",
+    "fallbacks": [
+      "Times",
+      "Georgia",
+      "serif"
+    ],
+    "self_hosted": false
+  },
   "sources": [
     {
       "file": "noto.ttf",
@@ -14,40 +24,6 @@
       "file": "noto-OFL.txt",
       "url": "https://raw.githubusercontent.com/google/fonts/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc/OFL.txt",
       "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
-      "license": "SIL Open Font License 1.1"
-    },
-    {
-      "file": "Tinos-Regular.ttf",
-      "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/tinos/Tinos-Regular.ttf",
-      "sha256": "60a0e8ef0c04dd5dd69ffe91025fa2ae5836cbd35600a82ba031977557e2cb61",
-      "version": "Version 1.340; ttfautohint (v1.8.4.16-eb64)",
-      "copyright": "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
-    },
-    {
-      "file": "Tinos-Bold.ttf",
-      "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/tinos/Tinos-Bold.ttf",
-      "sha256": "393269dbab8899f938db19783eca5eac92eb431f7ae0ab45b8349ca895f1a06b",
-      "version": "Version 1.340; ttfautohint (v1.8.4.16-eb64)",
-      "copyright": "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
-    },
-    {
-      "file": "Tinos-Italic.ttf",
-      "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/tinos/Tinos-Italic.ttf",
-      "sha256": "5942266ed398b155d7dc23e36833e7ec6be988f2439bdbeb8ef1bede808eaa91",
-      "version": "Version 1.340; ttfautohint (v1.8.4.16-eb64)",
-      "copyright": "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
-    },
-    {
-      "file": "Tinos-BoldItalic.ttf",
-      "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/tinos/Tinos-BoldItalic.ttf",
-      "sha256": "a5de79f0fe863ea0954757acb3d47b3ccd0a930ce3dd5b97230cd3866790a06e",
-      "version": "Version 1.340; ttfautohint (v1.8.4.16-eb64)",
-      "copyright": "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
-    },
-    {
-      "file": "tinos-OFL.txt",
-      "url": "https://raw.githubusercontent.com/googlefonts/tinos/3b4482a99b80ea5fc75f187b1be3120a3f5905b3/OFL.txt",
-      "sha256": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b",
       "license": "SIL Open Font License 1.1"
     },
     {
@@ -1348,46 +1324,6 @@
       "cmap_sha256": "53a9516949698a188da8908fca9142ef05f761acf55682f931f7f0f075cb127c"
     },
     {
-      "path": "tinos/400-normal-000-5644aa3380b0.woff2",
-      "bytes": 172404,
-      "sha256": "5644aa3380b05df3f2c016f4c065e6bde4df691b7bac4b6d2f4389619a48aa2c",
-      "family": "HKB Serif",
-      "weight": 400,
-      "style": "normal",
-      "glyph_characters": 3011,
-      "cmap_sha256": "7eb76dca1cdcfb5442d7b4b4373c2eba3334089284512b1c86c9323ff6e8b917"
-    },
-    {
-      "path": "tinos/700-normal-000-f603e0dbb8a0.woff2",
-      "bytes": 191524,
-      "sha256": "f603e0dbb8a0be24761ef9fb24bba2ef056e80bf6ec1ddbb67e06d36b35b70a5",
-      "family": "HKB Serif",
-      "weight": 700,
-      "style": "normal",
-      "glyph_characters": 3011,
-      "cmap_sha256": "7eb76dca1cdcfb5442d7b4b4373c2eba3334089284512b1c86c9323ff6e8b917"
-    },
-    {
-      "path": "tinos/400-italic-000-4a469f7cdc21.woff2",
-      "bytes": 195448,
-      "sha256": "4a469f7cdc2181c1151bb76add39b79fb3d3a5cf3affc843e0f6d9a66b3ee1ce",
-      "family": "HKB Serif",
-      "weight": 400,
-      "style": "italic",
-      "glyph_characters": 3011,
-      "cmap_sha256": "7eb76dca1cdcfb5442d7b4b4373c2eba3334089284512b1c86c9323ff6e8b917"
-    },
-    {
-      "path": "tinos/700-italic-000-8798cbc44c55.woff2",
-      "bytes": 196176,
-      "sha256": "8798cbc44c55b8b25de2cd213d8eee098b55d679a12241dc1a616f1d23a824f5",
-      "family": "HKB Serif",
-      "weight": 700,
-      "style": "italic",
-      "glyph_characters": 3011,
-      "cmap_sha256": "7eb76dca1cdcfb5442d7b4b4373c2eba3334089284512b1c86c9323ff6e8b917"
-    },
-    {
       "path": "maple-mono-cn/500-normal-000-56e9235078c5.woff2",
       "bytes": 22764,
       "sha256": "56e9235078c5867ffbd75d2dee096016cb2dfe4d6c0f91da650d0d16c50b78aa",
@@ -1963,20 +1899,15 @@
       "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
     },
     {
-      "path": "licenses/tinos-OFL.txt",
-      "bytes": 4383,
-      "sha256": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b"
-    },
-    {
       "path": "licenses/maple-LICENSE.txt",
       "bytes": 4394,
       "sha256": "eb2d28d2e565a0757e3d64e34ebb452e75a0cad87c0ab3faf4e08ba7596de902"
     },
     {
       "path": "fonts.css",
-      "bytes": 47057,
-      "sha256": "3d95bc1e9e4e6d2a4644d150854f724e5338b2b81a496b1453e4e77afe09eadc"
+      "bytes": 41704,
+      "sha256": "6362f8471c3b75fb61f11001c6ffcd749e5bf7c8f76d0a72ca1edb72e8c12bfc"
     }
   ],
-  "woff2_bytes": 17195252
+  "woff2_bytes": 16439700
 }

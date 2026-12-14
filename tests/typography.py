@@ -4,6 +4,7 @@ python tests/typography.py [--baseline <git-ref>]
 """
 from pathlib import Path
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -19,8 +20,12 @@ from typography import annotate_prose
 parser = argparse.ArgumentParser(); parser.add_argument('--baseline'); args = parser.parse_args()
 manifest = verify()
 fonts = [entry for entry in manifest['files'] if entry['path'].endswith('.woff2')]
-assert {f['family'] for f in fonts} == {'HKB Sans', 'HKB Serif', 'HKB Mono'}
-assert {(f['weight'], f['style']) for f in fonts if f['family'] == 'HKB Serif'} == {(400, 'normal'), (700, 'normal'), (400, 'italic'), (700, 'italic')}
+assert {f['family'] for f in fonts} == {'HKB Sans', 'HKB Mono'}
+assert manifest['english'] == {'family': 'Times New Roman', 'source': 'system', 'fallbacks': ['Times', 'Georgia', 'serif'], 'self_hosted': False}
+assert not list((ROOT / 'assets/fonts/tinos').glob('*'))
+assert not any('tinos' in entry['path'].lower() for entry in manifest['files'])
+assert all('Tinos' not in source['file'] for source in manifest['sources'])
+version = hashlib.sha256(b''.join((ROOT / name).read_text(encoding='utf-8').encode('utf-8') for name in ['assets/style.css', 'assets/typography.css', 'assets/app.js', 'assets/fonts/fonts.css'])).hexdigest()[:12]
 for name in ['assets/typography.css', 'assets/fonts/fonts.css']:
     css = (ROOT / name).read_text(encoding='utf-8')
     nodes = tinycss2.parse_stylesheet(css, skip_whitespace=True, skip_comments=True)
@@ -50,6 +55,7 @@ for path in pages:
     for stylesheet in ['typography.css', 'fonts/fonts.css']:
         link = next(l for l in soup.select('link[rel="stylesheet"]') if stylesheet in l['href'])
         assert (path.parent / link['href'].split('?')[0]).is_file(), path
+        assert link['href'].endswith('?v=' + version), ('stale or platform-dependent cache version', path)
     assert not soup.select('code .font-latin, pre .font-latin, svg .font-latin, .math-inline .font-latin, .math-display .font-latin'), path
     article = soup.select_one('.reading-content')
     if args.baseline and article:
