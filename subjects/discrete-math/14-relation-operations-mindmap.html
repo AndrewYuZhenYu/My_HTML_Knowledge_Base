@@ -1,16 +1,19 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-font-mode="web">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>关系的运算（补充讲义） · 思维导图 · 知栈</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('hkb:theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>(function(){var h=document.documentElement;try{var m=localStorage.getItem('hkb:font-mode');if(['web','system','legacy'].indexOf(m)>=0)h.dataset.fontMode=m}catch(e){}var p=navigator.platform||'',u=navigator.userAgent||'';h.dataset.fontPlatform=/iPad|iPhone/.test(u)||/Mac/.test(p)&&navigator.maxTouchPoints>1?'ipad':/Win/.test(p)?'windows':/Mac/.test(p)?'mac':'other'})()</script>
 <link rel="icon" type="image/png" href="../../assets/brand-logo.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/brand-favicon.svg">
 <link rel="apple-touch-icon" href="../../assets/brand-logo.png">
-<link rel="stylesheet" href="../../assets/style.css?v=b3870d015c38">
+<link rel="stylesheet" href="../../assets/style.css?v=1802b2c893cc">
+<link rel="stylesheet" href="../../assets/typography.css?v=1802b2c893cc">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css?v=1802b2c893cc">
 <script defer src="../../assets/search-data.js"></script>
-<script defer src="../../assets/app.js"></script>
+<script defer src="../../assets/app.js?v=1802b2c893cc"></script>
 <script defer src="../../assets/mindmap.js"></script>
 </head>
 <body data-current="map">
@@ -53,6 +56,7 @@
 </div>
 <div id="typePanel" class="type-panel" hidden>
  <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
+ <div class="settings-row"><label for="fontMode">字体模式</label><select id="fontMode"><option value="web">统一字体（推荐）</option><option value="system">系统字体</option><option value="legacy">原版字体</option></select></div>
  <label for="fontRange">正文字号 <output id="fontVal">19px</output></label>
  <input id="fontRange" type="range" min="16" max="26" value="19" step="1">
  <div class="small-scale"><span>A</span><span style="font-size:23px">A</span></div>

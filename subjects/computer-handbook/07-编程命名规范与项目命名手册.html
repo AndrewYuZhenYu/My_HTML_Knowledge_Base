@@ -1,16 +1,19 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-font-mode="web">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>07 编程命名规范与项目命名手册 · 知栈</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('hkb:theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>(function(){var h=document.documentElement;try{var m=localStorage.getItem('hkb:font-mode');if(['web','system','legacy'].indexOf(m)>=0)h.dataset.fontMode=m}catch(e){}var p=navigator.platform||'',u=navigator.userAgent||'';h.dataset.fontPlatform=/iPad|iPhone/.test(u)||/Mac/.test(p)&&navigator.maxTouchPoints>1?'ipad':/Win/.test(p)?'windows':/Mac/.test(p)?'mac':'other'})()</script>
 <link rel="icon" type="image/png" href="../../assets/brand-logo.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/brand-favicon.svg">
 <link rel="apple-touch-icon" href="../../assets/brand-logo.png">
-<link rel="stylesheet" href="../../assets/style.css?v=b3870d015c38">
+<link rel="stylesheet" href="../../assets/style.css?v=1802b2c893cc">
+<link rel="stylesheet" href="../../assets/typography.css?v=1802b2c893cc">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css?v=1802b2c893cc">
 <script defer src="../../assets/search-data.js"></script>
-<script defer src="../../assets/app.js"></script>
+<script defer src="../../assets/app.js?v=1802b2c893cc"></script>
 <script defer src="../../assets/code-copy.js"></script>
 </head>
 <body data-current="note">
@@ -46,7 +49,7 @@
     </div>
   </aside>
   <main class="page-main article-surface" id="mainContent">
-    <div class="reading-head"><div class="eyebrow">计算机命令与快捷键手册 · 完整讲义</div><h1 class="page-title">07 编程命名规范与项目命名手册</h1><p class="page-deck">按照原始 Markdown 完整保留正文层次、公式和语义提示块。</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/computer-handbook/07 编程命名规范与项目命名手册.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="07-编程命名规范与项目命名手册-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="编程命名规范与项目命名手册"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>编程命名规范与项目命名手册</h1>
+    <div class="reading-head"><div class="eyebrow">计算机命令与快捷键手册 · 完整讲义</div><h1 class="page-title"><span class="font-latin">07</span> 编程命名规范与项目命名手册</h1><p class="page-deck">按照原始 <span class="font-latin">Markdown</span> 完整保留正文层次、公式和语义提示块。</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/computer-handbook/07 编程命名规范与项目命名手册.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="07-编程命名规范与项目命名手册-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="编程命名规范与项目命名手册"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>编程命名规范与项目命名手册</h1>
 <p>命名的目标是让读者无需逐行追踪代码，就知道一个标识符代表什么、执行什么操作、属于什么范围。原稿的驼峰、蛇形、串式、匈牙利命名法全部保留，并补充语言习惯、语义命名和项目文件规范。</p>
 <h2 id="一常用命名形式"><span aria-hidden="true" class="anchor-alias" id="sec-02"></span>一、常用命名形式</h2>
 <table>
@@ -59,45 +62,45 @@
 </thead>
 <tbody>
 <tr>
-<td>lowerCamelCase（小驼峰）</td>
-<td><code>userName</code>, <code>calculateTotal</code></td>
-<td>Java、JavaScript、TypeScript 的变量和函数；部分 C++ 项目</td>
+<td><span class="font-latin">lowerCamelCase</span>（小驼峰）</td>
+<td><code>userName</code><span class="font-latin">,</span> <code>calculateTotal</code></td>
+<td><span class="font-latin">Java</span>、<span class="font-latin">JavaScript</span>、<span class="font-latin">TypeScript</span> 的变量和函数；部分 <span class="font-latin">C++</span> 项目</td>
 </tr>
 <tr>
-<td>PascalCase（大驼峰）</td>
-<td><code>UserAccount</code>, <code>DataParser</code></td>
-<td>类、结构体、组件、类型；C# 公共成员常用</td>
+<td><span class="font-latin">PascalCase</span>（大驼峰）</td>
+<td><code>UserAccount</code><span class="font-latin">,</span> <code>DataParser</code></td>
+<td>类、结构体、组件、类型；<span class="font-latin">C#</span> 公共成员常用</td>
 </tr>
 <tr>
-<td>snake_case（小写蛇形）</td>
-<td><code>user_name</code>, <code>parse_file</code></td>
-<td>Python、C、部分 C++ 项目、数据库字段</td>
+<td><span class="font-latin">snake_case</span>（小写蛇形）</td>
+<td><code>user_name</code><span class="font-latin">,</span> <code>parse_file</code></td>
+<td><span class="font-latin">Python</span>、<span class="font-latin">C</span>、部分 <span class="font-latin">C++</span> 项目、数据库字段</td>
 </tr>
 <tr>
-<td>SCREAMING_SNAKE_CASE</td>
+<td><span class="font-latin">SCREAMING_SNAKE_CASE</span></td>
 <td><code>MAX_RETRY_COUNT</code></td>
 <td>宏、常量及环境变量（具体依语言）</td>
 </tr>
 <tr>
-<td>kebab-case（串式）</td>
-<td><code>user-profile</code>, <code>main-content</code></td>
-<td>CSS 类、URL 路径、部分配置文件、CLI 参数</td>
+<td><span class="font-latin">kebab-case</span>（串式）</td>
+<td><code>user-profile</code><span class="font-latin">,</span> <code>main-content</code></td>
+<td><span class="font-latin">CSS</span> 类、<span class="font-latin">URL</span> 路径、部分配置文件、<span class="font-latin">CLI</span> 参数</td>
 </tr>
 <tr>
-<td>Hungarian Notation（匈牙利）</td>
-<td><code>nCount</code>, <code>pszName</code>, <code>bReady</code></td>
-<td>传统 Windows/C 风格；现代新项目一般不需要机械添加类型前缀</td>
+<td><span class="font-latin">Hungarian Notation</span>（匈牙利）</td>
+<td><code>nCount</code><span class="font-latin">,</span> <code>pszName</code><span class="font-latin">,</span> <code>bReady</code></td>
+<td>传统 <span class="font-latin">Windows/C</span> 风格；现代新项目一般不需要机械添加类型前缀</td>
 </tr>
 </tbody>
 </table>
 <h3 id="小驼峰与大驼峰"><span aria-hidden="true" class="anchor-alias" id="sec-03"></span>小驼峰与大驼峰</h3>
 <p>将 <code>user account balance</code> 组合成 <code>userAccountBalance</code> 时首词小写，后续各词首字母大写。类名通常使用 <code>UserAccountBalance</code> 形式。但命名形式不代表语言语义：小驼峰不一定是变量，大驼峰也不一定是类，需按项目约定判断。</p>
 <h3 id="蛇形与常量"><span aria-hidden="true" class="anchor-alias" id="sec-04"></span>蛇形与常量</h3>
-<p>使用 <code>total_price</code> 表达计算结果，<code>MAX_RETRY_COUNT</code> 表达约定的重试次数上限。全大写本身不能阻止修改。Python 的常量是惯例；C++ 的 <code>const</code>、<code>constexpr</code> 等才提供相应语言语义。</p>
+<p>使用 <code>total_price</code> 表达计算结果，<code>MAX_RETRY_COUNT</code> 表达约定的重试次数上限。全大写本身不能阻止修改。<span class="font-latin">Python</span> 的常量是惯例；<span class="font-latin">C++</span> 的 <code>const</code>、<code>constexpr</code> 等才提供相应语言语义。</p>
 <h3 id="串式命名"><span aria-hidden="true" class="anchor-alias" id="sec-05"></span>串式命名</h3>
-<p><code>user-profile</code> 在 URL 或 CSS 类名里自然可读，但在 C、C++、Python、Java 等语言普通标识符中，<code>-</code> 通常是减法运算符。HTML 自定义元素名称需要符合规范且通常包含连字符，例如 <code>user-profile</code>；<code>data-user-id</code> 是自定义数据属性的典型形式。</p>
+<p><code>user-profile</code> 在 <span class="font-latin">URL</span> 或 <span class="font-latin">CSS</span> 类名里自然可读，但在 <span class="font-latin">C</span>、<span class="font-latin">C++</span>、<span class="font-latin">Python</span>、<span class="font-latin">Java</span> 等语言普通标识符中，<code>-</code> 通常是减法运算符。<span class="font-latin">HTML</span> 自定义元素名称需要符合规范且通常包含连字符，例如 <code>user-profile</code>；<code>data-user-id</code> 是自定义数据属性的典型形式。</p>
 <h3 id="匈牙利命名法"><span aria-hidden="true" class="anchor-alias" id="sec-06"></span>匈牙利命名法</h3>
-<p>原稿中的 <code>iCount</code>、<code>strUserName</code>、<code>bIsValid</code> 是类型前缀形式。历史上还有以语义类别而非底层类型区分的用法。现代 IDE 能显示类型，单纯重复类型容易在重构后失真；新项目更适合 <code>itemCount</code>、<code>userName</code>、<code>isValid</code>。维护旧 Win32 项目时则应遵循项目惯例。</p>
+<p>原稿中的 <code>iCount</code>、<code>strUserName</code>、<code>bIsValid</code> 是类型前缀形式。历史上还有以语义类别而非底层类型区分的用法。现代 <span class="font-latin">IDE</span> 能显示类型，单纯重复类型容易在重构后失真；新项目更适合 <code>itemCount</code>、<code>userName</code>、<code>isValid</code>。维护旧 <span class="font-latin">Win32</span> 项目时则应遵循项目惯例。</p>
 <h2 id="二根据语言与生态选择风格"><span aria-hidden="true" class="anchor-alias" id="sec-07"></span>二、根据语言与生态选择风格</h2>
 <p>这些是常见风格，不是所有项目的强制语法。</p>
 <table>
@@ -110,65 +113,65 @@
 </thead>
 <tbody>
 <tr>
-<td>C</td>
-<td>函数/变量蛇形、宏全大写</td>
-<td><code>read_file</code>, <code>BUFFER_SIZE</code></td>
+<td><span class="font-latin">C</span></td>
+<td>函数<span class="font-latin">/</span>变量蛇形、宏全大写</td>
+<td><code>read_file</code><span class="font-latin">,</span> <code>BUFFER_SIZE</code></td>
 </tr>
 <tr>
-<td>C++</td>
-<td>类型 PascalCase，函数/变量由项目决定</td>
-<td><code>Fraction</code>, <code>getNumerator</code>, <code>get_numerator</code></td>
+<td><span class="font-latin">C++</span></td>
+<td>类型 <span class="font-latin">PascalCase</span>，函数<span class="font-latin">/</span>变量由项目决定</td>
+<td><code>Fraction</code><span class="font-latin">,</span> <code>getNumerator</code><span class="font-latin">,</span> <code>get_numerator</code></td>
 </tr>
 <tr>
-<td>Python</td>
-<td>函数/变量 snake_case；类 PascalCase</td>
-<td><code>load_data</code>, <code>DataLoader</code></td>
+<td><span class="font-latin">Python</span></td>
+<td>函数<span class="font-latin">/</span>变量 <span class="font-latin">snake_case</span>；类 <span class="font-latin">PascalCase</span></td>
+<td><code>load_data</code><span class="font-latin">,</span> <code>DataLoader</code></td>
 </tr>
 <tr>
-<td>Java / Kotlin</td>
-<td>类 PascalCase，方法/属性 camelCase</td>
-<td><code>AccountService</code>, <code>loadAccount</code></td>
+<td><span class="font-latin">Java / Kotlin</span></td>
+<td>类 <span class="font-latin">PascalCase</span>，方法<span class="font-latin">/</span>属性 <span class="font-latin">camelCase</span></td>
+<td><code>AccountService</code><span class="font-latin">,</span> <code>loadAccount</code></td>
 </tr>
 <tr>
-<td>JavaScript / TypeScript</td>
-<td>函数/变量 camelCase；类和 React 组件 PascalCase</td>
-<td><code>fetchUsers</code>, <code>UserList</code></td>
+<td><span class="font-latin">JavaScript / TypeScript</span></td>
+<td>函数<span class="font-latin">/</span>变量 <span class="font-latin">camelCase</span>；类和 <span class="font-latin">React</span> 组件 <span class="font-latin">PascalCase</span></td>
+<td><code>fetchUsers</code><span class="font-latin">,</span> <code>UserList</code></td>
 </tr>
 <tr>
-<td>C#</td>
-<td>类和公共方法 PascalCase，局部变量 camelCase</td>
-<td><code>GetTotal</code>, <code>orderTotal</code></td>
+<td><span class="font-latin">C#</span></td>
+<td>类和公共方法 <span class="font-latin">PascalCase</span>，局部变量 <span class="font-latin">camelCase</span></td>
+<td><code>GetTotal</code><span class="font-latin">,</span> <code>orderTotal</code></td>
 </tr>
 <tr>
-<td>Go</td>
+<td><span class="font-latin">Go</span></td>
 <td>驼峰形式，标识符首字母大小写影响导出性</td>
-<td><code>ReadFile</code>, <code>readFile</code></td>
+<td><code>ReadFile</code><span class="font-latin">,</span> <code>readFile</code></td>
 </tr>
 <tr>
-<td>Rust</td>
-<td>函数/变量 snake_case、类型 PascalCase、常量大写蛇形</td>
-<td><code>read_file</code>, <code>FileReader</code></td>
+<td><span class="font-latin">Rust</span></td>
+<td>函数<span class="font-latin">/</span>变量 <span class="font-latin">snake_case</span>、类型 <span class="font-latin">PascalCase</span>、常量大写蛇形</td>
+<td><code>read_file</code><span class="font-latin">,</span> <code>FileReader</code></td>
 </tr>
 <tr>
-<td>SQL</td>
-<td>表/列常用 snake_case；关键字可统一大写</td>
-<td><code>user_accounts</code>, <code>created_at</code></td>
+<td><span class="font-latin">SQL</span></td>
+<td>表<span class="font-latin">/</span>列常用 <span class="font-latin">snake_case</span>；关键字可统一大写</td>
+<td><code>user_accounts</code><span class="font-latin">,</span> <code>created_at</code></td>
 </tr>
 <tr>
-<td>CSS / HTML</td>
-<td>类名常用 kebab-case 或 BEM</td>
-<td><code>search-panel</code>, <code>card__title</code></td>
+<td><span class="font-latin">CSS / HTML</span></td>
+<td>类名常用 <span class="font-latin">kebab-case</span> 或 <span class="font-latin">BEM</span></td>
+<td><code>search-panel</code><span class="font-latin">,</span> <code>card__title</code></td>
 </tr>
 <tr>
-<td>MATLAB</td>
+<td><span class="font-latin">MATLAB</span></td>
 <td>变量、函数、类命名随项目约定；字母开头，允许字母数字下划线</td>
-<td><code>circleRadius</code>, <code>circle_radius</code>, <code>Circle</code></td>
+<td><code>circleRadius</code><span class="font-latin">,</span> <code>circle_radius</code><span class="font-latin">,</span> <code>Circle</code></td>
 </tr>
 </tbody>
 </table>
-<p>MATLAB 没有一个适合所有项目的唯一强制大小写风格。函数文件名通常应与其主函数名称对应，避免与内置函数同名。使用 <code>isvarname</code>、<code>which -all</code> 检查名称是否合法或被遮蔽。</p>
+<p><span class="font-latin">MATLAB</span> 没有一个适合所有项目的唯一强制大小写风格。函数文件名通常应与其主函数名称对应，避免与内置函数同名。使用 <code>isvarname</code>、<code>which -all</code> 检查名称是否合法或被遮蔽。</p>
 <h2 id="三按对象的语义命名"><span aria-hidden="true" class="anchor-alias" id="sec-08"></span>三、按对象的语义命名</h2>
-<h3 id="31-变量名词数量与单位"><span aria-hidden="true" class="anchor-alias" id="sec-09"></span>3.1 变量：名词、数量与单位</h3>
+<h3 id="31-变量名词数量与单位"><span aria-hidden="true" class="anchor-alias" id="sec-09"></span><span class="font-latin">3.1</span> 变量：名词、数量与单位</h3>
 <table>
 <thead>
 <tr>
@@ -179,8 +182,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>a</code>, <code>data2</code></td>
-<td><code>accountBalance</code>, <code>rawRecords</code></td>
+<td><code>a</code><span class="font-latin">,</span> <code>data2</code></td>
+<td><code>accountBalance</code><span class="font-latin">,</span> <code>rawRecords</code></td>
 <td>说明业务含义</td>
 </tr>
 <tr>
@@ -211,9 +214,9 @@
 </tbody>
 </table>
 <p>数学公式中使用 <code>x</code>、<code>y</code>、<code>i</code>、<code>j</code> 合理，但应保持作用域短，并说明含义。复杂业务代码中的临时变量同样应该表达语义；不是名称越长越好。</p>
-<h3 id="32-布尔值可以直接读成判断句"><span aria-hidden="true" class="anchor-alias" id="sec-10"></span>3.2 布尔值：可以直接读成判断句</h3>
+<h3 id="32-布尔值可以直接读成判断句"><span aria-hidden="true" class="anchor-alias" id="sec-10"></span><span class="font-latin">3.2</span> 布尔值：可以直接读成判断句</h3>
 <p>常用前缀 <code>is</code>、<code>has</code>、<code>can</code>、<code>should</code>。例如 <code>isEmpty</code> 表示是否为空，<code>hasPermission</code> 表示是否具有权限，<code>shouldRetry</code> 表示是否需要重试。避免 <code>isNotDisabled</code> 这样的双重否定；命名应与 <code>true</code> 的实际含义一致。</p>
-<h3 id="33-函数与方法动词加对象"><span aria-hidden="true" class="anchor-alias" id="sec-11"></span>3.3 函数与方法：动词加对象</h3>
+<h3 id="33-函数与方法动词加对象"><span aria-hidden="true" class="anchor-alias" id="sec-11"></span><span class="font-latin">3.3</span> 函数与方法：动词加对象</h3>
 <table>
 <thead>
 <tr>
@@ -223,35 +226,35 @@
 </thead>
 <tbody>
 <tr>
-<td><code>get</code> / <code>find</code></td>
-<td>获取已有值 / 查找，查找可能无结果</td>
+<td><code>get</code> <span class="font-latin">/</span> <code>find</code></td>
+<td>获取已有值 <span class="font-latin">/</span> 查找，查找可能无结果</td>
 </tr>
 <tr>
-<td><code>set</code> / <code>update</code></td>
-<td>设置属性 / 修改已有数据</td>
+<td><code>set</code> <span class="font-latin">/</span> <code>update</code></td>
+<td>设置属性 <span class="font-latin">/</span> 修改已有数据</td>
 </tr>
 <tr>
-<td><code>create</code> / <code>delete</code></td>
-<td>创建 / 删除资源</td>
+<td><code>create</code> <span class="font-latin">/</span> <code>delete</code></td>
+<td>创建 <span class="font-latin">/</span> 删除资源</td>
 </tr>
 <tr>
-<td><code>load</code> / <code>save</code></td>
-<td>读取存储 / 持久化</td>
+<td><code>load</code> <span class="font-latin">/</span> <code>save</code></td>
+<td>读取存储 <span class="font-latin">/</span> 持久化</td>
 </tr>
 <tr>
-<td><code>parse</code> / <code>format</code></td>
-<td>解析字符串或结构 / 生成显示格式</td>
+<td><code>parse</code> <span class="font-latin">/</span> <code>format</code></td>
+<td>解析字符串或结构 <span class="font-latin">/</span> 生成显示格式</td>
 </tr>
 <tr>
-<td><code>validate</code> / <code>normalize</code></td>
-<td>验证规则 / 统一表示</td>
+<td><code>validate</code> <span class="font-latin">/</span> <code>normalize</code></td>
+<td>验证规则 <span class="font-latin">/</span> 统一表示</td>
 </tr>
 <tr>
 <td><code>calculate</code></td>
 <td>计算结果</td>
 </tr>
 <tr>
-<td><code>convert</code> / <code>to</code></td>
+<td><code>convert</code> <span class="font-latin">/</span> <code>to</code></td>
 <td>转换表示形式</td>
 </tr>
 <tr>
@@ -261,11 +264,11 @@
 </tbody>
 </table>
 <p>这些含义需要在项目内统一。例如 <code>getUser</code> 是否允许不存在、<code>deleteUser</code> 是否软删除，仍需接口契约说明，不能靠名字替代文档和错误处理。</p>
-<h3 id="34-类枚举集合和异常"><span aria-hidden="true" class="anchor-alias" id="sec-12"></span>3.4 类、枚举、集合和异常</h3>
-<p>类名应表示对象、职责或抽象，例如 <code>Fraction</code>、<code>CourseSchedule</code>、<code>FileStorage</code>；不要给所有类统一加 <code>Manager</code> 而不说明职责。集合名称通常使用复数，如 <code>students</code>；单项用 <code>student</code>。枚举如 <code>OrderStatus</code>，枚举值如 <code>Pending</code>、<code>Paid</code>、<code>Cancelled</code>；具体大小写取决于语言。异常类型如 <code>InvalidFormatError</code>（Python）或 <code>InvalidFormatException</code>（Java）。</p>
+<h3 id="34-类枚举集合和异常"><span aria-hidden="true" class="anchor-alias" id="sec-12"></span><span class="font-latin">3.4</span> 类、枚举、集合和异常</h3>
+<p>类名应表示对象、职责或抽象，例如 <code>Fraction</code>、<code>CourseSchedule</code>、<code>FileStorage</code>；不要给所有类统一加 <code>Manager</code> 而不说明职责。集合名称通常使用复数，如 <code>students</code>；单项用 <code>student</code>。枚举如 <code>OrderStatus</code>，枚举值如 <code>Pending</code>、<code>Paid</code>、<code>Cancelled</code>；具体大小写取决于语言。异常类型如 <code>InvalidFormatError</code>（<span class="font-latin">Python</span>）或 <code>InvalidFormatException</code>（<span class="font-latin">Java</span>）。</p>
 <h2 id="四具体代码示例"><span aria-hidden="true" class="anchor-alias" id="sec-13"></span>四、具体代码示例</h2>
-<h3 id="c命名体现类型与函数职责"><span aria-hidden="true" class="anchor-alias" id="sec-14"></span>C++：命名体现类型与函数职责</h3>
-<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language">C++</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">class</span> Fraction
+<h3 id="c命名体现类型与函数职责"><span aria-hidden="true" class="anchor-alias" id="sec-14"></span><span class="font-latin">C++</span>：命名体现类型与函数职责</h3>
+<div class="code-panel" data-language="cpp"><div class="code-panel-toolbar"><span class="code-panel-language"><span class="font-latin">C++</span></span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-cpp"><span class="tok-keyword">class</span> Fraction
 {
 <span class="tok-keyword">private</span><span class="tok-operator">:</span>
     <span class="tok-type">int</span> numerator;      <span class="tok-comment">// 分子</span>
@@ -278,24 +281,24 @@
     }
 };
 </code></pre></div>
-<p>这里只展示命名相关片段，完整分数类还需构造时初始化成员、验证分母、约分等。<code>getNumerator</code> 表示查询操作，<code>const</code> 是 C++ 的真实成员函数约束，不仅靠名称表达。</p>
-<h3 id="python同一项目内统一-snake_case"><span aria-hidden="true" class="anchor-alias" id="sec-15"></span>Python：同一项目内统一 snake_case</h3>
-<div class="code-panel" data-language="python"><div class="code-panel-toolbar"><span class="code-panel-language">PYTHON</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-python">def calculate_total(unit_price, quantity):
+<p>这里只展示命名相关片段，完整分数类还需构造时初始化成员、验证分母、约分等。<code>getNumerator</code> 表示查询操作，<code>const</code> 是 <span class="font-latin">C++</span> 的真实成员函数约束，不仅靠名称表达。</p>
+<h3 id="python同一项目内统一-snake_case"><span aria-hidden="true" class="anchor-alias" id="sec-15"></span><span class="font-latin">Python</span>：同一项目内统一 <span class="font-latin">snake_case</span></h3>
+<div class="code-panel" data-language="python"><div class="code-panel-toolbar"><span class="code-panel-language"><span class="font-latin">PYTHON</span></span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-python">def calculate_total(unit_price, quantity):
     return unit_price * quantity  # 单价乘数量
 
 order_total = calculate_total(12, 3)
 </code></pre></div>
 <p>函数名为动词结构，输入参数表达业务意义。若金额需要精确财务计算，需选用整数最小货币单位或 <code>Decimal</code> 并统一单位；命名不能解决浮点误差。</p>
-<h3 id="web区分代码变量css-与-url"><span aria-hidden="true" class="anchor-alias" id="sec-16"></span>Web：区分代码变量、CSS 与 URL</h3>
-<div class="code-panel" data-language="js"><div class="code-panel-toolbar"><span class="code-panel-language">JS</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-js">const userProfile = { userId: 42 }; // JavaScript 代码变量
+<h3 id="web区分代码变量css-与-url"><span aria-hidden="true" class="anchor-alias" id="sec-16"></span><span class="font-latin">Web</span>：区分代码变量、<span class="font-latin">CSS</span> 与 <span class="font-latin">URL</span></h3>
+<div class="code-panel" data-language="js"><div class="code-panel-toolbar"><span class="code-panel-language"><span class="font-latin">JS</span></span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-js">const userProfile = { userId: 42 }; // JavaScript 代码变量
 </code></pre></div>
-<div class="code-panel" data-language="css"><div class="code-panel-toolbar"><span class="code-panel-language">CSS</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-css">.user-profile {
+<div class="code-panel" data-language="css"><div class="code-panel-toolbar"><span class="code-panel-language"><span class="font-latin">CSS</span></span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-css">.user-profile {
     display: flex; /* CSS 类名用连字符 */
 }
 </code></pre></div>
-<p>API 路径可设计成 <code>/api/users/42</code>；路径和资源名称不应机械与所有内部代码变量同一种形式，跨层转换应明确约定。</p>
+<p><span class="font-latin">API</span> 路径可设计成 <code>/api/users/42</code>；路径和资源名称不应机械与所有内部代码变量同一种形式，跨层转换应明确约定。</p>
 <h2 id="五文件目录与工程命名"><span aria-hidden="true" class="anchor-alias" id="sec-17"></span>五、文件、目录与工程命名</h2>
-<h3 id="51-建议的项目结构"><span aria-hidden="true" class="anchor-alias" id="sec-18"></span>5.1 建议的项目结构</h3>
+<h3 id="51-建议的项目结构"><span aria-hidden="true" class="anchor-alias" id="sec-18"></span><span class="font-latin">5.1</span> 建议的项目结构</h3>
 <div class="code-panel" data-language="text"><div class="code-panel-toolbar"><span class="code-panel-language">文本</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-text">course-schedule/
 ├── README.md
 ├── src/
@@ -304,15 +307,15 @@ order_total = calculate_total(12, 3)
 ├── assets/
 └── .gitignore
 </code></pre></div>
-<p>文件名与项目语言、构建规则保持一致。Java 公共类通常与文件名一致；Python 模块使用合法可导入名称，通常小写下划线；C++ 的头文件及实现文件可以成对命名，例如 <code>Fraction.h</code> 和 <code>Fraction.cpp</code>。React 组件通常使用 PascalCase；其他前端文件按项目约定。</p>
-<h3 id="52-跨平台文件名"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>5.2 跨平台文件名</h3>
+<p>文件名与项目语言、构建规则保持一致。<span class="font-latin">Java</span> 公共类通常与文件名一致；<span class="font-latin">Python</span> 模块使用合法可导入名称，通常小写下划线；<span class="font-latin">C++</span> 的头文件及实现文件可以成对命名，例如 <code>Fraction.h</code> 和 <code>Fraction.cpp</code>。<span class="font-latin">React</span> 组件通常使用 <span class="font-latin">PascalCase</span>；其他前端文件按项目约定。</p>
+<h3 id="52-跨平台文件名"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span><span class="font-latin">5.2</span> 跨平台文件名</h3>
 <ul>
-<li>不使用 Windows 禁止的字符（<code>&lt; &gt; : " / \\ | ? *</code>）及保留设备名（如 <code>CON</code>、<code>NUL</code>、<code>COM1</code>），避免结尾的空格和点。</li>
-<li>不创建仅大小写不同的同名文件：不同文件系统的大小写敏感性不同，可能导致 Git 或部署冲突。</li>
-<li>程序资源文件优先简单 ASCII 命名以减少 URL、Shell 引号和编码问题；普通知识库文档可以使用中文，但应留意工具兼容性。</li>
+<li>不使用 <span class="font-latin">Windows</span> 禁止的字符（<code>&lt; &gt; : " / \\ | ? *</code>）及保留设备名（如 <code>CON</code>、<code>NUL</code>、<code>COM1</code>），避免结尾的空格和点。</li>
+<li>不创建仅大小写不同的同名文件：不同文件系统的大小写敏感性不同，可能导致 <span class="font-latin">Git</span> 或部署冲突。</li>
+<li>程序资源文件优先简单 <span class="font-latin">ASCII</span> 命名以减少 <span class="font-latin">URL</span>、<span class="font-latin">Shell</span> 引号和编码问题；普通知识库文档可以使用中文，但应留意工具兼容性。</li>
 <li>版本号使用清楚的语义版本（如 <code>v1.2.0</code>），避免 <code>final_final_2</code>。日志或归档日期可用 <code>YYYY-MM-DD</code>，排序自然且无歧义。</li>
 </ul>
-<p>Git 若需要在大小写不敏感的文件系统中仅改变文件名大小写，可分两步 <code>git mv OldName.cpp temp-name.cpp</code> 再 <code>git mv temp-name.cpp oldname.cpp</code>，查看 <code>git status</code> 后提交。</p>
+<p><span class="font-latin">Git</span> 若需要在大小写不敏感的文件系统中仅改变文件名大小写，可分两步 <code>git mv OldName.cpp temp-name.cpp</code> 再 <code>git mv temp-name.cpp oldname.cpp</code>，查看 <code>git status</code> 后提交。</p>
 <h2 id="六其他开发命名场景"><span aria-hidden="true" class="anchor-alias" id="sec-20"></span>六、其他开发命名场景</h2>
 <table>
 <thead>
@@ -323,28 +326,28 @@ order_total = calculate_total(12, 3)
 </thead>
 <tbody>
 <tr>
-<td>Git 分支</td>
-<td><code>feature/export-pdf</code>, <code>fix/login-timeout</code>, <code>docs/setup-guide</code></td>
+<td><span class="font-latin">Git</span> 分支</td>
+<td><code>feature/export-pdf</code><span class="font-latin">,</span> <code>fix/login-timeout</code><span class="font-latin">,</span> <code>docs/setup-guide</code></td>
 </tr>
 <tr>
-<td>Commit 消息</td>
+<td><span class="font-latin">Commit</span> 消息</td>
 <td><code>fix: handle empty input</code>；简短表达实际变更</td>
 </tr>
 <tr>
 <td>环境变量</td>
-<td><code>APP_PORT</code>, <code>DATABASE_URL</code>；敏感值不进仓库</td>
+<td><code>APP_PORT</code><span class="font-latin">,</span> <code>DATABASE_URL</code>；敏感值不进仓库</td>
 </tr>
 <tr>
 <td>数据库列</td>
-<td><code>id</code>, <code>user_id</code>, <code>created_at</code>, <code>updated_at</code>；外键语义明确</td>
+<td><code>id</code><span class="font-latin">,</span> <code>user_id</code><span class="font-latin">,</span> <code>created_at</code><span class="font-latin">,</span> <code>updated_at</code>；外键语义明确</td>
 </tr>
 <tr>
-<td>REST 路径</td>
+<td><span class="font-latin">REST</span> 路径</td>
 <td><code>/users/{id}/orders</code>；常用资源名而非堆叠动词</td>
 </tr>
 <tr>
-<td>CLI 长参数</td>
-<td><code>--output-dir</code>, <code>--dry-run</code></td>
+<td><span class="font-latin">CLI</span> 长参数</td>
+<td><code>--output-dir</code><span class="font-latin">,</span> <code>--dry-run</code></td>
 </tr>
 <tr>
 <td>单元测试</td>
@@ -356,9 +359,9 @@ order_total = calculate_total(12, 3)
 </tr>
 </tbody>
 </table>
-<p>数据库、JSON 和 API 字段是对外契约。重命名可能破坏旧客户端；需要迁移、兼容期和版本管理。不要直接全局替换数据库列名、序列化字段或文件路径。</p>
+<p>数据库、<span class="font-latin">JSON</span> 和 <span class="font-latin">API</span> 字段是对外契约。重命名可能破坏旧客户端；需要迁移、兼容期和版本管理。不要直接全局替换数据库列名、序列化字段或文件路径。</p>
 <h2 id="七命名重构与质量检查"><span aria-hidden="true" class="anchor-alias" id="sec-21"></span>七、命名重构与质量检查</h2>
-<p>在 IDE 中优先使用 Rename Symbol 或重构功能，而不是全局文本替换。先检查引用、测试、序列化字段和配置文件；修改后运行测试并审阅 Git diff。</p>
+<p>在 <span class="font-latin">IDE</span> 中优先使用 <span class="font-latin">Rename Symbol</span> 或重构功能，而不是全局文本替换。先检查引用、测试、序列化字段和配置文件；修改后运行测试并审阅 <span class="font-latin">Git diff</span>。</p>
 <aside class="callout callout-summary" data-callout="summary"><div class="callout-title" data-icon="≡">最终自查</div><div class="callout-content">
 
 <ul>
@@ -372,13 +375,13 @@ order_total = calculate_total(12, 3)
 </div></aside>
 <h2 id="官方参考与版本核验"><span aria-hidden="true" class="anchor-alias" id="sec-22"></span>官方参考与版本核验</h2>
 <ul>
-<li><a href="https://peps.python.org/pep-0008/">https://peps.python.org/pep-0008/</a></li>
-<li><a href="https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html">https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html</a></li>
-<li><a href="https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/identifier-names">https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/identifier-names</a></li>
-<li><a href="https://go.dev/doc/effective_go#names">https://go.dev/doc/effective_go#names</a></li>
-<li><a href="https://rust-lang.github.io/api-guidelines/naming.html">https://rust-lang.github.io/api-guidelines/naming.html</a></li>
-<li><a href="https://www.mathworks.com/help/matlab/ref/isvarname.html">https://www.mathworks.com/help/matlab/ref/isvarname.html</a></li>
-<li><a href="https://learn.microsoft.com/windows/win32/fileio/naming-a-file">https://learn.microsoft.com/windows/win32/fileio/naming-a-file</a></li>
+<li><a href="https://peps.python.org/pep-0008/"><span class="font-latin">https://peps.python.org/pep-0008/</span></a></li>
+<li><a href="https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html"><span class="font-latin">https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html</span></a></li>
+<li><a href="https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/identifier-names"><span class="font-latin">https://learn.microsoft.com/dotnet/csharp/fundamentals/coding-style/identifier-names</span></a></li>
+<li><a href="https://go.dev/doc/effective_go#names"><span class="font-latin">https://go.dev/doc/effective_go#names</span></a></li>
+<li><a href="https://rust-lang.github.io/api-guidelines/naming.html"><span class="font-latin">https://rust-lang.github.io/api-guidelines/naming.html</span></a></li>
+<li><a href="https://www.mathworks.com/help/matlab/ref/isvarname.html"><span class="font-latin">https://www.mathworks.com/help/matlab/ref/isvarname.html</span></a></li>
+<li><a href="https://learn.microsoft.com/windows/win32/fileio/naming-a-file"><span class="font-latin">https://learn.microsoft.com/windows/win32/fileio/naming-a-file</span></a></li>
 </ul>
 </article>
     <footer class="site-footer">知栈 · 个人知识库</footer>
@@ -387,6 +390,7 @@ order_total = calculate_total(12, 3)
 </div>
 <div id="typePanel" class="type-panel" hidden>
  <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
+ <div class="settings-row"><label for="fontMode">字体模式</label><select id="fontMode"><option value="web">统一字体（推荐）</option><option value="system">系统字体</option><option value="legacy">原版字体</option></select></div>
  <label for="fontRange">正文字号 <output id="fontVal">19px</output></label>
  <input id="fontRange" type="range" min="16" max="26" value="19" step="1">
  <div class="small-scale"><span>A</span><span style="font-size:23px">A</span></div>

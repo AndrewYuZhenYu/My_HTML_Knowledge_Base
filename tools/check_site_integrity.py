@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -178,13 +179,17 @@ class Checker:
         if '\\' in decoded:
             self.issue('backslash_url', source, raw, kind, 'Use forward slashes in web URLs.')
             return
-        target = (self.root / decoded if site_root else source.parent / decoded).resolve() if decoded else source.resolve()
+        candidate = (self.root / decoded if site_root else source.parent / decoded) if decoded else source
+        # Windows resolve() canonicalizes case; inspect the requested spelling first.
+        spelling = Path(os.path.abspath(candidate))
+        target = candidate.resolve()
         if not target.is_relative_to(self.root):
             self.issue('outside_site', source, raw, kind, 'Keep referenced files inside the publish root.')
             return
         if target.is_dir():
             target /= 'index.html'
-        matched = case_match(target)
+            spelling /= 'index.html'
+        matched = case_match(spelling)
         if matched and matched.is_file():
             self.issue('case_mismatch', source, raw, kind, f'Use exact case: {self.relative(matched)}', target)
             return

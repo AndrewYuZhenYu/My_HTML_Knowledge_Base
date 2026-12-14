@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from html.parser import HTMLParser
 import shutil
+from check_site_integrity import Checker
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +37,8 @@ def verify_links():
    if not resolved.is_relative_to(OUTPUT.resolve()) or not resolved.is_file():
     broken.append(f'{page.relative_to(OUTPUT)} → {raw}')
  if broken:raise SystemExit('Broken local links in upload folder:\n'+'\n'.join(broken[:30]))
+ report=Checker(OUTPUT).run()
+ if report.issues:raise SystemExit('Invalid publish resources (including CSS font URLs):\n'+'\n'.join(str(issue) for issue in report.issues[:30]))
 
 
 def main():

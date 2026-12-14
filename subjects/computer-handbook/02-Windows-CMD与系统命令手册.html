@@ -1,16 +1,19 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-font-mode="web">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>02 Windows CMD与系统命令手册 · 知栈</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('hkb:theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>(function(){var h=document.documentElement;try{var m=localStorage.getItem('hkb:font-mode');if(['web','system','legacy'].indexOf(m)>=0)h.dataset.fontMode=m}catch(e){}var p=navigator.platform||'',u=navigator.userAgent||'';h.dataset.fontPlatform=/iPad|iPhone/.test(u)||/Mac/.test(p)&&navigator.maxTouchPoints>1?'ipad':/Win/.test(p)?'windows':/Mac/.test(p)?'mac':'other'})()</script>
 <link rel="icon" type="image/png" href="../../assets/brand-logo.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/brand-favicon.svg">
 <link rel="apple-touch-icon" href="../../assets/brand-logo.png">
-<link rel="stylesheet" href="../../assets/style.css?v=b3870d015c38">
+<link rel="stylesheet" href="../../assets/style.css?v=1802b2c893cc">
+<link rel="stylesheet" href="../../assets/typography.css?v=1802b2c893cc">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css?v=1802b2c893cc">
 <script defer src="../../assets/search-data.js"></script>
-<script defer src="../../assets/app.js"></script>
+<script defer src="../../assets/app.js?v=1802b2c893cc"></script>
 <script defer src="../../assets/code-copy.js"></script>
 </head>
 <body data-current="note">
@@ -46,21 +49,21 @@
     </div>
   </aside>
   <main class="page-main article-surface" id="mainContent">
-    <div class="reading-head"><div class="eyebrow">计算机命令与快捷键手册 · 完整讲义</div><h1 class="page-title">02 Windows CMD与系统命令手册</h1><p class="page-deck">按照原始 Markdown 完整保留正文层次、公式和语义提示块。</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/computer-handbook/02 Windows CMD与系统命令手册.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="02-Windows-CMD与系统命令手册-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="windows-cmd-与常用系统命令手册"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span>Windows CMD 与常用系统命令手册</h1>
+    <div class="reading-head"><div class="eyebrow">计算机命令与快捷键手册 · 完整讲义</div><h1 class="page-title"><span class="font-latin">02 Windows CMD</span>与系统命令手册</h1><p class="page-deck">按照原始 <span class="font-latin">Markdown</span> 完整保留正文层次、公式和语义提示块。</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="../../sources/computer-handbook/02 Windows CMD与系统命令手册.md">查看 Markdown 原文</a></div></div><article class="reading-content" data-pagefind-body><div class="chapter-links"><a href="02-Windows-CMD与系统命令手册-mindmap.html">◈ 本章思维导图</a><span>导图与插图为辅助阅读内容</span></div><h1 id="windows-cmd-与常用系统命令手册"><span aria-hidden="true" class="anchor-alias" id="sec-01"></span><span class="font-latin">Windows CMD</span> 与常用系统命令手册</h1>
 <aside class="callout callout-note" data-callout="note"><div class="callout-title" data-icon="i">环境</div><div class="callout-content">
 
-<p>Windows Terminal 是终端宿主，CMD（cmd.exe）是 Shell，PowerShell 是另一种 Shell。本文命令默认在 CMD 中运行；批处理代码另作标注。输入 <code>help</code> 或 <code>命令 /?</code> 可查参数。<code>&gt;</code>、<code>|</code> 等符号在真实命令中不需要 Markdown 转义符。</p>
+<p><span class="font-latin">Windows Terminal</span> 是终端宿主，<span class="font-latin">CMD</span>（<span class="font-latin">cmd.exe</span>）是 <span class="font-latin">Shell</span>，<span class="font-latin">PowerShell</span> 是另一种 <span class="font-latin">Shell</span>。本文命令默认在 <span class="font-latin">CMD</span> 中运行；批处理代码另作标注。输入 <code>help</code> 或 <code>命令 /?</code> 可查参数。<code>&gt;</code>、<code>|</code> 等符号在真实命令中不需要 <span class="font-latin">Markdown</span> 转义符。</p>
 </div></aside>
-<h2 id="0-路径权限与命令执行"><span aria-hidden="true" class="anchor-alias" id="sec-02"></span>0. 路径、权限与命令执行</h2>
-<p><code>C:\Users\Name</code> 是绝对路径，<code>.</code> 是当前目录，<code>..</code> 是父目录，<code>%USERPROFILE%</code> 是当前用户目录。路径含空格用双引号；CMD 的环境变量形式为 <code>%变量名%</code>，不是 zsh 的 <code>$变量名</code>。</p>
-<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language">BAT</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">cd /d "%USERPROFILE%\Documents"
+<h2 id="0-路径权限与命令执行"><span aria-hidden="true" class="anchor-alias" id="sec-02"></span><span class="font-latin">0.</span> 路径、权限与命令执行</h2>
+<p><code>C:\Users\Name</code> 是绝对路径，<code>.</code> 是当前目录，<code>..</code> 是父目录，<code>%USERPROFILE%</code> 是当前用户目录。路径含空格用双引号；<span class="font-latin">CMD</span> 的环境变量形式为 <code>%变量名%</code>，不是 <span class="font-latin">zsh</span> 的 <code>$变量名</code>。</p>
+<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language"><span class="font-latin">BAT</span></span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">cd /d "%USERPROFILE%\Documents"
 dir /a
 mkdir "Command Practice"
 cd "Command Practice"
 echo Hello&gt;hello.txt
 type hello.txt
 </code></pre></div>
-<p><code>cd D:\Work</code> 仅更改 D 盘记录的目录，当前盘符可能仍为 C；直接 <code>cd /d D:\Work</code> 才同时切换。可拖动文件到终端取得路径。使用普通权限做日常操作，需要管理权限时再单独启动管理员 CMD。</p>
+<p><code>cd D:\Work</code> 仅更改 <span class="font-latin">D</span> 盘记录的目录，当前盘符可能仍为 <span class="font-latin">C</span>；直接 <code>cd /d D:\Work</code> 才同时切换。可拖动文件到终端取得路径。使用普通权限做日常操作，需要管理权限时再单独启动管理员 <span class="font-latin">CMD</span>。</p>
 <aside class="callout callout-warning" data-callout="warning"><div class="callout-title" data-icon="!">删除与覆盖</div><div class="callout-content">
 
 <p><code>del</code>、<code>rd /s</code> 不经过回收站；<code>&gt;</code> 覆盖目标内容；<code>/MIR</code> 会删除目标多余内容。先列出文件、确认绝对路径并备份。不要在系统目录练习删除或权限修改。</p>
@@ -80,8 +83,8 @@ type hello.txt
 <tr>
 <td style="text-align:left"><strong><code>dir</code></strong></td>
 <td style="text-align:left">显示当前目录下的文件和子文件夹列表</td>
-<td style="text-align:left"><code>dir</code>&lt;br&gt;<code>dir /w</code>（宽格式显示）&lt;br&gt;<code>dir /p</code>（分页显示）</td>
-<td style="text-align:left">相当于 Linux 的 <code>ls</code></td>
+<td style="text-align:left"><code>dir</code><span class="font-latin">&lt;br&gt;</span><code>dir /w</code>（宽格式显示）<span class="font-latin">&lt;br&gt;</span><code>dir /p</code>（分页显示）</td>
+<td style="text-align:left">相当于 <span class="font-latin">Linux</span> 的 <code>ls</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>cd</code></strong></td>
@@ -92,25 +95,25 @@ type hello.txt
 <tr>
 <td style="text-align:left"><strong><code>mkdir</code></strong> 或 <strong><code>md</code></strong></td>
 <td style="text-align:left">创建新文件夹</td>
-<td style="text-align:left"><code>mkdir MyFolder</code>&lt;br&gt;<code>md "My Folder"</code>（路径含空格要加引号）</td>
+<td style="text-align:left"><code>mkdir MyFolder</code><span class="font-latin">&lt;br&gt;</span><code>md "My Folder"</code>（路径含空格要加引号）</td>
 <td style="text-align:left">可一次创建多级目录</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>rmdir</code></strong> 或 <strong><code>rd</code></strong></td>
 <td style="text-align:left">删除空文件夹</td>
-<td style="text-align:left"><code>rmdir MyFolder</code>&lt;br&gt;<code>rmdir /s MyFolder</code>（删除文件夹及其所有内容）</td>
+<td style="text-align:left"><code>rmdir MyFolder</code><span class="font-latin">&lt;br&gt;</span><code>rmdir /s MyFolder</code>（删除文件夹及其所有内容）</td>
 <td style="text-align:left"><code>/s</code> 删除目录树，<code>/q</code> 安静模式</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>del</code></strong> 或 <strong><code>erase</code></strong></td>
 <td style="text-align:left">删除文件</td>
-<td style="text-align:left"><code>del file.txt</code>&lt;br&gt;<code>del *.tmp</code>（删除所有tmp文件）&lt;br&gt;<code>del /p *.*</code>（逐个确认删除）</td>
+<td style="text-align:left"><code>del file.txt</code><span class="font-latin">&lt;br&gt;</span><code>del *.tmp</code>（删除所有<span class="font-latin">tmp</span>文件）<span class="font-latin">&lt;br&gt;</span><code>del /p *.*</code>（逐个确认删除）</td>
 <td style="text-align:left">删除后不进回收站，谨慎使用</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>copy</code></strong></td>
 <td style="text-align:left">复制文件</td>
-<td style="text-align:left"><code>copy source.txt dest.txt</code>&lt;br&gt;<code>copy *.txt D:\backup\</code></td>
+<td style="text-align:left"><code>copy source.txt dest.txt</code><span class="font-latin">&lt;br&gt;</span><code>copy *.txt D:\backup\</code></td>
 <td style="text-align:left">可合并文件：<code>copy a.txt+b.txt c.txt</code></td>
 </tr>
 <tr>
@@ -128,37 +131,37 @@ type hello.txt
 <tr>
 <td style="text-align:left"><strong><code>move</code></strong></td>
 <td style="text-align:left">移动文件或目录</td>
-<td style="text-align:left"><code>move file.txt D:\folder\</code>&lt;br&gt;<code>move old.txt new.txt</code>（重命名）</td>
+<td style="text-align:left"><code>move file.txt D:\folder\</code><span class="font-latin">&lt;br&gt;</span><code>move old.txt new.txt</code>（重命名）</td>
 <td style="text-align:left">也可用于重命名文件和文件夹</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>rename</code></strong> 或 <strong><code>ren</code></strong></td>
 <td style="text-align:left">重命名文件或文件夹</td>
-<td style="text-align:left"><code>ren oldname.txt newname.txt</code>&lt;br&gt;<code>ren *.jpg *.jpeg</code></td>
+<td style="text-align:left"><code>ren oldname.txt newname.txt</code><span class="font-latin">&lt;br&gt;</span><code>ren *.jpg *.jpeg</code></td>
 <td style="text-align:left">不支持跨盘符重命名</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>type</code></strong></td>
 <td style="text-align:left">在命令行中显示文本文件内容</td>
 <td style="text-align:left"><code>type readme.txt</code></td>
-<td style="text-align:left">类似 Linux 的 <code>cat</code></td>
+<td style="text-align:left">类似 <span class="font-latin">Linux</span> 的 <code>cat</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>more</code></strong></td>
 <td style="text-align:left">分屏显示文本文件内容</td>
-<td style="text-align:left"><code>type long.txt \| more</code>&lt;br&gt;<code>more long.txt</code></td>
-<td style="text-align:left">按空格翻页，按 Q 退出</td>
+<td style="text-align:left"><code>type long.txt \| more</code><span class="font-latin">&lt;br&gt;</span><code>more long.txt</code></td>
+<td style="text-align:left">按空格翻页，按 <span class="font-latin">Q</span> 退出</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>find</code></strong></td>
 <td style="text-align:left">在文件中搜索字符串</td>
-<td style="text-align:left"><code>find "error" log.txt</code>&lt;br&gt;<code>find /i "hello" *.txt</code>（不区分大小写）</td>
+<td style="text-align:left"><code>find "error" log.txt</code><span class="font-latin">&lt;br&gt;</span><code>find /i "hello" *.txt</code>（不区分大小写）</td>
 <td style="text-align:left"><code>/n</code> 显示行号</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>findstr</code></strong></td>
 <td style="text-align:left">增强版字符串搜索（支持正则）</td>
-<td style="text-align:left"><code>findstr "error" *.log</code>&lt;br&gt;<code>findstr /r "[0-9]" file.txt</code></td>
+<td style="text-align:left"><code>findstr "error" *.log</code><span class="font-latin">&lt;br&gt;</span><code>findstr /r "[0-9]" file.txt</code></td>
 <td style="text-align:left">比 <code>find</code> 更强大</td>
 </tr>
 </tbody>
@@ -180,29 +183,29 @@ type hello.txt
 <td style="text-align:left"><strong><code>systeminfo</code></strong></td>
 <td style="text-align:left">显示详细的系统配置信息</td>
 <td style="text-align:left"><code>systeminfo</code></td>
-<td style="text-align:left">包括 OS 版本、内存、网卡、补丁等</td>
+<td style="text-align:left">包括 <span class="font-latin">OS</span> 版本、内存、网卡、补丁等</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>tasklist</code></strong></td>
 <td style="text-align:left">列出当前正在运行的进程</td>
-<td style="text-align:left"><code>tasklist</code>&lt;br&gt;<code>tasklist /fi "imagename eq chrome.exe"</code></td>
-<td style="text-align:left">类似 Linux 的 <code>ps</code></td>
+<td style="text-align:left"><code>tasklist</code><span class="font-latin">&lt;br&gt;</span><code>tasklist /fi "imagename eq chrome.exe"</code></td>
+<td style="text-align:left">类似 <span class="font-latin">Linux</span> 的 <code>ps</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>taskkill</code></strong></td>
 <td style="text-align:left">终止一个或多个进程</td>
-<td style="text-align:left"><code>taskkill /pid 1234</code>&lt;br&gt;<code>taskkill /im notepad.exe /f</code></td>
+<td style="text-align:left"><code>taskkill /pid 1234</code><span class="font-latin">&lt;br&gt;</span><code>taskkill /im notepad.exe /f</code></td>
 <td style="text-align:left"><code>/f</code> 强制终止</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>shutdown</code></strong></td>
 <td style="text-align:left">关机、重启、注销</td>
-<td style="text-align:left"><code>shutdown /s /t 60</code>（60秒后关机）&lt;br&gt;<code>shutdown /r /t 0</code>（立即重启）&lt;br&gt;<code>shutdown /a</code>（取消关机）</td>
+<td style="text-align:left"><code>shutdown /s /t 60</code>（<span class="font-latin">60</span>秒后关机）<span class="font-latin">&lt;br&gt;</span><code>shutdown /r /t 0</code>（立即重启）<span class="font-latin">&lt;br&gt;</span><code>shutdown /a</code>（取消关机）</td>
 <td style="text-align:left"><code>/s</code>关机，<code>/r</code>重启，<code>/l</code>注销</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>ver</code></strong></td>
-<td style="text-align:left">显示当前 Windows 版本号</td>
+<td style="text-align:left">显示当前 <span class="font-latin">Windows</span> 版本号</td>
 <td style="text-align:left"><code>ver</code></td>
 <td style="text-align:left">快速查看系统版本</td>
 </tr>
@@ -221,30 +224,30 @@ type hello.txt
 <tr>
 <td style="text-align:left"><strong><code>set</code></strong></td>
 <td style="text-align:left">显示、设置或删除环境变量</td>
-<td style="text-align:left"><code>set</code>（显示所有）&lt;br&gt;<code>set PATH</code>（显示特定变量）</td>
+<td style="text-align:left"><code>set</code>（显示所有）<span class="font-latin">&lt;br&gt;</span><code>set PATH</code>（显示特定变量）</td>
 <td style="text-align:left">修改仅影响当前进程及之后启动的子进程</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>path</code></strong></td>
 <td style="text-align:left">显示或设置可执行文件的搜索路径</td>
-<td style="text-align:left"><code>path</code>&lt;br&gt;<code>path C:\mybin;%PATH%</code></td>
+<td style="text-align:left"><code>path</code><span class="font-latin">&lt;br&gt;</span><code>path C:\mybin;%PATH%</code></td>
 <td style="text-align:left">影响命令查找范围</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>date</code></strong> 和 <strong><code>time</code></strong></td>
-<td style="text-align:left">显示或更改系统日期/时间</td>
-<td style="text-align:left"><code>date /t</code>&lt;br&gt;<code>time /t</code></td>
+<td style="text-align:left">显示或更改系统日期<span class="font-latin">/</span>时间</td>
+<td style="text-align:left"><code>date /t</code><span class="font-latin">&lt;br&gt;</span><code>time /t</code></td>
 <td style="text-align:left">可加参数自动设置</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>cls</code></strong></td>
 <td style="text-align:left">清空屏幕</td>
 <td style="text-align:left"><code>cls</code></td>
-<td style="text-align:left">类似 Linux 的 <code>clear</code></td>
+<td style="text-align:left">类似 <span class="font-latin">Linux</span> 的 <code>clear</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>exit</code></strong></td>
-<td style="text-align:left">退出 CMD 窗口</td>
+<td style="text-align:left">退出 <span class="font-latin">CMD</span> 窗口</td>
 <td style="text-align:left"><code>exit</code></td>
 <td style="text-align:left">关闭当前命令行会话</td>
 </tr>
@@ -266,74 +269,74 @@ type hello.txt
 <tr>
 <td style="text-align:left"><strong><code>ipconfig</code></strong></td>
 <td style="text-align:left">显示网络配置信息</td>
-<td style="text-align:left"><code>ipconfig</code>（基本）&lt;br&gt;<code>ipconfig /all</code>（详细信息）&lt;br&gt;<code>ipconfig /release</code>（释放IP）&lt;br&gt;<code>ipconfig /renew</code>（重新获取IP）&lt;br&gt;<code>ipconfig /flushdns</code>（刷新DNS缓存）</td>
+<td style="text-align:left"><code>ipconfig</code>（基本）<span class="font-latin">&lt;br&gt;</span><code>ipconfig /all</code>（详细信息）<span class="font-latin">&lt;br&gt;</span><code>ipconfig /release</code>（释放<span class="font-latin">IP</span>）<span class="font-latin">&lt;br&gt;</span><code>ipconfig /renew</code>（重新获取<span class="font-latin">IP</span>）<span class="font-latin">&lt;br&gt;</span><code>ipconfig /flushdns</code>（刷新<span class="font-latin">DNS</span>缓存）</td>
 <td style="text-align:left">最常用的网络命令之一</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>ping</code></strong></td>
 <td style="text-align:left">测试网络连通性和延迟</td>
-<td style="text-align:left"><code>ping google.com</code>&lt;br&gt;<code>ping -n 10 192.168.1.1</code>（发送10个包）&lt;br&gt;<code>ping -t 8.8.8.8</code>（持续ping，Ctrl+C停止）</td>
-<td style="text-align:left"><code>/t</code> 持续 ping</td>
+<td style="text-align:left"><code>ping google.com</code><span class="font-latin">&lt;br&gt;</span><code>ping -n 10 192.168.1.1</code>（发送<span class="font-latin">10</span>个包）<span class="font-latin">&lt;br&gt;</span><code>ping -t 8.8.8.8</code>（持续<span class="font-latin">ping</span>，<span class="font-latin">Ctrl+C</span>停止）</td>
+<td style="text-align:left"><code>/t</code> 持续 <span class="font-latin">ping</span></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>tracert</code></strong></td>
 <td style="text-align:left">追踪数据包到达目标经过的路由</td>
-<td style="text-align:left"><code>tracert google.com</code>&lt;br&gt;<code>tracert -d 8.8.8.8</code>（不解析主机名，更快）</td>
+<td style="text-align:left"><code>tracert google.com</code><span class="font-latin">&lt;br&gt;</span><code>tracert -d 8.8.8.8</code>（不解析主机名，更快）</td>
 <td style="text-align:left">定位网络瓶颈</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>pathping</code></strong></td>
-<td style="text-align:left">结合 ping 和 tracert，分析网络质量</td>
+<td style="text-align:left">结合 <span class="font-latin">ping</span> 和 <span class="font-latin">tracert</span>，分析网络质量</td>
 <td style="text-align:left"><code>pathping google.com</code></td>
 <td style="text-align:left">显示丢包率和延迟统计</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>nslookup</code></strong></td>
-<td style="text-align:left">查询 DNS 解析记录</td>
-<td style="text-align:left"><code>nslookup google.com</code>&lt;br&gt;<code>nslookup 8.8.8.8</code>（查询 PTR 记录，如存在）</td>
+<td style="text-align:left">查询 <span class="font-latin">DNS</span> 解析记录</td>
+<td style="text-align:left"><code>nslookup google.com</code><span class="font-latin">&lt;br&gt;</span><code>nslookup 8.8.8.8</code>（查询 <span class="font-latin">PTR</span> 记录，如存在）</td>
 <td style="text-align:left">可用于排查域名解析问题</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>netstat</code></strong></td>
 <td style="text-align:left">显示网络连接、路由表、端口监听</td>
-<td style="text-align:left"><code>netstat -an</code>（所有连接和端口）&lt;br&gt;<code>netstat -b</code>（显示进程名，需管理员）&lt;br&gt;<code>netstat -r</code>（显示路由表）</td>
-<td style="text-align:left"><code>-o</code> 显示进程 PID</td>
+<td style="text-align:left"><code>netstat -an</code>（所有连接和端口）<span class="font-latin">&lt;br&gt;</span><code>netstat -b</code>（显示进程名，需管理员）<span class="font-latin">&lt;br&gt;</span><code>netstat -r</code>（显示路由表）</td>
+<td style="text-align:left"><code>-o</code> 显示进程 <span class="font-latin">PID</span></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>route</code></strong></td>
-<td style="text-align:left">查看或管理 IP 路由</td>
+<td style="text-align:left">查看或管理 <span class="font-latin">IP</span> 路由</td>
 <td style="text-align:left"><code>route print</code></td>
-<td style="text-align:left">添加/删除路由会改变网络；不直接照抄未知网关</td>
+<td style="text-align:left">添加<span class="font-latin">/</span>删除路由会改变网络；不直接照抄未知网关</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>arp</code></strong></td>
-<td style="text-align:left">显示或修改 ARP 缓存（IP→MAC）</td>
-<td style="text-align:left"><code>arp -a</code>（显示缓存）&lt;br&gt;<code>arp -d</code>（清空缓存）</td>
+<td style="text-align:left">显示或修改 <span class="font-latin">ARP</span> 缓存（<span class="font-latin">IP</span>→<span class="font-latin">MAC</span>）</td>
+<td style="text-align:left"><code>arp -a</code>（显示缓存）<span class="font-latin">&lt;br&gt;</span><code>arp -d</code>（清空缓存）</td>
 <td style="text-align:left">用于局域网问题排查</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>netsh</code></strong></td>
 <td style="text-align:left">网络配置和排障的强大工具</td>
-<td style="text-align:left"><code>netsh interface show interface</code>&lt;br&gt;<code>netsh winsock reset</code>（重置网络栈）</td>
-<td style="text-align:left">子命令极多，可修改防火墙、WiFi 等</td>
+<td style="text-align:left"><code>netsh interface show interface</code><span class="font-latin">&lt;br&gt;</span><code>netsh winsock reset</code>（重置网络栈）</td>
+<td style="text-align:left">子命令极多，可修改防火墙、<span class="font-latin">WiFi</span> 等</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>telnet</code></strong></td>
 <td style="text-align:left">测试端口连通性</td>
 <td style="text-align:left"><code>telnet 192.168.1.1 80</code></td>
-<td style="text-align:left">需先在“启用或关闭Windows功能”中开启</td>
+<td style="text-align:left">需先在“启用或关闭<span class="font-latin">Windows</span>功能”中开启</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>curl</code></strong></td>
-<td style="text-align:left">命令行 HTTP 请求工具</td>
-<td style="text-align:left"><code>curl https://api.example.com</code>&lt;br&gt;<code>curl -O https://example.com/file.zip</code>（下载文件）</td>
-<td style="text-align:left">Win10 1803 后内置</td>
+<td style="text-align:left">命令行 <span class="font-latin">HTTP</span> 请求工具</td>
+<td style="text-align:left"><code>curl https://api.example.com</code><span class="font-latin">&lt;br&gt;</span><code>curl -O https://example.com/file.zip</code>（下载文件）</td>
+<td style="text-align:left"><span class="font-latin">Win10 1803</span> 后内置</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>ssh</code></strong></td>
-<td style="text-align:left">SSH 远程连接</td>
+<td style="text-align:left"><span class="font-latin">SSH</span> 远程连接</td>
 <td style="text-align:left"><code>ssh user@192.168.1.100</code></td>
-<td style="text-align:left">Windows 10/11 可选功能；用 where ssh 检查</td>
+<td style="text-align:left"><span class="font-latin">Windows 10/11</span> 可选功能；用 <span class="font-latin">where ssh</span> 检查</td>
 </tr>
 </tbody>
 </table>
@@ -359,8 +362,8 @@ type hello.txt
 <tr>
 <td style="text-align:left"><strong><code>chkdsk</code></strong></td>
 <td style="text-align:left">检查磁盘错误并修复</td>
-<td style="text-align:left"><code>chkdsk C:</code>（只读检查）&lt;br&gt;<code>chkdsk D: /f /r</code>（修复错误+恢复坏扇区）</td>
-<td style="text-align:left"><code>/f</code> 修复，<code>/r</code> 查找坏扇区并尝试恢复可读信息（包含 /f）</td>
+<td style="text-align:left"><code>chkdsk C:</code>（只读检查）<span class="font-latin">&lt;br&gt;</span><code>chkdsk D: /f /r</code>（修复错误<span class="font-latin">+</span>恢复坏扇区）</td>
+<td style="text-align:left"><code>/f</code> 修复，<code>/r</code> 查找坏扇区并尝试恢复可读信息（包含 <span class="font-latin">/f</span>）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>format</code></strong></td>
@@ -383,12 +386,12 @@ type hello.txt
 <tr>
 <td style="text-align:left"><strong><code>fsutil</code></strong></td>
 <td style="text-align:left">高级文件系统操作</td>
-<td style="text-align:left"><code>fsutil volume queryfree C:</code>（查询空闲空间）&lt;br&gt;<code>fsutil fsinfo drives</code>（列出所有驱动器）</td>
+<td style="text-align:left"><code>fsutil volume queryfree C:</code>（查询空闲空间）<span class="font-latin">&lt;br&gt;</span><code>fsutil fsinfo drives</code>（列出所有驱动器）</td>
 <td style="text-align:left">管理员权限常用</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>compact</code></strong></td>
-<td style="text-align:left">显示或更改 NTFS 压缩状态</td>
+<td style="text-align:left">显示或更改 <span class="font-latin">NTFS</span> 压缩状态</td>
 <td style="text-align:left"><code>compact /c /s C:\data</code>（压缩目录）</td>
 <td style="text-align:left">节省空间但可能影响性能</td>
 </tr>
@@ -417,18 +420,18 @@ type hello.txt
 <td style="text-align:left"><strong><code>net user</code></strong></td>
 <td style="text-align:left">查看和管理本地账户</td>
 <td style="text-align:left"><code>net user</code>；<code>net user DemoUser</code>；<code>net user DemoUser * /add</code></td>
-<td style="text-align:left">创建/修改需管理员；用 <code>*</code> 交互输入密码，不把密码写入命令</td>
+<td style="text-align:left">创建<span class="font-latin">/</span>修改需管理员；用 <code>*</code> 交互输入密码，不把密码写入命令</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>net localgroup</code></strong></td>
 <td style="text-align:left">管理本地组</td>
-<td style="text-align:left"><code>net localgroup administrators</code>&lt;br&gt;<code>net localgroup users newuser /add</code></td>
+<td style="text-align:left"><code>net localgroup administrators</code><span class="font-latin">&lt;br&gt;</span><code>net localgroup users newuser /add</code></td>
 <td style="text-align:left">将用户加入组</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>runas</code></strong></td>
 <td style="text-align:left">以其他用户权限运行程序</td>
-<td style="text-align:left"><code>runas /user:admin "cmd.exe"</code>&lt;br&gt;<code>runas /profile /env /user:domain\name "notepad.exe"</code></td>
+<td style="text-align:left"><code>runas /user:admin "cmd.exe"</code><span class="font-latin">&lt;br&gt;</span><code>runas /profile /env /user:domain\name "notepad.exe"</code></td>
 <td style="text-align:left">无需切换登录</td>
 </tr>
 <tr>
@@ -439,9 +442,9 @@ type hello.txt
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>icacls</code></strong></td>
-<td style="text-align:left">查询或修改 ACL</td>
+<td style="text-align:left">查询或修改 <span class="font-latin">ACL</span></td>
 <td style="text-align:left"><code>icacls "C:\folder"</code></td>
-<td style="text-align:left">修改 ACL 前记录原权限；禁止盲目授予 Everyone 完全控制</td>
+<td style="text-align:left">修改 <span class="font-latin">ACL</span> 前记录原权限；禁止盲目授予 <span class="font-latin">Everyone</span> 完全控制</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>cacls</code></strong></td>
@@ -472,19 +475,19 @@ type hello.txt
 <tr>
 <td style="text-align:left"><strong><code>sc</code></strong></td>
 <td style="text-align:left">与服务控制管理器通信（创建、查询、停止服务等）</td>
-<td style="text-align:left"><code>sc query</code>（列出服务状态）&lt;br&gt;<code>sc stop Spooler</code>（停止打印服务）&lt;br&gt;<code>sc start WSearch</code>（启动搜索服务）</td>
+<td style="text-align:left"><code>sc query</code>（列出服务状态）<span class="font-latin">&lt;br&gt;</span><code>sc stop Spooler</code>（停止打印服务）<span class="font-latin">&lt;br&gt;</span><code>sc start WSearch</code>（启动搜索服务）</td>
 <td style="text-align:left">功能极强，需管理员</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>wmic</code></strong></td>
-<td style="text-align:left">旧版 WMI 命令行（已弃用）</td>
+<td style="text-align:left">旧版 <span class="font-latin">WMI</span> 命令行（已弃用）</td>
 <td style="text-align:left"><code>wmic process list brief</code>（仅旧系统）</td>
-<td style="text-align:left">新版 Windows 可能没有；推荐 PowerShell <code>Get-CimInstance Win32_Process</code></td>
+<td style="text-align:left">新版 <span class="font-latin">Windows</span> 可能没有；推荐 <span class="font-latin">PowerShell</span> <code>Get-CimInstance Win32_Process</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>schtasks</code></strong></td>
 <td style="text-align:left">计划任务管理</td>
-<td style="text-align:left"><code>schtasks /query</code>（列出任务）&lt;br&gt;<code>schtasks /create /tn "MyTask" /tr "C:\script.bat" /sc daily</code></td>
+<td style="text-align:left"><code>schtasks /query</code>（列出任务）<span class="font-latin">&lt;br&gt;</span><code>schtasks /create /tn "MyTask" /tr "C:\script.bat" /sc daily</code></td>
 <td style="text-align:left">自动化脚本必备</td>
 </tr>
 </tbody>
@@ -497,14 +500,14 @@ type hello.txt
 <tr>
 <th style="text-align:left">命令</th>
 <th style="text-align:left">功能说明</th>
-<th style="text-align:left">示例/说明</th>
+<th style="text-align:left">示例<span class="font-latin">/</span>说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong><code>echo</code></strong></td>
-<td style="text-align:left">显示消息或开启/关闭回显</td>
-<td style="text-align:left"><code>echo Hello</code>&lt;br&gt;<code>echo off</code> / <code>echo on</code></td>
+<td style="text-align:left">显示消息或开启<span class="font-latin">/</span>关闭回显</td>
+<td style="text-align:left"><code>echo Hello</code><span class="font-latin">&lt;br&gt;</span><code>echo off</code> <span class="font-latin">/</span> <code>echo on</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>@</code></strong></td>
@@ -529,10 +532,10 @@ type hello.txt
 <tr>
 <td style="text-align:left"><strong><code>for</code></strong></td>
 <td style="text-align:left">循环命令</td>
-<td style="text-align:left"><code>for %i in (*.txt) do echo %i</code>（交互 CMD）</td>
+<td style="text-align:left"><code>for %i in (*.txt) do echo %i</code>（交互 <span class="font-latin">CMD</span>）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>setlocal</code></strong> / <strong><code>endlocal</code></strong></td>
+<td style="text-align:left"><strong><code>setlocal</code></strong> <span class="font-latin">/</span> <strong><code>endlocal</code></strong></td>
 <td style="text-align:left">限制变量的作用范围</td>
 <td style="text-align:left">常用于防止变量污染</td>
 </tr>
@@ -548,12 +551,12 @@ type hello.txt
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>title</code></strong></td>
-<td style="text-align:left">修改 CMD 窗口标题</td>
+<td style="text-align:left">修改 <span class="font-latin">CMD</span> 窗口标题</td>
 <td style="text-align:left"><code>title 我的脚本</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>color</code></strong></td>
-<td style="text-align:left">更改控制台前景/背景色</td>
+<td style="text-align:left">更改控制台前景<span class="font-latin">/</span>背景色</td>
 <td style="text-align:left"><code>color 0A</code>（黑底绿字）</td>
 </tr>
 <tr>
@@ -616,13 +619,13 @@ type hello.txt
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>start</code></strong></td>
-<td style="text-align:left">在新窗口中运行程序或打开文件/网址</td>
-<td style="text-align:left"><code>start notepad.exe</code>&lt;br&gt;<code>start https://google.com</code></td>
+<td style="text-align:left">在新窗口中运行程序或打开文件<span class="font-latin">/</span>网址</td>
+<td style="text-align:left"><code>start notepad.exe</code><span class="font-latin">&lt;br&gt;</span><code>start https://google.com</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>where</code></strong></td>
 <td style="text-align:left">查找命令或文件的位置</td>
-<td style="text-align:left"><code>where ping</code>&lt;br&gt;<code>where *.exe</code></td>
+<td style="text-align:left"><code>where ping</code><span class="font-latin">&lt;br&gt;</span><code>where *.exe</code></td>
 </tr>
 </tbody>
 </table>
@@ -640,7 +643,7 @@ type hello.txt
 <tr>
 <td><code>sfc /scannow</code></td>
 <td>检查受保护系统文件</td>
-<td>管理员 CMD；不等同于磁盘修复</td>
+<td>管理员 <span class="font-latin">CMD</span>；不等同于磁盘修复</td>
 </tr>
 <tr>
 <td><code>DISM /Online /Cleanup-Image /ScanHealth</code></td>
@@ -655,11 +658,11 @@ type hello.txt
 <tr>
 <td><code>gpupdate /force</code></td>
 <td>重新应用组策略</td>
-<td>某些策略仍需注销/重启</td>
+<td>某些策略仍需注销<span class="font-latin">/</span>重启</td>
 </tr>
 <tr>
 <td><code>dxdiag</code></td>
-<td>DirectX 与显示设备信息</td>
+<td><span class="font-latin">DirectX</span> 与显示设备信息</td>
 <td>图形工具</td>
 </tr>
 <tr>
@@ -683,65 +686,65 @@ type hello.txt
 <td>先确认磁盘编号</td>
 </tr>
 <tr>
-<td><code>compmgmt.msc</code> / <code>services.msc</code></td>
-<td>计算机管理/服务</td>
+<td><code>compmgmt.msc</code> <span class="font-latin">/</span> <code>services.msc</code></td>
+<td>计算机管理<span class="font-latin">/</span>服务</td>
 <td>不随意停用系统服务</td>
 </tr>
 <tr>
-<td><code>regedit</code> / <code>msconfig</code></td>
-<td>注册表/系统配置</td>
+<td><code>regedit</code> <span class="font-latin">/</span> <code>msconfig</code></td>
+<td>注册表<span class="font-latin">/</span>系统配置</td>
 <td>修改前备份；不懂则仅查看</td>
 </tr>
 <tr>
-<td><code>calc</code> / <code>notepad</code> / <code>mstsc</code></td>
-<td>计算器/记事本/远程桌面</td>
+<td><code>calc</code> <span class="font-latin">/</span> <code>notepad</code> <span class="font-latin">/</span> <code>mstsc</code></td>
+<td>计算器<span class="font-latin">/</span>记事本<span class="font-latin">/</span>远程桌面</td>
 <td>远程访问需授权</td>
 </tr>
 <tr>
-<td><code>cleanmgr</code> / <code>taskmgr</code></td>
-<td>磁盘清理/任务管理器</td>
+<td><code>cleanmgr</code> <span class="font-latin">/</span> <code>taskmgr</code></td>
+<td>磁盘清理<span class="font-latin">/</span>任务管理器</td>
 <td>也可使用设置中的存储管理</td>
 </tr>
 <tr>
 <td><code>start "" ms-settings:</code></td>
-<td>打开 Windows 设置</td>
+<td>打开 <span class="font-latin">Windows</span> 设置</td>
 <td>首个引号参数是窗口标题</td>
 </tr>
 <tr>
-<td><code>winget search</code> / <code>winget list</code></td>
-<td>搜索/列出软件包</td>
-<td>需 Windows Package Manager 可用</td>
+<td><code>winget search</code> <span class="font-latin">/</span> <code>winget list</code></td>
+<td>搜索<span class="font-latin">/</span>列出软件包</td>
+<td>需 <span class="font-latin">Windows Package Manager</span> 可用</td>
 </tr>
 <tr>
 <td><code>winget upgrade</code></td>
 <td>查看可升级软件</td>
-<td>确认软件 ID 和来源后再升级</td>
+<td>确认软件 <span class="font-latin">ID</span> 和来源后再升级</td>
 </tr>
 </tbody>
 </table>
-<p>系统文件异常时，常见流程是先检查系统组件存储、需要时执行 DISM 修复，再 <code>sfc /scannow</code>。如果存在硬盘 I/O 错误，优先备份数据，而不是反复运行修复。</p>
+<p>系统文件异常时，常见流程是先检查系统组件存储、需要时执行 <span class="font-latin">DISM</span> 修复，再 <code>sfc /scannow</code>。如果存在硬盘 <span class="font-latin">I/O</span> 错误，优先备份数据，而不是反复运行修复。</p>
 <h2 id="十实战安全备份端口与网络排查"><span aria-hidden="true" class="anchor-alias" id="sec-12"></span>十、实战：安全备份、端口与网络排查</h2>
-<h3 id="101-robocopy-目录备份"><span aria-hidden="true" class="anchor-alias" id="sec-13"></span>10.1 Robocopy 目录备份</h3>
-<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language">BAT</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">robocopy "C:\Projects" "D:\Backup\Projects" /E /R:2 /W:3 /L
+<h3 id="101-robocopy-目录备份"><span aria-hidden="true" class="anchor-alias" id="sec-13"></span><span class="font-latin">10.1 Robocopy</span> 目录备份</h3>
+<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language"><span class="font-latin">BAT</span></span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">robocopy "C:\Projects" "D:\Backup\Projects" /E /R:2 /W:3 /L
 </code></pre></div>
-<p><code>/L</code> 只列计划，不复制、不删除。查看计划无误后去掉 <code>/L</code>。大目录可加 <code>/MT:8</code>，记录日志可用 <code>/LOG:"D:\backup.log"</code>。<code>/MIR</code> 等价于镜像目的目录（包括清除额外项），并非一般增量备份的默认选项。Robocopy 退出码 0–7 通常不是致命复制失败，8 及以上表示至少一项失败，不宜直接用 <code>&amp;&amp;</code> 判断所有情况。</p>
-<h3 id="102-查看端口占用"><span aria-hidden="true" class="anchor-alias" id="sec-14"></span>10.2 查看端口占用</h3>
-<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language">BAT</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">netstat -ano | findstr ":8080"
+<p><code>/L</code> 只列计划，不复制、不删除。查看计划无误后去掉 <code>/L</code>。大目录可加 <code>/MT:8</code>，记录日志可用 <code>/LOG:"D:\backup.log"</code>。<code>/MIR</code> 等价于镜像目的目录（包括清除额外项），并非一般增量备份的默认选项。<span class="font-latin">Robocopy</span> 退出码 <span class="font-latin">0</span>–<span class="font-latin">7</span> 通常不是致命复制失败，<span class="font-latin">8</span> 及以上表示至少一项失败，不宜直接用 <code>&amp;&amp;</code> 判断所有情况。</p>
+<h3 id="102-查看端口占用"><span aria-hidden="true" class="anchor-alias" id="sec-14"></span><span class="font-latin">10.2</span> 查看端口占用</h3>
+<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language"><span class="font-latin">BAT</span></span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">netstat -ano | findstr ":8080"
 tasklist /fi "PID eq 1234"
 </code></pre></div>
-<p>先检查是否为 <code>LISTENING</code> 及正确的本地端口，确认 PID 后再决定是否正常关闭应用。仅匹配字符串可能包含远端端口或 80801 等，不能不看输出就结束进程。</p>
-<h3 id="103-网络问题的排查顺序"><span aria-hidden="true" class="anchor-alias" id="sec-15"></span>10.3 网络问题的排查顺序</h3>
-<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language">BAT</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">ipconfig /all
+<p>先检查是否为 <code>LISTENING</code> 及正确的本地端口，确认 <span class="font-latin">PID</span> 后再决定是否正常关闭应用。仅匹配字符串可能包含远端端口或 <span class="font-latin">80801</span> 等，不能不看输出就结束进程。</p>
+<h3 id="103-网络问题的排查顺序"><span aria-hidden="true" class="anchor-alias" id="sec-15"></span><span class="font-latin">10.3</span> 网络问题的排查顺序</h3>
+<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language"><span class="font-latin">BAT</span></span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">ipconfig /all
 ping 127.0.0.1
 nslookup example.com
 tracert example.com
 curl.exe -I https://example.com
 </code></pre></div>
-<p>依次查看本机网卡与网关、名称解析、路径、HTTP 响应。网关地址必须以本机 <code>ipconfig</code> 输出为准。Ping 失败可能仅因 ICMP 被过滤；DNS 有结果也不代表 HTTPS 可访问。<code>ipconfig /flushdns</code> 仅清本地解析缓存，不会修复所有网络问题；<code>netsh winsock reset</code> 涉及系统配置，最后才考虑。</p>
+<p>依次查看本机网卡与网关、名称解析、路径、<span class="font-latin">HTTP</span> 响应。网关地址必须以本机 <code>ipconfig</code> 输出为准。<span class="font-latin">Ping</span> 失败可能仅因 <span class="font-latin">ICMP</span> 被过滤；<span class="font-latin">DNS</span> 有结果也不代表 <span class="font-latin">HTTPS</span> 可访问。<code>ipconfig /flushdns</code> 仅清本地解析缓存，不会修复所有网络问题；<code>netsh winsock reset</code> 涉及系统配置，最后才考虑。</p>
 <h2 id="十一批处理脚本变量错误码和路径"><span aria-hidden="true" class="anchor-alias" id="sec-16"></span>十一、批处理脚本：变量、错误码和路径</h2>
-<h3 id="111-交互模式与-bat-文件"><span aria-hidden="true" class="anchor-alias" id="sec-17"></span>11.1 交互模式与 .bat 文件</h3>
-<p>交互 CMD 中循环写 <code>for %i in (*.txt) do echo %i</code>；保存为 <code>.bat</code> 后必须写 <code>%%i</code>。<code>%~dp0</code> 是当前脚本所在目录（带末尾反斜杠）；<code>%~1</code> 是去掉外层引号的第一个参数。建议 <code>set "NAME=value"</code>，避免意外尾部空格。</p>
-<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language">BAT</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">@echo off
+<h3 id="111-交互模式与-bat-文件"><span aria-hidden="true" class="anchor-alias" id="sec-17"></span><span class="font-latin">11.1</span> 交互模式与 <span class="font-latin">.bat</span> 文件</h3>
+<p>交互 <span class="font-latin">CMD</span> 中循环写 <code>for %i in (*.txt) do echo %i</code>；保存为 <code>.bat</code> 后必须写 <code>%%i</code>。<code>%~dp0</code> 是当前脚本所在目录（带末尾反斜杠）；<code>%~1</code> 是去掉外层引号的第一个参数。建议 <code>set "NAME=value"</code>，避免意外尾部空格。</p>
+<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language"><span class="font-latin">BAT</span></span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">@echo off
 setlocal
 pushd "%~dp0" || exit /b 1
 if not exist "output" mkdir "output"
@@ -752,14 +755,14 @@ popd
 endlocal
 exit /b 0
 </code></pre></div>
-<p><code>pushd</code> 记录目录，<code>popd</code> 返回。<code>setlocal</code> 让变量修改不污染调用者。批处理中 <code>exit /b</code> 只结束当前批处理/子程序。</p>
-<h3 id="112-重定向与错误处理"><span aria-hidden="true" class="anchor-alias" id="sec-18"></span>11.2 重定向与错误处理</h3>
-<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language">BAT</span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">some-command &gt; "run.log" 2&gt;&amp;1
+<p><code>pushd</code> 记录目录，<code>popd</code> 返回。<code>setlocal</code> 让变量修改不污染调用者。批处理中 <code>exit /b</code> 只结束当前批处理<span class="font-latin">/</span>子程序。</p>
+<h3 id="112-重定向与错误处理"><span aria-hidden="true" class="anchor-alias" id="sec-18"></span><span class="font-latin">11.2</span> 重定向与错误处理</h3>
+<div class="code-panel" data-language="bat"><div class="code-panel-toolbar"><span class="code-panel-language"><span class="font-latin">BAT</span></span><button aria-label="复制代码" class="code-copy" data-copy-code="" title="复制代码" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><rect height="12" rx="2" width="11" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path></svg><span class="code-copy-label">复制代码</span></button></div><pre><code class="language-bat">some-command &gt; "run.log" 2&gt;&amp;1
 if errorlevel 1 echo Command failed
 </code></pre></div>
-<p><code>2&gt;&amp;1</code> 将标准错误合并到标准输出，必须注意顺序；<code>if errorlevel 1</code> 判断退出码大于等于 1。括号块内 <code>%变量%</code> 可能在整块解析时就展开；确有需要时使用 <code>setlocal EnableDelayedExpansion</code> 与 <code>!变量!</code>，但包含感叹号的数据须谨慎处理。</p>
-<h2 id="十二powershell-衔接补充"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>十二、PowerShell 衔接（补充）</h2>
-<p>PowerShell 命令输出是对象，而 CMD 多是文本。不要把 CMD 的 <code>set</code>、<code>%PATH%</code> 与 PowerShell 的 <code>$env:PATH</code> 混用。在 PowerShell 中可用 <code>Get-Command</code>、<code>Get-Process</code>、<code>Get-Service</code>、<code>Get-ChildItem</code>、<code>Test-NetConnection -ComputerName example.com -Port 443</code>。需要运行原生命令 <code>curl</code> 时显式输入 <code>curl.exe</code>，避免旧版别名差异。</p>
+<p><code>2&gt;&amp;1</code> 将标准错误合并到标准输出，必须注意顺序；<code>if errorlevel 1</code> 判断退出码大于等于 <span class="font-latin">1</span>。括号块内 <code>%变量%</code> 可能在整块解析时就展开；确有需要时使用 <code>setlocal EnableDelayedExpansion</code> 与 <code>!变量!</code>，但包含感叹号的数据须谨慎处理。</p>
+<h2 id="十二powershell-衔接补充"><span aria-hidden="true" class="anchor-alias" id="sec-19"></span>十二、<span class="font-latin">PowerShell</span> 衔接（补充）</h2>
+<p><span class="font-latin">PowerShell</span> 命令输出是对象，而 <span class="font-latin">CMD</span> 多是文本。不要把 <span class="font-latin">CMD</span> 的 <code>set</code>、<code>%PATH%</code> 与 <span class="font-latin">PowerShell</span> 的 <code>$env:PATH</code> 混用。在 <span class="font-latin">PowerShell</span> 中可用 <code>Get-Command</code>、<code>Get-Process</code>、<code>Get-Service</code>、<code>Get-ChildItem</code>、<code>Test-NetConnection -ComputerName example.com -Port 443</code>。需要运行原生命令 <code>curl</code> 时显式输入 <code>curl.exe</code>，避免旧版别名差异。</p>
 <h2 id="十三快捷键"><span aria-hidden="true" class="anchor-alias" id="sec-20"></span>十三、快捷键</h2>
 <table>
 <thead>
@@ -770,24 +773,24 @@ if errorlevel 1 echo Command failed
 </thead>
 <tbody>
 <tr>
-<td>Tab / Shift+Tab</td>
+<td><span class="font-latin">Tab / Shift+Tab</span></td>
 <td>循环补全路径（依配置）</td>
 </tr>
 <tr>
-<td>↑ / ↓</td>
+<td>↑ <span class="font-latin">/</span> ↓</td>
 <td>浏览命令历史</td>
 </tr>
 <tr>
-<td>F7</td>
+<td><span class="font-latin">F7</span></td>
 <td>经典控制台显示历史（宿主支持时）</td>
 </tr>
 <tr>
-<td>Ctrl+C</td>
+<td><span class="font-latin">Ctrl+C</span></td>
 <td>中断前台命令；有选区时终端可能优先复制</td>
 </tr>
 <tr>
-<td>Ctrl+Shift+C/V</td>
-<td>Windows Terminal 常见复制粘贴绑定，可自定义</td>
+<td><span class="font-latin">Ctrl+Shift+C/V</span></td>
+<td><span class="font-latin">Windows Terminal</span> 常见复制粘贴绑定，可自定义</td>
 </tr>
 <tr>
 <td><code>doskey /history</code></td>
@@ -799,7 +802,7 @@ if errorlevel 1 echo Command failed
 </tr>
 </tbody>
 </table>
-<h2 id="十四windows-系统常用快捷键补充"><span aria-hidden="true" class="anchor-alias" id="sec-21"></span>十四、Windows 系统常用快捷键（补充）</h2>
+<h2 id="十四windows-系统常用快捷键补充"><span aria-hidden="true" class="anchor-alias" id="sec-21"></span>十四、<span class="font-latin">Windows</span> 系统常用快捷键（补充）</h2>
 <table>
 <thead>
 <tr>
@@ -826,7 +829,7 @@ if errorlevel 1 echo Command failed
 </tr>
 <tr>
 <td><code>Win + D</code></td>
-<td>显示/恢复桌面</td>
+<td>显示<span class="font-latin">/</span>恢复桌面</td>
 </tr>
 <tr>
 <td><code>Win + V</code></td>
@@ -854,7 +857,7 @@ if errorlevel 1 echo Command failed
 </tr>
 <tr>
 <td><code>Win + Z</code></td>
-<td>Windows 11 贴靠布局（支持时）</td>
+<td><span class="font-latin">Windows 11</span> 贴靠布局（支持时）</td>
 </tr>
 <tr>
 <td><code>Ctrl + Shift + Esc</code></td>
@@ -882,12 +885,12 @@ if errorlevel 1 echo Command failed
 </tr>
 </tbody>
 </table>
-<p>快捷键会受键盘布局、当前焦点以及远程桌面设置影响。Windows Terminal 可在设置的 Actions 中检查自己的终端快捷键绑定。</p>
+<p>快捷键会受键盘布局、当前焦点以及远程桌面设置影响。<span class="font-latin">Windows Terminal</span> 可在设置的 <span class="font-latin">Actions</span> 中检查自己的终端快捷键绑定。</p>
 <h2 id="官方参考与版本核验"><span aria-hidden="true" class="anchor-alias" id="sec-22"></span>官方参考与版本核验</h2>
 <ul>
-<li><a href="https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands">https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands</a></li>
-<li><a href="https://learn.microsoft.com/zh-cn/windows-server/administration/windows-commands/robocopy">https://learn.microsoft.com/zh-cn/windows-server/administration/windows-commands/robocopy</a></li>
-<li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setlocal">https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setlocal</a></li>
+<li><a href="https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands"><span class="font-latin">https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands</span></a></li>
+<li><a href="https://learn.microsoft.com/zh-cn/windows-server/administration/windows-commands/robocopy"><span class="font-latin">https://learn.microsoft.com/zh-cn/windows-server/administration/windows-commands/robocopy</span></a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setlocal"><span class="font-latin">https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setlocal</span></a></li>
 </ul>
 </article>
     <footer class="site-footer">知栈 · 个人知识库</footer>
@@ -896,6 +899,7 @@ if errorlevel 1 echo Command failed
 </div>
 <div id="typePanel" class="type-panel" hidden>
  <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
+ <div class="settings-row"><label for="fontMode">字体模式</label><select id="fontMode"><option value="web">统一字体（推荐）</option><option value="system">系统字体</option><option value="legacy">原版字体</option></select></div>
  <label for="fontRange">正文字号 <output id="fontVal">19px</output></label>
  <input id="fontRange" type="range" min="16" max="26" value="19" step="1">
  <div class="small-scale"><span>A</span><span style="font-size:23px">A</span></div>

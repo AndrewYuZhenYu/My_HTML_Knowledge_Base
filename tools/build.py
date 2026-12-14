@@ -27,12 +27,13 @@ from archive_visuals import SUPPLEMENTS
 from archive_native import NATIVE as ARCHIVE_NATIVE, render as render_archive_native
 from import_requested_zips import selected_source_keys as requested_source_keys
 from queens_widget import render as render_queens_widget
+from typography import annotate_prose, latin_html
 
 ROOT=Path(__file__).resolve().parents[1]
 COURSE_CONFIG=json.loads((ROOT/'config/courses.json').read_text(encoding='utf-8'))
 SOURCES=ROOT/'sources'
 SHELL=Template((ROOT/'tools/shell.html').read_text(encoding='utf-8'))
-STYLE_VERSION=hashlib.sha256((ROOT/'assets/style.css').read_bytes()).hexdigest()[:12]
+STYLE_VERSION=hashlib.sha256(b''.join((ROOT/name).read_bytes() for name in ('assets/style.css','assets/typography.css','assets/app.js','assets/fonts/fonts.css') if (ROOT/name).exists())).hexdigest()[:12]
 CALL_LABELS={'abstract':'摘要','tldr':'摘要','note':'注释','info':'信息','todo':'待办','important':'重点','warning':'警告','tip':'技巧','hint':'提示','success':'完成','check':'检查','done':'完成','question':'思考','help':'帮助','faq':'问答','example':'例题','summary':'总结','failure':'失败','fail':'失败','missing':'缺失','danger':'危险','error':'错误','bug':'问题','quote':'引用','cite':'引用','caution':'注意','attention':'注意'}
 CALL_ICON={'abstract':'≡','tldr':'≡','note':'i','info':'i','todo':'□','important':'!','warning':'!','tip':'✦','hint':'✦','success':'✓','check':'✓','done':'✓','question':'?','help':'?','faq':'?','example':'◇','summary':'≡','failure':'×','fail':'×','missing':'×','danger':'!','error':'×','bug':'⚑','quote':'“','cite':'“','caution':'!','attention':'!'}
 COURSES=sorted(COURSE_CONFIG['courses'],key=lambda c:c.get('order',100))
@@ -152,6 +153,7 @@ def course_nav(docs,root,current):
 def wrap(title,subtitle,inner,output,docs, *, current='note',toc=None,extra_script='',article_class='article-surface'):
  root=depth_root(output)
  nav=course_nav(docs,root,output)
+ inner=re.sub(r'(<(?:h1|p) class="(?:page-title|page-deck)">)([^<]*)(</(?:h1|p)>)',lambda m:m[1]+latin_html(html.unescape(m[2]))+m[3],inner)
  return SHELL.substitute(title=esc(title),subtitle=esc(subtitle),body=inner,root=root,
    style_version=STYLE_VERSION,
    course_navigation=nav,current=current,toc_json=json.dumps(toc or [],ensure_ascii=False).replace('<','\\u003c'),
@@ -525,6 +527,7 @@ def transform(doc,batch,svg_map):
     parts.append(snippet+' '+texs)
   snippet_entries.append({'page':doc['title'],'title':heading_label(h),'url':global_url(doc['output'])+'#'+h['id'],'text':' '.join(parts)})
  code_block_count=enhance_code_blocks(soup)
+ annotate_prose(soup)
  root=depth_root(doc['output'])
  source_href=os.path.relpath(doc['source'],doc['output'].parent).replace(os.sep,'/')
  intro=f'<div class="eyebrow">{esc(doc["course"]["name"])} · 完整讲义</div><h1 class="page-title">{esc(doc["title"])}</h1><p class="page-deck">{esc(doc["description"] or "按照原始 Markdown 完整保留正文层次、公式和语义提示块。")}</p><div class="meta-line">完整迁移 · 可调字号与行距 · <a href="{esc(source_href)}">查看 Markdown 原文</a></div>'

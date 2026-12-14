@@ -21,8 +21,15 @@ NATIVE = {
 }
 
 
-def card(title: str, detail: str = '', tone: str = '') -> str:
-    return f'<div class="archive-card {tone}"><b>{escape(title)}</b><small>{escape(detail)}</small></div>'
+def card(title: str, detail: str = '', tone: str = '', *, code_title: bool | str = False, code_detail: str = '') -> str:
+    label, caption = escape(title), escape(detail)
+    # Explicit, reviewed fragments only; mathematical diagrams never enable this.
+    if code_title:
+        part = title if code_title is True else code_title
+        label = label.replace(escape(part), f'<code class="semantic-code">{escape(part)}</code>', 1)
+    if code_detail:
+        caption = caption.replace(escape(code_detail), f'<code class="semantic-code">{escape(code_detail)}</code>', 1)
+    return f'<div class="archive-card {tone}"><b>{label}</b><small>{caption}</small></div>'
 
 
 def flow(*parts: str) -> str:
@@ -67,24 +74,24 @@ def diagram(name: str) -> tuple[str, str]:
     if name.startswith('rel_union_intersection_'):
         return ('关系矩阵的并与交逐格计算', '<div class="archive-two"><div><strong>并：任一位置为 1</strong><p class="archive-rule">0∨0=0，0∨1=1，1∨0=1，1∨1=1。</p></div><div><strong>交：两个位置均为 1</strong><p class="archive-rule">0∧0=0，0∧1=0，1∧0=0，1∧1=1。</p></div></div>')
     if name.startswith('cpp_instantiate_'):
-        return ('模板规则与实例', flow(card('template<class T>', '函数或类的生成规则'), card('T = int', '编译期指定或推导实参', 'accent'), card('maxZ<int> / Stack<int>', '具体函数或具体类型'), card('对象或调用', '运行时使用')))
+        return ('模板规则与实例', flow(card('template<class T>', '函数或类的生成规则', code_title=True), card('T = int', '编译期指定或推导实参', 'accent', code_title=True), card('maxZ<int> / Stack<int>', '具体函数或具体类型', code_title=True), card('对象或调用', '运行时使用')))
     if name.startswith('cpp_push_'):
-        before = flow(card('pTop', '指向旧栈顶'), card('旧结点', 'next → …'))
-        after = flow(card('pTop', '改指向新结点', 'accent'), card('新结点', 'next 指向旧栈顶', 'accent'), card('旧结点', '原链保持连接'))
+        before = flow(card('pTop', '指向旧栈顶', code_title=True), card('旧结点', 'next → …', code_detail='next'))
+        after = flow(card('pTop', '改指向新结点', 'accent', code_title=True), card('新结点', 'next 指向旧栈顶', 'accent', code_detail='next'), card('旧结点', '原链保持连接'))
         return ('链栈入栈的指针顺序', f'<div class="archive-two"><div><strong>操作前</strong>{before}</div><div><strong>操作后</strong>{after}</div></div><p class="archive-rule"><code>newNode-&gt;next = pTop;</code> 然后 <code>pTop = newNode;</code></p>')
     if name.startswith('cpp10_compile_'):
-        return ('多翻译单元的编译与链接', f"""<div class="archive-two"><div>{flow(card('main.cpp + 头文件', '翻译单元 A'), card('main.o', '独立编译', 'accent'))}</div><div>{flow(card('math.cpp + 头文件', '翻译单元 B'), card('math.o', '独立编译', 'accent'))}</div></div>{flow(card('main.o + math.o', '目标文件'), card('链接器', '解析外部符号', 'accent'), card('程序 / 库', '最终产物'))}""")
+        return ('多翻译单元的编译与链接', f"""<div class="archive-two"><div>{flow(card('main.cpp + 头文件', '翻译单元 A', code_title='main.cpp'), card('main.o', '独立编译', 'accent', code_title=True))}</div><div>{flow(card('math.cpp + 头文件', '翻译单元 B', code_title='math.cpp'), card('math.o', '独立编译', 'accent', code_title=True))}</div></div>{flow(card('main.o + math.o', '目标文件', code_title=True), card('链接器', '解析外部符号', 'accent'), card('程序 / 库', '最终产物'))}""")
     if name.startswith('cpp10_try_'):
-        return ('异常处理的两条控制路径', f"""<div class="archive-two"><div><strong>正常返回</strong>{flow(card('try', '执行受保护代码'), card('后续语句', '跳过 catch', 'accent'))}</div><div><strong>抛出异常</strong>{flow(card('throw', '创建异常对象'), card('栈展开', '销毁局部对象'), card('匹配 catch', '处理异常', 'accent'))}</div></div>""")
+        return ('异常处理的两条控制路径', f"""<div class="archive-two"><div><strong>正常返回</strong>{flow(card('try', '执行受保护代码', code_title=True), card('后续语句', '跳过 catch', 'accent', code_detail='catch'))}</div><div><strong>抛出异常</strong>{flow(card('throw', '创建异常对象', code_title=True), card('栈展开', '销毁局部对象'), card('匹配 catch', '处理异常', 'accent', code_title='catch'))}</div></div>""")
     if name.startswith('cpp10_raii_'):
         return ('RAII 在异常路径上释放资源', flow(card('构造对象', '取得资源'), card('执行操作', '可能抛出异常'), card('栈展开', '对象离开作用域'), card('析构函数', '自动释放资源', 'accent')))
     if name.startswith('cpp11_range_'):
         cells = ''.join(f'<span class="archive-cell">{i}</span>' for i in (2, 4, 6, 8))
-        return ('半开区间与尾后迭代器', f'<div class="archive-array">{cells}<span class="archive-cell ghost">end</span></div><div class="archive-labels"><span>begin → 首元素</span><span>[begin, end) 包含 4 项</span><span>end → 尾后，不可解引用</span></div>')
+        return ('半开区间与尾后迭代器', f'<div class="archive-array">{cells}<span class="archive-cell ghost"><code class="semantic-code">end</code></span></div><div class="archive-labels"><span><code class="semantic-code">begin</code> → 首元素</span><span><code class="semantic-code">[begin, end)</code> 包含 4 项</span><span><code class="semantic-code">end</code> → 尾后，不可解引用</span></div>')
     if name.startswith('cpp11_realloc_'):
-        return ('vector 扩容与迭代器失效', f"""<div class="archive-two"><div><strong>旧缓冲区 · capacity = 3</strong><div class="archive-array">{card('A')}{card('B')}{card('C')}</div></div><div><strong>新缓冲区 · capacity ≥ 4</strong><div class="archive-array">{card('A', tone='accent')}{card('B', tone='accent')}{card('C', tone='accent')}{card('D', tone='accent')}</div></div></div><p class="archive-rule">重新分配后，指向旧缓冲区的指针、引用和迭代器全部失效。</p>""")
+        return ('vector 扩容与迭代器失效', f"""<div class="archive-two"><div><strong>旧缓冲区 · <code class="semantic-code">capacity</code> = 3</strong><div class="archive-array">{card('A')}{card('B')}{card('C')}</div></div><div><strong>新缓冲区 · <code class="semantic-code">capacity</code> ≥ 4</strong><div class="archive-array">{card('A', tone='accent')}{card('B', tone='accent')}{card('C', tone='accent')}{card('D', tone='accent')}</div></div></div><p class="archive-rule">重新分配后，指向旧缓冲区的指针、引用和迭代器全部失效。</p>""")
     if name.startswith('cpp11_remove_'):
-        return ('remove–erase 的两个阶段', f"""<div class="archive-two"><div><strong>remove 后 · size 仍为 5</strong><div class="archive-array">{card('1')}{card('3')}{card('4')}{card('尾部')}{card('尾部')}</div><small>返回新的逻辑末尾；尾部对象仍存在，值不指定。</small></div><div><strong>erase 后 · size 为 3</strong><div class="archive-array">{card('1', tone='accent')}{card('3', tone='accent')}{card('4', tone='accent')}</div><small>erase(newEnd, end) 实际缩短容器。</small></div></div>""")
+        return ('remove–erase 的两个阶段', f"""<div class="archive-two"><div><strong><code class="semantic-code">remove</code> 后 · <code class="semantic-code">size</code> 仍为 5</strong><div class="archive-array">{card('1')}{card('3')}{card('4')}{card('尾部')}{card('尾部')}</div><small>返回新的逻辑末尾；尾部对象仍存在，值不指定。</small></div><div><strong><code class="semantic-code">erase</code> 后 · <code class="semantic-code">size</code> 为 3</strong><div class="archive-array">{card('1', tone='accent')}{card('3', tone='accent')}{card('4', tone='accent')}</div><small><code class="semantic-code">erase(newEnd, end)</code> 实际缩短容器。</small></div></div>""")
     if name.startswith('optics_young_fringe_'):
         return ('双缝干涉光强与条纹位置', plot(lambda x: cos(pi*x)**2, -3, 3, [(i, str(i)) for i in range(-3, 4)], 'x / Δx', 'I/Imax') + '<p class="archive-rule">整数刻度为明纹中心；半整数处为暗纹。Δx ≈ Dλ/(nd)。</p>')
     if name.startswith('optics_single_d4e'):
