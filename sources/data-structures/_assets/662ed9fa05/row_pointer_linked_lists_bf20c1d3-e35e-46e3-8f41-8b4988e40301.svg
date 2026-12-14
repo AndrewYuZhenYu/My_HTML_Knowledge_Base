@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="620px" version="1.1" viewBox="0 0 1400 620" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="620" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">带行指针向量的单链表：每一行独立连接自己的非零元</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">结点保存列下标、值和 next；行头指针数组提供每一行的入口</text>
+  <rect fill="#EAF2F8" height="54" rx="27.0" ry="27.0" stroke="#EAF2F8" stroke-width="1" width="100" x="70" y="190"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="120.0" y="226.72">第 1 行</text>
+  <line stroke="#268C88" stroke-width="3" x1="180" x2="260" y1="217" y2="217"/>
+  <polygon fill="#268C88" points="260,217 247.0,224.0 247.0,210.0" stroke="#268C88" stroke-width="1"/>
+  <rect fill="#FFFFFF" height="54" rx="8" ry="8" stroke="#2F6690" stroke-width="2" width="180" x="275" y="190"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="19" font-weight="600" text-anchor="middle" x="320" y="225">列 1</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="387" y="225">3</text>
+  <line stroke="#268C88" stroke-width="3" x1="455" x2="495" y1="217" y2="217"/>
+  <polygon fill="#268C88" points="495,217 482.0,224.0 482.0,210.0" stroke="#268C88" stroke-width="1"/>
+  <rect fill="#FFFFFF" height="54" rx="8" ry="8" stroke="#2F6690" stroke-width="2" width="180" x="505" y="190"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="19" font-weight="600" text-anchor="middle" x="550" y="225">列 5</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="617" y="225">7</text>
+  <rect fill="#EAF2F8" height="54" rx="27.0" ry="27.0" stroke="#EAF2F8" stroke-width="1" width="100" x="70" y="285"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="120.0" y="321.72">第 2 行</text>
+  <line stroke="#268C88" stroke-width="3" x1="180" x2="260" y1="312" y2="312"/>
+  <polygon fill="#268C88" points="260,312 247.0,319.0 247.0,305.0" stroke="#268C88" stroke-width="1"/>
+  <rect fill="#FFFFFF" height="54" rx="8" ry="8" stroke="#2F6690" stroke-width="2" width="180" x="275" y="285"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="19" font-weight="600" text-anchor="middle" x="320" y="320">列 3</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="387" y="320">-1</text>
+  <rect fill="#EAF2F8" height="54" rx="27.0" ry="27.0" stroke="#EAF2F8" stroke-width="1" width="100" x="70" y="380"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="120.0" y="416.72">第 3 行</text>
+  <line stroke="#268C88" stroke-width="3" x1="180" x2="260" y1="407" y2="407"/>
+  <polygon fill="#268C88" points="260,407 247.0,414.0 247.0,400.0" stroke="#268C88" stroke-width="1"/>
+  <rect fill="#FFFFFF" height="54" rx="8" ry="8" stroke="#2F6690" stroke-width="2" width="180" x="275" y="380"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="19" font-weight="600" text-anchor="middle" x="320" y="415">列 1</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="387" y="415">-1</text>
+  <line stroke="#268C88" stroke-width="3" x1="455" x2="495" y1="407" y2="407"/>
+  <polygon fill="#268C88" points="495,407 482.0,414.0 482.0,400.0" stroke="#268C88" stroke-width="1"/>
+  <rect fill="#FFFFFF" height="54" rx="8" ry="8" stroke="#2F6690" stroke-width="2" width="180" x="505" y="380"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="19" font-weight="600" text-anchor="middle" x="550" y="415">列 2</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="617" y="415">-2</text>
+  <rect fill="#EAF2F8" height="54" rx="27.0" ry="27.0" stroke="#EAF2F8" stroke-width="1" width="100" x="70" y="475"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="120.0" y="511.72">第 4 行</text>
+  <line stroke="#268C88" stroke-width="3" x1="180" x2="260" y1="502" y2="502"/>
+  <polygon fill="#268C88" points="260,502 247.0,509.0 247.0,495.0" stroke="#268C88" stroke-width="1"/>
+  <rect fill="#FFFFFF" height="54" rx="8" ry="8" stroke="#2F6690" stroke-width="2" width="180" x="275" y="475"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="19" font-weight="600" text-anchor="middle" x="320" y="510">列 4</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="387" y="510">2</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="600" text-anchor="start" x="70" y="590">优点：按行遍历直接；局限：按列找元素通常要扫描多行结点。</text>
+</svg>

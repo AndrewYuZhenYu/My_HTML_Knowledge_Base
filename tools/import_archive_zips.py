@@ -21,7 +21,7 @@ SELECTION = [
     ('数据结构', 'GPT02 数据结构线性表.zip', 'data-structures', 'GPT02 数据结构第二章：线性表.md'),
     ('数据结构', 'GPT03 数据结构栈和队列.zip', 'data-structures', 'GPT03数据结构第三章：栈和队列.md'),
     ('数据结构', 'GPT04数据结构串.zip', 'data-structures', 'GPT04 数据结构第四章：串.md'),
-    ('数据结构', 'GPT05 数据结构数组和广义表.zip', 'data-structures', 'GPT05 数据结构第五章：数组和广义表.md'),
+    ('数据结构', '数据结构第五章_数组和广义表_知识整理.zip', 'data-structures', 'GPT05 数据结构第五章：数组和广义表.md'),
     ('数据结构', 'GPT06数据结构树和二叉树.zip', 'data-structures', '06 树和二叉树.md'),
     ('数据结构', 'GPT07数据结构图.zip', 'data-structures', '07 图.md'),
     ('数据结构', 'GPT08数据结构扣.zip', 'data-structures', '09 查找.md'),

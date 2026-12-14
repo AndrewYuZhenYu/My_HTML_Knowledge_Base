@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="700px" version="1.1" viewBox="0 0 1400 700" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="700" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">括号嵌套题：深度不是元素总数，而是最深的递归层数</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">课件作业 5.12：先拆最外层，再沿最深子表向下计层</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" x="70" y="150">例 (1) 的结构层次（示意）</text>
+  <rect fill="#EAF2F8" height="190" rx="14" ry="14" stroke="#CBD5E1" stroke-width="2" width="250" x="90" y="220"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" x="215" y="270">第 1 层：外层表</text>
+  <rect fill="#E8F5F2" height="165" rx="14" ry="14" stroke="#CBD5E1" stroke-width="2" width="250" x="390" y="265"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" x="515" y="315">第 2 层：子表</text>
+  <rect fill="#FFF5DB" height="140" rx="14" ry="14" stroke="#CBD5E1" stroke-width="2" width="250" x="690" y="310"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" x="815" y="360">第 3 层：更深子表</text>
+  <rect fill="#FCEDEA" height="115" rx="14" ry="14" stroke="#CBD5E1" stroke-width="2" width="250" x="990" y="355"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" x="1115" y="405">第 4 层：最深子表</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="90" y="590">最深嵌套到第 4 层，因此深度为 4。</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" x="800" y="240">判定口诀</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="800" y="305">原子：0</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="800" y="355">空表：1</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="800" y="405">普通表：1 + 内部最大深度</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start" x="800" y="490">不要把空表误当作原子。</text>
+</svg>

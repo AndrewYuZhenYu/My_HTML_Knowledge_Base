@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="560px" version="1.1" viewBox="0 0 1400 560" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="560" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">表头表尾分析法：两类结点，两个指针各司其职</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">空表用 NIL 表示；表结点表示一个非空表；原子结点保存原子值</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="230" y="160">表结点（tag = 1）</text>
+  <rect fill="#EAF2F8" height="105" stroke="#2F6690" stroke-width="2" width="117.60000000000001" x="120" y="210"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="178.8" y="279.3">1</text>
+  <rect fill="#FFFFFF" height="105" stroke="#2F6690" stroke-width="2" width="151.2" x="237.60000000000002" y="210"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="313.20000000000005" y="279.3">hp</text>
+  <rect fill="#FFFFFF" height="105" stroke="#2F6690" stroke-width="2" width="151.2" x="388.8" y="210"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="464.4" y="279.3">tp</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="330" y="355">hp → 表头元素</text>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="330" y="405">tp → 表尾（剩余的表）</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="1000" y="160">原子结点（tag = 0）</text>
+  <rect fill="#FFF5DB" height="105" stroke="#D89B28" stroke-width="2" width="250" x="900" y="230"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="1025.0" y="299.3">0  a</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="600" text-anchor="middle" x="1025" y="385">保存原子值；不再拆成子表</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="600" text-anchor="start" x="90" y="500">判断顺序：先看 tag；tag=0 是原子，tag=1 是表结点。</text>
+</svg>

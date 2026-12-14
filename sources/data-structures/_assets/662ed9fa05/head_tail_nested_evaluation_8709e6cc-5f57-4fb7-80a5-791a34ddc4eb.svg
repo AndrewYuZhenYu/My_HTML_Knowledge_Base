@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="690px" version="1.1" viewBox="0 0 1400 690" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="690" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">Head / Tail 复合运算：每一步都先看当前最外层</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">以课件例题 ((a,b),(c,d)) 为对象，演示从外向内逐层求值</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="600" text-anchor="start" x="70" y="150">起点</text>
+  <rect fill="#EAF2F8" height="60" rx="30.0" ry="30.0" stroke="#EAF2F8" stroke-width="1" width="380" x="70" y="175"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="700" text-anchor="middle" x="260.0" y="215.8">L = ((a,b),(c,d))</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" x="70" y="300">1. Tail(L)</text>
+  <rect fill="#FFF5DB" height="54" rx="27.0" ry="27.0" stroke="#FFF5DB" stroke-width="1" width="220" x="690" y="270"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="800.0" y="306.72">((c,d))</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="21" font-weight="500" text-anchor="start" x="950" y="304">去掉最外层第一个元素 (a,b)</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" x="70" y="392">2. Head(Tail(L))</text>
+  <rect fill="#FFF5DB" height="54" rx="27.0" ry="27.0" stroke="#FFF5DB" stroke-width="1" width="220" x="690" y="362"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="800.0" y="398.72">(c,d)</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="21" font-weight="500" text-anchor="start" x="950" y="396">取剩余表的第一个元素</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" x="70" y="484">3. Tail(Head(Tail(L)))</text>
+  <rect fill="#FFF5DB" height="54" rx="27.0" ry="27.0" stroke="#FFF5DB" stroke-width="1" width="220" x="690" y="454"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="800.0" y="490.72">(d)</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="21" font-weight="500" text-anchor="start" x="950" y="488">对 (c,d) 取表尾</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" x="70" y="576">4. Head(Tail(Head(Tail(L))))</text>
+  <rect fill="#FFF5DB" height="54" rx="27.0" ry="27.0" stroke="#FFF5DB" stroke-width="1" width="220" x="690" y="546"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="800.0" y="582.72">d</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="21" font-weight="500" text-anchor="start" x="950" y="580">最后取单元素表的表头</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="70" y="650">诀窍：每次只处理当前表达式最外层的一对括号，不要跳过中间结果。</text>
+</svg>

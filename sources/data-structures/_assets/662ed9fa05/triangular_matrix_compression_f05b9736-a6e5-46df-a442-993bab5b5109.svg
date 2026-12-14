@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="620px" version="1.1" viewBox="0 0 1400 620" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="620" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">三角矩阵：一侧三角区保存，另一侧用一个常量代表</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">以下示意：下三角矩阵的上三角区统一为常数 c</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="80" y="160">下三角矩阵</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="80" y="190"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="121.0" y="234.88">a00</text>
+  <rect fill="#FFF5DB" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="165" y="190"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="206.0" y="234.88">c</text>
+  <rect fill="#FFF5DB" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="250" y="190"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="291.0" y="234.88">c</text>
+  <rect fill="#FFF5DB" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="335" y="190"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="376.0" y="234.88">c</text>
+  <rect fill="#FFF5DB" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="420" y="190"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="461.0" y="234.88">c</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="80" y="262"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="121.0" y="306.88">a10</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="165" y="262"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="206.0" y="306.88">a11</text>
+  <rect fill="#FFF5DB" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="250" y="262"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="291.0" y="306.88">c</text>
+  <rect fill="#FFF5DB" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="335" y="262"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="376.0" y="306.88">c</text>
+  <rect fill="#FFF5DB" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="420" y="262"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="461.0" y="306.88">c</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="80" y="334"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="121.0" y="378.88">a20</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="165" y="334"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="206.0" y="378.88">a21</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="250" y="334"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="291.0" y="378.88">a22</text>
+  <rect fill="#FFF5DB" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="335" y="334"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="376.0" y="378.88">c</text>
+  <rect fill="#FFF5DB" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="420" y="334"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="461.0" y="378.88">c</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="80" y="406"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="121.0" y="450.88">a30</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="165" y="406"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="206.0" y="450.88">a31</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="250" y="406"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="291.0" y="450.88">a32</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="335" y="406"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="376.0" y="450.88">a33</text>
+  <rect fill="#FFF5DB" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="420" y="406"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="461.0" y="450.88">c</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="80" y="478"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="121.0" y="522.88">a40</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="165" y="478"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="206.0" y="522.88">a41</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="250" y="478"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="291.0" y="522.88">a42</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="335" y="478"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="376.0" y="522.88">a43</text>
+  <rect fill="#EAF2F8" height="68" stroke="#CBD5E1" stroke-width="2" width="82" x="420" y="478"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="461.0" y="522.88">a44</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="650" y="200">压缩策略</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="650" y="260">① 下三角（含主对角线）按行存储</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="650" y="315">② 常量 c 只额外保存一次</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="31" font-weight="700" text-anchor="start" x="650" y="390">存储单元数：n(n+1)/2 + 1</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" x="650" y="455">若另一侧为 0，则常量槽可按具体实现省略。</text>
+  <rect fill="#FFF5DB" height="58" rx="29.0" ry="29.0" stroke="#FFF5DB" stroke-width="1" width="570" x="650" y="515"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="935.0" y="554.44">关键：先判断 (i,j) 落在哪个三角区</text>
+</svg>

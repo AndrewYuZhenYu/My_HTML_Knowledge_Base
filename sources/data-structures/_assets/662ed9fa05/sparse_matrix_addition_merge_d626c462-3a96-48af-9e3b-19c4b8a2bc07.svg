@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="620px" version="1.1" viewBox="0 0 1400 620" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="620" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">稀疏矩阵加法：把两张有序三元组表像归并排序一样合并</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">比较行列坐标；坐标相同则数值相加；结果为 0 的元素不写入</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="80" y="160">矩阵 A</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="80" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="124.0" y="243.28">1</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="175" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="219.0" y="243.28">2</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="270" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="314.0" y="243.28">3</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="80" y="277"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="124.0" y="315.28">2</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="175" y="277"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="219.0" y="315.28">1</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="270" y="277"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="314.0" y="315.28">5</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="80" y="349"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="124.0" y="387.28">3</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="175" y="349"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="219.0" y="387.28">3</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="270" y="349"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="314.0" y="387.28">4</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="500" y="160">矩阵 B</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="500" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="544.0" y="243.28">1</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="595" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="639.0" y="243.28">2</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="690" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="734.0" y="243.28">-3</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="500" y="277"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="544.0" y="315.28">2</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="595" y="277"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="639.0" y="315.28">2</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="690" y="277"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="734.0" y="315.28">7</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="500" y="349"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="544.0" y="387.28">3</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="595" y="349"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="639.0" y="387.28">3</text>
+  <rect fill="#EAF2F8" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="690" y="349"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="734.0" y="387.28">1</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="920" y="160">结果 Q=A+B</text>
+  <rect fill="#E8F5F2" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="920" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="964.0" y="243.28">2</text>
+  <rect fill="#E8F5F2" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="1015" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1059.0" y="243.28">1</text>
+  <rect fill="#E8F5F2" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="1110" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1154.0" y="243.28">5</text>
+  <rect fill="#E8F5F2" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="920" y="277"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="964.0" y="315.28">2</text>
+  <rect fill="#E8F5F2" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="1015" y="277"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1059.0" y="315.28">2</text>
+  <rect fill="#E8F5F2" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="1110" y="277"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1154.0" y="315.28">7</text>
+  <rect fill="#E8F5F2" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="920" y="349"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="964.0" y="387.28">3</text>
+  <rect fill="#E8F5F2" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="1015" y="349"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1059.0" y="387.28">3</text>
+  <rect fill="#E8F5F2" height="58" stroke="#CBD5E1" stroke-width="2" width="88" x="1110" y="349"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1154.0" y="387.28">5</text>
+  <line stroke="#D89B28" stroke-width="5" x1="365" x2="470" y1="300" y2="300"/>
+  <polygon fill="#D89B28" points="470,300 457.0,307.0 457.0,293.0" stroke="#D89B28" stroke-width="1"/>
+  <line stroke="#D89B28" stroke-width="5" x1="785" x2="890" y1="300" y2="300"/>
+  <polygon fill="#D89B28" points="890,300 877.0,307.0 877.0,293.0" stroke="#D89B28" stroke-width="1"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start" x="80" y="475">(1,2): 3 + (−3) = 0 → 丢弃</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="600" text-anchor="start" x="500" y="525">(2,1) 与 (2,2) 依次进入结果</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start" x="920" y="475">(3,3): 4 + 1 = 5</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="600" text-anchor="start" x="80" y="585">若两表均按行列坐标有序，归并式相加可在 O(t1+t2) 时间完成。</text>
+</svg>

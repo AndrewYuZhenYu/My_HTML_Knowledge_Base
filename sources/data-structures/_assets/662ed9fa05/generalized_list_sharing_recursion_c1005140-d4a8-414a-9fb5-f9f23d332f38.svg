@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="620px" version="1.1" viewBox="0 0 1400 620" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="620" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">广义表可以共享，也可以递归：逻辑定义不等于无限复制</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">名称引用可以避免重复展开；递归引用可能形成循环结构</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="80" y="165">共享：两个位置指向同一个 E</text>
+  <rect fill="#FFF5DB" height="62" rx="31.0" ry="31.0" stroke="#FFF5DB" stroke-width="1" width="330" x="100" y="220"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="265.0" y="262.16">D = (E, E)</text>
+  <rect fill="#EAF2F8" height="62" rx="31.0" ry="31.0" stroke="#EAF2F8" stroke-width="1" width="260" x="310" y="390"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="440.0" y="432.16">共享子表 E</text>
+  <line stroke="#2F6690" stroke-width="4" x1="190" x2="400" y1="282" y2="390"/>
+  <polygon fill="#2F6690" points="400,390 385.2378224815188,390.2794904521571 391.6406946582094,377.82946121970303" stroke="#2F6690" stroke-width="1"/>
+  <line stroke="#268C88" stroke-width="4" x1="340" x2="470" y1="282" y2="390"/>
+  <polygon fill="#268C88" points="470,390 455.52738728857634,387.0770765824026 464.4736630120729,376.30841135967523" stroke="#268C88" stroke-width="1"/>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="600" text-anchor="start" x="80" y="500">只存一份 E；多个引用可以指向同一结构。</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="790" y="165">递归：E 的定义再次引用 E</text>
+  <rect fill="#E8F5F2" height="62" rx="31.0" ry="31.0" stroke="#E8F5F2" stroke-width="1" width="220" x="820" y="220"/>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="930.0" y="262.16">E = (a, E)</text>
+  <line stroke="#C95C54" stroke-width="4" x1="1040" x2="1170" y1="250" y2="250"/>
+  <polygon fill="#C95C54" points="1170,250 1157.0,257.0 1157.0,243.0" stroke="#C95C54" stroke-width="1"/>
+  <line stroke="#C95C54" stroke-width="4" x1="1170" x2="1170" y1="250" y2="360"/>
+  <line stroke="#C95C54" stroke-width="4" x1="1170" x2="1040" y1="360" y2="360"/>
+  <polygon fill="#C95C54" points="1040,360 1053.0,353.0 1053.0,367.0" stroke="#C95C54" stroke-width="1"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" x="1210" y="285">回指自身</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="600" text-anchor="start" x="820" y="430">外层长度 = 2</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" x="820" y="485">递归展开深度 = ∞</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" x="820" y="540">有限描述可以定义无限层次。</text>
+</svg>

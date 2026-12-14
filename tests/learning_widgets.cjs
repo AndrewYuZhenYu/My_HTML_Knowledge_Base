@@ -33,7 +33,8 @@ const widgets = [
   stepper('queue', [{label: '前', cells: ['A','·','·'], front: 0, rear: 1, detail: '前态'}, {label: '后', cells: ['A','B','·'], front: 0, rear: 2, detail: '后态'}]),
   stepper('match', [{label: '前', shift: 0, detail: '失配'}, {label: '后', shift: 2, detail: '匹配'}]),
   stepper('triples', [{label: '前', cells: ['(0,1,5)','(1,2,3)','(2,0,7)'], detail: '原矩阵'}, {label: '后', cells: ['(0,2,7)','(1,0,5)','(2,1,3)'], detail: '转置'}]),
-  truth(['P','Q']), truth(['P','Q','R'])
+  truth(['P','Q']), truth(['P','Q','R']),
+  stepper('triples', [{label: '前', cells: ['(1,1,3)','(1,5,7)','(2,3,-1)','(3,1,-1)','(3,2,-2)','(4,4,2)'], detail: '原矩阵'}, {label: '后', cells: ['(1,1,3)','(1,3,-1)','(2,3,-2)','(3,2,-1)','(4,4,2)','(5,1,7)'], detail: '转置'}])
 ];
 const errors = [];
 const document = {querySelectorAll() { return widgets; }, createElementNS(ns) { assert.equal(ns, 'http://www.w3.org/2000/svg'); return new Node(); }};
@@ -48,5 +49,13 @@ for (const widget of widgets) {
   if (widget.dataset.kind === 'stepper') widget.next.listener();
   else { widget.inputs[0].checked = true; widget.inputs[0].listener(); }
   assert.notEqual(widget.status.textContent, before);
+  if (widget.dataset.mode === 'triples') {
+    const boxes = widget.svg.children.filter(node => node.attributes.width);
+    assert.equal(boxes.length, JSON.parse(widget.dataset.states)[1].cells.length);
+    for (const box of boxes) {
+      assert(Number(box.attributes.x) >= 0, 'triple clipped at left edge');
+      assert(Number(box.attributes.x) + Number(box.attributes.width) <= 760, 'triple clipped at right edge');
+    }
+  }
 }
 console.log('PASS: 4 algorithm modes and 2/3-variable truth tables respond to controls');

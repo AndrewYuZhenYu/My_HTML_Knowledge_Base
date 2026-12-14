@@ -34,6 +34,7 @@ COURSE_CONFIG=json.loads((ROOT/'config/courses.json').read_text(encoding='utf-8'
 SOURCES=ROOT/'sources'
 SHELL=Template((ROOT/'tools/shell.html').read_text(encoding='utf-8'))
 STYLE_VERSION=hashlib.sha256(b''.join((ROOT/name).read_text(encoding='utf-8').encode('utf-8') for name in ('assets/style.css','assets/typography.css','assets/app.js','assets/fonts/fonts.css') if (ROOT/name).exists())).hexdigest()[:12]
+LEARNING_VERSION=hashlib.sha256((ROOT/'assets/learning-widgets.js').read_text(encoding='utf-8').encode('utf-8')).hexdigest()[:12]
 CALL_LABELS={'abstract':'摘要','tldr':'摘要','note':'注释','info':'信息','todo':'待办','important':'重点','warning':'警告','tip':'技巧','hint':'提示','success':'完成','check':'检查','done':'完成','question':'思考','help':'帮助','faq':'问答','example':'例题','summary':'总结','failure':'失败','fail':'失败','missing':'缺失','danger':'危险','error':'错误','bug':'问题','quote':'引用','cite':'引用','caution':'注意','attention':'注意'}
 CALL_ICON={'abstract':'≡','tldr':'≡','note':'i','info':'i','todo':'□','important':'!','warning':'!','tip':'✦','hint':'✦','success':'✓','check':'✓','done':'✓','question':'?','help':'?','faq':'?','example':'◇','summary':'≡','failure':'×','fail':'×','missing':'×','danger':'!','error':'×','bug':'⚑','quote':'“','cite':'“','caution':'!','attention':'!'}
 COURSES=sorted(COURSE_CONFIG['courses'],key=lambda c:c.get('order',100))
@@ -62,7 +63,7 @@ ZIP_WIDGET_MATCHES={
  'data-structures/GPT02 数据结构第二章：线性表.md':'在第 $i$ 个位置之前插入',
  'data-structures/GPT03数据结构第三章：栈和队列.md':'14. 循环队列：空间复用与取模运算',
  'data-structures/GPT04 数据结构第四章：串.md':'4.2 BF（Brute Force）朴素匹配',
- 'data-structures/GPT05 数据结构第五章：数组和广义表.md':'3.3 稀疏矩阵转置：正确性与有序性是两个问题',
+ 'data-structures/GPT05 数据结构第五章：数组和广义表.md':'5.3.8 稀疏矩阵的转置',
  'discrete-math/GPT01命题逻辑基础：命题、联结词、命题公式与真值表.md':'8. 真值表：从输入组合到公式分类',
  'discrete-math/GPT02命题逻辑命题公式、逻辑等值式与联结词完备集.md':'3.4 蕴涵和等价联结词的消去',
 }
@@ -536,7 +537,7 @@ def transform(doc,batch,svg_map):
  if key in WIDGETS:extra+=f'<script defer src="{root}assets/physics-widgets.js"></script>'
  if key in SOCIAL_WIDGETS:extra+=f'<script defer src="{root}assets/social-widgets.js"></script>'
  if key=='social-sciences/05 股票投资与证券交易.md':extra+=f'<script defer src="{root}assets/investment-native.js"></script>'
- if key in STEPS or key in TRUTHS:extra+=f'<script defer src="{root}assets/learning-widgets.js"></script>'
+ if key in STEPS or key in TRUTHS:extra+=f'<script defer src="{root}assets/learning-widgets.js?v={LEARNING_VERSION}"></script>'
  if key=='data-structures/GPT03数据结构第三章：栈和队列.md':extra+=f'<link rel="stylesheet" href="{root}assets/queens-widget.css"><script defer src="{root}assets/queens-widget.js"></script><script defer src="{root}assets/queue-embeds.js"></script>'
  if any(s['kind']=='trace' for s in visual_specs(key)):extra+=f'<script defer src="{root}assets/trace-widgets.js"></script>'
  if key not in ZIP_PHYSICS and any(config[0] in INTERACTIVE_KINDS for config in UPGRADES.get(key,{}).values()):extra+=f'<script defer src="{root}assets/concept-interactions.js"></script>'

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="650px" version="1.1" viewBox="0 0 1400 650" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="650" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">表头表尾存储示例：C = (a,(b,c,d))</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">hp 指向表头元素；tp 指向表尾剩余表。子表 (b,c,d) 本身也是一个表结点链</text>
+  <rect fill="#FFF5DB" height="52" rx="26.0" ry="26.0" stroke="#FFF5DB" stroke-width="1" width="70" x="55" y="195"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="90.0" y="230.36">C</text>
+  <rect fill="#EAF2F8" height="70" stroke="#2F6690" stroke-width="2" width="53.2" x="150" y="180"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="176.6" y="226.2">1</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="68.39999999999999" x="203.2" y="180"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="237.39999999999998" y="226.2">hp</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="68.39999999999999" x="271.59999999999997" y="180"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="305.79999999999995" y="226.2">tp</text>
+  <rect fill="#EAF2F8" height="70" stroke="#2F6690" stroke-width="2" width="53.2" x="430" y="180"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="456.6" y="226.2">1</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="68.39999999999999" x="483.2" y="180"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="517.4" y="226.2">hp</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="68.39999999999999" x="551.6" y="180"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="585.8000000000001" y="226.2">tp</text>
+  <line stroke="#D89B28" stroke-width="3" x1="125" x2="150" y1="221" y2="215"/>
+  <polygon fill="#D89B28" points="150,215 138.99257574158054,224.84055949604283 135.725354406926,211.22713726831557" stroke="#D89B28" stroke-width="1"/>
+  <rect fill="#FFF5DB" height="58" stroke="#D89B28" stroke-width="2" width="110" x="130" y="340"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="185.0" y="378.28">0  a</text>
+  <line stroke="#268C88" stroke-width="3" x1="237" x2="185" y1="215" y2="340"/>
+  <polygon fill="#268C88" points="185,340 183.5301138736257,325.3085250987012 196.45624815078654,330.68579695800014" stroke="#268C88" stroke-width="1"/>
+  <line stroke="#2F6690" stroke-width="3" x1="305" x2="430" y1="215" y2="215"/>
+  <polygon fill="#2F6690" points="430,215 417.0,222.0 417.0,208.0" stroke="#2F6690" stroke-width="1"/>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="21" font-weight="600" text-anchor="start" x="620" y="215">tp = NIL（外层表到此结束）</text>
+  <rect fill="#EAF2F8" height="70" stroke="#2F6690" stroke-width="2" width="53.2" x="700" y="330"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="726.6" y="376.2">1</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="68.39999999999999" x="753.2" y="330"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="787.4000000000001" y="376.2">hp</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="68.39999999999999" x="821.6" y="330"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="855.8000000000001" y="376.2">tp</text>
+  <line stroke="#2F6690" stroke-width="3" x1="517" x2="795" y1="250" y2="330"/>
+  <polygon fill="#2F6690" points="795,330 780.571166254738,333.1318934770502 784.4428226502084,319.67788750279055" stroke="#2F6690" stroke-width="1"/>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="21" font-weight="600" text-anchor="start" x="920" y="360">这是子表 (b,c,d) 的首结点</text>
+  <rect fill="#EAF2F8" height="70" stroke="#2F6690" stroke-width="2" width="53.2" x="700" y="455"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="726.6" y="501.2">1</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="68.39999999999999" x="753.2" y="455"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="787.4000000000001" y="501.2">hp</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="68.39999999999999" x="821.6" y="455"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="855.8000000000001" y="501.2">tp</text>
+  <rect fill="#EAF2F8" height="70" stroke="#2F6690" stroke-width="2" width="53.2" x="950" y="455"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="976.6" y="501.2">1</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="68.39999999999999" x="1003.2" y="455"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="1037.4" y="501.2">hp</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="68.39999999999999" x="1071.6000000000001" y="455"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="1105.8000000000002" y="501.2">tp</text>
+  <rect fill="#EAF2F8" height="70" stroke="#2F6690" stroke-width="2" width="47.6" x="1200" y="455"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="1223.8" y="501.2">1</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="61.199999999999996" x="1247.6" y="455"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="1278.1999999999998" y="501.2">hp</text>
+  <rect fill="#FFFFFF" height="70" stroke="#2F6690" stroke-width="2" width="61.199999999999996" x="1308.8" y="455"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="1339.3999999999999" y="501.2">tp</text>
+  <line stroke="#2F6690" stroke-width="3" x1="795" x2="795" y1="400" y2="455"/>
+  <polygon fill="#2F6690" points="795,455 788.0,442.0 802.0,442.0" stroke="#2F6690" stroke-width="1"/>
+  <rect fill="#FFF5DB" height="55" stroke="#D89B28" stroke-width="2" width="110" x="735" y="565"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="790.0" y="601.3">0  b</text>
+  <line stroke="#268C88" stroke-width="3" x1="787" x2="790" y1="525" y2="565"/>
+  <polygon fill="#268C88" points="790,565 782.0473355036396,552.5599386091416 796.0081258420779,551.5128793337586" stroke="#268C88" stroke-width="1"/>
+  <rect fill="#FFF5DB" height="55" stroke="#D89B28" stroke-width="2" width="110" x="985" y="565"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="1040.0" y="601.3">0  c</text>
+  <line stroke="#268C88" stroke-width="3" x1="1045" x2="1040" y1="525" y2="565"/>
+  <polygon fill="#268C88" points="1040,565 1034.666506412664,551.2321444605979 1048.5583966866554,552.9686307448468" stroke="#268C88" stroke-width="1"/>
+  <rect fill="#FFF5DB" height="55" stroke="#D89B28" stroke-width="2" width="110" x="1225" y="565"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="1280.0" y="601.3">0  d</text>
+  <line stroke="#268C88" stroke-width="3" x1="1285" x2="1280" y1="525" y2="565"/>
+  <polygon fill="#268C88" points="1280,565 1274.666506412664,551.2321444605979 1288.5583966866554,552.9686307448468" stroke="#268C88" stroke-width="1"/>
+  <line stroke="#2F6690" stroke-width="3" x1="890" x2="950" y1="490" y2="490"/>
+  <polygon fill="#2F6690" points="950,490 937.0,497.0 937.0,483.0" stroke="#2F6690" stroke-width="1"/>
+  <line stroke="#2F6690" stroke-width="3" x1="1140" x2="1200" y1="490" y2="490"/>
+  <polygon fill="#2F6690" points="1200,490 1187.0,497.0 1187.0,483.0" stroke="#2F6690" stroke-width="1"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="600" text-anchor="start" x="70" y="610">每个 tp 都连接“剩余表”；每个 hp 连接“当前表头元素”。</text>
+</svg>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="620px" version="1.1" viewBox="0 0 1400 620" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="620" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">表头 Head 与表尾 Tail：拆开的是最外层序列</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">示例 LS = (a, (b,c), d)</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="80" y="165">原广义表 LS</text>
+  <rect fill="#FFF5DB" height="66" rx="33.0" ry="33.0" stroke="#FFF5DB" stroke-width="1" width="150" x="80" y="205"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="155.0" y="249.88">a</text>
+  <rect fill="#EAF2F8" height="66" rx="33.0" ry="33.0" stroke="#EAF2F8" stroke-width="1" width="220" x="280" y="205"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="390.0" y="249.88">(b,c)</text>
+  <rect fill="#FFF5DB" height="66" rx="33.0" ry="33.0" stroke="#FFF5DB" stroke-width="1" width="150" x="550" y="205"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="625.0" y="249.88">d</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start" x="80" y="320">Head(LS)</text>
+  <line stroke="#D89B28" stroke-width="4" x1="180" x2="180" y1="340" y2="400"/>
+  <polygon fill="#D89B28" points="180,400 173.0,387.0 187.0,387.0" stroke="#D89B28" stroke-width="1"/>
+  <rect fill="#FFF5DB" height="64" rx="32.0" ry="32.0" stroke="#FFF5DB" stroke-width="1" width="180" x="90" y="415"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="middle" x="180.0" y="458.52">a</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start" x="390" y="320">Tail(LS)</text>
+  <line stroke="#2F6690" stroke-width="4" x1="480" x2="480" y1="340" y2="400"/>
+  <polygon fill="#2F6690" points="480,400 473.0,387.0 487.0,387.0" stroke="#2F6690" stroke-width="1"/>
+  <rect fill="#EAF2F8" height="64" rx="32.0" ry="32.0" stroke="#EAF2F8" stroke-width="1" width="220" x="330" y="415"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="440.0" y="458.52">(b,c)</text>
+  <rect fill="#FFF5DB" height="64" rx="32.0" ry="32.0" stroke="#FFF5DB" stroke-width="1" width="150" x="590" y="415"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="665.0" y="458.52">d</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" x="850" y="220">必须记住</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" x="850" y="280">Head：第一个元素，可能是原子，也可能是子表。</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" x="850" y="340">Tail：剩余元素组成的表，结果一定是广义表。</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" x="850" y="400">空表没有 Head / Tail。</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start" x="80" y="555">Tail((a)) = ()；而不是 a，也不是空指针的文字替代。</text>
+</svg>

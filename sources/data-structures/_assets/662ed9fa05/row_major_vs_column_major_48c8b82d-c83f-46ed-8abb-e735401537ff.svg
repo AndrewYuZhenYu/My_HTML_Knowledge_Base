@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="650px" version="1.1" viewBox="0 0 1400 650" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="650" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">行优先与列优先：同一矩阵，两种线性排列</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">二维逻辑结构必须映射到一维连续存储空间</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="30" font-weight="700" text-anchor="start" x="60" y="160">行优先（Row-major）</text>
+  <rect fill="#FFF5DB" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="100" y="195"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="164.0" y="249.12">a00
+第 1 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="235" y="195"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="299.0" y="249.12">a01
+第 2 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="370" y="195"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="434.0" y="249.12">a02
+第 3 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="100" y="285"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="164.0" y="339.12">a10
+第 4 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="235" y="285"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="299.0" y="339.12">a11
+第 5 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="370" y="285"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="434.0" y="339.12">a12
+第 6 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="100" y="375"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="164.0" y="429.12">a20
+第 7 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="235" y="375"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="299.0" y="429.12">a21
+第 8 个</text>
+  <rect fill="#EAF2F8" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="370" y="375"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="434.0" y="429.12">a22
+第 9 个</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="600" text-anchor="start" x="100" y="490">连续存储顺序：</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="100" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="128.5" y="559.32">a00</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="161" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="189.5" y="559.32">a01</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="222" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="250.5" y="559.32">a02</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="283" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="311.5" y="559.32">a10</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="344" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="372.5" y="559.32">a11</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="405" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="433.5" y="559.32">a12</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="466" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="494.5" y="559.32">a20</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="527" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="555.5" y="559.32">a21</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="588" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="616.5" y="559.32">a22</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="30" font-weight="700" text-anchor="start" x="730" y="160">列优先（Column-major）</text>
+  <rect fill="#FFF5DB" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="770" y="195"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="834.0" y="249.12">a00
+第 1 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="905" y="195"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="969.0" y="249.12">a01
+第 4 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="1040" y="195"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="1104.0" y="249.12">a02
+第 7 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="770" y="285"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="834.0" y="339.12">a10
+第 2 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="905" y="285"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="969.0" y="339.12">a11
+第 5 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="1040" y="285"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="1104.0" y="339.12">a12
+第 8 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="770" y="375"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="834.0" y="429.12">a20
+第 3 个</text>
+  <rect fill="#FFFFFF" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="905" y="375"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="969.0" y="429.12">a21
+第 6 个</text>
+  <rect fill="#EAF2F8" height="82" stroke="#CBD5E1" stroke-width="2" width="128" x="1040" y="375"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="500" text-anchor="middle" x="1104.0" y="429.12">a22
+第 9 个</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="600" text-anchor="start" x="770" y="490">连续存储顺序：</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="770" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="798.5" y="559.32">a00</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="831" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="859.5" y="559.32">a10</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="892" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="920.5" y="559.32">a20</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="953" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="981.5" y="559.32">a01</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="1014" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="1042.5" y="559.32">a11</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="1075" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="1103.5" y="559.32">a21</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="1136" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="1164.5" y="559.32">a02</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="1197" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="1225.5" y="559.32">a12</text>
+  <rect fill="#E8F5F2" height="52" stroke="#CBD5E1" stroke-width="2" width="57" x="1258" y="525"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="500" text-anchor="middle" x="1286.5" y="559.32">a22</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="600" text-anchor="start" x="60" y="615">C / C++ 二维数组采用行优先；FORTRAN 传统数组采用列优先。</text>
+</svg>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="620px" version="1.1" viewBox="0 0 1400 620" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="620" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">稀疏矩阵转置：交换行列，元素值不变</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">M 为 m×n，转置后 N 为 n×m；M[i,j] = N[j,i]</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="100" y="170">M（3×4）</text>
+  <rect fill="#FFF5DB" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="100" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="150.0" y="253.84">1</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="200" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="250.0" y="253.84">0</text>
+  <rect fill="#FFF5DB" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="300" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="350.0" y="253.84">2</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="400" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="450.0" y="253.84">0</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="100" y="279"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="150.0" y="327.84000000000003">0</text>
+  <rect fill="#FFF5DB" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="200" y="279"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="250.0" y="327.84000000000003">3</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="300" y="279"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="350.0" y="327.84000000000003">0</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="400" y="279"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="450.0" y="327.84000000000003">0</text>
+  <rect fill="#FFF5DB" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="100" y="353"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="150.0" y="401.84000000000003">4</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="200" y="353"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="250.0" y="401.84000000000003">0</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="300" y="353"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="350.0" y="401.84000000000003">0</text>
+  <rect fill="#FFF5DB" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="400" y="353"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="450.0" y="401.84000000000003">5</text>
+  <line stroke="#D89B28" stroke-width="7" x1="570" x2="780" y1="320" y2="320"/>
+  <polygon fill="#D89B28" points="780,320 767.0,327.0 767.0,313.0" stroke="#D89B28" stroke-width="1"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="675" y="280">转置</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="900" y="170">N（4×3）</text>
+  <rect fill="#FFF5DB" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="900" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="950.0" y="253.84">1</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="1000" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1050.0" y="253.84">0</text>
+  <rect fill="#FFF5DB" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="1100" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1150.0" y="253.84">4</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="900" y="279"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="950.0" y="327.84000000000003">0</text>
+  <rect fill="#FFF5DB" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="1000" y="279"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1050.0" y="327.84000000000003">3</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="1100" y="279"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1150.0" y="327.84000000000003">0</text>
+  <rect fill="#FFF5DB" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="900" y="353"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="950.0" y="401.84000000000003">2</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="1000" y="353"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1050.0" y="401.84000000000003">0</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="1100" y="353"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1150.0" y="401.84000000000003">0</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="900" y="427"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="950.0" y="475.84000000000003">0</text>
+  <rect fill="#FFFFFF" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="1000" y="427"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1050.0" y="475.84000000000003">0</text>
+  <rect fill="#FFF5DB" height="74" stroke="#CBD5E1" stroke-width="2" width="100" x="1100" y="427"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="1150.0" y="475.84000000000003">5</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="30" font-weight="700" text-anchor="start" x="100" y="530">非零元 (i,j,v) → (j,i,v)</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="600" text-anchor="start" x="620" y="530">难点不在交换 i、j，而在让结果重新按行优先有序。</text>
+</svg>

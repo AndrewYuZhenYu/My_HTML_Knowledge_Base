@@ -38,8 +38,8 @@
       }
     } else {
       const values = step.cells;
-      const width = mode === 'triples' ? 174 : 96;
       const gap = mode === 'triples' ? 18 : 21;
+      const width = mode === 'triples' ? Math.min(174, (720 - (values.length - 1) * gap) / values.length) : 96;
       const start = (760 - values.length * width - (values.length - 1) * gap) / 2;
       values.forEach((value, j) => cell(svg, start + j * (width + gap), 88, width, 59, value, value === '·' ? 'plain' : 'active', mode === 'triples' ? 15 : 19));
       if (mode === 'queue') {

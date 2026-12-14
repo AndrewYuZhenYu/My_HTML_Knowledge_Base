@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="560px" version="1.1" viewBox="0 0 1400 560" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="560" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">数组的基本操作：按下标访问或修改，不改变结构本身</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">数组建立后维数和各维长度固定；通常不做中间插入、删除</text>
+  <rect fill="#EAF2F8" height="70" rx="35.0" ry="35.0" stroke="#EAF2F8" stroke-width="1" width="210" x="70" y="205"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="175.0" y="252.6">InitArray</text>
+  <line stroke="#2F6690" stroke-width="4" x1="280" x2="390" y1="240" y2="240"/>
+  <polygon fill="#2F6690" points="390,240 377.0,247.0 377.0,233.0" stroke="#2F6690" stroke-width="1"/>
+  <rect fill="#F6F8FB" height="120" rx="14" ry="14" stroke="#CBD5E1" stroke-width="2" width="320" x="400" y="180"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="700" text-anchor="middle" x="560" y="225">连续存储的数组 A</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="560" y="270">维数、边界、元素类型固定</text>
+  <line stroke="#2F6690" stroke-width="4" x1="720" x2="820" y1="240" y2="240"/>
+  <polygon fill="#2F6690" points="820,240 807.0,247.0 807.0,233.0" stroke="#2F6690" stroke-width="1"/>
+  <rect fill="#E8F5F2" height="65" rx="32.5" ry="32.5" stroke="#E8F5F2" stroke-width="1" width="210" x="830" y="180"/>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" x="935.0" y="224.2">Value(A, i, j)</text>
+  <rect fill="#FFF5DB" height="65" rx="32.5" ry="32.5" stroke="#FFF5DB" stroke-width="1" width="210" x="830" y="275"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" x="935.0" y="319.2">Assign(A, e, i, j)</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="1100" y="220">读取元素</text>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="1100" y="315">修改元素值</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start" x="70" y="450">DestroyArray：释放数组空间。</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" x="70" y="505">注意：Assign 改的是指定位置的值，不会改变数组长度或元素之间的相对位置。</text>
+</svg>

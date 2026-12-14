@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="650px" version="1.1" viewBox="0 0 1400 650" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="650" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">行逻辑链接的顺序表：rpos 让按行查找不必总从头开始</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">仍使用三元组顺序存储，只增加每一行第一个非零元的位置索引</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="26" font-weight="700" text-anchor="start" x="70" y="155">三元组 data（1-based）</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start" x="80" y="226">1</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="130" y="195"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="176.0" y="226.68">1</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="230" y="195"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="276.0" y="226.68">1</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="330" y="195"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="376.0" y="226.68">3</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start" x="80" y="281">2</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="130" y="250"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="176.0" y="281.68">1</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="230" y="250"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="276.0" y="281.68">5</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="330" y="250"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="376.0" y="281.68">7</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start" x="80" y="336">3</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="130" y="305"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="176.0" y="336.68">2</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="230" y="305"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="276.0" y="336.68">3</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="330" y="305"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="376.0" y="336.68">-1</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start" x="80" y="391">4</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="130" y="360"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="176.0" y="391.68">3</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="230" y="360"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="276.0" y="391.68">1</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="330" y="360"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="376.0" y="391.68">-1</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start" x="80" y="446">5</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="130" y="415"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="176.0" y="446.68">3</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="230" y="415"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="276.0" y="446.68">2</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="330" y="415"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="376.0" y="446.68">-2</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="18" font-weight="600" text-anchor="start" x="80" y="501">6</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="130" y="470"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="176.0" y="501.68">4</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="230" y="470"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="276.0" y="501.68">4</text>
+  <rect fill="#EAF2F8" height="48" stroke="#CBD5E1" stroke-width="2" width="92" x="330" y="470"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="376.0" y="501.68">2</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="26" font-weight="700" text-anchor="start" x="650" y="155">行起始位置 rpos</text>
+  <rect fill="#F6F8FB" height="66" stroke="#CBD5E1" stroke-width="2" width="110" x="650" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="19" font-weight="500" text-anchor="middle" x="705.0" y="248.56">rpos[1]</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="705" y="305">1</text>
+  <rect fill="#F6F8FB" height="66" stroke="#CBD5E1" stroke-width="2" width="110" x="770" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="19" font-weight="500" text-anchor="middle" x="825.0" y="248.56">rpos[2]</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="825" y="305">3</text>
+  <rect fill="#F6F8FB" height="66" stroke="#CBD5E1" stroke-width="2" width="110" x="890" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="19" font-weight="500" text-anchor="middle" x="945.0" y="248.56">rpos[3]</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="945" y="305">4</text>
+  <rect fill="#F6F8FB" height="66" stroke="#CBD5E1" stroke-width="2" width="110" x="1010" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="19" font-weight="500" text-anchor="middle" x="1065.0" y="248.56">rpos[4]</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="1065" y="305">6</text>
+  <rect fill="#F6F8FB" height="66" stroke="#CBD5E1" stroke-width="2" width="110" x="1130" y="205"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="19" font-weight="500" text-anchor="middle" x="1185.0" y="248.56">rpos[5]</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="middle" x="1185" y="305">7</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start" x="650" y="380">第 3 行从 data[4] 开始</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start" x="650" y="430">第 4 行从 data[6] 开始</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" x="70" y="585">空行的 rpos 约定需在实现中统一（常见做法是指向下一行起点或 tu+1）。</text>
+</svg>

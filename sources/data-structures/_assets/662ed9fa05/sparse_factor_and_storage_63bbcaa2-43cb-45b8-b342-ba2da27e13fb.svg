@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="620px" version="1.1" viewBox="0 0 1400 620" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="620" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">稀疏因子：衡量非零元占全部位置的比例</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">δ = t / (m × n)，t 为非零元数；常用经验判断 δ ≤ 0.05</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="29" font-weight="700" text-anchor="start" x="80" y="165">一个 10 × 10 的矩阵</text>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="80" y="195"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="103.0" y="218.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="128" y="195"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="151.0" y="218.76"/>
+  <rect fill="#FFF5DB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="176" y="195"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="199.0" y="218.76">•</text>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="224" y="195"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="247.0" y="218.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="272" y="195"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="295.0" y="218.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="320" y="195"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="343.0" y="218.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="368" y="195"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="391.0" y="218.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="416" y="195"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="439.0" y="218.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="464" y="195"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="487.0" y="218.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="512" y="195"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="535.0" y="218.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="80" y="233"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="103.0" y="256.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="128" y="233"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="151.0" y="256.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="176" y="233"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="199.0" y="256.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="224" y="233"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="247.0" y="256.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="272" y="233"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="295.0" y="256.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="320" y="233"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="343.0" y="256.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="368" y="233"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="391.0" y="256.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="416" y="233"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="439.0" y="256.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="464" y="233"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="487.0" y="256.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="512" y="233"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="535.0" y="256.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="80" y="271"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="103.0" y="294.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="128" y="271"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="151.0" y="294.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="176" y="271"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="199.0" y="294.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="224" y="271"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="247.0" y="294.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="272" y="271"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="295.0" y="294.76"/>
+  <rect fill="#FFF5DB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="320" y="271"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="343.0" y="294.76">•</text>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="368" y="271"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="391.0" y="294.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="416" y="271"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="439.0" y="294.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="464" y="271"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="487.0" y="294.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="512" y="271"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="535.0" y="294.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="80" y="309"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="103.0" y="332.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="128" y="309"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="151.0" y="332.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="176" y="309"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="199.0" y="332.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="224" y="309"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="247.0" y="332.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="272" y="309"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="295.0" y="332.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="320" y="309"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="343.0" y="332.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="368" y="309"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="391.0" y="332.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="416" y="309"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="439.0" y="332.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="464" y="309"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="487.0" y="332.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="512" y="309"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="535.0" y="332.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="80" y="347"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="103.0" y="370.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="128" y="347"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="151.0" y="370.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="176" y="347"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="199.0" y="370.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="224" y="347"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="247.0" y="370.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="272" y="347"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="295.0" y="370.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="320" y="347"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="343.0" y="370.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="368" y="347"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="391.0" y="370.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="416" y="347"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="439.0" y="370.76"/>
+  <rect fill="#FFF5DB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="464" y="347"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="487.0" y="370.76">•</text>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="512" y="347"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="535.0" y="370.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="80" y="385"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="103.0" y="408.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="128" y="385"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="151.0" y="408.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="176" y="385"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="199.0" y="408.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="224" y="385"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="247.0" y="408.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="272" y="385"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="295.0" y="408.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="320" y="385"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="343.0" y="408.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="368" y="385"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="391.0" y="408.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="416" y="385"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="439.0" y="408.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="464" y="385"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="487.0" y="408.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="512" y="385"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="535.0" y="408.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="80" y="423"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="103.0" y="446.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="128" y="423"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="151.0" y="446.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="176" y="423"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="199.0" y="446.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="224" y="423"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="247.0" y="446.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="272" y="423"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="295.0" y="446.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="320" y="423"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="343.0" y="446.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="368" y="423"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="391.0" y="446.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="416" y="423"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="439.0" y="446.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="464" y="423"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="487.0" y="446.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="512" y="423"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="535.0" y="446.76"/>
+  <rect fill="#FFF5DB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="80" y="461"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="103.0" y="484.76">•</text>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="128" y="461"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="151.0" y="484.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="176" y="461"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="199.0" y="484.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="224" y="461"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="247.0" y="484.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="272" y="461"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="295.0" y="484.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="320" y="461"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="343.0" y="484.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="368" y="461"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="391.0" y="484.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="416" y="461"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="439.0" y="484.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="464" y="461"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="487.0" y="484.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="512" y="461"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="535.0" y="484.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="80" y="499"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="103.0" y="522.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="128" y="499"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="151.0" y="522.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="176" y="499"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="199.0" y="522.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="224" y="499"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="247.0" y="522.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="272" y="499"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="295.0" y="522.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="320" y="499"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="343.0" y="522.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="368" y="499"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="391.0" y="522.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="416" y="499"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="439.0" y="522.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="464" y="499"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="487.0" y="522.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="512" y="499"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="535.0" y="522.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="80" y="537"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="103.0" y="560.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="128" y="537"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="151.0" y="560.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="176" y="537"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="199.0" y="560.76"/>
+  <rect fill="#FFF5DB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="224" y="537"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="247.0" y="560.76">•</text>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="272" y="537"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="295.0" y="560.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="320" y="537"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="343.0" y="560.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="368" y="537"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="391.0" y="560.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="416" y="537"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="439.0" y="560.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="464" y="537"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="487.0" y="560.76"/>
+  <rect fill="#F6F8FB" height="36" stroke="#CBD5E1" stroke-width="2" width="46" x="512" y="537"/>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="535.0" y="560.76"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="26" font-weight="600" text-anchor="start" x="720" y="190">实际非零元 t = 5</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="26" font-weight="600" text-anchor="start" x="720" y="245">总位置 m × n = 100</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="33" font-weight="700" text-anchor="start" x="720" y="315">δ = 5 / 100 = 0.05</text>
+  <rect fill="#E8F5F2" height="62" rx="31.0" ry="31.0" stroke="#E8F5F2" stroke-width="1" width="390" x="720" y="380"/>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="915.0" y="422.16">达到常用稀疏阈值</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" x="720" y="495">普通二维数组：存 100 个位置</text>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="720" y="540">三元组：只存 5 × 3 = 15 个字段（另加矩阵信息）</text>
+</svg>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="650px" version="1.1" viewBox="0 0 1400 650" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="650" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">从广义表存储图反推表达式：沿 hp 读表头，沿 tp 读表尾</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">课件作业 5.13 的读图方法：原子结点给出原子；表结点展开为 (Head, Tail...)</text>
+  <rect fill="#EAF2F8" height="82" stroke="#2F6690" stroke-width="2" width="67.2" x="90" y="205"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="123.6" y="259.12">1</text>
+  <rect fill="#FFFFFF" height="82" stroke="#2F6690" stroke-width="2" width="86.39999999999999" x="157.2" y="205"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="200.39999999999998" y="259.12">hp</text>
+  <rect fill="#FFFFFF" height="82" stroke="#2F6690" stroke-width="2" width="86.39999999999999" x="243.59999999999997" y="205"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="286.79999999999995" y="259.12">tp</text>
+  <rect fill="#EAF2F8" height="82" stroke="#2F6690" stroke-width="2" width="67.2" x="430" y="205"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="463.6" y="259.12">1</text>
+  <rect fill="#FFFFFF" height="82" stroke="#2F6690" stroke-width="2" width="86.39999999999999" x="497.2" y="205"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="540.4" y="259.12">hp</text>
+  <rect fill="#FFFFFF" height="82" stroke="#2F6690" stroke-width="2" width="86.39999999999999" x="583.6" y="205"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="626.8000000000001" y="259.12">tp</text>
+  <rect fill="#FFF5DB" height="58" stroke="#D89B28" stroke-width="2" width="120" x="125" y="360"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" x="185.0" y="398.28">0  a</text>
+  <rect fill="#EAF2F8" height="82" stroke="#2F6690" stroke-width="2" width="67.2" x="790" y="205"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="823.6" y="259.12">1</text>
+  <rect fill="#FFFFFF" height="82" stroke="#2F6690" stroke-width="2" width="86.39999999999999" x="857.2" y="205"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="900.4000000000001" y="259.12">hp</text>
+  <rect fill="#FFFFFF" height="82" stroke="#2F6690" stroke-width="2" width="86.39999999999999" x="943.6" y="205"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="986.8000000000001" y="259.12">tp</text>
+  <line stroke="#268C88" stroke-width="3" x1="210" x2="185" y1="287" y2="360"/>
+  <polygon fill="#268C88" points="185,360 182.58949226695464,345.4332758497688 195.83432507970932,349.96917749797245" stroke="#268C88" stroke-width="1"/>
+  <line stroke="#2F6690" stroke-width="3" x1="330" x2="430" y1="246" y2="246"/>
+  <polygon fill="#2F6690" points="430,246 417.0,253.0 417.0,239.0" stroke="#2F6690" stroke-width="1"/>
+  <line stroke="#268C88" stroke-width="3" x1="550" x2="850" y1="287" y2="360"/>
+  <polygon fill="#268C88" points="850,360 835.7135429750568,363.72788756193825 839.023622113459,350.12482260960064" stroke="#268C88" stroke-width="1"/>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="90" y="465">hp：当前表的第一个元素</text>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="430" y="465">tp：剩余元素组成的表</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="790" y="465">NIL：该层列表结束</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="600" text-anchor="start" x="90" y="555">建议逆向书写时先画出括号层级，再填原子；不要把 tp 误读成普通兄弟指针。</text>
+</svg>

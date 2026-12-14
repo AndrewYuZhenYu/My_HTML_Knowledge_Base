@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="650px" version="1.1" viewBox="0 0 1400 650" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="650" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">稀疏矩阵的存储选择：按访问需求决定结构</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">课件列出多种方式；本章重点展开三元组、行逻辑链接、行链表与十字链表</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="70" y="155">顺序存储</text>
+  <rect fill="#F6F8FB" height="390" rx="18" ry="18" stroke="#CBD5E1" stroke-width="2" width="560" x="70" y="185"/>
+  <rect fill="#EAF2F8" height="54" rx="27.0" ry="27.0" stroke="#EAF2F8" stroke-width="1" width="210" x="100" y="220"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="205.0" y="256.72">三元组顺序表</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" x="100" y="300">按行优先存放 (i,j,v)</text>
+  <rect fill="#E8F5F2" height="54" rx="27.0" ry="27.0" stroke="#E8F5F2" stroke-width="1" width="210" x="100" y="355"/>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="205.0" y="391.72">行逻辑链接表</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" x="100" y="435">三元组 + 每行起始位置 rpos</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" x="100" y="510">适合：顺序扫描、按行处理</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" x="760" y="155">链接存储</text>
+  <rect fill="#F6F8FB" height="390" rx="18" ry="18" stroke="#CBD5E1" stroke-width="2" width="570" x="760" y="185"/>
+  <rect fill="#EAF2F8" height="54" rx="27.0" ry="27.0" stroke="#EAF2F8" stroke-width="1" width="220" x="790" y="220"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle" x="900.0" y="256.72">带行指针单链表</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" x="790" y="300">每行一条链：按行遍历方便</text>
+  <rect fill="#FFF5DB" height="54" rx="27.0" ry="27.0" stroke="#FFF5DB" stroke-width="1" width="220" x="790" y="355"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="900.0" y="391.72">十字链表</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" x="790" y="435">行链与列链共享同一非零元结点</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="21" font-weight="400" text-anchor="start" x="790" y="510">适合：既要按行，也要按列访问</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="600" text-anchor="start" x="70" y="610">选择原则：不仅看省多少空间，还要看常用操作能否快速找到目标非零元。</text>
+</svg>

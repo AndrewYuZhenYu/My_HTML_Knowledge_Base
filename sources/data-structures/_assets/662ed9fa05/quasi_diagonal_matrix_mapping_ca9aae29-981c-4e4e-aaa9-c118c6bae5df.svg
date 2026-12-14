@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="680px" version="1.1" viewBox="0 0 1400 680" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="680" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">准对角矩阵：按 2×2 对角块逐块、块内按行存储</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">课件作业 5.8：矩阵阶数为 2m，B 的下标为 0…4m−1</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="26" font-weight="700" text-anchor="start" x="70" y="150">矩阵只保存这些 2×2 对角块</text>
+  <rect fill="#FFF5DB" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="100" y="210"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="150.0" y="259.5">a11</text>
+  <rect fill="#EAF2F8" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="200" y="210"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="250.0" y="259.5">a12</text>
+  <rect fill="#E8F5F2" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="100" y="285"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="150.0" y="334.5">a21</text>
+  <rect fill="#FFF5DB" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="200" y="285"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="250.0" y="334.5">a22</text>
+  <rect fill="#FFF5DB" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="350" y="310"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="400.0" y="359.5">a33</text>
+  <rect fill="#EAF2F8" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="450" y="310"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="500.0" y="359.5">a34</text>
+  <rect fill="#E8F5F2" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="350" y="385"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="400.0" y="434.5">a43</text>
+  <rect fill="#FFF5DB" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="450" y="385"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="500.0" y="434.5">a44</text>
+  <rect fill="#FFF5DB" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="600" y="410"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="650.0" y="459.5">a55</text>
+  <rect fill="#EAF2F8" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="700" y="410"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="750.0" y="459.5">a56</text>
+  <rect fill="#E8F5F2" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="600" y="485"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="650.0" y="534.5">a65</text>
+  <rect fill="#FFF5DB" height="75" stroke="#CBD5E1" stroke-width="2" width="100" x="700" y="485"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="500" text-anchor="middle" x="750.0" y="534.5">a66</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="700" text-anchor="start" x="930" y="190">每个块内部顺序</text>
+  <rect fill="#FFF5DB" height="60" stroke="#CBD5E1" stroke-width="2" width="195" x="930" y="240"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="1027.5" y="279.6">a(2q+1,2q+1)</text>
+  <rect fill="#EAF2F8" height="60" stroke="#CBD5E1" stroke-width="2" width="195" x="1140" y="240"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="1237.5" y="279.6">a(2q+1,2q+2)</text>
+  <rect fill="#E8F5F2" height="60" stroke="#CBD5E1" stroke-width="2" width="195" x="930" y="315"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="1027.5" y="354.6">a(2q+2,2q+1)</text>
+  <rect fill="#FFF5DB" height="60" stroke="#CBD5E1" stroke-width="2" width="195" x="1140" y="315"/>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="20" font-weight="500" text-anchor="middle" x="1237.5" y="354.6">a(2q+2,2q+2)</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="600" text-anchor="start" x="930" y="430">块号 q = floor((i-1)/2)</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="600" text-anchor="start" x="930" y="475">块内行偏移 r = (i−1) mod 2</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="600" text-anchor="start" x="930" y="520">块内列偏移 s = (j−1) mod 2</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" x="70" y="600">0-based B 下标：k = 4q + 2r + s（仅当 i、j 属于同一个 2×2 对角块）。</text>
+</svg>

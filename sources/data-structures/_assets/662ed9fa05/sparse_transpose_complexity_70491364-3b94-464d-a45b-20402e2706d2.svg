@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="620px" version="1.1" viewBox="0 0 1400 620" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="620" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">稀疏矩阵转置的两种三元组算法：扫描次数决定复杂度</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">两种方法都只处理非零元；区别在于是否提前计算目标位置</text>
+  <rect fill="#F6F8FB" height="330" rx="18" ry="18" stroke="#CBD5E1" stroke-width="2" width="560" x="70" y="170"/>
+  <rect fill="#F6F8FB" height="330" rx="18" ry="18" stroke="#CBD5E1" stroke-width="2" width="560" x="770" y="170"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="30" font-weight="700" text-anchor="start" x="110" y="230">普通转置</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" x="110" y="300">按列循环 × 每列扫描全部三元组</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="36" font-weight="700" text-anchor="start" x="110" y="375">O(nu × tu)</text>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="30" font-weight="700" text-anchor="start" x="810" y="230">快速转置</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" x="810" y="300">统计列数 + 计算起点 + 一次放置</text>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="36" font-weight="700" text-anchor="start" x="810" y="375">O(nu + tu)</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" x="110" y="455">思路简单，但会重复扫描。</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="400" text-anchor="start" x="810" y="455">多做一次预处理，减少重复查找。</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="22" font-weight="600" text-anchor="start" x="70" y="565">当 tu、nu 增大时，快速转置的优势更明显；但额外使用 num 与 cpot 两个辅助数组。</text>
+</svg>

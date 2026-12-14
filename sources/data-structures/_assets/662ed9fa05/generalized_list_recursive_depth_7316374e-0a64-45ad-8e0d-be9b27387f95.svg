@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" baseProfile="full" height="650px" version="1.1" viewBox="0 0 1400 650" width="1400px">
+  <defs/>
+  <rect fill="#FFFFFF" height="650" width="1400" x="0" y="0"/>
+  <text fill="#183B56" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="42" font-weight="700" text-anchor="start" x="54" y="58">广义表深度的递归计算：把子表继续交给同一个问题</text>
+  <text fill="#64748B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="25" font-weight="400" text-anchor="start" x="56" y="100">对有限广义表：Depth(L) = 1 + max(元素深度)；原子深度 0，空表深度 1</text>
+  <rect fill="#EAF2F8" height="60" rx="30.0" ry="30.0" stroke="#EAF2F8" stroke-width="1" width="280" x="560" y="145"/>
+  <text fill="#2F6690" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle" x="700.0" y="185.8">L = (a,(b,c),d)</text>
+  <line stroke="#2F6690" stroke-width="3" x1="700" x2="340" y1="205" y2="290"/>
+  <polygon fill="#2F6690" points="340,290 351.0435660369775,280.200017898643 354.2606636095609,293.8253723237021" stroke="#2F6690" stroke-width="1"/>
+  <line stroke="#2F6690" stroke-width="3" x1="700" x2="700" y1="205" y2="290"/>
+  <polygon fill="#2F6690" points="700,290 693.0,277.0 707.0,277.0" stroke="#2F6690" stroke-width="1"/>
+  <line stroke="#2F6690" stroke-width="3" x1="700" x2="1060" y1="205" y2="290"/>
+  <polygon fill="#2F6690" points="1060,290 1045.7393363904391,293.8253723237021 1048.9564339630226,280.200017898643" stroke="#2F6690" stroke-width="1"/>
+  <rect fill="#FFF5DB" height="58" rx="29.0" ry="29.0" stroke="#FFF5DB" stroke-width="1" width="180" x="250" y="290"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="340.0" y="329.44">a：原子</text>
+  <rect fill="#E8F5F2" height="58" rx="29.0" ry="29.0" stroke="#E8F5F2" stroke-width="1" width="180" x="610" y="290"/>
+  <text fill="#268C88" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="700.0" y="329.44">(b,c)：子表</text>
+  <rect fill="#FFF5DB" height="58" rx="29.0" ry="29.0" stroke="#FFF5DB" stroke-width="1" width="180" x="970" y="290"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" x="1060.0" y="329.44">d：原子</text>
+  <line stroke="#268C88" stroke-width="3" x1="700" x2="600" y1="348" y2="425"/>
+  <polygon fill="#268C88" points="600,425 606.0296263564476,411.52247774991145 614.5709367536231,422.61508865533415" stroke="#268C88" stroke-width="1"/>
+  <line stroke="#268C88" stroke-width="3" x1="700" x2="800" y1="348" y2="425"/>
+  <polygon fill="#268C88" points="800,425 785.4290632463769,422.61508865533415 793.9703736435524,411.52247774991145" stroke="#268C88" stroke-width="1"/>
+  <rect fill="#FFF5DB" height="54" rx="27.0" ry="27.0" stroke="#FFF5DB" stroke-width="1" width="140" x="520" y="425"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" x="590.0" y="461.72">b：原子</text>
+  <rect fill="#FFF5DB" height="54" rx="27.0" ry="27.0" stroke="#FFF5DB" stroke-width="1" width="140" x="730" y="425"/>
+  <text fill="#D89B28" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" x="800.0" y="461.72">c：原子</text>
+  <text fill="#1E293B" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="24" font-weight="600" text-anchor="start" x="70" y="545">子表 (b,c) 的深度 = 1 + max(0,0) = 1</text>
+  <text fill="#C95C54" font-family="Noto Sans CJK SC, Noto Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" x="70" y="595">L 的深度 = 1 + max(0,1,0) = 2</text>
+</svg>
