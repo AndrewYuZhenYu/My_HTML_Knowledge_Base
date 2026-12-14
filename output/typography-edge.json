@@ -1,0 +1,368 @@
+{
+  "browser": "msedge",
+  "browser_version": "159.0.4402.55",
+  "results": [
+    {
+      "scenario": "J-missing-character",
+      "fonts": [
+        {
+          "family": "SimSun-ExtB",
+          "custom": false,
+          "glyphs": 1
+        }
+      ]
+    },
+    {
+      "scenario": "A-normal",
+      "fonts": {
+        "cn": [
+          {
+            "family": "HKB Sans",
+            "custom": true,
+            "glyphs": 4
+          }
+        ],
+        "en": [
+          {
+            "family": "HKB Serif",
+            "custom": true,
+            "glyphs": 15
+          }
+        ],
+        "code": [
+          {
+            "family": "HKB Mono",
+            "custom": true,
+            "glyphs": 17
+          }
+        ]
+      },
+      "code_family": "\"HKB Mono\", Consolas, \"Cascadia Mono\", \"Courier New\", \"Liberation Mono\", \"HKB Windows CJK\", monospace",
+      "woff2_requests": 86
+    },
+    {
+      "scenario": "B-all-404",
+      "fonts": {
+        "cn": [
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 4
+          }
+        ],
+        "en": [
+          {
+            "family": "Times New Roman",
+            "custom": false,
+            "glyphs": 15
+          }
+        ],
+        "code": [
+          {
+            "family": "Consolas",
+            "custom": false,
+            "glyphs": 13
+          },
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 4
+          }
+        ]
+      },
+      "code_family": "\"HKB Mono\", Consolas, \"Cascadia Mono\", \"Courier New\", \"Liberation Mono\", \"HKB Windows CJK\", monospace",
+      "woff2_requests": 86
+    },
+    {
+      "scenario": "C-chinese-404",
+      "fonts": {
+        "cn": [
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 4
+          }
+        ],
+        "en": [
+          {
+            "family": "HKB Serif",
+            "custom": true,
+            "glyphs": 15
+          }
+        ],
+        "code": [
+          {
+            "family": "HKB Mono",
+            "custom": true,
+            "glyphs": 17
+          }
+        ]
+      },
+      "code_family": "\"HKB Mono\", Consolas, \"Cascadia Mono\", \"Courier New\", \"Liberation Mono\", \"HKB Windows CJK\", monospace",
+      "woff2_requests": 86
+    },
+    {
+      "scenario": "D-english-404",
+      "fonts": {
+        "cn": [
+          {
+            "family": "HKB Sans",
+            "custom": true,
+            "glyphs": 4
+          }
+        ],
+        "en": [
+          {
+            "family": "Times New Roman",
+            "custom": false,
+            "glyphs": 15
+          }
+        ],
+        "code": [
+          {
+            "family": "HKB Mono",
+            "custom": true,
+            "glyphs": 17
+          }
+        ]
+      },
+      "code_family": "\"HKB Mono\", Consolas, \"Cascadia Mono\", \"Courier New\", \"Liberation Mono\", \"HKB Windows CJK\", monospace",
+      "woff2_requests": 86
+    },
+    {
+      "scenario": "E-code-404",
+      "fonts": {
+        "cn": [
+          {
+            "family": "HKB Sans",
+            "custom": true,
+            "glyphs": 4
+          }
+        ],
+        "en": [
+          {
+            "family": "HKB Serif",
+            "custom": true,
+            "glyphs": 15
+          }
+        ],
+        "code": [
+          {
+            "family": "Consolas",
+            "custom": false,
+            "glyphs": 13
+          },
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 4
+          }
+        ]
+      },
+      "code_family": "\"HKB Mono\", Consolas, \"Cascadia Mono\", \"Courier New\", \"Liberation Mono\", \"HKB Windows CJK\", monospace",
+      "woff2_requests": 86
+    },
+    {
+      "scenario": "F-stylesheet-404",
+      "fonts": {
+        "cn": [
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 4
+          }
+        ],
+        "en": [
+          {
+            "family": "Times New Roman",
+            "custom": false,
+            "glyphs": 15
+          }
+        ],
+        "code": [
+          {
+            "family": "Consolas",
+            "custom": false,
+            "glyphs": 13
+          },
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 4
+          }
+        ]
+      },
+      "code_family": "Consolas, \"Cascadia Mono\", \"Courier New\", \"Liberation Mono\", \"HKB Windows CJK\", monospace",
+      "woff2_requests": 0
+    },
+    {
+      "scenario": "G-no-JavaScript",
+      "fonts": {
+        "cn": [
+          {
+            "family": "HKB Sans",
+            "custom": true,
+            "glyphs": 4
+          }
+        ],
+        "en": [
+          {
+            "family": "HKB Serif",
+            "custom": true,
+            "glyphs": 15
+          }
+        ],
+        "code": [
+          {
+            "family": "HKB Mono",
+            "custom": true,
+            "glyphs": 17
+          }
+        ]
+      },
+      "code_family": "\"HKB Mono\", Consolas, \"Cascadia Mono\", Menlo, SFMono-Regular, Monaco, \"Courier New\", \"Liberation Mono\", \"HKB System CJK\", monospace",
+      "woff2_requests": 86
+    },
+    {
+      "scenario": "H-system",
+      "fonts": {
+        "cn": [
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 4
+          }
+        ],
+        "en": [
+          {
+            "family": "Times New Roman",
+            "custom": false,
+            "glyphs": 15
+          }
+        ],
+        "code": [
+          {
+            "family": "Consolas",
+            "custom": false,
+            "glyphs": 13
+          },
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 4
+          }
+        ]
+      },
+      "code_family": "Consolas, \"Cascadia Mono\", \"Courier New\", \"Liberation Mono\", \"HKB Windows CJK\", monospace",
+      "woff2_requests": 0
+    },
+    {
+      "scenario": "I-legacy",
+      "fonts": {
+        "cn": [
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 4
+          }
+        ],
+        "en": [
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 15
+          }
+        ],
+        "code": [
+          {
+            "family": "NSimSun",
+            "custom": false,
+            "glyphs": 17
+          }
+        ]
+      },
+      "code_family": "monospace",
+      "woff2_requests": 0
+    },
+    {
+      "scenario": "corrupt-fonts",
+      "fonts": {
+        "cn": [
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 4
+          }
+        ],
+        "en": [
+          {
+            "family": "Times New Roman",
+            "custom": false,
+            "glyphs": 15
+          }
+        ],
+        "code": [
+          {
+            "family": "Consolas",
+            "custom": false,
+            "glyphs": 13
+          },
+          {
+            "family": "Microsoft YaHei",
+            "custom": false,
+            "glyphs": 4
+          }
+        ]
+      },
+      "code_family": "\"HKB Mono\", Consolas, \"Cascadia Mono\", \"Courier New\", \"Liberation Mono\", \"HKB Windows CJK\", monospace",
+      "woff2_requests": 86
+    },
+    {
+      "scenario": "storage-denied",
+      "fonts": {
+        "cn": [
+          {
+            "family": "HKB Sans",
+            "custom": true,
+            "glyphs": 4
+          }
+        ],
+        "en": [
+          {
+            "family": "HKB Serif",
+            "custom": true,
+            "glyphs": 15
+          }
+        ],
+        "code": [
+          {
+            "family": "HKB Mono",
+            "custom": true,
+            "glyphs": 17
+          }
+        ]
+      },
+      "code_family": "\"HKB Mono\", Consolas, \"Cascadia Mono\", \"Courier New\", \"Liberation Mono\", \"HKB Windows CJK\", monospace",
+      "woff2_requests": 86
+    },
+    {
+      "scenario": "narrow-screen-comparison",
+      "viewport": 390,
+      "web_scroll_width": 419,
+      "legacy_scroll_width": 419
+    },
+    {
+      "scenario": "samples-and-reader-controls",
+      "pages": 19,
+      "page_errors": []
+    },
+    {
+      "scenario": "invalid-storage-and-iPad-detection",
+      "passed": true
+    },
+    {
+      "scenario": "local-file-system",
+      "passed": true
+    }
+  ]
+}

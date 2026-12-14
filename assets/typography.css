@@ -1,0 +1,64 @@
+/* B line: no remote resources. Legacy opts out of every application rule. */
+@font-face {
+  font-family: "HKB System CJK";
+  src: local("PingFang SC"), local("Microsoft YaHei"), local("Heiti SC"), local("SimHei"), local("Noto Sans CJK SC");
+  font-weight: 100 900;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE10-FE6F, U+FF00-FFEF, U+20000-323AF;
+}
+@font-face {
+  font-family: "HKB Windows CJK";
+  src: local("Microsoft YaHei"), local("SimHei"), local("Noto Sans CJK SC");
+  font-weight: 100 900;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE10-FE6F, U+FF00-FFEF, U+20000-323AF;
+}
+@font-face {
+  font-family: "HKB Apple CJK";
+  src: local("PingFang SC"), local("Heiti SC"), local("Noto Sans CJK SC");
+  font-weight: 100 900;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE10-FE6F, U+FF00-FFEF, U+20000-323AF;
+}
+:root {
+  --font-system-ui: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", "Heiti SC", "SimHei", sans-serif;
+  --font-system-code: Consolas, "Cascadia Mono", Menlo, "SFMono-Regular", Monaco, "Courier New", "Liberation Mono", "HKB System CJK", monospace;
+  --font-body: var(--font-system-ui);
+  --font-ui: var(--font-system-ui);
+  --font-english: "Times New Roman", Times, Georgia, serif;
+  --font-code: var(--font-system-code);
+}
+:root[data-font-platform="windows"] {
+  --font-system-ui: "Microsoft YaHei", SimHei, "Noto Sans CJK SC", sans-serif;
+  --font-system-code: Consolas, "Cascadia Mono", "Courier New", "Liberation Mono", "HKB Windows CJK", monospace;
+}
+:root[data-font-platform="mac"] {
+  --font-system-ui: "PingFang SC", "Heiti SC", "Noto Sans CJK SC", sans-serif;
+  --font-system-code: Menlo, "SFMono-Regular", Monaco, "Courier New", "HKB Apple CJK", monospace;
+}
+:root[data-font-platform="ipad"] {
+  --font-system-ui: "PingFang SC", "Heiti SC", "Noto Sans CJK SC", sans-serif;
+  --font-system-code: Menlo, "SFMono-Regular", "Courier New", "Liberation Mono", "HKB Apple CJK", monospace;
+}
+:root:not([data-font-mode="legacy"]) body { font-family: var(--font-ui); }
+:root:not([data-font-mode="legacy"]) :is(.reading-content, .page-title, .page-deck, .reading-tail) { font-family: var(--font-body); }
+:root:not([data-font-mode="legacy"]) .reading-content > h1 { font-family: var(--font-body); }
+:root:not([data-font-mode="legacy"]) .font-latin { font-family: var(--font-english); }
+/* Functional boundaries may occur inside an article. Decoration stays in style.css. */
+:root:not([data-font-mode="legacy"]) :is(.topbar, .sidebar, .toc-sidebar, .type-panel, .search-dialog, .code-panel-toolbar, .code-copy, .font-ui, .learning-controls, .trace-controls, .social-step-actions, .invest-toolbar, .queens-controls) { font-family: var(--font-ui); }
+:root:not([data-font-mode="legacy"]) .home-empty .course-card :is(h3, .course-english) { font-family: var(--font-ui); }
+/* This specificity also wins against the original pre/code font shorthand. */
+:root:not([data-font-mode="legacy"]) :is(code, pre, kbd, samp, .inline-code),
+:root:not([data-font-mode="legacy"]) .reading-content :is(code, pre, .inline-code),
+:root:not([data-font-mode="legacy"]) .reading-content .code-panel pre code {
+  font-family: var(--font-code);
+  font-weight: 500;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "calt" 0;
+}
+/* SVG is outside the typography migration, including SVG inheriting its font. */
+:root:not([data-font-mode="legacy"]) .reading-content svg {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+.type-panel select { max-width: 100%; padding: 7px; border: 1px solid var(--border); border-radius: 6px; color: var(--text); background: var(--paper); font: inherit; font-size: 13px; }
+/* Reviewed semantic corrections were plain text before this migration. */
+:root[data-font-mode="legacy"] .reading-content code.semantic-code {
+  font: inherit; color: inherit; background: none; padding: 0; border: 0; border-radius: 0;
+}

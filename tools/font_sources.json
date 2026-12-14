@@ -1,0 +1,66 @@
+{
+  "sources": [
+    {
+      "file": "noto.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+      "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+      "version": "Version 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "copyright": "(c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'."
+    },
+    {
+      "file": "noto-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc/OFL.txt",
+      "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "license": "SIL Open Font License 1.1"
+    },
+    {
+      "file": "Tinos-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/tinos/Tinos-Regular.ttf",
+      "sha256": "60a0e8ef0c04dd5dd69ffe91025fa2ae5836cbd35600a82ba031977557e2cb61",
+      "version": "Version 1.340; ttfautohint (v1.8.4.16-eb64)",
+      "copyright": "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
+    },
+    {
+      "file": "Tinos-Bold.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/tinos/Tinos-Bold.ttf",
+      "sha256": "393269dbab8899f938db19783eca5eac92eb431f7ae0ab45b8349ca895f1a06b",
+      "version": "Version 1.340; ttfautohint (v1.8.4.16-eb64)",
+      "copyright": "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
+    },
+    {
+      "file": "Tinos-Italic.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/tinos/Tinos-Italic.ttf",
+      "sha256": "5942266ed398b155d7dc23e36833e7ec6be988f2439bdbeb8ef1bede808eaa91",
+      "version": "Version 1.340; ttfautohint (v1.8.4.16-eb64)",
+      "copyright": "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
+    },
+    {
+      "file": "Tinos-BoldItalic.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/97b86ff6f36da243cc5de16185f9e82eebec2970/ofl/tinos/Tinos-BoldItalic.ttf",
+      "sha256": "a5de79f0fe863ea0954757acb3d47b3ccd0a930ce3dd5b97230cd3866790a06e",
+      "version": "Version 1.340; ttfautohint (v1.8.4.16-eb64)",
+      "copyright": "Copyright 2026 The Tinos Project Authors (https://github.com/googlefonts/tinos)"
+    },
+    {
+      "file": "tinos-OFL.txt",
+      "url": "https://raw.githubusercontent.com/googlefonts/tinos/3b4482a99b80ea5fc75f187b1be3120a3f5905b3/OFL.txt",
+      "sha256": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b",
+      "license": "SIL Open Font License 1.1"
+    },
+    {
+      "file": "maple.ttf",
+      "url": "https://github.com/subframe7536/maple-font/releases/download/v7.9/MapleMonoNL-CN.zip",
+      "sha256": "5626e824b7f20c5c27f245819b825e578654f8f2926ae58bf24108b68f7a15bf",
+      "member": "MapleMonoNL-CN-Medium.ttf",
+      "version": "Version 7.900",
+      "copyright": "Copyright 2022 The Maple Mono Project Authors (https://github.com/subframe7536/maple-font)"
+    },
+    {
+      "file": "maple-LICENSE.txt",
+      "url": "https://github.com/subframe7536/maple-font/releases/download/v7.9/MapleMonoNL-CN.zip",
+      "sha256": "eb2d28d2e565a0757e3d64e34ebb452e75a0cad87c0ab3faf4e08ba7596de902",
+      "member": "LICENSE.txt",
+      "license": "SIL Open Font License 1.1"
+    }
+  ]
+}

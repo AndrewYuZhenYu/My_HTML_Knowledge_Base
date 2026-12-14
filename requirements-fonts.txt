@@ -1,0 +1,5 @@
+# Optional tooling; ordinary website rebuilds do not require FontTools or network.
+fonttools[woff]==4.61.1
+brotli==1.2.1
+tinycss2==1.5.1
+playwright==1.60.0
