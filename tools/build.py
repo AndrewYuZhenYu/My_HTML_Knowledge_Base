@@ -151,11 +151,23 @@ def course_nav(docs,root,current):
    chunks.append(f'<div class="course-group folded"><div class="course-title"><span class="course-emoji">{icon}</span>{label}<small>尚未导入</small></div></div>')
  return '\n'.join(chunks)
 
+def share_math_glyphs(markup):
+ # Share identical MathJax paths across formulas within this document. Keep the
+ # first path in place so there is no extra SVG or dependency on another file.
+ seen={}
+ def glyph(match):
+  path,code=match.group(1),match.group(2)
+  if path in seen:return f'<use href="#{seen[path]}" data-c="{code}"></use>'
+  ident='hkb-glyph-'+str(len(seen))
+  seen[path]=ident
+  return f'<path d="{path}" data-c="{code}" id="{ident}"></path>'
+ return re.sub(r'<path d="([^"]+)" data-c="([^"]+)"></path>',glyph,markup)
+
 def wrap(title,subtitle,inner,output,docs, *, current='note',toc=None,extra_script='',article_class='article-surface'):
  root=depth_root(output)
  nav=course_nav(docs,root,output)
  inner=re.sub(r'(<(?:h1|p) class="(?:page-title|page-deck)">)([^<]*)(</(?:h1|p)>)',lambda m:m[1]+latin_html(html.unescape(m[2]))+m[3],inner)
- return SHELL.substitute(title=esc(title),subtitle=esc(subtitle),body=inner,root=root,
+ return SHELL.substitute(title=esc(title),subtitle=esc(subtitle),body=share_math_glyphs(inner),root=root,
    style_version=STYLE_VERSION,
    course_navigation=nav,current=current,toc_json=json.dumps(toc or [],ensure_ascii=False).replace('<','\\u003c'),
    preamble=extra_script,article_class=article_class,right_panel='')

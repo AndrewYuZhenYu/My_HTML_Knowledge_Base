@@ -195,6 +195,17 @@ function setAllCourses(open){for(const group of document.querySelectorAll('.side
 $('navExpandAll').onclick=()=>setAllCourses(true);
 $('navCollapseAll').onclick=()=>setAllCourses(false);
 const overlay=$('searchOverlay');const searchInput=$('searchInput');
+let searchLoading=null,searchTimer;
+function loadSearch(){
+ if(window.HKB_SEARCH_INDEX)return Promise.resolve();
+ if(!searchLoading)searchLoading=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src=new URL('search-data.js',document.querySelector('script[src*="assets/app.js"]').src).href;
+  script.onload=resolve;script.onerror=()=>{script.remove();searchLoading=null;reject(new Error('search index unavailable'))};
+  document.head.append(script);
+ });
+ return searchLoading;
+}
 function searchOpen(){overlay.hidden=false;typography(false);searchInput.focus();renderResults(searchInput.value)}
 function searchClose(){overlay.hidden=true}
 $('openSearch').onclick=searchOpen;
@@ -202,13 +213,18 @@ overlay.addEventListener('click',e=>{if(e.target===overlay)searchClose()});
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchOpen()}if(e.key==='Escape'){searchClose();typography(false);closeMobile();if(fallbackFocus){fallbackFocus=false;syncFocus()}} });
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hrefFor=url=>{let root=new URL(document.querySelector('link[href*="assets/style.css"]').href); return new URL('../'+url,root).href};
-function renderResults(q){
+async function renderResults(q){
  const parent=$('searchResults');let key=(q||'').trim().toLowerCase();if(!key){parent.innerHTML='<div class="search-empty">输入关键词后，可在已导入的完整课程笔记中查找知识。</div>';return}
+ if(!window.HKB_SEARCH_INDEX){
+  parent.textContent='正在加载搜索索引…';
+  try{await loadSearch()}catch(e){parent.textContent='搜索索引加载失败，请重新输入以重试。';return}
+  if(searchInput.value!==q||overlay.hidden)return;
+ }
  const arr=(window.HKB_SEARCH_INDEX||[]).map(d=>{let title=(d.title||'').toLowerCase(),body=(d.text||'').toLowerCase();let a=title.indexOf(key),b=body.indexOf(key);return{...d,score:a>=0?100-a:b>=0?30-Math.min(b/20,20):0,pos:b}}).filter(d=>d.score>0).sort((a,b)=>b.score-a.score).slice(0,13);
  if(!arr.length){parent.innerHTML='<div class="search-empty">没有找到匹配的标题或正文片段。</div>';return}
  parent.innerHTML=arr.map(d=>{let text=d.text||'';let start=d.pos>=0?Math.max(0,d.pos-35):0;let snippet=text.slice(start,start+125);return `<a class="result-item" href="${esc(hrefFor(d.url))}"><strong>${esc(d.title)}</strong><small>${esc(d.page)}</small><p>${esc(snippet)}${text.length>start+125?'…':''}</p></a>`}).join('');
 }
-searchInput.addEventListener('input',()=>renderResults(searchInput.value));
+searchInput.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>renderResults(searchInput.value),150)});
 // Keep the outline and its scroll position in sync with the reader's location.
 const toc=$('pageToc');let headings=[];
 try{headings=JSON.parse($('tocData').textContent)}catch(e){}
@@ -260,9 +276,12 @@ if(headings.length){
   scheduled=false;
   const threshold=Math.min(190,Math.max(105,innerHeight*.24));
   let current=tracked[0];
-  for(const h of tracked){
-   if(document.getElementById(h.id).getBoundingClientRect().top<=threshold)current=h;
-   else break;
+  // Headings follow document order: logarithmic layout reads on long chapters.
+  let low=0,high=tracked.length-1;
+  while(low<=high){
+   const mid=(low+high)>>1,h=tracked[mid];
+   if(document.getElementById(h.id).getBoundingClientRect().top<=threshold){current=h;low=mid+1}
+   else high=mid-1;
   }
   if(!current)return;
   const changed=currentId!==current.id;
