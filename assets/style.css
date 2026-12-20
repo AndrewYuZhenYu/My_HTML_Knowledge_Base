@@ -541,3 +541,23 @@ html:not(.theme-ready) .page-shell,html:not(.theme-ready) .page-shell>.sidebar,h
 .toc-heading .toc-actions{margin:0}
 .toc-heading .toc-actions button{white-space:nowrap}
 .toc-heading .toc-current{margin-top:0}
+/* Configurable typography variables: larger default TOC font + independent nav/code/weight controls. */
+:root{--reading-weight:400;--toc-size:15px;--nav-size:14px;--code-size:16px}
+.reading-content{font-weight:var(--reading-weight)}
+.reading-content .code-panel pre,.reading-content>pre{font-size:var(--code-size)}
+.reading-content :not(pre)>code{font-size:calc(var(--code-size)*.96)}
+.sidebar-inner .course-title{font-size:calc(var(--nav-size) + 2px)}
+.sidebar-inner .nav-home{font-size:calc(var(--nav-size) + 1px)}
+.sidebar-inner .nav-sub{font-size:var(--nav-size)}
+.sidebar-inner .nav-sub.nav-map{font-size:calc(var(--nav-size) - 1px)}
+#pageToc .toc-section-row>.toc-link,#pageToc .toc-section-row>.toc-link.level-2,#pageToc .toc-children .toc-link.level-3{font-size:var(--toc-size);line-height:1.52;padding:8px 6px 8px 11px}
+#pageToc>.toc-section>.toc-section-row>.toc-link,#pageToc .toc-section-row>.toc-link.level-1{font-size:calc(var(--toc-size) + 1px)}
+#pageToc .toc-section-row>.toc-link.level-4,#pageToc .toc-section-row>.toc-link.level-5,#pageToc .toc-section-row>.toc-link.level-6{font-size:calc(var(--toc-size) - 1px)}
+.toc-current{font-size:calc(var(--toc-size) - 2px)}
+.toc-current strong{font-size:var(--toc-size)}
+.toc-heading .toc-actions button{font-size:calc(var(--toc-size) - 1px)}
+.type-panel{width:308px;max-height:calc(100vh - 82px);overflow-y:auto;scrollbar-width:thin;padding:18px 20px}
+.type-panel .popover-title{margin-bottom:12px}
+.type-panel label{margin:12px 0 6px}
+.type-panel .settings-row{margin-top:12px;padding-top:12px}
+.type-panel .reset-button{margin-top:14px}

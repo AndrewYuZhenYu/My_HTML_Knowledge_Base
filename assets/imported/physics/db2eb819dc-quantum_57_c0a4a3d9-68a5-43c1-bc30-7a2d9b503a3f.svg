@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="624.71952pt" height="286.31952pt" viewBox="0 0 624.71952 286.31952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T06:38:07.928971</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 286.31952 
+L 624.71952 286.31952 
+L 624.71952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 28.885 238.28452 
+L 615.35952 238.28452 
+L 615.35952 9.36 
+L 28.885 9.36 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 264.998118 225.127938 
+L 379.246402 225.127938 
+L 379.246402 46.198429 
+L 264.998118 46.198429 
+z
+" clip-path="url(#p6da19a01ed)" style="fill: #dce8f2; stroke: #23384c; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 264.998118 238.28452 
+L 264.998118 9.36 
+" clip-path="url(#p6da19a01ed)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="me4570bb73d" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#me4570bb73d" x="264.998118" y="238.28452" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="264.998118" y="254.83577" transform="rotate(-0 264.998118 254.83577)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 379.246402 238.28452 
+L 379.246402 9.36 
+" clip-path="url(#p6da19a01ed)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#me4570bb73d" x="379.246402" y="238.28452" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="379.246402" y="254.83577" transform="rotate(-0 379.246402 254.83577)">a</text>
+     </g>
+    </g>
+    <g id="text_3">
+     <text style="font-size: 15px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="322.12226" y="273.523582" transform="rotate(-0 322.12226 273.523582)">位置 x（无量纲）</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="text_4">
+     <text style="font-size: 15px; font-family: 'Noto Sans CJK SC'; text-anchor: middle" x="21.449063" y="123.82226" transform="rotate(-90 21.449063 123.82226)">能量 / 波函数实部（偏移）</text>
+    </g>
+   </g>
+   <g id="line2d_5">
+    <path d="M 28.885 130.400551 
+L 615.35952 130.400551 
+" clip-path="url(#p6da19a01ed)" style="fill: none; stroke-dasharray: 8.88,3.84; stroke-dashoffset: 0; stroke: #b36c15; stroke-width: 2.4"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 28.885 125.512487 
+L 47.82139 143.979782 
+L 53.739012 149.36527 
+L 59.064872 153.898454 
+L 63.79897 157.617959 
+L 67.941305 160.59484 
+L 72.083641 163.282588 
+L 75.634214 165.336657 
+L 79.184787 167.14489 
+L 82.73536 168.694564 
+L 86.285934 169.974774 
+L 89.244745 170.829217 
+L 92.203556 171.486065 
+L 95.162367 171.942108 
+L 98.121178 172.195118 
+L 101.079989 172.243857 
+L 104.0388 172.088087 
+L 106.997611 171.72857 
+L 109.956422 171.167063 
+L 112.915233 170.40631 
+L 115.874044 169.45003 
+L 119.424617 168.051043 
+L 122.97519 166.387121 
+L 126.525763 164.469971 
+L 130.076336 162.313084 
+L 134.218672 159.514053 
+L 138.361007 156.436238 
+L 143.095105 152.615287 
+L 148.420965 147.987211 
+L 154.338587 142.521911 
+L 162.031495 135.079742 
+L 180.376124 117.176593 
+L 186.293746 111.770896 
+L 191.619605 107.213917 
+L 196.353703 103.469112 
+L 200.496038 100.467149 
+L 204.638374 97.751821 
+L 208.188947 95.672323 
+L 211.73952 93.837197 
+L 215.290094 92.259358 
+L 218.840667 90.949908 
+L 221.799478 90.070424 
+L 224.758289 89.388054 
+L 227.7171 88.906131 
+L 230.675911 88.627013 
+L 233.634722 88.552061 
+L 236.593533 88.681644 
+L 239.552344 89.015127 
+L 242.511155 89.550881 
+L 245.469966 90.286288 
+L 248.428777 91.217752 
+L 251.97935 92.58783 
+L 255.529923 94.223985 
+L 259.080496 96.114704 
+L 262.63107 98.246683 
+L 264.998118 99.794695 
+L 264.998118 99.794695 
+" clip-path="url(#p6da19a01ed)" style="fill: none; stroke: #145b9e; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 264.998118 99.794695 
+L 269.201233 102.499786 
+L 273.786448 105.172274 
+L 278.371663 107.581213 
+L 282.956879 109.751769 
+L 287.924195 111.860439 
+L 293.273613 113.877749 
+L 298.623031 115.660049 
+L 304.35455 117.337606 
+L 310.468171 118.892471 
+L 316.963893 120.310767 
+L 323.841716 121.582281 
+L 331.10164 122.699852 
+L 339.125767 123.701146 
+L 347.531995 124.520278 
+L 356.320325 125.155807 
+L 365.872857 125.618382 
+L 375.80749 125.86897 
+L 379.246402 125.903471 
+L 379.246402 125.903471 
+" clip-path="url(#p6da19a01ed)" style="fill: none; stroke: #128276; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 379.246402 125.903471 
+L 388.714597 126.073665 
+L 398.182792 126.459596 
+L 408.242749 127.084333 
+L 420.077993 128.054867 
+L 434.872049 129.514128 
+L 469.194256 132.992418 
+L 481.0295 133.908821 
+L 491.089458 134.475611 
+L 500.557653 134.800046 
+L 510.025848 134.905124 
+L 519.494043 134.785605 
+L 528.962239 134.447449 
+L 539.022196 133.867634 
+L 550.265678 132.990715 
+L 563.876208 131.692739 
+L 606.483087 127.443878 
+L 615.35952 126.800978 
+L 615.35952 126.800978 
+" clip-path="url(#p6da19a01ed)" style="fill: none; stroke: #bd3d48; stroke-width: 2.4; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 28.885 238.28452 
+L 28.885 9.36 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 28.885 238.28452 
+L 615.35952 238.28452 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #23384c" x="569.660207" y="120.969268" transform="rotate(-0 569.660207 120.969268)">E</text>
+   </g>
+   <g id="text_6">
+    <!-- $V_0$ -->
+    <g style="fill: #23384c" transform="translate(314.54726 39.924726)">
+     <text>
+      <tspan x="0" y="-0.203125" style="font-style: italic; font-size: 15px; font-family: 'STIXGeneral'; fill: #23384c">V</tspan>
+      <tspan x="9.164978" y="1.779687" style="font-size: 10.5px; font-family: 'STIXGeneral'; fill: #23384c">0</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #23384c" x="150.749835" y="208.32897" transform="rotate(-0 150.749835 208.32897)">I 入射/反射</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #23384c" x="322.12226" y="208.32897" transform="rotate(-0 322.12226 208.32897)">II 势垒</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK SC'; text-anchor: middle; fill: #23384c" x="497.302961" y="208.32897" transform="rotate(-0 497.302961 208.32897)">III 透射</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6da19a01ed">
+   <rect x="28.885" y="9.36" width="586.47452" height="228.92452"/>
+  </clipPath>
+ </defs>
+</svg>

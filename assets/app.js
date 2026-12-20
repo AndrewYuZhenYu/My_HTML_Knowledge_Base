@@ -5,8 +5,37 @@ const $=id=>document.getElementById(id);
 const html=document.documentElement;
 const get=(key,fallback)=>{try{return localStorage.getItem('hkb:'+key)??fallback}catch(e){return fallback}};
 const set=(key,val)=>{try{localStorage.setItem('hkb:'+key,String(val))}catch(e){}};
-const read={font:Math.max(16,Math.min(26,+get('font','19'))),line:+get('line','1.85'),wide:get('wide','false')==='true',theme:html.dataset.theme||'light',fontMode:html.dataset.fontMode||'web'};
-function apply(){html.style.setProperty('--reading-size',read.font+'px');html.style.setProperty('--reading-leading',read.line);html.classList.toggle('site-wide',read.wide);html.dataset.theme=read.theme;$('fontRange').value=read.font;$('lineRange').value=read.line;$('fontVal').textContent=read.font+'px';$('lineVal').textContent=read.line.toFixed(2);$('wideToggle').textContent=read.wide?'关闭':'开启';const night=read.theme==='dark',label=night?'切换为日间阅读':'切换为夜间阅读';$('themeToggle').setAttribute('aria-label',label);$('themeToggle').title=label;$('themeSetting').textContent=night?'关闭':'开启';$('themeSetting').setAttribute('aria-pressed',String(night))}
+const read={
+ font:Math.max(15,Math.min(26,+get('font','19')||19)),
+ line:+get('line','1.85')||1.85,
+ weight:Math.max(350,Math.min(600,+get('weight','400')||400)),
+ tocFont:Math.max(13,Math.min(20,+get('tocFont','15')||15)),
+ navFont:Math.max(12,Math.min(18,+get('navFont','14')||14)),
+ codeFont:Math.max(12,Math.min(22,+get('codeFont','16')||16)),
+ wide:get('wide','false')==='true',
+ theme:html.dataset.theme||'light',
+ fontMode:html.dataset.fontMode||'web'
+};
+function apply(){
+ html.style.setProperty('--reading-size',read.font+'px');
+ html.style.setProperty('--reading-leading',read.line);
+ html.style.setProperty('--reading-weight',read.weight);
+ html.style.setProperty('--toc-size',read.tocFont+'px');
+ html.style.setProperty('--nav-size',read.navFont+'px');
+ html.style.setProperty('--code-size',read.codeFont+'px');
+ html.classList.toggle('site-wide',read.wide);
+ html.dataset.theme=read.theme;
+ $('fontRange').value=read.font;$('lineRange').value=read.line;
+ $('fontVal').textContent=read.font+'px';$('lineVal').textContent=read.line.toFixed(2);
+ if($('weightRange')){$('weightRange').value=read.weight;$('weightVal').textContent=String(read.weight)}
+ if($('tocFontRange')){$('tocFontRange').value=read.tocFont;$('tocFontVal').textContent=read.tocFont+'px'}
+ if($('navFontRange')){$('navFontRange').value=read.navFont;$('navFontVal').textContent=read.navFont+'px'}
+ if($('codeFontRange')){$('codeFontRange').value=read.codeFont;$('codeFontVal').textContent=read.codeFont+'px'}
+ $('wideToggle').textContent=read.wide?'关闭':'开启';
+ const night=read.theme==='dark',label=night?'切换为日间阅读':'切换为夜间阅读';
+ $('themeToggle').setAttribute('aria-label',label);$('themeToggle').title=label;
+ $('themeSetting').textContent=night?'关闭':'开启';$('themeSetting').setAttribute('aria-pressed',String(night));
+}
 apply();
 function applyFontMode(){html.dataset.fontMode=read.fontMode;$('fontMode').value=read.fontMode}
 applyFontMode();
@@ -14,10 +43,14 @@ $('fontMode').onchange=e=>{read.fontMode=['web','system','legacy'].includes(e.ta
 requestAnimationFrame(()=>html.classList.add('theme-ready'));
 $('fontRange').addEventListener('input',e=>{read.font=+e.target.value;set('font',read.font);apply()});
 $('lineRange').addEventListener('input',e=>{read.line=+e.target.value;set('line',read.line);apply()});
+$('weightRange')?.addEventListener('input',e=>{read.weight=+e.target.value;set('weight',read.weight);apply()});
+$('tocFontRange')?.addEventListener('input',e=>{read.tocFont=+e.target.value;set('tocFont',read.tocFont);apply()});
+$('navFontRange')?.addEventListener('input',e=>{read.navFont=+e.target.value;set('navFont',read.navFont);apply()});
+$('codeFontRange')?.addEventListener('input',e=>{read.codeFont=+e.target.value;set('codeFont',read.codeFont);apply()});
 $('wideToggle').onclick=()=>{read.wide=!read.wide;set('wide',read.wide);apply()};
 function theme(){read.theme=read.theme==='dark'?'light':'dark';set('theme',read.theme);apply()}
 $('themeToggle').onclick=theme;$('themeSetting').onclick=theme;
-$('restoreDefaults').onclick=()=>{read.font=19;read.line=1.85;read.wide=false;read.fontMode='web';set('font-mode','web');applyFontMode();['font','line','wide'].forEach(k=>set(k,read[k]));apply()};
+$('restoreDefaults').onclick=()=>{read.font=19;read.line=1.85;read.weight=400;read.tocFont=15;read.navFont=14;read.codeFont=16;read.wide=false;read.fontMode='web';set('font-mode','web');applyFontMode();['font','line','weight','tocFont','navFont','codeFont','wide'].forEach(k=>set(k,read[k]));apply()};
 const typePanel=$('typePanel');
 function typography(show){
  if(show){typePanel.classList.remove('closing');typePanel.hidden=false}
