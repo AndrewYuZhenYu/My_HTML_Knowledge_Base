@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 285" width="700" height="285">
+<defs>
+  <marker id="ab" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0 1 L9 5 L0 9 z" fill="#1f2937"/>
+  </marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0 1 L9 5 L0 9 z" fill="#1f8a5b"/>
+  </marker>
+  <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0 1 L9 5 L0 9 z" fill="#dc2626"/>
+  </marker>
+</defs>
+<rect width="700" height="285" rx="14" fill="#fbfbfa" stroke="#e4e7ec"/>
+<rect x="20" y="16" width="320" height="253" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<line x1="111" y1="168" x2="166" y2="101" stroke="#1f2937" stroke-width="2.2" marker-end="url(#ab)"/>
+<line x1="193" y1="100" x2="248" y2="167" stroke="#1f2937" stroke-width="2.2" marker-end="url(#ab)"/>
+<line x1="120" y1="184" x2="238" y2="184" stroke="#1f8a5b" stroke-width="2.8" marker-end="url(#ag)"/>
+<circle cx="180" cy="84" r="21" fill="#ffffff" stroke="#1f2937" stroke-width="2.2"/>
+<text x="180" y="91" text-anchor="middle" font-family="'Times New Roman',Georgia,serif" font-size="19" font-weight="700" fill="#1f2937">2</text>
+<circle cx="98" cy="184" r="21" fill="#ffffff" stroke="#1f2937" stroke-width="2.2"/>
+<text x="98" y="191" text-anchor="middle" font-family="'Times New Roman',Georgia,serif" font-size="19" font-weight="700" fill="#1f2937">1</text>
+<circle cx="262" cy="184" r="21" fill="#ffffff" stroke="#1f2937" stroke-width="2.2"/>
+<text x="262" y="191" text-anchor="middle" font-family="'Times New Roman',Georgia,serif" font-size="19" font-weight="700" fill="#1f2937">3</text>
+<text x="180" y="233" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15.5" font-weight="700" fill="#1f8a5b">传递性</text>
+<text x="180" y="255" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#64748b">两步可达，一步也可达</text>
+<rect x="360" y="16" width="320" height="253" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<line x1="451" y1="168" x2="506" y2="101" stroke="#1f2937" stroke-width="2.2" marker-end="url(#ab)"/>
+<line x1="533" y1="100" x2="588" y2="167" stroke="#1f2937" stroke-width="2.2" marker-end="url(#ab)"/>
+<line x1="460" y1="184" x2="578" y2="184" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="7 6" marker-end="url(#ar)"/>
+<text x="520" y="173" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#dc2626">缺少直达箭头</text>
+<circle cx="520" cy="84" r="21" fill="#ffffff" stroke="#1f2937" stroke-width="2.2"/>
+<text x="520" y="91" text-anchor="middle" font-family="'Times New Roman',Georgia,serif" font-size="19" font-weight="700" fill="#1f2937">2</text>
+<circle cx="438" cy="184" r="21" fill="#ffffff" stroke="#1f2937" stroke-width="2.2"/>
+<text x="438" y="191" text-anchor="middle" font-family="'Times New Roman',Georgia,serif" font-size="19" font-weight="700" fill="#1f2937">1</text>
+<circle cx="602" cy="184" r="21" fill="#ffffff" stroke="#1f2937" stroke-width="2.2"/>
+<text x="602" y="191" text-anchor="middle" font-family="'Times New Roman',Georgia,serif" font-size="19" font-weight="700" fill="#1f2937">3</text>
+<text x="520" y="233" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="15.5" font-weight="700" fill="#dc2626">非传递性</text>
+<text x="520" y="255" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#64748b">存在两步可达、一步不可达</text>
+</svg>
