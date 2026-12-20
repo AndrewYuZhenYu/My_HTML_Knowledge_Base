@@ -529,3 +529,7 @@ body[data-current="map"] .map-help{line-height:1.8}
 #全书目录+ul>li>ul{margin:10px 0 0;padding-left:1.3em;font-size:.83em;line-height:1.55}
 #全书目录+ul>li>ul li{margin:.18em 0}
 @media(max-width:780px){#全书目录+ul{grid-template-columns:1fr}}
+/* Defer off-screen layout/paint on very long chapters without hiding headings from TOC tracking. */
+@media screen{
+  .reading-content:not(#fontProbe)>:is(p,ul,ol,pre,table,blockquote,figure,.callout,.code-panel,.math-display,.concept-visual){content-visibility:auto;contain-intrinsic-size:auto 120px}
+}
