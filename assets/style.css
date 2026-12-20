@@ -533,3 +533,11 @@ body[data-current="map"] .map-help{line-height:1.8}
 @media screen{
   .reading-content:not(#fontProbe)>:is(p,ul,ol,pre,table,blockquote,figure,.callout,.code-panel,.math-display,.concept-visual){content-visibility:auto;contain-intrinsic-size:auto 120px}
 }
+/* Suppress initial load layout transitions until first paint completes. */
+html:not(.theme-ready) .page-shell,html:not(.theme-ready) .page-shell>.sidebar,html:not(.theme-ready) .page-shell>.toc-sidebar,html:not(.theme-ready) .sidebar-resize{transition:none!important}
+.no-toc #tocToggle,.no-toc #tocActions{display:none}
+/* Keep TOC header stacked cleanly so buttons and current-section label never squeeze vertically. */
+.toc-heading{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.toc-heading .toc-actions{margin:0}
+.toc-heading .toc-actions button{white-space:nowrap}
+.toc-heading .toc-current{margin-top:0}

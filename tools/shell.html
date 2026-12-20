@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="zh-CN" data-font-mode="web">
+<html lang="zh-CN" data-font-mode="web"${html_class}>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>$title · 知栈</title>
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('hkb:theme')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-<script>(function(){var h=document.documentElement;try{var m=localStorage.getItem('hkb:font-mode');if(['web','system','legacy'].indexOf(m)>=0)h.dataset.fontMode=m}catch(e){}var p=navigator.platform||'',u=navigator.userAgent||'';h.dataset.fontPlatform=/iPad|iPhone/.test(u)||/Mac/.test(p)&&navigator.maxTouchPoints>1?'ipad':/Win/.test(p)?'windows':/Mac/.test(p)?'mac':'other'})()</script>
+<script>(function(){var h=document.documentElement,g=function(k,d){try{var v=localStorage.getItem('hkb:'+k);return v===null?d:v}catch(e){return d}};h.dataset.theme=g('theme','light')==='dark'?'dark':'light';var m=g('font-mode','');if(['web','system','legacy'].indexOf(m)>=0)h.dataset.fontMode=m;var p=navigator.platform||'',u=navigator.userAgent||'';h.dataset.fontPlatform=/iPad|iPhone/.test(u)||/Mac/.test(p)&&navigator.maxTouchPoints>1?'ipad':/Win/.test(p)?'windows':/Mac/.test(p)?'mac':'other';var f=Math.max(16,Math.min(26,+g('font','19')||19)),l=+g('line','1.85')||1.85;h.style.setProperty('--reading-size',f+'px');h.style.setProperty('--reading-leading',String(l));if(g('wide','false')==='true')h.classList.add('site-wide');var w=innerWidth||1440,mob=w<=760,cmp=w<=1130,lo=g('leftOpen','true')!=='false',ro=g('rightOpen','true')!=='false',lw=+g('leftWidth',w<=1400?'280':'290')||290,rw=+g('rightWidth',w<=1400?'320':'340')||340;if(!mob&&!lo)h.classList.add('left-collapsed');if(!cmp&&!ro)h.classList.add('right-collapsed');var noToc=h.classList.contains('no-toc'),lmax=Math.max(210,mob?w-32:w-(cmp||noToc?0:ro?rw:0)-340),rmax=Math.max(230,cmp?w-32:w-(mob?0:lo?lw:0)-340);lw=Math.max(210,Math.min(lmax,lw));rw=Math.max(230,Math.min(rmax,rw));h.style.setProperty('--left',lw+'px');h.style.setProperty('--nav-drawer-width',lw+'px');h.style.setProperty('--right',rw+'px');h.style.setProperty('--toc-drawer-width',rw+'px')})()</script>
 <link rel="icon" type="image/png" href="${root}assets/brand-logo.png">
 <link rel="icon" type="image/svg+xml" href="${root}assets/brand-favicon.svg">
 <link rel="apple-touch-icon" href="${root}assets/brand-logo.png">
 <link rel="stylesheet" href="${root}assets/style.css?v=${style_version}">
 <link rel="stylesheet" href="${root}assets/typography.css?v=${style_version}">
 <link rel="stylesheet" href="${root}assets/fonts/fonts.css?v=${style_version}">
+<noscript><style>.panel-tool,.side-collapse,.toc-actions{display:none!important}</style></noscript>
 <script defer src="${root}assets/app.js?v=${style_version}"></script>
 $preamble
 </head>
@@ -21,8 +21,8 @@ $preamble
   <button class="top-search" id="openSearch" aria-label="搜索知识库"><span class="search-icon">⌕</span><span>搜索知识、公式与章节...</span><kbd>⌘ K</kbd></button>
   <div class="toolbar">
     <a class="icon-tool personal-home-link" href="https://andrewyuzhenyu.github.io/" aria-label="个人首页" title="个人首页"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10Z"/><path d="M9 21v-8h6v8"/></svg></a>
-    <button class="icon-tool panel-tool" id="navToggle" title="收起课程导航" aria-label="收起课程导航" aria-controls="sidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 9h1M5.5 13h1"/></svg></button>
-    <button class="icon-tool panel-tool" id="tocToggle" title="收起本页目录" aria-label="收起本页目录" aria-controls="tocSidebar" aria-expanded="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M17.5 9h1M17.5 13h1"/></svg></button>
+    <button class="icon-tool panel-tool" id="navToggle" title="收起课程导航" aria-label="收起课程导航" aria-controls="sidebar" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M5.5 9h1M5.5 13h1"/></svg></button>
+    <button class="icon-tool panel-tool" id="tocToggle" title="收起本页目录" aria-label="收起本页目录" aria-controls="tocSidebar" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M17.5 9h1M17.5 13h1"/></svg></button>
     <button class="plain-tool" id="openTypography" title="调整字体与行距" aria-label="阅读设置" aria-controls="typePanel" aria-expanded="false">Aa <span class="tool-arrow">⌄</span></button>
     <button class="icon-tool focus-tool" id="focusToggle" title="进入全屏阅读" aria-label="进入全屏阅读" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span id="focusLabel">全屏</span></button>
     <button class="icon-tool theme-toggle" id="themeToggle" type="button" title="切换为夜间阅读" aria-label="切换为夜间阅读"><span class="theme-icon" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 15.7A8.7 8.7 0 0 1 8.3 3.5a8.8 8.8 0 1 0 12.2 12.2Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span></button>
@@ -31,7 +31,7 @@ $preamble
 <div class="page-shell">
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-inner">
-      <div class="sidebar-heading"><div class="side-caption">知识空间</div><button class="side-collapse" id="sidebarClose" type="button" aria-label="收起课程导航" hidden>收起 ‹</button></div>
+      <div class="sidebar-heading"><div class="side-caption">知识空间</div><button class="side-collapse" id="sidebarClose" type="button" aria-label="收起课程导航">收起 ‹</button></div>
       <a class="nav-link nav-home" href="${root}index.html"><span class="nav-icon">⌂</span> 总览</a>
       <div class="side-caption second">我的课程</div>
       <div class="nav-actions"><button id="navExpandAll" type="button">全部展开</button><button id="navCollapseAll" type="button">全部收起</button></div>
@@ -42,7 +42,7 @@ $preamble
     $body
     <footer class="site-footer">知栈 · 个人知识库</footer>
   </main>
-  <aside class="toc-sidebar" id="tocSidebar"><div class="toc-inner"><div class="toc-heading"><div class="toc-title">本页目录 <span>ON THIS PAGE</span></div><div class="toc-actions" id="tocActions"><button id="tocExpandAll" type="button">一键展开</button><button id="tocCollapseAll" type="button">一键折叠</button></div><div class="toc-current" aria-live="off">正在阅读 <strong id="tocCurrent">—</strong></div></div><nav id="pageToc" aria-label="页内目录"></nav><div class="toc-foot">滚动正文，自动追踪所在章节</div></div>$right_panel</aside>
+  <aside class="toc-sidebar" id="tocSidebar"><div class="toc-inner"><div class="toc-heading"><div class="toc-title">本页目录 <span>ON THIS PAGE</span></div><div class="toc-actions" id="tocActions"><button id="tocExpandAll" type="button">一键展开</button><button id="tocCollapseAll" type="button">一键折叠</button></div><div class="toc-current" aria-live="off">正在阅读 <strong id="tocCurrent">$toc_current</strong></div></div><nav id="pageToc" aria-label="页内目录">$toc_html</nav><div class="toc-foot">滚动正文，自动追踪所在章节</div></div>$right_panel</aside>
 </div>
 <div id="typePanel" class="type-panel" hidden>
  <div class="popover-title">阅读排版 <button id="closeTypography" aria-label="关闭设置">×</button></div>
@@ -59,7 +59,7 @@ $preamble
 <div id="searchOverlay" class="search-overlay" hidden>
  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="搜索知识库">
   <div class="dialog-search"><span>⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="输入公式、章节名称、概念..." aria-label="搜索关键词"><kbd>Esc</kbd></div>
-  <div class="search-results" id="searchResults"><div class="search-empty">输入关键词后，可搜索整篇已导入的《气体动理论》正文。</div></div>
+  <div class="search-results" id="searchResults"><div class="search-empty">输入关键词后，可搜索整篇已导入的课程笔记正文。</div></div>
   <div class="dialog-foot">支持中文关键词和章节定位 · 本地离线索引</div>
  </div>
 </div>

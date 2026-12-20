@@ -233,26 +233,43 @@ if(headings.length){
  if(tracked[0]?.level===1&&tracked[0].title===document.querySelector('.page-title')?.textContent?.trim())tracked.shift();
  const linkById=new Map();
  const groups=[];
- const stack=[{level:0,children:toc}];
- function makeLink(h){
-  const a=document.createElement('a');a.className=`toc-link level-${h.level}`;
-  a.href=`#${h.id}`;a.dataset.headingId=h.id;a.innerHTML=h.html||esc(h.title);
-  linkById.set(h.id,a);
-  return a;
- }
- for(const h of tracked){
-  while(stack.length>1&&stack[stack.length-1].level>=h.level)stack.pop();
-  const section=document.createElement('div');section.className='toc-section';section.dataset.headingId=h.id;
-  const row=document.createElement('div');row.className='toc-section-row';row.append(makeLink(h));
-  const children=document.createElement('div');children.className='toc-children';children.hidden=true;
-  const toggle=document.createElement('button');toggle.type='button';toggle.className='toc-section-toggle';
-  toggle.setAttribute('aria-label',`展开 ${h.title} 的子目录`);toggle.setAttribute('aria-expanded','false');
-  toggle.textContent='⌄';toggle.hidden=true;
-  toggle.onclick=()=>setExpanded(section,children.hidden);
-  row.append(toggle);section.append(row,children);
-  const parent=stack[stack.length-1];parent.children.append(section);
-  if(parent.section)parent.section.querySelector(':scope > .toc-section-row > .toc-section-toggle').hidden=false;
-  stack.push({level:h.level,children,section});groups.push(section);
+ const existingSections=toc.querySelectorAll('.toc-section');
+ if(existingSections.length){
+  for(const section of existingSections){
+   groups.push(section);
+   const link=section.querySelector(':scope > .toc-section-row > .toc-link');
+   if(link&&link.dataset.headingId)linkById.set(link.dataset.headingId,link);
+   const children=section.querySelector(':scope > .toc-children');
+   const toggle=section.querySelector(':scope > .toc-section-row > .toc-section-toggle');
+   if(toggle&&children)toggle.onclick=()=>setExpanded(section,children.hidden);
+  }
+ }else{
+  const stack=[{level:0,children:toc}];
+  function makeLink(h){
+   const a=document.createElement('a');a.className=`toc-link level-${h.level}`;
+   a.href=`#${h.id}`;a.dataset.headingId=h.id;a.innerHTML=h.html||esc(h.title);
+   linkById.set(h.id,a);
+   return a;
+  }
+  for(const h of tracked){
+   while(stack.length>1&&stack[stack.length-1].level>=h.level)stack.pop();
+   const section=document.createElement('div');section.className='toc-section';section.dataset.headingId=h.id;
+   const row=document.createElement('div');row.className='toc-section-row';row.append(makeLink(h));
+   const children=document.createElement('div');children.className='toc-children';children.hidden=true;
+   const toggle=document.createElement('button');toggle.type='button';toggle.className='toc-section-toggle';
+   toggle.setAttribute('aria-label',`收起 ${h.title} 的子目录`);toggle.setAttribute('aria-expanded','true');
+   toggle.textContent='⌄';toggle.hidden=true;
+   toggle.onclick=()=>setExpanded(section,children.hidden);
+   row.append(toggle);section.append(row,children);
+   const parent=stack[stack.length-1];parent.children.append(section);
+   if(parent.section){
+    const pToggle=parent.section.querySelector(':scope > .toc-section-row > .toc-section-toggle');
+    const pChildren=parent.section.querySelector(':scope > .toc-children');
+    pToggle.hidden=false;pToggle.setAttribute('aria-expanded','true');
+    pChildren.hidden=false;parent.section.classList.add('expanded');
+   }
+   stack.push({level:h.level,children,section});groups.push(section);
+  }
  }
  function setExpanded(group,open){
   if(!group)return;
@@ -264,7 +281,7 @@ if(headings.length){
  }
  $('tocExpandAll').onclick=()=>{for(const group of groups)setExpanded(group,true)};
  $('tocCollapseAll').onclick=()=>{for(const group of groups)setExpanded(group,false);sidebar.scrollTop=0};
- let currentId=null,currentSection=null,scheduled=false;
+ let currentId=toc.querySelector('.toc-link.active')?.dataset.headingId||null,currentSection=null,scheduled=false;
  const sidebar=$('tocSidebar');
  function reveal(link){
   if(!link||!link.getClientRects().length||!sidebar.getClientRects().length||html.classList.contains('focused'))return;
@@ -316,4 +333,23 @@ function revealActiveNav(){
 revealActiveNav();
 // Remember last read chapter without tracking or external requests.
 if(document.body.dataset.current==='note')set('lastRead',location.pathname+location.hash);
+// Prefetch same-origin HTML chapters on hover or press to cut module-switching latency.
+if(!navigator.connection?.saveData){
+ const prefetched=new Set();let hoverTimer=0;
+ const prefetch=anchor=>{
+  if(!anchor||!anchor.href)return;
+  let url;try{url=new URL(anchor.href,location.href)}catch(e){return}
+  if(url.origin!==location.origin||url.pathname===location.pathname&&url.search===location.search)return;
+  if(!url.pathname.endsWith('.html'))return;
+  const key=url.origin+url.pathname+url.search;
+  if(prefetched.has(key)||prefetched.size>=16)return;
+  prefetched.add(key);
+  const link=document.createElement('link');
+  link.rel='prefetch';link.as='document';link.href=key;
+  document.head.append(link);
+ };
+ const findLink=e=>e.target?.closest?.('.sidebar a[href], .home-empty a.course-card[href], .course-note[href], .chapter-links a[href]');
+ document.addEventListener('pointerover',e=>{const a=findLink(e);if(!a)return;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>prefetch(a),65)},{passive:true});
+ document.addEventListener('pointerdown',e=>{const a=findLink(e);if(a)prefetch(a)},{passive:true});
+}
 })();

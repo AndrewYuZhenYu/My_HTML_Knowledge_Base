@@ -163,12 +163,66 @@ def share_math_glyphs(markup):
   return f'<path d="{path}" data-c="{code}" id="{ident}"></path>'
  return re.sub(r'<path d="([^"]+)" data-c="([^"]+)"></path>',glyph,markup)
 
+def render_toc_html(toc, inner_html=''):
+ if not toc:
+  return '<div class="toc-foot">此页面无需页内目录。</div>', '—', ' class="no-toc"'
+ items = list(toc)
+ m_title = re.search(r'<h1 class="page-title"[^>]*>(.*?)</h1>', inner_html, re.S)
+ if m_title and items and items[0].get('level') == 1:
+  page_title = html.unescape(re.sub(r'<[^>]+>', '', m_title.group(1))).strip()
+  if items[0].get('title', '').strip() == page_title:
+   items.pop(0)
+ if not items:
+  return '<div class="toc-foot">此页面无需页内目录。</div>', '—', ' class="no-toc"'
+ root_nodes = []
+ stack = [{'level': 0, 'children': root_nodes}]
+ for item in items:
+  lvl = item.get('level', 2)
+  while len(stack) > 1 and stack[-1]['level'] >= lvl:
+   stack.pop()
+  node = {'item': item, 'level': lvl, 'children': []}
+  stack[-1]['children'].append(node)
+  stack.append(node)
+ def emit(nodes, first_flag):
+  out = []
+  for node in nodes:
+   h = node['item']
+   hid = esc(h['id'])
+   label = h.get('html') or esc(h.get('title', ''))
+   title_attr = esc(h.get('title', ''))
+   has_kids = bool(node['children'])
+   active = first_flag[0]
+   if active:
+    first_flag[0] = False
+   sec_cls = 'toc-section' + (' expanded' if has_kids else '') + (' current' if active else '')
+   link_cls = f"toc-link level-{h.get('level', 2)}" + (' active' if active else '')
+   aria_cur = ' aria-current="location"' if active else ''
+   toggle_hidden = '' if has_kids else ' hidden'
+   toggle_expanded = 'true' if has_kids else 'false'
+   toggle_label = f'收起 {title_attr} 的子目录' if has_kids else f'展开 {title_attr} 的子目录'
+   kids_html = emit(node['children'], first_flag) if has_kids else ''
+   kids_hidden = '' if has_kids else ' hidden'
+   out.append(
+    f'<div class="{sec_cls}" data-heading-id="{hid}">'
+    f'<div class="toc-section-row">'
+    f'<a class="{link_cls}" href="#{hid}" data-heading-id="{hid}"{aria_cur}>{label}</a>'
+    f'<button type="button" class="toc-section-toggle" aria-label="{toggle_label}" aria-expanded="{toggle_expanded}"{toggle_hidden}>⌄</button>'
+    f'</div>'
+    f'<div class="toc-children"{kids_hidden}>{kids_html}</div>'
+    f'</div>'
+   )
+  return ''.join(out)
+ first = items[0]
+ first_label = first.get('html') or esc(first.get('title', '—'))
+ return emit(root_nodes, [True]), first_label, ''
+
 def wrap(title,subtitle,inner,output,docs, *, current='note',toc=None,extra_script='',article_class='article-surface'):
  root=depth_root(output)
  nav=course_nav(docs,root,output)
  inner=re.sub(r'(<(?:h1|p) class="(?:page-title|page-deck)">)([^<]*)(</(?:h1|p)>)',lambda m:m[1]+latin_html(html.unescape(m[2]))+m[3],inner)
+ toc_html,toc_current,html_class=render_toc_html(toc,inner)
  return SHELL.substitute(title=esc(title),subtitle=esc(subtitle),body=share_math_glyphs(inner),root=root,
-   style_version=STYLE_VERSION,
+   style_version=STYLE_VERSION,html_class=html_class,toc_html=toc_html,toc_current=toc_current,
    course_navigation=nav,current=current,toc_json=json.dumps(toc or [],ensure_ascii=False).replace('<','\\u003c'),
    preamble=extra_script,article_class=article_class,right_panel='')
 
