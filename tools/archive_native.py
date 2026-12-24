@@ -14,7 +14,7 @@ NATIVE = {
     'discrete-math/13 二元关系的运算与性质.md': ('rel_union_',),
     'discrete-math/14 关系的运算.md': ('rel_union_intersection_',),
     'physics/18 光的偏振.md': ('physics_pol_projection_',),
-    'cpp-oop/09 模板与类属机制.md': ('cpp_instantiate_', 'cpp_push_'),
+    'cpp-oop/09 模板与类属机制.md': (),
     'cpp-oop/10 库与模块开发基础.md': ('cpp10_compile_', 'cpp10_try_', 'cpp10_raii_'),
     'cpp-oop/11 泛型算法与标准容器.md': ('cpp11_range_', 'cpp11_realloc_', 'cpp11_remove_'),
     'physics/17 波动光学.md': ('optics_young_fringe_', 'optics_single_d4e', 'optics_grating_period_'),
