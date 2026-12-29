@@ -98,9 +98,9 @@ for(const side of ['left','right']){
 }
 function widthLimits(side){
  const overlay=side==='left'?mobileNav.matches:compactToc.matches;
- const min=side==='left'?210:230;
+ const min=120;
  const other=side==='left'?(compactToc.matches||html.classList.contains('no-toc')?0:panels.right?widths.right:0):(mobileNav.matches?0:panels.left?widths.left:0);
- const max=overlay?innerWidth-32:innerWidth-other-340;
+ const max=overlay?innerWidth-32:innerWidth-other-300;
  return {min,max:Math.max(min,max)};
 }
 function setWidth(side,value,save=false){
@@ -182,31 +182,72 @@ for(const breakpoint of [mobileNav,compactToc]){
 }
 for(const side of ['left','right']){
  const handle=handles[side];
+ const rail=$(side==='left'?'sidebar':'tocSidebar');
+ const padProp=side==='left'?'paddingLeft':'paddingRight';
+ const clearDragStyles=()=>{
+  rail.style.transform='';rail.style.opacity='';rail.style.visibility='';
+  handle.style.transform='';pageShell.style[padProp]='';
+ };
  handle.addEventListener('pointerdown',event=>{
   if(event.button!==0||html.classList.contains('focused')||side==='right'&&html.classList.contains('no-toc'))return;
   event.preventDefault();handle.setPointerCapture(event.pointerId);
   const start=event.clientX;let moved=false;let frame=0;let pending=start;
+  const prevWidth=widths[side];
+  const overlay=side==='left'?mobileNav.matches:compactToc.matches;
   html.classList.add('resizing-sidebars');
+  const applyDrag=x=>{
+   const {min}=widthLimits(side);
+   const raw=Math.max(0,side==='left'?x:innerWidth-x);
+   if(raw<min){
+    setWidth(side,min);
+    if(!isOpen(side))setOpen(side,true,false);
+    const offset=min-raw;
+    rail.style.transform=`translate3d(${side==='left'?-offset:offset}px,0,0)`;
+    rail.style.opacity=String(Math.max(.12,raw/min));
+    rail.style.visibility='visible';
+    handle.style.transform=side==='left'
+     ?`translate3d(${Math.max(0,raw-8)}px,0,0)`
+     :`translate3d(${-Math.max(0,raw-8)}px,0,0)`;
+    if(!overlay)pageShell.style[padProp]=`${raw}px`;
+   }else{
+    clearDragStyles();
+    setWidth(side,raw);
+    if(!isOpen(side))setOpen(side,true,false);
+   }
+  };
   const move=e=>{
    if(Math.abs(e.clientX-start)>3)moved=true;
    if(!moved)return;
    pending=e.clientX;
    if(frame)return;
-   frame=requestAnimationFrame(()=>{
-    frame=0;
-    const raw=side==='left'?pending:innerWidth-pending;
-    if(raw<48){setOpen(side,false,false);return}
-    setWidth(side,raw);setOpen(side,true,false);
-   });
+   frame=requestAnimationFrame(()=>{frame=0;applyDrag(pending)});
   };
   const finish=e=>{
    handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',finish);handle.removeEventListener('pointercancel',finish);
-   if(frame){cancelAnimationFrame(frame);frame=0;const raw=side==='left'?pending:innerWidth-pending;if(moved){if(raw<48)setOpen(side,false,false);else{setWidth(side,raw);setOpen(side,true,false)}}}
-   html.classList.remove('resizing-sidebars');
-   if(e.type==='pointerup'&&!moved)setOpen(side,!isOpen(side));
-   if(moved&&!mobileNav.matches&&side==='left')set('leftOpen',panels.left);
-   if(moved&&!compactToc.matches&&side==='right')set('rightOpen',panels.right);
-   set(side+'Width',Math.round(widths[side]));
+   if(frame){cancelAnimationFrame(frame);frame=0}
+   if(moved){
+    const {min}=widthLimits(side);
+    const raw=Math.max(0,side==='left'?pending:innerWidth-pending);
+    html.classList.remove('resizing-sidebars');
+    if(raw<68){
+     // Keep previous comfortable width for the next click-to-open, and slide smoothly shut.
+     if(prevWidth>=min)setWidth(side,prevWidth,true);
+     clearDragStyles();
+     setOpen(side,false,true);
+    }else if(raw<min){
+     clearDragStyles();
+     setWidth(side,min,true);
+     setOpen(side,true,true);
+    }else{
+     clearDragStyles();
+     setWidth(side,raw,true);
+     setOpen(side,true,true);
+    }
+   }else{
+    clearDragStyles();
+    html.classList.remove('resizing-sidebars');
+    if(e.type==='pointerup')setOpen(side,!isOpen(side));
+   }
   };
   handle.addEventListener('pointermove',move);handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',finish);
  });

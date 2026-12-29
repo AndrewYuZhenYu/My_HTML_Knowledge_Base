@@ -578,7 +578,7 @@ html{scroll-behavior:smooth}
 .page-shell>.toc-sidebar{right:0;width:var(--right);transform:translate3d(0,0,0)}
 .left-collapsed .page-shell>.sidebar{transform:translate3d(-100%,0,0);opacity:0;visibility:hidden;pointer-events:none}
 .right-collapsed .page-shell>.toc-sidebar{transform:translate3d(100%,0,0);opacity:0;visibility:hidden;pointer-events:none}
-.sidebar-inner,.toc-inner{min-width:200px}
+.sidebar-inner,.toc-inner{min-width:0}
 
 /* GPU-composited resize handles synced 1:1 with rail transforms. */
 .sidebar-resize{transition:transform .3s var(--ease-out),opacity .2s ease;will-change:transform}
