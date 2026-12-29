@@ -112,15 +112,34 @@ function setWidth(side,value,save=false){
  handles[side].setAttribute('aria-valuemax',String(max));
  if(save)set(side+'Width',Math.round(widths[side]));
 }
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function isOpen(side){return side==='left'?(mobileNav.matches?navDrawerOpen:panels.left):(compactToc.matches?tocDrawerOpen:panels.right)}
+function animateMainShift(change){
+ const main=$('mainContent');
+ const target=main?.firstElementChild;
+ const canFlip=target&&target.animate&&!reduceMotion.matches&&html.classList.contains('theme-ready')&&!html.classList.contains('resizing-sidebars');
+ const before=canFlip?target.getBoundingClientRect().left:0;
+ change();
+ if(!canFlip)return;
+ const dx=before-target.getBoundingClientRect().left;
+ if(Math.abs(dx)>0.5){
+  target.getAnimations().forEach(a=>a.cancel());
+  target.animate([{transform:`translate3d(${dx}px,0,0)`},{transform:'translate3d(0,0,0)'}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'});
+ }
+}
 function setOpen(side,open,persist=true){
- if(side==='left'){
-  if(mobileNav.matches){navDrawerOpen=open;if(open)tocDrawerOpen=false}
-  else{panels.left=open;if(persist)set('leftOpen',open)}
- }else if(compactToc.matches){tocDrawerOpen=open;if(open)navDrawerOpen=false}
- else{panels.right=open;if(persist)set('rightOpen',open)}
- if(open)setWidth(side,widths[side]);
- syncPanels();
+ const prev=isOpen(side);
+ const applyState=()=>{
+  if(side==='left'){
+   if(mobileNav.matches){navDrawerOpen=open;if(open)tocDrawerOpen=false}
+   else{panels.left=open;if(persist)set('leftOpen',open)}
+  }else if(compactToc.matches){tocDrawerOpen=open;if(open)navDrawerOpen=false}
+  else{panels.right=open;if(persist)set('rightOpen',open)}
+  if(open)setWidth(side,widths[side]);
+  syncPanels();
+ };
+ if(prev!==open&&!(side==='left'?mobileNav.matches:compactToc.matches))animateMainShift(applyState);
+ else applyState();
 }
 for(const id of ['navToggle','tocToggle','sidebarClose'])$(id).hidden=false;
 function syncPanels(){
@@ -129,7 +148,10 @@ function syncPanels(){
  html.classList.toggle('toc-drawer-open',tocDrawerOpen&&compactToc.matches);
  html.classList.toggle('nav-drawer-open',navDrawerOpen&&mobileNav.matches);
  $('sidebar').classList.toggle('open',navDrawerOpen&&mobileNav.matches);
- $('mobileShade').hidden=!(navDrawerOpen&&mobileNav.matches||tocDrawerOpen&&compactToc.matches);
+ const shadeOpen=!!(navDrawerOpen&&mobileNav.matches||tocDrawerOpen&&compactToc.matches);
+ const shade=$('mobileShade');
+ shade.hidden=false;
+ shade.classList.toggle('visible',shadeOpen);
  const leftVisible=mobileNav.matches?navDrawerOpen:panels.left,rightVisible=compactToc.matches?tocDrawerOpen:panels.right;
  for(const [id,open,label] of [['navToggle',leftVisible,'课程导航'],['tocToggle',rightVisible,'本页目录']]){
   const button=$(id);button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',(open?'收起':'展开')+label);button.title=(open?'收起':'展开')+label;
@@ -205,23 +227,32 @@ for(const side of ['left','right']){
 addEventListener('resize',()=>{for(const side of ['left','right'])setWidth(side,widths[side]);syncPanels()},{passive:true});
 for(const side of ['left','right'])setWidth(side,widths[side]);
 syncPanels();
+const groupAnims=new WeakMap();
 for(const group of document.querySelectorAll('.sidebar .course-group')){
  const summary=group.querySelector('summary'),content=group.querySelector('.course-children');
  if(!summary||!content)continue;
  summary.addEventListener('click',event=>{
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!content.animate)return;
+  if(reduceMotion.matches||!content.animate)return;
   event.preventDefault();
-  if(group.dataset.animating)return;
-  group.dataset.animating='true';
-  const closing=group.open;
-  if(!closing)group.open=true;
-  const height=content.scrollHeight;
+  const running=groupAnims.get(group);
+  const currentH=content.getBoundingClientRect().height;
+  if(running){running.cancel();groupAnims.delete(group)}
+  const closing=group.open&&!group.dataset.closing;
+  if(!closing){group.open=true;delete group.dataset.closing}else group.dataset.closing='1';
+  const targetH=closing?0:content.scrollHeight;
+  const startH=running?currentH:(closing?content.scrollHeight:0);
   content.style.overflow='hidden';
-  const animation=content.animate(closing?
-   [{height:`${height}px`,opacity:1},{height:'0px',opacity:0}]:
-   [{height:'0px',opacity:0},{height:`${height}px`,opacity:1}],
-   {duration:240,easing:'cubic-bezier(.2,.7,.2,1)'});
-  animation.onfinish=()=>{if(closing)group.open=false;content.style.overflow='';delete group.dataset.animating};
+  const animation=content.animate(
+   [{height:`${startH}px`,opacity:closing?1:0},{height:`${targetH}px`,opacity:closing?0:1}],
+   {duration:240,easing:'cubic-bezier(.22,1,.36,1)'});
+  groupAnims.set(group,animation);
+  animation.onfinish=()=>{
+   if(groupAnims.get(group)!==animation)return;
+   groupAnims.delete(group);
+   if(closing)group.open=false;
+   delete group.dataset.closing;
+   content.style.overflow='';
+  };
  });
 }
 function setAllCourses(open){for(const group of document.querySelectorAll('.sidebar details.course-group'))group.open=open}
@@ -239,8 +270,13 @@ function loadSearch(){
  });
  return searchLoading;
 }
-function searchOpen(){overlay.hidden=false;typography(false);searchInput.focus();renderResults(searchInput.value)}
-function searchClose(){overlay.hidden=true}
+function searchOpen(){overlay.classList.remove('closing');overlay.hidden=false;typography(false);searchInput.focus();renderResults(searchInput.value)}
+function searchClose(){
+ if(overlay.hidden||overlay.classList.contains('closing'))return;
+ if(reduceMotion.matches){overlay.hidden=true;return}
+ overlay.classList.add('closing');
+}
+overlay.addEventListener('animationend',e=>{if(e.target===overlay&&overlay.classList.contains('closing')){overlay.hidden=true;overlay.classList.remove('closing')}});
 $('openSearch').onclick=searchOpen;
 overlay.addEventListener('click',e=>{if(e.target===overlay)searchClose()});
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();searchOpen()}if(e.key==='Escape'){searchClose();typography(false);closeMobile();if(fallbackFocus){fallbackFocus=false;syncFocus()}} });
@@ -304,16 +340,27 @@ if(headings.length){
    stack.push({level:h.level,children,section});groups.push(section);
   }
  }
- function setExpanded(group,open){
+ const tocAnims=new WeakMap();
+ function setExpanded(group,open,animate=true){
   if(!group)return;
   const content=group.querySelector(':scope > .toc-children');
   if(!content.children.length)return;
-  content.hidden=!open;group.classList.toggle('expanded',open);
-  const button=group.querySelector(':scope > .toc-section-row > .toc-section-toggle');button.setAttribute('aria-expanded',String(open));
+  const prev=tocAnims.get(group);
+  if(prev){prev.cancel();tocAnims.delete(group)}
+  group.classList.toggle('expanded',open);
+  const button=group.querySelector(':scope > .toc-section-row > .toc-section-toggle');
+  button.setAttribute('aria-expanded',String(open));
   button.setAttribute('aria-label',`${open?'收起':'展开'} ${group.querySelector(':scope > .toc-section-row > .toc-link').textContent} 的子目录`);
+  if(!animate||reduceMotion.matches||!content.animate){content.hidden=!open;content.style.overflow='';return}
+  if(open)content.hidden=false;
+  const h=content.scrollHeight;
+  content.style.overflow='hidden';
+  const anim=content.animate(open?[{height:'0px',opacity:0},{height:`${h}px`,opacity:1}]:[{height:`${h}px`,opacity:1},{height:'0px',opacity:0}],{duration:210,easing:'cubic-bezier(.22,1,.36,1)'});
+  tocAnims.set(group,anim);
+  anim.onfinish=()=>{if(tocAnims.get(group)!==anim)return;tocAnims.delete(group);if(!open)content.hidden=true;content.style.overflow=''};
  }
- $('tocExpandAll').onclick=()=>{for(const group of groups)setExpanded(group,true)};
- $('tocCollapseAll').onclick=()=>{for(const group of groups)setExpanded(group,false);sidebar.scrollTop=0};
+ $('tocExpandAll').onclick=()=>{for(const group of groups)setExpanded(group,true,false)};
+ $('tocCollapseAll').onclick=()=>{for(const group of groups)setExpanded(group,false,false);sidebar.scrollTop=0};
  let currentId=toc.querySelector('.toc-link.active')?.dataset.headingId||null,currentSection=null,scheduled=false;
  const sidebar=$('tocSidebar');
  function reveal(link){

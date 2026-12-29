@@ -561,3 +561,86 @@ html:not(.theme-ready) .page-shell,html:not(.theme-ready) .page-shell>.sidebar,h
 .type-panel label{margin:12px 0 6px}
 .type-panel .settings-row{margin-top:12px;padding-top:12px}
 .type-panel .reset-button{margin-top:14px}
+
+/* Global motion system: GPU-composited sidebars, smooth popovers, and tactile micro-interactions. */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-in:cubic-bezier(.4,0,1,1)}
+html{scroll-behavior:smooth}
+:root.theme-ready{transition:--bg .28s ease,--paper .28s ease,--sidebar .28s ease,--text .24s ease,--soft .24s ease,--muted .24s ease,--border .28s ease,--accent .28s ease,--accent-bg .28s ease,--viz-blue .28s ease,--viz-green .28s ease,--viz-orange .28s ease,--viz-blue-bg .28s ease,--viz-green-bg .28s ease}
+
+/* Eliminate per-frame grid-template-columns reflow: dock rails as fixed GPU layers with FLIP main shift. */
+.page-shell{display:block;min-height:100vh;padding-top:var(--top-h);padding-left:var(--left);padding-right:var(--right);transition:none!important}
+.left-collapsed .page-shell{padding-left:0}
+.right-collapsed .page-shell,.no-toc .page-shell,body[data-current="map"] .page-shell,body[data-current="lab"] .page-shell{padding-right:0}
+.left-collapsed.right-collapsed .page-shell,.focused .page-shell{padding-left:0;padding-right:0}
+
+.page-shell>.sidebar,.page-shell>.toc-sidebar{position:fixed;top:var(--top-h);bottom:0;height:calc(100vh - var(--top-h));z-index:25;opacity:1;visibility:visible;pointer-events:auto;contain:layout style;will-change:transform,opacity;transition:transform .3s var(--ease-out),opacity .22s ease,visibility .22s ease}
+.page-shell>.sidebar{left:0;width:var(--left);transform:translate3d(0,0,0)}
+.page-shell>.toc-sidebar{right:0;width:var(--right);transform:translate3d(0,0,0)}
+.left-collapsed .page-shell>.sidebar{transform:translate3d(-100%,0,0);opacity:0;visibility:hidden;pointer-events:none}
+.right-collapsed .page-shell>.toc-sidebar{transform:translate3d(100%,0,0);opacity:0;visibility:hidden;pointer-events:none}
+.sidebar-inner,.toc-inner{min-width:200px}
+
+/* GPU-composited resize handles synced 1:1 with rail transforms. */
+.sidebar-resize{transition:transform .3s var(--ease-out),opacity .2s ease;will-change:transform}
+.sidebar-resize-left{left:0;right:auto;transform:translate3d(calc(var(--left) - 50%),0,0)}
+.sidebar-resize-right{right:0;left:auto;transform:translate3d(calc(50% - var(--right)),0,0)}
+.sidebar-resize-left[data-open="false"]{left:0;transform:translate3d(0,0,0)}
+.sidebar-resize-right[data-open="false"]{right:0;transform:translate3d(0,0,0)}
+.sidebar-resize::before{width:2px;transition:background .18s ease,box-shadow .18s ease}
+.resizing-sidebars .sidebar-resize::before{background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 45%,transparent)}
+.resize-grip{transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s var(--ease-out)}
+.resize-grip:hover{transform:translate(-50%,-50%) scale(1.06)}
+.sidebar-resize[data-open="false"] .resize-grip:hover{transform:translateY(-50%) scale(1.06)}
+.grip-arrow{transition:transform .24s var(--ease-out)}
+.sidebar-resize-left .grip-arrow::before{content:"‹"}
+.sidebar-resize-right .grip-arrow::before{content:"›"}
+.sidebar-resize-left[data-open="false"] .grip-arrow::before{content:"‹"}
+.sidebar-resize-right[data-open="false"] .grip-arrow::before{content:"›"}
+.sidebar-resize[data-open="false"] .grip-arrow{transform:rotate(180deg)}
+.resizing-sidebars{cursor:col-resize;user-select:none}
+
+/* Compact & mobile drawers use the same GPU layer with smooth backdrop shade. */
+.mobile-shade{display:block!important;position:fixed;inset:var(--top-h) 0 0;z-index:54;background:rgba(15,23,32,.34);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .26s var(--ease-out),visibility .26s ease}
+.mobile-shade.visible{opacity:1;visibility:visible;pointer-events:auto}
+@media(max-width:1130px){
+ .page-shell,.left-collapsed .page-shell,.right-collapsed .page-shell{padding-right:0}
+ .page-shell>.toc-sidebar,.right-collapsed .page-shell>.toc-sidebar{width:min(var(--toc-drawer-width),calc(100vw - 32px));z-index:56;box-shadow:var(--shadow);transform:translate3d(104%,0,0);opacity:1;visibility:hidden;pointer-events:none}
+ .toc-drawer-open .page-shell>.toc-sidebar{transform:translate3d(0,0,0);visibility:visible;pointer-events:auto}
+ .sidebar-resize-right{right:0;transform:translate3d(0,0,0)}
+ .toc-drawer-open .sidebar-resize-right{right:0;transform:translate3d(calc(50% - min(var(--toc-drawer-width),calc(100vw - 32px))),0,0)}
+}
+@media(max-width:760px){
+ .page-shell,.left-collapsed .page-shell,.right-collapsed .page-shell,.left-collapsed.right-collapsed .page-shell,.no-toc .page-shell{padding-left:0;padding-right:0}
+ .page-shell>.sidebar,.left-collapsed .page-shell>.sidebar{width:min(var(--nav-drawer-width),calc(100vw - 32px));z-index:55;box-shadow:var(--shadow);transform:translate3d(-104%,0,0);opacity:1;visibility:hidden;pointer-events:none}
+ .page-shell>.sidebar.open{transform:translate3d(0,0,0);visibility:visible;pointer-events:auto}
+ .sidebar-resize-left{left:0;transform:translate3d(0,0,0)}
+ .nav-drawer-open .sidebar-resize-left{left:0;transform:translate3d(calc(min(var(--nav-drawer-width),calc(100vw - 32px)) - 50%),0,0)}
+}
+
+/* Smooth search modal & backdrop transitions matching typePanel. */
+.search-overlay{backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.search-overlay:not([hidden]):not(.closing){animation:overlay-in .2s ease-out both}
+.search-overlay.closing{animation:overlay-out .16s var(--ease-in) both;pointer-events:none}
+.search-overlay:not([hidden]):not(.closing) .search-dialog{animation:dialog-in .24s var(--ease-out) both}
+.search-overlay.closing .search-dialog{animation:dialog-out .16s var(--ease-in) both}
+@keyframes overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes overlay-out{from{opacity:1}to{opacity:0}}
+@keyframes dialog-in{from{opacity:0;transform:translateY(-12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes dialog-out{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-8px) scale(.98)}}
+
+/* Tactile micro-interactions for buttons, cards, and outline items. */
+.icon-tool:active,.plain-tool:active,.switch-btn:active,.reset-button:active,.side-collapse:active,.nav-actions button:active,.toc-actions button:active,.code-copy:active{transform:scale(.96)}
+.course-card,.course-note{transition:border-color .22s ease,box-shadow .24s var(--ease-out),transform .24s var(--ease-out),background-color .2s ease}
+.course-card:hover,.course-note:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(24,45,68,.09)}
+.course-card:active,.course-note:active{transform:translateY(0) scale(.99)}
+.result-item{transition:background-color .16s ease,transform .16s var(--ease-out)}
+.result-item:hover{transform:translateX(2px)}
+#pageToc .toc-section-toggle{transition:transform .22s var(--ease-out),background-color .16s ease,color .16s ease}
+.sidebar-inner .course-expand{transition:transform .24s var(--ease-out)}
+.nav-actions button,.toc-actions button,.side-collapse{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .16s var(--ease-out)}
+
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .page-shell>.sidebar,.page-shell>.toc-sidebar,.sidebar-resize,.mobile-shade,.resize-grip,.grip-arrow,.course-card,.course-note,.result-item,#pageToc .toc-section-toggle,.sidebar-inner .course-expand{transition:none!important}
+ .search-overlay:not([hidden]):not(.closing),.search-overlay.closing,.search-overlay .search-dialog{animation:none!important}
+}
