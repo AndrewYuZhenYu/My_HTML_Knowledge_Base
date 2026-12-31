@@ -2,7 +2,11 @@
 (()=>{
 'use strict';
 const article=document.querySelector('.reading-content');
-if(!article){const btn=document.getElementById('annotatorToggle');if(btn)btn.hidden=true;return}
+if(!article){
+ const btn=document.getElementById('annotatorToggle');if(btn)btn.hidden=true;
+ const sbtn=document.getElementById('cloudSyncToggle');if(sbtn)sbtn.hidden=true;
+ return;
+}
 
 const STORE_KEY='hkb:annotations:v1';
 const SYNC_KEY='hkb:gist-sync:v1';
@@ -29,6 +33,8 @@ const TEXT_COLORS=[
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const clone=obj=>JSON.parse(JSON.stringify(obj));
+const UL_LABELS={solid:'单下划线',double:'双下划线',wavy:'波浪线'};
+const normalizeUnderline=v=>v===true||v==='1'||v==='solid'?'solid':(v==='double'||v==='wavy'?v:'');
 
 function loadStore(){
  try{
@@ -208,7 +214,8 @@ function wrapTextSlice(block,start,end,entry){
   span.dataset.annId=entry.id;
   if(entry.style.bold)span.dataset.bold='1';
   if(entry.style.italic)span.dataset.italic='1';
-  if(entry.style.underline)span.dataset.underline='1';
+  const ul=normalizeUnderline(entry.style.underline);
+  if(ul)span.dataset.underline=ul;
   if(entry.style.hl)span.dataset.hl=entry.style.hl;
   if(entry.style.color)span.dataset.color=entry.style.color;
   if(entry.note&&entry.note.trim())span.dataset.hasNote='1';
@@ -302,7 +309,9 @@ toolbar.innerHTML=`
  <div class="hkb-tb-group">
   <button type="button" class="hkb-tb-btn" data-act="bold" title="加粗"><b>B</b></button>
   <button type="button" class="hkb-tb-btn" data-act="italic" title="倾斜"><i>I</i></button>
-  <button type="button" class="hkb-tb-btn" data-act="underline" title="下划线"><u>U</u></button>
+  <button type="button" class="hkb-tb-btn" data-ul="solid" title="单下划线" aria-label="单下划线"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M4 20h16"/></svg></button>
+  <button type="button" class="hkb-tb-btn" data-ul="double" title="双下划线" aria-label="双下划线"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5v6.5a5 5 0 0 0 10 0V3.5"/><path d="M4 17.5h16"/><path d="M4 21h16"/></svg></button>
+  <button type="button" class="hkb-tb-btn" data-ul="wavy" title="波浪下划线" aria-label="波浪下划线"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5v6.5a5 5 0 0 0 10 0V3.5"/><path d="M3.5 19.5q2.1-2.5 4.25 0t4.25 0 4.25 0 4.25 0"/></svg></button>
  </div>
  <span class="hkb-tb-sep"></span>
  <div class="hkb-tb-group">
@@ -400,6 +409,7 @@ function showToast(msg){
 
 /* ---------- Toolbar Button in Header ---------- */
 const headerBtn=document.getElementById('annotatorToggle');
+const syncBtn=document.getElementById('cloudSyncToggle');
 function updateBadge(){
  if(!headerBtn)return;
  const n=getPageEntries(false).length;
@@ -416,10 +426,16 @@ function updateUndoRedoButtons(){
  if(u)u.disabled=!undoStack.length;
  if(r)r.disabled=!redoStack.length;
 }
-function openDrawer(show){
+function switchDrawerTab(tabName){
+ drawer.querySelectorAll('.hkb-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===tabName));
+ drawer.querySelectorAll('.hkb-tab-pane').forEach(p=>{p.hidden=p.dataset.pane!==tabName});
+ if(tabName==='sync')renderHistory();
+}
+function openDrawer(show,tabName){
  if(show){
   drawer.classList.remove('closing');
   drawer.hidden=false;
+  if(tabName)switchDrawerTab(tabName);
   syncInputsFromCfg();
   renderDrawerList();
   renderHistory();
@@ -433,6 +449,11 @@ drawer.addEventListener('animationend',e=>{
  if(e.target===drawer&&drawer.classList.contains('closing')){drawer.hidden=true;drawer.classList.remove('closing')}
 });
 if(headerBtn)headerBtn.onclick=()=>openDrawer(drawer.hidden||drawer.classList.contains('closing'));
+if(syncBtn)syncBtn.onclick=()=>{
+ if(!syncCfg.token||syncStatus==='error'){openDrawer(true,'sync');return}
+ if(syncStatus==='syncing')return;
+ syncWithGist({silent:false});
+};
 drawer.querySelector('.hkb-drawer-close').onclick=()=>openDrawer(false);
 
 /* ---------- Positioning & Showing Floating Toolbar ---------- */
@@ -449,9 +470,10 @@ function positionPopover(el,rect){
 function syncToolbarActiveState(){
  const entry=activeAnnId?findEntry(activeAnnId):null;
  const st=entry&&!entry.deleted?entry.style:{};
+ const ul=normalizeUnderline(st.underline);
  toolbar.querySelector('[data-act="bold"]').classList.toggle('active',!!st.bold);
  toolbar.querySelector('[data-act="italic"]').classList.toggle('active',!!st.italic);
- toolbar.querySelector('[data-act="underline"]').classList.toggle('active',!!st.underline);
+ toolbar.querySelectorAll('[data-ul]').forEach(b=>b.classList.toggle('active',ul===b.dataset.ul));
  toolbar.querySelector('[data-act="note"]').classList.toggle('active',!!(entry?.note&&entry.note.trim()));
  toolbar.querySelectorAll('[data-hl]').forEach(b=>b.classList.toggle('active',st.hl===b.dataset.hl));
  toolbar.querySelectorAll('[data-color]').forEach(b=>b.classList.toggle('active',st.color===b.dataset.color));
@@ -518,8 +540,9 @@ toolbar.addEventListener('click',e=>{
   applyMutation(t=>{t.style.bold=!t.style.bold},'切换加粗');
  }else if(btn.dataset.act==='italic'){
   applyMutation(t=>{t.style.italic=!t.style.italic},'切换倾斜');
- }else if(btn.dataset.act==='underline'){
-  applyMutation(t=>{t.style.underline=!t.style.underline},'切换下划线');
+ }else if(btn.dataset.ul){
+  const ul=btn.dataset.ul;
+  applyMutation(t=>{t.style.underline=normalizeUnderline(t.style.underline)===ul?'':ul},UL_LABELS[ul]||'切换下划线');
  }else if(btn.dataset.hl){
   const col=btn.dataset.hl;
   applyMutation(t=>{t.style.hl=t.style.hl===col?'':col},'荧光涂抹');
@@ -534,7 +557,7 @@ toolbar.addEventListener('click',e=>{
  }else if(btn.dataset.act==='note'){
   // Ensure entry exists before opening note bubble
   if(!activeAnnId&&activeRange){
-   applyMutation(t=>{if(!t.style.hl&&!t.style.underline)t.style.underline=true},'添加批注');
+   applyMutation(t=>{if(!t.style.hl&&!normalizeUnderline(t.style.underline))t.style.underline='solid'},'添加批注');
   }
   const entry=activeAnnId?findEntry(activeAnnId):null;
   if(entry){
@@ -582,11 +605,7 @@ document.getElementById('hkbUndoBtn').onclick=undo;
 document.getElementById('hkbRedoBtn').onclick=redo;
 
 drawer.querySelectorAll('.hkb-tab').forEach(tab=>{
- tab.onclick=()=>{
-  drawer.querySelectorAll('.hkb-tab').forEach(t=>t.classList.toggle('active',t===tab));
-  drawer.querySelectorAll('.hkb-tab-pane').forEach(p=>{p.hidden=p.dataset.pane!==tab.dataset.tab});
-  if(tab.dataset.tab==='sync')renderHistory();
- };
+ tab.onclick=()=>switchDrawerTab(tab.dataset.tab);
 });
 
 function renderDrawerList(){
@@ -601,7 +620,8 @@ function renderDrawerList(){
   const tags=[];
   if(item.style.bold)tags.push('加粗');
   if(item.style.italic)tags.push('倾斜');
-  if(item.style.underline)tags.push('下划线');
+  const ul=normalizeUnderline(item.style.underline);
+  if(ul)tags.push(UL_LABELS[ul]);
   if(item.style.hl)tags.push('荧光');
   if(item.style.color)tags.push('变色');
   return `<div class="hkb-ann-card" data-id="${esc(item.id)}">
@@ -683,12 +703,23 @@ function syncInputsFromCfg(){
 }
 function updateSyncStatusUI(detail=''){
  const el=document.getElementById('hkbSyncStatus');
- if(!el)return;
- if(!syncCfg.token){el.textContent='状态：本地已保存（未配置云端 Token）';return}
- if(syncStatus==='syncing'){el.textContent='状态：正在与 GitHub Gist 同步…';return}
- if(syncStatus==='error'){el.textContent='状态：同步失败'+(detail?`（${detail}）`:'');return}
- const ts=syncCfg.lastSync?new Date(syncCfg.lastSync).toLocaleTimeString():'刚刚';
- el.textContent=`状态：已同步至私有 Gist（${ts}）`;
+ let state='local',text='状态：本地已保存（未配置云端 Token）',tip='云端同步：未配置（点击设置）';
+ if(syncCfg.token){
+  if(syncStatus==='syncing'){
+   state='syncing';text='状态：正在与 GitHub Gist 同步…';tip='云端同步：正在同步…';
+  }else if(syncStatus==='pending'){
+   state='pending';text='状态：有未同步更改，即将自动上传…';tip='云端同步：待上传（点击立即同步）';
+  }else if(syncStatus==='error'){
+   state='error';text='状态：同步失败'+(detail?`（${detail}）`:'');tip=`云端同步失败${detail?`：${detail}`:''}（点击查看设置）`;
+  }else if(syncCfg.lastSync||syncStatus==='synced'){
+   const ts=syncCfg.lastSync?new Date(syncCfg.lastSync).toLocaleTimeString():'刚刚';
+   state='synced';text=`状态：已同步至私有 Gist（${ts}）`;tip=`云端已同步 · ${ts}（点击立即同步）`;
+  }else{
+   state='pending';text='状态：已配置 Token，待首次同步';tip='云端同步：点击立即同步';
+  }
+ }
+ if(el){el.textContent=text;el.dataset.sync=state}
+ if(syncBtn){syncBtn.dataset.sync=state;syncBtn.title=tip;syncBtn.setAttribute('aria-label',tip)}
 }
 
 function mergeStores(localData,remoteData){
@@ -769,6 +800,7 @@ async function syncWithGist({pullOnly=false,silent=false}={}){
 
 function scheduleAutoSync(){
  if(!syncCfg.token||syncCfg.autoSync===false)return;
+ syncStatus='pending';updateSyncStatusUI();
  clearTimeout(syncTimer);
  syncTimer=setTimeout(()=>syncWithGist({silent:true}),2200);
 }
@@ -819,7 +851,13 @@ importFile.onchange=async()=>{
 
 /* ---------- Init ---------- */
 renderAllAnnotations();
+updateSyncStatusUI();
 if(syncCfg.token&&syncCfg.gistId&&syncCfg.autoSync!==false){
  syncWithGist({pullOnly:true,silent:true});
 }
+setInterval(()=>{
+ if(document.visibilityState==='visible'&&syncCfg.token&&syncCfg.gistId&&syncCfg.autoSync!==false&&syncStatus!=='syncing'){
+  syncWithGist({pullOnly:true,silent:true});
+ }
+},5*60*1000);
 })();
