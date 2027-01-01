@@ -642,7 +642,7 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  .page-shell>.sidebar,.page-shell>.toc-sidebar,.sidebar-resize,.mobile-shade,.resize-grip,.grip-arrow,.course-card,.course-note,.result-item,#pageToc .toc-section-toggle,.sidebar-inner .course-expand{transition:none!important}
- .search-overlay:not([hidden]):not(.closing),.search-overlay.closing,.search-overlay .search-dialog,.hkb-popover,.hkb-drawer{animation:none!important}
+ .search-overlay:not([hidden]):not(.closing),.search-overlay.closing,.search-overlay .search-dialog,.hkb-popover,.hkb-drawer,.sync-tool[data-sync="syncing"] .hkb-sync-dot{animation:none!important}
 }
 
 /* Reader annotations & editing studio: rich marks, notes, toolbar, drawer, and sync UI. */
